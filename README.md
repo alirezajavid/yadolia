@@ -3,7 +3,7 @@
 
 شعار: بازی کن، کشف کن، شکوفا شو.
 
-مرجع اصلی: سند ۲۶ بخشی بنیان‌گذار در گفتگوی پروژه. این فایل‌ها آن نیازمندی را به طرح اجرایی تبدیل می‌کنند، جایگزین سند اصلی نیستند. این مخزن مرجع مستندات و قراردادهای محصول است؛ هنوز کد محصول یا استقرار ایجاد نشده است. مخازن Backend و Frontend مستقل در مراحل بعدی تعریف می‌شوند.
+مرجع اصلی: سند ۲۶ بخشی بنیان‌گذار در گفتگوی پروژه. این فایل‌ها آن نیازمندی را به طرح اجرایی تبدیل می‌کنند، جایگزین سند اصلی نیستند. این مخزن مرجع مستندات و قراردادهای محصول است؛ هنوز کد محصول یا استقرار ایجاد نشده است. یک API مرکزی Backend و پنج Frontend مستقل نقش‌ها به‌علاوه وب‌سایت عمومی، با زیردامنه/build/deploy جداگانه، در مراحل بعدی ایجاد می‌شوند.
 
 | فایل | هدف |
 |---|---|
@@ -12,6 +12,10 @@
 | [YADOLIA-Data-Model-v0.1.md](docs/YADOLIA-Data-Model-v0.1.md) | جداول، ERD، قیود جداسازی، نسخه‌ها، شاخص‌ها |
 | [YADOLIA-Game-Contract-v0.1.md](docs/YADOLIA-Game-Contract-v0.1.md) | قرارداد ۱۶ موتور، قالب، runtime، event و server grading |
 | [YADOLIA-Learning-Algorithms-v0.1.md](docs/YADOLIA-Learning-Algorithms-v0.1.md) | امتیاز، mastery، مرحله‌بندی، تطبیق، مرور و گزارش |
+| [YADOLIA-Engineering-Standards-v0.1.md](docs/engineering/YADOLIA-Engineering-Standards-v0.1.md) | قواعد مشترک پیاده‌سازی، API، تست، Git و CI/CD |
+| [YADOLIA-Backend-Standards-v0.1.md](docs/engineering/YADOLIA-Backend-Standards-v0.1.md) | الگوی Laravel، لایه‌ها، فولدرها و ابزارهای کیفیت |
+| [YADOLIA-Frontend-Standards-v0.1.md](docs/engineering/YADOLIA-Frontend-Standards-v0.1.md) | Quasar/Vue/TypeScript، Pinia، فولدرها، کتابخانه‌ها و فونت |
+| [YADOLIA-Identity-and-Role-Apps-v0.1.md](docs/security/YADOLIA-Identity-and-Role-Apps-v0.1.md) | ورود با نام کاربری/رمز برای چهار نقش، لینک مستقیم دانش‌آموز و یک API مرکزی روی زیردامنه مستقل |
 | [YADOLIA-Branding-and-PWA-v0.1.md](docs/frontend/YADOLIA-Branding-and-PWA-v0.1.md) | برند اختصاصی مدارس، سه PWA و نصب هنگام ورود |
 | [YADOLIA-Public-Website-v0.1.md](docs/frontend/YADOLIA-Public-Website-v0.1.md) | وب‌سایت معرفی، فرم درخواست مدرسه و تایید ادمین |
 | [YADOLIA-Release-and-Update-v0.1.md](docs/operations/YADOLIA-Release-and-Update-v0.1.md) | مدیریت نسخه، تایید به‌روزرسانی، Changelog از کامیت‌ها |
@@ -29,7 +33,8 @@
 - پایلوت چندگزینه‌ای کوچک در فاز ۱ تا قرارداد واقعی و گزارش قابل آزمون باشد؛ ضرب در فاز ۲ به عنوان نخستین موتور محاسباتی.
 - نسخه تغییرناپذیر بازی/سوال، snapshot تخصیص، امتیاز Backend و گزارش مبتنی بر شواهد.
 - اشتراک مدرسه و کنترل سهمیه نسخه‌دار؛ مدت Trial، قیمت، پلن‌های Paid و درگاه پرداخت نیازمند تعیین هستند.
-- نسخه دقیق ابزارها، روش ورود دانش‌آموز، سیاست نگهداری داده، آستانه‌های آموزشی و SLA باز هستند.
+- نسخه دقیق ابزارها، مدت اعتبار لینک ورود دانش‌آموز، دامنه نهایی، سیاست نگهداری داده، آستانه‌های آموزشی و SLA باز هستند.
+- پیشنهاد فونت اصلی مشترک وزیرمتن؛ تایید نهایی محصول و تست خوانایی پیش از تثبیت.
 - در PR تغییر معماری ADR به‌روز شود و سند ۲۶ بخشی به عنوان مرجع محصول نگهداری شود.
 
 اصل: مراحل بازی تابع یادگیری دانش‌آموز باشند، نه یادگیری دانش‌آموز تابع مراحل بازی.

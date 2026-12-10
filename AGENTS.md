@@ -1,0 +1,16 @@
+# Yadolia engineering rules
+
+This repository holds the canonical product documentation and architecture contracts for Yadolia. All implementations must follow:
+- [Shared engineering standards](docs/engineering/YADOLIA-Engineering-Standards-v0.1.md)
+- [Laravel backend standards](docs/engineering/YADOLIA-Backend-Standards-v0.1.md)
+- [Vue/Quasar frontend standards](docs/engineering/YADOLIA-Frontend-Standards-v0.1.md)
+- [PRD](docs/YADOLIA-PRD-v0.1.md), [architecture](docs/YADOLIA-Architecture-v0.1.md), [data model](docs/YADOLIA-Data-Model-v0.1.md), [backlog](docs/YADOLIA-Backlog-v0.1.md)
+- [Identity and role apps](docs/security/YADOLIA-Identity-and-Role-Apps-v0.1.md), [release management](docs/operations/YADOLIA-Release-and-Update-v0.1.md)
+
+## Mandatory project rules
+- One Laravel REST API and MySQL, tenant-scoped Modular Monolith. Five independent role frontends and one public website, separately built/deployed. PHP and TypeScript strict; use standard Laravel and Quasar patterns, Pinia for shared domain/app state.
+- Keep scope small; do not introduce unnecessary abstractions or dependencies. Follow documented module ownership and API schemas. Never bypass server grading, RBAC, school/subject authorization, subscription quotas, student link security, or parent-child relation checks.
+- Never store credentials, tokens, private student data or production dumps in git, logs, or persistent browser state. Test tenant isolation and invalid roles.
+- Make Persian RTL, mobile, accessibility and shared design tokens first-class. Use the approved common font centrally; pending final font approval, use the documented proposed Vazirmatn standard.
+- Add/maintain relevant tests, lint, typecheck, documentation, and acceptance criteria. Report any checks not run. Do not claim a deployed feature unless verified.
+- Keep release/version/build contracts and user-facing changelog synchronized. Conventional Commits. Do not change architectural decisions without an ADR.

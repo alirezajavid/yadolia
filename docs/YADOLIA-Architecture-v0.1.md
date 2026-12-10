@@ -40,15 +40,15 @@ yadolia-backend/
   database/migrations/
   tests/{Unit,Feature,Integration}/
   docs/contracts/
-yadolia-frontend/
-  src/{boot,router,layouts, pages, components, modules, i18n}/
-  src/modules/game/{runtime,engines,themes,contracts}/
-  src/modules/{teacher,student,school,admin,public,branding,release}/
-  src/pwa/{student,teacher,manager}/ (entry points, manifests, scoped service workers)
-  src/services/api/
-  tests/{unit,e2e}/
+yadolia-frontend/ (workspace; مستقل از repo backend)
+  apps/{admin,manager,teacher,student,parent,public}/
+    src/{boot,router,layouts,pages,components,features,stores}/
+    quasar.config.* ; tests/{unit,e2e}/
+  packages/{api-client,auth,design-system,i18n,game-contracts,release-client}/
+  apps/{student,teacher,manager}/src-pwa/ (manifest/SW per origin)
+  CI/CD: build/test/deploy مستقل هر app
 ```
-No frontend DB assumptions. TypeScript برای DTO و engine adapter پیشنهاد می‌شود. OpenAPI از قراردادها تولید/نگهداری و در CI اختلاف بررسی شود. یک نسخه منبع حقیقت برای schema (Backend)، frontend فقط نسخه بسته‌بندی/دریافت‌شده را مصرف کند.
+No frontend DB assumptions. TypeScript strict الزامی؛ Pinia، Vue Composition API، Quasar CLI Vite و workspace مشترک مطابق [استاندارد Frontend](engineering/YADOLIA-Frontend-Standards-v0.1.md). الگوی اجرایی [Backend Laravel](engineering/YADOLIA-Backend-Standards-v0.1.md) و [استاندارد مشترک](engineering/YADOLIA-Engineering-Standards-v0.1.md) الزام مرجع است. OpenAPI از قراردادها تولید/نگهداری و در CI اختلاف بررسی شود. یک نسخه منبع حقیقت برای schema (Backend)، frontend فقط نسخه بسته‌بندی/دریافت‌شده را مصرف کند.
 
 ## ۳. امنیت و جداسازی
 یک DB با school_id اجباری روی داده‌های عملیاتی مدرسه (پیشنهادی، نه DB جدا). Global scope + policies + scoped repositories + composite FK (school_id,id) برای روابط حساس. Tenant از هویت و membership معتبر انتخاب شود، نه صرف Header، query یا body. Global catalog جدا از school data؛ محتوای عمومی بعد از تایید و پاک‌سازی داده شخصی. برای دسترسی میان‌مدرسه‌ای، ادمین عملیات انتشار/تخصیص مجاز را به ثبت‌های جداگانه هر مدرسه تبدیل کند؛ نه query بدون scope. Cache keys، job payloads، logs و فایل‌های object/private storage نیز school scoped. هیچ توکن QR حاوی نام/شناسه قابل حدس کافی برای ورود نباشد؛ random token با hash ذخیره‌شده، expiry، audience و revoke، محدود به تمرین و در صورت نیاز احراز هویت. پاسخ صحیح و seed خصوصی به client ارسال نشوند. Rate limit، CSRF برای session cookie، HTTPS، password hash، backup encryption، audit log. محدودیت دسترسی گزارش تا کلاس/درس، عضویت و بازه زمانی؛ export همان سیاست API. اطلاعات حساس در لاگ عمومی ممنوع. retention و deletion با نظر مدرسه و قانون؛ اطلاعات مالی خرید فقط در محدوده مجاز مدیریت اشتراک و جدا از گزارش آموزشی؛ اطلاعات کارت ذخیره نشود.
@@ -60,14 +60,18 @@ No frontend DB assumptions. TypeScript برای DTO و engine adapter پیشنه
 Subscription & Entitlement مالک پلن‌ها و وضعیت مدرسه است. School Management برای ظرفیت کلاس و enrollment، و سایر ماژول‌ها برای feature flags از EntitlementService استفاده می‌کنند. تصمیم مجوز = authentication + tenant/role/class/subject policy + subscription entitlement. سهمیه در server transaction به همراه lock مشترک مدرسه و کلاس، پیش از mutation و در bulk/import/reactivation کنترل شود؛ cache نمایشی جایگزین بررسی معتبر نیست. PlanVersion منتشرشده تغییرناپذیر است؛ ارتقای اشتراک تراکنشی و دارای audit. جزئیات [مدل اشتراک](business/YADOLIA-Subscriptions-v0.1.md).
 
 ### پوسته برنامه و انتشار
-Public website فقط محتوای معرفی و ثبت درخواست؛ مسیرهای /student/, /teacher/, /manager/ PWA با manifest و SW scope مستقل، /admin/ پنل ادمین کل، یک codebase مشترک. Tenant brand با مجوز و reset هنگام logout/switch؛ private API و داده ارزیابی خارج cache SW؛ default public branding. نسخه product و build و compatibility از CI/CD؛ release metadata تنها بعد از smoke معتبر و update با user confirmation/safe point. اسناد: [برند و PWA](frontend/YADOLIA-Branding-and-PWA-v0.1.md)، [وب‌سایت](frontend/YADOLIA-Public-Website-v0.1.md)، [انتشار](operations/YADOLIA-Release-and-Update-v0.1.md).
+Public website فقط محتوای معرفی و ثبت درخواست روی دامنه اصلی؛ پنج Frontend مستقل admin/manager/teacher/student/parent هر کدام روی زیردامنه خود؛ فقط یک API مرکزی روی api. سه PWA student/teacher/manager با manifest و SW در origin خود. admin و parent نسخه وب مستقل‌اند. ورود چهار نقش با username/password؛ دانش‌آموز لینک مستقیم امن. جزئیات [هویت و زیردامنه‌ها](security/YADOLIA-Identity-and-Role-Apps-v0.1.md). Tenant brand با مجوز و reset هنگام logout/switch؛ private API و داده ارزیابی خارج cache SW؛ default public branding. نسخه product و build و compatibility از CI/CD؛ release metadata تنها بعد از smoke معتبر و update با user confirmation/safe point. اسناد: [برند و PWA](frontend/YADOLIA-Branding-and-PWA-v0.1.md)، [وب‌سایت](frontend/YADOLIA-Public-Website-v0.1.md)، [انتشار](operations/YADOLIA-Release-and-Update-v0.1.md).
 
 ## ۴. REST API
 تمام مسیرها زیر /api/v1؛ tenant انتخاب‌شده از context احراز شده؛ JSON با UTF-8، شناسه ULID رشته‌ای، timestamp UTC ISO 8601، pagination cursor، error:{code,message,fields,request_id}. برای create/start/submit/publish/override کلید idempotency با payload hash و پاسخ ذخیره‌شده؛ اختلاف payload با کلید یکسان → 409. 401 unauthenticated؛ 403 مجوز دامنه؛ 404 برای عدم افشای موجودیت خارج tenant؛ 422 اعتبارسنجی.
 
 | Method/Path | کاربرد |
 |---|---|
-| POST /auth/login ; POST /auth/logout ; GET /me | آغاز/پایان و نقش‌ها |
+| POST /auth/login ; POST /auth/logout ; GET /me | username/password برای admin/manager/teacher/parent؛ session role-bound |
+| POST /auth/student-access/redeem | ورود مستقیم دانش‌آموز با توکن opaque، بدون رمز |
+| POST /students/{id}/access-links ; POST /students/{id}/access-links/{grantId}/revoke | صدور/ابطال لینک در scope مجاز و invalidate session |
+| GET /parent/children ; GET /parent/children/{id}/progress | فقط فرزندان تاییدشده؛ گزارش مجاز |
+| GET/POST /parent-links ; POST /parent-links/{id}/revoke | مدیر مجاز؛ رابطه والد/فرزند و رضایت |
 | GET /school/branding ; PATCH /school/branding | برند tenant، ویرایش فقط مدیر مجاز |
 | GET /releases/current?app=... ; GET /releases/notes?from=...&to=... | نسخه و changelog پالایش‌شده، no-store |
 | GET /admin/releases ; POST /admin/releases/{id}/activate | مدیریت انتشار با Super Admin یا pipeline مجاز |
@@ -98,7 +102,7 @@ Public website فقط محتوای معرفی و ثبت درخواست؛ مسی�
 APIهای mutation از schema تعیین کنند چه فیلدهایی قابل ویرایش یا override هستند. کلاینت stage unlock و grade اعلام نکند؛ سرور نتیجه را با filtering طبق visibility برگرداند. خروجی گزارش زمان آخرین projection را نشان دهد؛ unlock در Backend قبل از پاسخ یا با status pending.
 
 ## ۵. استقرار و آزمون
-دو repo، main محافظت‌شده، PR + CI، lint و unit/integration/e2e، artifact نسخه‌دار. Nginx روی Ubuntu: HTTPS، SPA fallback و /api به Laravel PHP-FPM؛ worker تحت systemd؛ scheduler cron؛ DB backup و health check. انتشار staging → migrations سازگار عقب‌رو → release → smoke test → rollback code در صورت خطا؛ migration destructive نیازمند برنامه جداگانه. Secret در ENV خارج repo. نسخه دقیق PHP/Laravel/MySQL/Node/Quasar در kickoff و با آزمون سازگاری تثبیت شود. لاگ ساختاریافته با request/session correlation بدون متن حساس، health endpoint محدود، queue backlog، error rate، latency و backup restore tests.
+دو repo مستقل (Backend تک API و Frontend workspace شامل ۵ app نقش + public)، main محافظت‌شده، PR + CI، lint و unit/integration/e2e، artifact نسخه‌دار. Nginx روی Ubuntu: HTTPS و server block مجزا برای هر زیردامنه Frontend، SPA fallback همان app؛ server block api به Laravel PHP-FPM؛ CORS allowlist و CSRF؛ worker تحت systemd؛ scheduler cron؛ DB backup و health check. انتشار staging → migrations سازگار عقب‌رو → release → smoke test → rollback code در صورت خطا؛ migration destructive نیازمند برنامه جداگانه. Secret در ENV خارج repo. نسخه دقیق PHP/Laravel/MySQL/Node/Quasar در kickoff و با آزمون سازگاری تثبیت شود. لاگ ساختاریافته با request/session correlation بدون متن حساس، health endpoint محدود، queue backlog، error rate، latency و backup restore tests.
 
 ## ۶. ADR اولیه (پیشنهادی)
 ADR-01: Modular Monolith به جای Microservices برای تراکنش ساده و هزینه کم؛ قرارداد ماژول امکان جداسازی بعدی.
@@ -110,6 +114,9 @@ ADR-06: Rules declarative بدون اجرای کد معلم؛ engine extension �
 ADR-07: الگوریتم تطبیقی توضیح‌پذیر و فاقد وابستگی ضروری به AI.
 ADR-08: ابتدا یک vertical slice چندگزینه‌ای؛ موتورهای بعدی با همان قرارداد بدون تخصیص اختصاصی به مدرسه.
 ADR-09: Subscription & Entitlement مستقل از RBAC، نسخه پلن immutable، سهمیه تراکنشی در Backend و ارتقای همان tenant بدون حذف اطلاعات. MVP بدون وابستگی به درگاه آنلاین.
-ADR-10: برند tenant مستقل از theme بازی؛ سه PWA با scope و manifest ثابت و codebase مشترک؛ عدم ذخیره داده خصوصی در SW.
+ADR-10: برند tenant مستقل از theme بازی؛ سه PWA در origin مستقل، manifest ثابت و کتابخانه مشترک؛ عدم ذخیره داده خصوصی در SW.
 ADR-11: Semantic Version + build ID، release metadata و changelog تولیدشده در CI، آپدیت تاییدشده با safe point.
 ADR-12: وب‌سایت عمومی و Lead pre-tenant؛ تبدیل درخواست به مدرسه و Trial فقط با تایید ادمین و idempotency.
+ADR-13: یک API مرکزی و پنج برنامه Frontend مستقل روی زیردامنه‌های نقش، به علاوه public مستقل؛ workspace مشترک پیشنهادی، build/deploy مستقل.
+ADR-14: ورود username/password برای چهار نقش، لینک مستقیم opaque برای دانش‌آموز، session role-bound، کنترل رابطه والد/فرزند و tenant در API.
+ADR-15: استانداردهای پیاده‌سازی Laravel-native Modular Monolith و Quasar/Vue Composition API+TypeScript strict+Pinia؛ یک design system و فونت اصلی مشترک پیشنهادی Vazirmatn با تایید محصول.

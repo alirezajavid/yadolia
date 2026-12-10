@@ -2,10 +2,10 @@
 نسخه پیشنهادی 0.1
 
 ## ۱. نسخه و سازگاری
-هر انتشار محصول دارای Semantic Version (MAJOR.MINOR.PATCH)، build_id یکتا (Git SHA یا release identifier)، released_at UTC، frontend_version، backend_version و API contract version است. فایل‌های هر build immutable و نام hash شده؛ نسخه روی UI در قسمت «درباره یادولیا» و در footer پنل‌های مدیریتی قابل مشاهده است.
-- مخازن Backend/Frontend مستقل؛ CI/CD برای یک product release نسخه و commit SHA هر دو را pin می‌کند. نسخه از tag/release معتبر (مثلا v1.2.0) به build metadata inject شود، نه صرفاً عدد hardcode قدیمی.
-- release manifest کنترل‌شده شامل latestVersion، latestBuildId، minimumSupportedVersion، API compatibility، updatePolicy (optional/required)، releaseNotesId، releasedAt و target audience/environment است. نسخه‌های قبل metadata immutable دارند. تنظیم وضعیت current/rollout با مجوز Super Admin یا pipeline؛ امکان توقف انتشار/rollback کنترل‌شده.
-- مقایسه SemVer عددی و prerelease نه string؛ اگر buildId متفاوت ولی SemVer برابر، release یکتا تشخیص داده و policy مطابق release بررسی شود. minimumSupportedVersion برای جلوگیری از درخواست نسخه ناسازگار، مستقل از latest. نسخه ادمین/مدیر/معلم/دانش‌آموز ممکن است همزمان روی یک device متفاوت باشد.
+هر انتشار محصول دارای Semantic Version (MAJOR.MINOR.PATCH)، build_id یکتا (Git SHA یا release identifier)، released_at UTC، نسخه و build مستقل هر Frontend، backend_version و API contract version است. فایل‌های هر build immutable و نام hash شده؛ نسخه روی UI در قسمت «درباره یادولیا» و در footer پنل‌های مدیریتی قابل مشاهده است.
+- مخازن Backend/Frontend مستقل؛ CI/CD برای یک product release نسخه و commit SHA Backend و build/نسخه هر Frontend (admin,manager,teacher,student,parent,public) را مستقل pin می‌کند. نسخه از tag/release معتبر (مثلا v1.2.0) به build metadata inject شود، نه صرفاً عدد hardcode قدیمی.
+- release manifest کنترل‌شده شامل latestVersion، latestBuildId، minimumSupportedVersion، API compatibility، updatePolicy (optional/required)، releaseNotesId، releasedAt و target audience/environment و app role است. نسخه‌های قبل metadata immutable دارند. تنظیم وضعیت current/rollout با مجوز Super Admin یا pipeline؛ امکان توقف انتشار/rollback کنترل‌شده.
+- مقایسه SemVer عددی و prerelease نه string؛ اگر buildId متفاوت ولی SemVer برابر، release یکتا تشخیص داده و policy مطابق release بررسی شود. minimumSupportedVersion برای جلوگیری از درخواست نسخه ناسازگار، مستقل از latest. نسخه ادمین/مدیر/معلم/دانش‌آموز/والد ممکن است همزمان روی یک device متفاوت باشد.
 - نسخه انتخابی Backend باید با نسخه Frontend منتشرشده و نسخه‌های پشتیبانی‌شده سازگار بماند؛ migrations backward compatible، API /v1 و version headers. نسخه کلاینت برای security authorization قابل اعتماد نیست.
 
 ## ۲. روند تشخیص و تایید به‌روزرسانی
@@ -33,7 +33,9 @@ CI release job کامیت‌های هر repo را از tag قبلی تا commit/
 {
   "productVersion": "1.2.0",
   "buildId": "example-release-sha",
+  "appRole": "teacher",
   "frontendVersion": "1.2.0",
+  "appBuildId": "example-teacher-build",
   "backendVersion": "1.2.0",
   "minimumSupportedVersion": "1.0.0",
   "apiVersion": "v1",
@@ -46,8 +48,9 @@ CI release job کامیت‌های هر repo را از tag قبلی تا commit/
 ```
 
 ## ۴. CI/CD و کش
-- build → tests → تولید metadata و changelog از tag/commits → انتشار artifacts hash → deploy Backend compatible → deploy role PWA shells/SW → smoke test → فعال کردن release metadata برای اعلام update. اگر smoke ناموفق، latest pointer جابه‌جا نشود. Rollback به نسخه تست‌شده و سازگار با DB؛ نسخه rollback با build ID مشخص؛ rollback به SemVer پایین‌تر با دستور صریح target release و policy اعلام شود، نه به عنوان نسخه جدید عادی.
+- build → tests → تولید metadata و changelog از tag/commits → انتشار artifacts hash → deploy Backend compatible → deploy appهای مستقل و PWA shells/SW مربوط → smoke test → فعال کردن release metadata برای اعلام update. اگر smoke ناموفق، latest pointer جابه‌جا نشود. Rollback به نسخه تست‌شده و سازگار با DB؛ نسخه rollback با build ID مشخص؛ rollback به SemVer پایین‌تر با دستور صریح target release و policy اعلام شود، نه به عنوان نسخه جدید عادی.
 - HTML shell و SW script/header مناسب revalidation، endpoint current/no-store؛ hashed static assets cache immutable؛ نگهداری assetهای نسخه قبلی تا پایان پنجره پشتیبانی؛ هر نقش cache namespace مستقل. نسخه اعلام‌شده تنها پس از آماده بودن asset و backend.
+- امکان انتشار یک app بدون build/deploy اجباری بقیه؛ compatibility API مشترک و release channel per role.
 - ثبت deployment و release activation، نتیجه update client در صورت نیاز بصورت telemetry حداقلی و بدون داده آموزشی؛ تاریخچه در پنل Super Admin. کنترل وضعیت انتشار و minimumSupportedVersion فقط با مجوز و audit.
 
 ## ۵. پذیرش و تست

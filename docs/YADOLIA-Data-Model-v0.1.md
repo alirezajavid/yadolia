@@ -7,7 +7,9 @@ id = ULID؛ زمان UTC با دقت میلی‌ثانیه؛ درصدها decima
 ## ۱. هویت و مدارس
 | جدول | فیلدهای کلیدی |
 |---|---|
-| users | id, login_identifier unique, password_hash, status, locale |
+| users | id, username? unique normalized, password_hash?, status, locale; username/password اجباری برای نقش‌های غیر Student، برای Student بدون credentials مستقل nullable |
+| auth_sessions | id, user_id, school_id?, role_key, session_hash, student_access_grant_id?, issued_at, expires_at, revoked_at?; tenant لازم غیر global admin |
+| student_access_grants | school_id, student_id, token_hash unique, issued_by_membership_id, issued_at, expires_at, revoked_at?, last_redeemed_at?; FK tenant scoped |
 | schools | id, name, slug unique, timezone, status |
 | memberships | school_id, user_id, status; unique(school_id,user_id) |
 | membership_roles | school_id, membership_id, role_key; unique(membership_id,role_key) |
@@ -20,7 +22,7 @@ id = ULID؛ زمان UTC با دقت میلی‌ثانیه؛ درصدها decima
 | classroom_subjects | school_id, classroom_id, subject_id, curriculum_version_id; unique(school_id,classroom_id,subject_id) |
 | teacher_assignments | school_id, teacher_membership_id, classroom_subject_id, starts_at, ends_at?; FK(school_id,classroom_subject_id), FK(school_id,teacher_membership_id); unique(school_id,teacher_membership_id,classroom_subject_id,starts_at) |
 | student_groups / group_members | school_id, classroom_id, title / group_id, student_id |
-| parent_links (future) | school_id, parent_membership_id, student_id, consent_state |
+| parent_links | school_id, parent_membership_id, student_id, consent_state, verified_by_membership_id?, verified_at?, starts_at, revoked_at?; unique active relationship, tenant FK |
 | audit_logs | school_id? (global audit separate logically), actor_id, action, entity_id, reason, redacted_diff, created_at |
 
 ```mermaid
@@ -38,6 +40,9 @@ erDiagram
  CLASSROOM_SUBJECT ||--o{ TEACHER_ASSIGNMENT : receives
  MEMBERSHIP ||--o{ TEACHER_ASSIGNMENT : teaches
 ```
+
+### قیود هویت
+Username برای چهار نقش غیر Student الزامی و canonical unique؛ هویت دانش‌آموز بدون password با school/student access grant تایید شود. hash توکن و session فقط در سرور؛ link revoke موجب revoke sessionهای مرتبط شود. role و tenant session در هر درخواست به membership معتبر و policy متصل باشد. روابط والد/فرزند چندبه‌چند با وضعیت تایید و تاریخ اعتبار؛ parent session به رابطه‌ای که لغو شده دسترسی ندارد. جزئیات [قرارداد هویت](security/YADOLIA-Identity-and-Role-Apps-v0.1.md).
 
 ### قیود تخصیص تدریس
 کلاس به سال تحصیلی و پایه/رشته وابسته است. classroom_subjects دروس معتبر همان برنامه درسی را برای کلاس ثبت می‌کند. teacher_assignments رابطه چندبه‌چند عضویت معلم با درسِ ارائه‌شده در کلاس است؛ هیچ teacher_id منفردی در classroom وجود ندارد. یک معلم در چند کلاس/درس و یک کلاس با چند معلم مجاز است. تعداد ۱ تا ۳ معلم دبستان نمونه معمول است و حداکثر ثابت نیست. تخصیص تکراری با بازه هم‌پوشان برای همان معلم و همان درسِ کلاس در تراکنش با قفل ردیف classroom_subject رد شود؛ معلم مشترک متفاوت مجاز است. فقط عضویت فعال دارای نقش teacher در همان مدرسه و تاریخ معتبر در سال کلاس مجاز است. پایان تخصیص با ends_at، بدون حذف تاریخی؛ سیاست دسترسی جاری از تخصیص فعال و معتبر حاصل می‌شود.
@@ -72,16 +77,17 @@ erDiagram
 ### برند، درخواست عمومی مدرسه و انتشار نسخه
 | جدول | فیلدهای کلیدی |
 |---|---|
-| school_branding_versions | school_id, version, display_name, logo_asset_id?, design_tokens_json, font_key?, state, updated_by_user_id, published_at; unique(school_id,version) |
+| school_branding_versions | school_id, version, display_name, logo_asset_id?, design_tokens_json, state, updated_by_user_id, published_at; unique(school_id,version) |
 | school_access_requests (global pre-tenant) | id, opaque_reference unique, school_name, city?, contact_name, contact_role?, contact_phone?, contact_email?, message?, consent_at, consent_version, state, created_at, updated_at, converted_school_id?, reviewed_by_user_id?, reviewed_at? |
 | school_request_transitions (global) | request_id, previous_state, next_state, actor_user_id, reason?, created_at |
 | school_manager_invitations | school_id, request_id?, membership_id?, token_hash unique, expires_at, redeemed_at?, revoked_at?, created_by_user_id |
-| product_releases (global) | id, product_version, build_id unique, frontend_version, frontend_sha, backend_version, backend_sha, api_version, released_at, status |
+| product_releases (global) | id, product_version, build_id unique, backend_version, backend_sha, api_version, released_at, status |
+| release_app_builds (global) | release_id, app_role (admin/manager/teacher/student/parent/public), app_version, app_build_id, frontend_sha, artifact_ref; unique(release_id,app_role) |
 | release_notes (global) | release_id, audience, type, title_fa, description_fa, source_commit_refs_json, display_order |
 | release_channels (global) | environment, app_role, current_release_id, minimum_supported_version, update_policy, updated_at; unique(environment,app_role) |
 | release_deployments (global) | release_id, environment, state, smoke_passed_at?, activated_at?, actor, created_at |
 
-Branding tenant-scoped، tokens whitelist و asset tenant-valid؛ یک نسخه فعال تحت lock. Branding fallback عمومی. Lead قبل tenant، دسترسی فقط ادمین کل، حداقل یک contact و consent؛ conversion فقط از state approved و ایندکس/قفل request، یک school و Trial؛ token دعوت hash و محدود به مدرسه. نسخه‌ها و release notes immutable بعد از publish؛ channel pointer فقط با تایید smoke و audit؛ metadata PWA install preference در دستگاه/نقش بدون PII، ثبت نسخه مشاهده‌شده در کلاینت، telemetry اختیاری حداقلی.
+Branding tenant-scoped، tokens whitelist و asset tenant-valid؛ فونت اصلی در design-system سراسری (نه per-school)، یک نسخه فعال تحت lock. Branding fallback عمومی. Lead قبل tenant، دسترسی فقط ادمین کل، حداقل یک contact و consent؛ conversion فقط از state approved و ایندکس/قفل request، یک school و Trial؛ token دعوت hash و محدود به مدرسه. نسخه‌ها و release notes immutable بعد از publish؛ channel pointer فقط با تایید smoke و audit؛ metadata PWA install preference در دستگاه/نقش بدون PII، ثبت نسخه مشاهده‌شده در کلاینت، telemetry اختیاری حداقلی.
 
 ## ۲. ساختار آموزشی و سوال
 | جدول | فیلدهای کلیدی |

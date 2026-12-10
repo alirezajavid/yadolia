@@ -1,0 +1,107 @@
+# یادولیا | استاندارد Frontend، طراحی رابط و فونت
+نسخه پیشنهادی 0.1
+
+## ۱. ابزارهای ثابت
+| ابزار | کاربرد و قانون |
+|---|---|
+| Vue 3 + Composition API | SFC با script setup lang=ts؛ Options API برای کد جدید استفاده نشود |
+| Quasar Framework + Quasar CLI Vite | component/layout و SPA/PWA build؛ UI framework دیگر اضافه نشود |
+| TypeScript strict | types کامل؛ no implicit any؛ any فقط مرز خارجی با دلیل و normalize |
+| Pinia | state مشترک قابل استفاده چند component/page؛ setup stores با defineStore |
+| Vue Router | route و guard، lazy routes؛ guard جایگزین مجوز سرور نیست |
+| Vue I18n | ترجمه با key، fa پیش‌فرض، RTL و locale؛ UI text پراکنده hardcode نشود |
+| Axios | HTTP client مشترک در یک package با API base URL، credentials، timeout و error normalization؛ direct fetch/axios پراکنده ممنوع |
+| Ajv | validation JSON Schema فرم‌های بازی (همان schema نسخه‌دار Backend)؛ نه validator نهایی |
+| pnpm workspace | package manager و lockfile واحد؛ ۶ app مستقل و library مشترک |
+| ESLint + Prettier + vue-tsc | style/typecheck اجباری |
+| Vitest + Vue Test Utils + Playwright | unit/component/integration/E2E |
+
+نسخه دقیق framework و library در kickoff و CI تثبیت شود. UI iconset یکسان از Quasar/Material Symbols یا مجموعه نهایی مصوب؛ استفاده از چند icon library ممنوع مگر استثنای مستند. import on demand و lazy route برای bundle. از Vuetify/Bootstrap/Vuex یا state/query/HTTP library دوم بدون ADR استفاده نشود.
+
+## ۲. فولدر و مرز App
+```
+yadolia-frontend/
+  apps/
+    admin/
+    manager/
+    teacher/
+    student/
+    parent/
+    public/
+  packages/
+    api-client/       # Axios instance, auth/CSRF, error mapper, generated types
+    auth/             # role session composables/contracts; no privileged data
+    design-system/    # tokens, typography, components, icons
+    i18n/             # shared locale & formatting functions
+    game-contracts/   # generated schemas / DTO; engine runtime types
+    release-client/   # build/version/update safe-point
+    test-utils/       # fixtures/mocks
+  pnpm-workspace.yaml
+  package.json
+  pnpm-lock.yaml
+  tsconfig.base.json
+  eslint.config.*
+```
+هر app مستقل Quasar CLI scaffold:
+```
+apps/<role>/
+  quasar.config.ts
+  src/
+    App.vue
+    boot/            # init API, i18n, Pinia integration
+    router/          # routes, guards
+    layouts/
+    pages/           # route-level views; orchestrate features
+    components/      # components مشترک همان app
+    features/        # ماژول‌های دامنه app
+      classrooms/
+        components/
+        composables/
+        stores/      # Pinia, if shared state is needed
+        api/         # domain calls via shared api-client
+        types/
+        utils/
+        tests/
+    stores/          # app-wide stores: session, branding, release, UI prefs
+    composables/
+    css/
+    assets/
+    i18n/
+  public/
+  src-pwa/           # فقط appهای دارای PWA
+  tests/e2e/
+```
+Quasar convention حفظ شود. هیچ import از داخل app دیگر؛ فقط package عمومی با exports و types. نقش‌ها layout/component مخصوص خود را داشته باشند؛ کد مشترک فقط با نیاز واقعی استخراج شود. Student game runtime/adapter در feature مستقل، قرارداد نسخه‌دار؛ Theme تنها appearance. تمام appها build/test/deploy مستقل روی host خود؛ website عمومی بدون auth state مگر نیاز.
+
+## ۳. Pinia و مدیریت وضعیت
+- Pinia برای state چند صفحه/کامپوننت یا session/tenant/branding/release و runtime لازم است؛ state محلی در ref/reactive، derived در computed؛ modal/input/form ساده در component/composable باقی بماند. Store عظیم مشترک همه نقش‌ها ممنوع.
+- هر store یک حوزه (useSessionStore, useBrandingStore, useClassroomsStore, useGameSessionStore)، setup-style defineStore، ID یکتا و state typed؛ getters computed، actions mutation و orchestration، API domain module جدا. از storeToRefs هنگام destructuring state/getters استفاده شود. Store UI component/router coupling نداشته باشد؛ navigation در router/composable؛ side effect قابل تست.
+- داده سرور source of truth در API؛ state server با loading/error/idle/success، pagination و invalidation بعد از mutation، cancel stale request و race guard، cache فقط موقت با tenant+role keys. Store برای داده لازم، نه تمام پاسخ‌ها. secrets، token لینک، PII یا گزارش دانش‌آموز در localStorage/persisted Pinia ذخیره نشود. عدم استفاده از pinia persisted-state برای auth. logout/switch tenant reset همه storeهای خصوصی و cancel درخواست.
+- shared app-wide boot تنها setup مسئول؛ feature API از Axios مشترک، ممنوعیت HTTP داخل template یا direct component پراکنده. composable برای behavior قابل استفاده مجدد؛ state lifecycle و cleanup timers/listeners؛ async errors نمایش یکنواخت.
+
+## ۴. الگوی کامپوننت و UI
+- اسم PascalCase.vue، composable useX.ts، store useXStore.ts، api x.api.ts، types x.types.ts، test *.spec.ts؛ props/emits typed، v-model explicit، component کوچک و یک مسئولیت. Page فقط orchestrate و UI؛ business rule authoritative Backend؛ هیچ محاسبه آموزشی نهایی در frontend.
+- Design system source of truth: semantic tokens رنگ، spacing 4/8، radius، typography، elevation، state disabled/error/loading/focus؛ theme مدرسه فقط رنگ/لوگو/پس‌زمینه مجاز را override کند، فونت اصلی ثابت. Quasar Q components، آیکن و interaction یکسان؛ mobile first، RTL CSS logical properties، large touch target حداقل 44px پیشنهادی، keyboard navigation، labels، contrast، reduced motion؛ عدم استفاده از رنگ به تنهایی برای صحت/خطا.
+- loading skeleton، empty و error state؛ invalid form fields فارسی، LTR برای username/password و ID فنی، متن فارسی RTL؛ digit normalization در ورود، locale برای نمایش. سوال ریاضی با اعداد و علامت درست، کسر عمودی layout استاندارد. game drag/tap جایگزین قابل دسترس، حفظ focus، timer دقیق اما ارزیابی server.
+- دسترسی موبایل: input font >=16px، بدون auto zoom، viewport، safe-area، breakpoints Quasar، 320px عرض و tablet/desktop، بدون horizontal overflow. zoom عمدی برای accessibility حفظ شود.
+- PWA سه role، cache static فقط، auth/private no-store؛ update طبق نسخه و تایید؛ safe point بازی و فرم. CSS scoped یا design tokens؛ inline styles پراکنده و !important بی‌دلیل ممنوع؛ از یک stylesheet/token set مشترک استفاده شود.
+
+## ۵. فونت اصلی — پیشنهاد استاندارد: Vazirmatn (وزیرمتن)
+فونت اصلی مشترک همه appها، سایت معرفی، متن بازی و PDF تا حد سازگاری renderer، وزیرمتن پیشنهاد می‌شود. فونت فارسی/عربی sans-serif با وزن‌های متنوع و مجوز OFL؛ از upstream رسمی، نسخه pin شده و فایل WOFF2 variable self-hosted در packages/design-system/fonts همراه OFL.txt؛ TTF همان خانواده برای PDF در صورت نیاز. هیچ CDN خارجی برای فونت؛ fallback sans-serif فقط در خطای بارگذاری. اگر متن کتاب/مبحث خاص نیاز به شکل آموزشی خاص داشته باشد، مورد استثنا با تایید محصول، نه فونت متفاوت در هر مدرسه. School Branding فونت اصلی را عوض نمی‌کند.
+| کاربرد | اندازه پیشنهادی پایه | وزن |
+|---|---|---|
+| متن پنل مدیر/معلم/والد | 16px | 400–500 |
+| متن و دستور بازی دانش‌آموز | 18–20px | 400–500 |
+| سوال اصلی / عدد در بازی | 26–40px responsive | 600–700 |
+| عنوان صفحات | 24–32px | 600–700 |
+| دکمه و input | 16–18px | 500–600 |
+| راهنما/برچسب ثانویه | 14–16px | 400–500 |
+
+line-height فارسی حدود 1.7 به عنوان نقطه شروع، متن دانش‌آموز بدون فشردگی؛ با نمونه حروف مشابه، اعداد فارسی، ی/ک، نیم‌فاصله، کسر، علائم و دستگاه واقعی بررسی خوانایی شود. این انتخاب پیشنهاد اولیه برای تایید نهایی محصول است؛ پس از تایید، همه appها یک فونت یکسان و تنظیمات متمرکز خواهند داشت.
+
+## ۶. آزمون و تحویل
+Vitest/VTU برای component, composable و Pinia (mock API، role/tenant reset)، Playwright برای flowهای هر app، موبایل/PWA/زوم، login، update/reload/unsaved form، public lead؛ cross-origin و invalid role. lint + vue-tsc + tests + quasar build در CI per app. Bundle size و lazy loading پایش؛ no devtool/secret در production و no personal data cache. منابع:
+- [Quasar Directory Structure](https://quasar.dev/quasar-cli-vite/directory-structure/)
+- [Quasar TypeScript Support](https://quasar.dev/quasar-cli-vite/typescript-support/)
+- [Pinia Core Concepts](https://pinia.vuejs.org/core-concepts/)
+- [Vazirmatn official project](https://github.com/rastikerdar/vazirmatn)
