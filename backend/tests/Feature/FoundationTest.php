@@ -240,6 +240,10 @@ it('publishes curriculum and immutable question versions with school and role is
     api($this, 'teacher', 'GET', $qpath, [], $teacher)->assertOk()->assertJsonPath('prompt.text', '7 × 8?');
     api($this, 'teacher', 'GET', 'questions/'.$question['id'].'/versions/'.$new, [], $same)->assertNotFound();
     api($this, 'teacher', 'GET', 'questions/'.$question['id'].'/versions', [], $same)->assertOk()->assertJsonPath('total', 1);
+    api($this, 'teacher', 'GET', 'question-versions', [], $teacher)->assertOk()->assertJsonPath('total', 2);
+    api($this, 'teacher', 'GET', 'question-versions', [], $same)->assertOk()->assertJsonPath('total', 1)->assertJsonPath('data.0.title', '7 × 8?')->assertJsonMissingPath('data.0.answer_spec');
+    api($this, 'teacher', 'GET', 'question-versions', [], $foreign)->assertOk()->assertJsonPath('total', 0);
+    api($this, 'manager', 'GET', 'question-versions', [], $manager)->assertForbidden();
     api($this, 'teacher', 'POST', 'questions/'.$question['id'].'/versions', $revision, $same)->assertNotFound();
 });
 

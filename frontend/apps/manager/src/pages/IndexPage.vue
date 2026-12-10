@@ -5,6 +5,7 @@ import { ApiError } from '@yadolia/runtime-config';
 import { useRuntimeConfigStore } from '@/stores/runtime-config';
 import { useSessionStore } from '@/stores/session';
 import SchoolOperations from '@/components/SchoolOperations.vue';
+import GameAssignment from '@/components/GameAssignment.vue';
 import ClassReport from '@/components/ClassReport.vue';
 import { activateRelease, fetchReleaseNotice, type ReleaseNotice } from '@yadolia/runtime-config';
 const config = useRuntimeConfigStore();
@@ -92,6 +93,7 @@ onUnmounted(() => { window.removeEventListener('beforeinstallprompt', handleInst
         <h2 v-if="session.school" class="text-h6">{{ session.school.branding?.display_name || session.school.name }}</h2>
         <q-btn v-if="install" outline color="primary" label="نصب برنامه" class="full-width q-mb-md" @click="installApp" />
         <SchoolOperations />
+        <GameAssignment />
         <ClassReport />
       </template>
     </main>

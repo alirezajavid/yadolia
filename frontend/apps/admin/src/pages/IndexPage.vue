@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue';
 import { useRuntimeConfigStore } from '@/stores/runtime-config';
+import CurriculumEditor from '@/components/CurriculumEditor.vue';
 import SchoolAdministration from '@/components/SchoolAdministration.vue';
+import GameBuilder from '@/components/GameBuilder.vue';
+import QuestionBank from '@/components/QuestionBank.vue';
 import { useSessionStore } from '@/stores/session';
 import { activateRelease, fetchReleaseNotice, type ReleaseNotice } from '@yadolia/runtime-config';
 const config = useRuntimeConfigStore();
@@ -60,6 +63,9 @@ onUnmounted(() => { window.removeEventListener('beforeinstallprompt', handleInst
         <h2 v-if="session.school" class="text-h6">{{ session.school.branding?.display_name || session.school.name }}</h2>
         <q-btn v-if="install" outline color="primary" label="نصب برنامه" class="full-width q-mb-md" @click="installApp" />
         <SchoolAdministration />
+        <CurriculumEditor />
+        <QuestionBank global />
+        <GameBuilder global />
       </template>
     </main>
   </q-page>

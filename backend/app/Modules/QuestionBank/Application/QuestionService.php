@@ -21,10 +21,10 @@ final class QuestionService
         $actor->allow(Role::Admin, Role::Teacher);
     }
 
-    public function list(IdentityContext $actor)
+    private function available(IdentityContext $actor)
     {
         $this->author($actor);
-        $q = DB::table('questions as q')->select('q.id', 'q.kind', 'q.scope', 'q.created_at');
+        $q = DB::table('questions as q');
         if ($actor->role === Role::Admin) {
             $q->where('q.scope', 'global');
         } else {
@@ -41,7 +41,30 @@ final class QuestionService
             });
         }
 
-        return $q->orderByDesc('q.created_at')->paginate(50);
+        return $q;
+    }
+
+    public function list(IdentityContext $actor)
+    {
+        return $this->available($actor)->select('q.id', 'q.kind', 'q.scope', 'q.created_at')->orderByDesc('q.created_at')->paginate(50);
+    }
+
+    public function versionIndex(IdentityContext $actor)
+    {
+        $q = $this->available($actor)->join('question_versions as v', 'v.question_id', '=', 'q.id');
+        if ($actor->role !== Role::Admin) {
+            $q->where(fn ($q) => $q->whereNotNull('v.published_at')->orWhere('q.owner_user_id', $actor->userId));
+        }
+
+        return $q->select('v.id', 'q.id as question_id', 'q.kind', 'q.scope', 'v.version', 'v.difficulty', 'v.published_at', 'v.expected_time_ms', 'v.prompt_json')
+            ->selectRaw('CASE WHEN q.owner_user_id = ? THEN 1 ELSE 0 END as can_edit', [$actor->userId])
+            ->orderByDesc('v.created_at')->paginate(50)->through(function ($row) {
+                $row->title = json_decode($row->prompt_json, true, 512, JSON_THROW_ON_ERROR)['text'];
+                unset($row->prompt_json);
+
+                return $row;
+            });
+
     }
 
     private function own(IdentityContext $actor, string $id): object

@@ -11,7 +11,7 @@ const authMode=ref('');
 async function run(action:()=>Promise<void>){if(session.busy)return;session.busy=true;error.value='';message.value='';try{await action();}catch(e){error.value=e instanceof ApiError ? e.message : 'ارتباط با سامانه برقرار نشد.';}finally{session.busy=false;}}
 async function load(){classes.value=(await collectPages<Classroom>(api,'classrooms')).filter(c=>c.state==='active');authMode.value=(await api<{student_auth_mode:string}>('school')).student_auth_mode;}
 let initialized=false;
-watch(()=>session.busy,busy=>{if(!busy&&!initialized){initialized=true;void run(load);}}, {immediate:true});
+watch(()=>session.busy,busy=>{if(!busy&&!session.busy&&!initialized){initialized=true;void run(load);}}, {immediate:true});
 async function loadStudents(){students.value=await collectPages<Student>(api,'classrooms/'+classroom.value+'/students');}
 function selectClass(id:string){classroom.value=id;students.value=[];if(id)void run(loadStudents);}
 function createStudent(){void run(async()=>{const r=await api<{invitation_token:string}>('classrooms/'+classroom.value+'/students','POST',{display_name:name.value});secret.value=r.invitation_token;secretTitle.value='کد فعال‌سازی '+name.value+' (۲۴ ساعت)';name.value='';message.value='دانش‌آموز ثبت شد.';await loadStudents();});}

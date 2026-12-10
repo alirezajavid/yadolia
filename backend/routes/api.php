@@ -74,6 +74,7 @@ Route::prefix('v1')->group(function (): void {
                 Route::get('curriculum-versions/{version}/nodes', [CatalogController::class, 'nodes'])->whereUlid('version');
                 Route::post('curriculum-versions/{version}/nodes', [CatalogController::class, 'createNode'])->whereUlid('version');
                 Route::post('curriculum-versions/{version}/publish', [CatalogController::class, 'publish'])->whereUlid('version');
+                Route::get('question-versions', [QuestionController::class, 'versionIndex']);
                 Route::get('questions', [QuestionController::class, 'list']);
                 Route::post('questions', [QuestionController::class, 'create']);
                 Route::get('questions/{question}/versions', [QuestionController::class, 'versions'])->whereUlid('question');

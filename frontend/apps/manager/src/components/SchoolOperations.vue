@@ -37,7 +37,7 @@ async function load() {
   if(classId.value) await loadClass(classId.value);
 }
 let initialized=false;
-watch(()=>session.busy,busy=>{if(!busy && !initialized) {initialized=true; void run(load);}}, {immediate:true});
+watch(()=>session.busy,busy=>{if(!busy && !session.busy && !initialized) {initialized=true; void run(load);}}, {immediate:true});
 async function loadClass(id:string) {
   const c=classes.value.find(x=>x.id===id);
   if(!c) return;

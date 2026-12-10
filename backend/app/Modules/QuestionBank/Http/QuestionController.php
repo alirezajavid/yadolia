@@ -42,6 +42,11 @@ final class QuestionController
         return response()->json($this->questions->list($this->actor($r)));
     }
 
+    public function versionIndex(Request $r): JsonResponse
+    {
+        return response()->json($this->questions->versionIndex($this->actor($r)));
+    }
+
     public function create(Request $r): JsonResponse
     {
         $actor = $this->actor($r);

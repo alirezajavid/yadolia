@@ -48,6 +48,8 @@ final class GameCatalog
             $q->where(fn ($q) => $q->whereNotNull('v.published_at')->orWhere('g.owner_user_id', $actor->userId));
         }
 
+        $q->selectRaw('CASE WHEN g.owner_user_id = ? THEN 1 ELSE 0 END as can_edit', [$actor->userId]);
+
         return $q->orderByDesc('v.created_at')->paginate(50);
     }
 

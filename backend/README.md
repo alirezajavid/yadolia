@@ -151,3 +151,7 @@ GET /{role}/classrooms/{id}/subjects و /{role}/classrooms/{id}/skill-report?sub
 ### مدیریت مدارس (0.13.0)
 
 GET /manager/classrooms/{classroom}/teacher-assignments: فهرست تخصیص‌های فعال همان مدرسه. پاسخ POST access-link شامل URL مبتنی بر origin تنظیم‌شده و fragment خصوصی است. GET /admin/schools وضعیت و عنوان پلن فعال را برمی‌گرداند.
+
+### بانک سؤال و بازی‌ساز (0.14.0)
+
+GET /{admin|teacher}/question-versions فهرست مجاز نسخه‌ها با متن سؤال و وضعیت انتشار را برمی‌گرداند، بدون پاسخ صحیح؛ پیش‌نویس مدرسه‌ای دیگران مخفی است. GET games شامل can_edit برای مالکیت کاربر است. فرم UI برای بانک سؤال یک مهارت اصلی و برای مراحل خطی بانک یا مولد حساب صحیح ارائه می‌دهد. قراردادهای API قبلی حفظ شده‌اند.

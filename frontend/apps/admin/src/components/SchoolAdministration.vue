@@ -23,7 +23,7 @@ async function load() {
   ]);
 }
 let initialized = false;
-watch(()=>session.busy, busy=>{if(!busy && !initialized) {initialized=true; void run(load);}}, {immediate:true});
+watch(()=>session.busy, busy=>{if(!busy && !session.busy && !initialized) {initialized=true; void run(load);}}, {immediate:true});
 function createSchool() { void run(async()=>{
   const result=await api<{invitation_token:string}>('schools','POST',{name:name.value,slug:slug.value,manager_name:manager.value});
   invite.value=result.invitation_token; name.value=''; slug.value=''; manager.value=''; message.value='مدرسه با پلن آزمایشی ساخته شد.';

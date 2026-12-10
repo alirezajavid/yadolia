@@ -3,8 +3,11 @@ import { onMounted, onUnmounted, ref } from 'vue';
 import { api } from '@/stores/session';
 import { ApiError } from '@yadolia/runtime-config';
 import { useRuntimeConfigStore } from '@/stores/runtime-config';
+import QuestionBank from '@/components/QuestionBank.vue';
 import { useSessionStore } from '@/stores/session';
+import GameBuilder from '@/components/GameBuilder.vue';
 import StudentRoster from '@/components/StudentRoster.vue';
+import GameAssignment from '@/components/GameAssignment.vue';
 import ClassReport from '@/components/ClassReport.vue';
 import { activateRelease, fetchReleaseNotice, type ReleaseNotice } from '@yadolia/runtime-config';
 const config = useRuntimeConfigStore();
@@ -97,6 +100,9 @@ onUnmounted(() => { window.removeEventListener('beforeinstallprompt', handleInst
           <q-list separator><q-item v-for="row in session.rows" :key="row.id"><q-item-section>{{ row.title }}</q-item-section></q-item></q-list>
         </q-card>
         <StudentRoster />
+        <QuestionBank />
+        <GameBuilder />
+        <GameAssignment />
         <ClassReport />
       </template>
     </main>
