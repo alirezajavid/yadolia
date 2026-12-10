@@ -125,3 +125,7 @@ composer audit --locked
 ### مولد حساب صحیح (0.6.0)
 
 مرحله با `question_version_ids: []` و `generator` تعریف می‌شود (قرارداد arithmetic-v1). عملگرها add/subtract/multiply/divide، دو بازه هر یک حداکثر ۱۰۰ مقدار، سیاست remainder و skill_version_id؛ نگاشت اختیاری concept_skills برای زیرمهارت. پاسخ صحیح در سرور ذخیره می‌شود؛ پاسخ JSON عدد صحیح value یا quotient/remainder. کسر، اعشار و معادله در این نسخه پیاده نشده‌اند.
+
+### ورود از پنل‌ها (0.7.0)
+
+برای حساب با دقیقاً یک عضویت فعال در نقش، school_id اختیاری است؛ در عضویت چند مدرسه شناسه لازم است. لینک دانش‌آموز با مسیر `/#token=TOKEN` تعریف شود تا secret به سرور وب فرانت ارسال نشود؛ پنل قبل از exchange fragment را از history حذف می‌کند.

@@ -105,7 +105,7 @@ it('isolates schools, enforces trial caps and supports many teachers and subject
     $subjectB = api($this, 'admin', 'POST', 'grades/'.$grade.'/subjects', ['title' => 'Science'], $admin)->assertCreated()->json('id');
     $staff = api($this, 'manager', 'POST', 'staff', ['name' => 'Teacher One', 'role' => 'teacher'], $manager)->assertCreated()->json();
     activateAccount($this, 'teacher', $staff['invitation_token'], 'teacher-one');
-    $teacher = login($this, 'teacher', 'teacher-one', $school);
+    $teacher = login($this, 'teacher', 'teacher-one');
     api($this, 'teacher', 'GET', 'classrooms/'.$classIds[0].'/students', [], $teacher)->assertNotFound();
     foreach ([[$classIds[0], $subjectA], [$classIds[0], $subjectB], [$classIds[1], $subjectA]] as [$class,$subject]) {
         api($this, 'manager', 'POST', 'classrooms/'.$class.'/teacher-assignments', ['teacher_membership_id' => $staff['id'], 'subject_id' => $subject], $manager)->assertCreated();

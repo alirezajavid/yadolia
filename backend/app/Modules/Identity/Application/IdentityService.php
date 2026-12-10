@@ -64,6 +64,15 @@ final class IdentityService
         $hash = $user?->password ?? '$2y$12$4T5.d84nQM8hZfN3k2R3kOe7HbHnFbOkeuPH/pmj0zpd9kZEIUS4C';
         $valid = Hash::check($password, $hash);
         abort_unless($user && $user->password && $valid, 401, 'نام کاربری یا رمز عبور معتبر نیست.');
+        if ($role !== Role::Admin && $school === null) {
+            $schools = DB::table('memberships as m')->join('membership_roles as r', function ($join) {
+                $join->on('r.school_id', '=', 'm.school_id')->on('r.membership_id', '=', 'm.id');
+            })->join('schools as s', 's.id', '=', 'm.school_id')->where('m.user_id', $user->id)
+                ->where('m.active', true)->where('s.active', true)->where('r.role', $role->value)
+                ->distinct()->limit(2)->pluck('m.school_id');
+            abort_unless($schools->count() === 1, 401, 'نام کاربری یا رمز عبور معتبر نیست.');
+            $school = $schools->first();
+        }
         $session = ['user_id' => $user->id, 'role' => $role->value, 'school_id' => $role === Role::Admin ? null : $school, 'method' => 'password'];
         if ($role === Role::Student) {
             $session['epoch'] = (int) DB::table('schools')->where('id', $school)->value('student_auth_epoch');

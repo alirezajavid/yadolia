@@ -1,20 +1,110 @@
 <script setup lang="ts">
+import { onMounted, onUnmounted, ref, watch } from 'vue';
 import { useRuntimeConfigStore } from '@/stores/runtime-config';
-const state = useRuntimeConfigStore();
-function retry() { window.location.reload(); }
+import { useStudentStore } from '@/stores/student';
+const config = useRuntimeConfigStore();
+const student = useStudentStore();
+const username = ref('');
+const password = ref('');
+const school = ref('');
+const options = ref<string[]>([]);
+const value = ref<number | null>(null);
+const remainder = ref<number | null>(null);
+const install = ref<Event & {prompt: () => Promise<unknown>} | null>(null);
+function handleInstall(e: Event) { e.preventDefault(); install.value = e as typeof install.value; }
+async function installApp() { if (install.value) { await install.value.prompt(); install.value = null; } }
+function visibility() { if (document.hidden) student.noteInterruption(); }
+function login() { const secret = password.value; password.value = ''; void student.login(username.value.trim(), secret, school.value.trim()); }
+watch(() => student.item?.id, () => { options.value = []; value.value = null; remainder.value = null; });
+onMounted(() => {
+  window.addEventListener('beforeinstallprompt', handleInstall);
+  document.addEventListener('visibilitychange', visibility);
+  if (!config.config) return;
+  const url = new URL(location.href);
+  const hash = new URLSearchParams(url.hash.slice(1));
+  const token = hash.get('token') || url.searchParams.get('token');
+  if (token) history.replaceState(null, '', url.pathname);
+  void student.init(token);
+});
+onUnmounted(() => {
+  document.removeEventListener('visibilitychange', visibility);
+  window.removeEventListener('beforeinstallprompt', handleInstall);
+});
 </script>
 
 <template>
-  <q-page class="flex flex-center q-pa-md">
-    <q-card flat bordered class="foundation-card q-pa-lg">
-      <h1 class="text-h5 q-mt-none">{{ $t('appName') }}</h1>
-      <p>{{ $t('slogan') }}</p>
-      <q-banner v-if="state.failed" class="bg-orange-1 text-dark" role="alert">
-        {{ $t('configError') }}
-        <template #action><q-btn flat :label="$t('retry')" @click="retry" /></template>
-      </q-banner>
-      <p v-else-if="state.config">{{ $t('setup') }}</p>
-      <p v-else>{{ $t('loading') }}</p>
-    </q-card>
+  <q-page class="q-pa-md">
+    <div class="student-shell q-mx-auto">
+      <q-banner v-if="config.failed" class="bg-orange-1">تنظیمات برنامه در دسترس نیست. لطفاً بعداً دوباره تلاش کن.</q-banner>
+      <q-banner v-else-if="student.error" class="bg-orange-1 q-mb-md" role="alert">{{ student.error }}</q-banner>
+      <q-linear-progress v-if="student.busy" indeterminate class="q-mb-md" />
+      <q-card v-if="student.ready && !student.me" flat bordered class="q-pa-lg">
+        <h1 class="text-h5 q-mt-none">به یادولیا خوش اومدی!</h1>
+        <p>با لینک مدرسه وارد شو یا نام کاربری و رمز عبورت را بنویس.</p>
+        <q-form class="q-gutter-md" @submit="login">
+          <q-input v-model="school" outlined label="شناسه مدرسه (در صورت داشتن چند مدرسه)" input-class="text-left" dir="ltr" />
+          <q-input v-model="username" outlined label="نام کاربری" input-class="text-left" dir="ltr" autocomplete="username" required />
+          <q-input v-model="password" outlined label="رمز عبور" type="password" dir="ltr" autocomplete="current-password" required />
+          <q-btn type="submit" color="primary" label="ورود" class="full-width" :disable="student.busy" />
+        </q-form>
+      </q-card>
+      <template v-if="student.me">
+        <div class="row items-center justify-between q-mb-md">
+          <h1 class="text-h6 q-ma-none">سلام {{ student.me.name }}!</h1>
+          <q-btn flat label="خروج" :disable="student.busy" @click="student.logout" />
+        </div>
+        <q-btn v-if="install" outline color="primary" label="نصب برنامه" class="full-width q-mb-md" @click="installApp" />
+        <template v-if="!student.assignment">
+          <h2 class="text-h5">بازی‌های من</h2>
+          <p v-if="!student.assignments.length">هنوز بازی‌ای برای تو انتخاب نشده است.</p>
+          <q-card v-for="a in student.assignments" :key="a.id" flat bordered class="q-mb-sm q-pa-md">
+            <q-badge v-if="student.recommended.some((r) => r.id === a.id)" color="orange-9">پیشنهاد مرور</q-badge>
+            <h3 class="text-h6 q-mt-sm">{{ a.title }}</h3>
+            <q-btn color="primary" label="بزن بریم!" :disable="student.busy" class="full-width" @click="student.select(a)" />
+          </q-card>
+        </template>
+        <template v-else>
+          <q-btn flat label="بازگشت به بازی‌ها" :disable="student.busy" @click="student.home" />
+          <h2 class="text-h5">{{ student.assignment.title }}</h2>
+          <q-card v-if="student.result" flat bordered class="q-pa-lg text-center">
+            <h3 class="text-h5">آفرین! بازی تمام شد 🎉</h3>
+            <p>امتیاز بازی: {{ student.result.game_score }}</p>
+            <p v-if="student.result.accuracy_bp != null">درصد پاسخ صحیح: {{ student.result.accuracy_bp / 100 }}٪</p>
+            <q-btn label="بازگشت به مراحل" color="primary" :disable="student.busy" @click="student.select(student.assignment!)" />
+          </q-card>
+          <q-card v-else-if="student.item" flat bordered class="q-pa-lg">
+            <q-linear-progress :value="(student.item.position - 1) / Math.max(1, student.total)" />
+            <p class="q-mt-md">سؤال {{ student.item.position }} از {{ student.total }}</p>
+            <h3 class="text-h5">{{ student.item.prompt.text }}</h3>
+            <template v-if="student.item.kind === 'multiple_choice'">
+              <q-checkbox v-for="o in student.item.prompt.options" :key="o.id" v-model="options" :val="o.id" :label="o.text" class="full-width q-py-sm" />
+              <q-btn color="primary" label="ثبت پاسخ" class="full-width q-mt-md" :disable="student.busy || !options.length" @click="student.submit({optionIds: options})" />
+            </template>
+            <div v-else-if="student.item.kind === 'true_false'" class="row q-gutter-md">
+              <q-btn color="positive" label="درست" class="col" :disable="student.busy" @click="student.submit({value: true})" />
+              <q-btn color="negative" label="نادرست" class="col" :disable="student.busy" @click="student.submit({value: false})" />
+            </div>
+            <template v-else-if="student.item.kind === 'arithmetic'">
+              <q-input v-model.number="value" outlined type="number" inputmode="numeric" :label="student.item.prompt.operation === 'divide' ? 'خارج قسمت' : 'پاسخ'" />
+              <q-input v-if="student.item.prompt.operation === 'divide'" v-model.number="remainder" outlined type="number" inputmode="numeric" label="باقیمانده" class="q-mt-sm" />
+              <q-btn color="primary" label="ثبت پاسخ" class="full-width q-mt-md" :disable="student.busy || !Number.isInteger(value) || (student.item.prompt.operation === 'divide' && !Number.isInteger(remainder))" @click="student.submit(student.item.prompt.operation === 'divide' ? {quotient: value, remainder} : {value})" />
+            </template>
+            <q-banner v-else>این نوع بازی هنوز در این نسخه پشتیبانی نمی‌شود.</q-banner>
+          </q-card>
+          <q-card v-else-if="student.sessionId" flat bordered class="q-pa-lg text-center">
+            <p>{{ student.feedback || 'ادامه بازی' }}</p>
+            <q-btn color="primary" label="ادامه" :disable="student.busy" @click="student.advance" />
+          </q-card>
+          <q-card v-for="s in student.sessionId ? [] : student.stages" :key="s.id" flat bordered class="q-pa-md q-mb-sm">
+            <h3 class="text-h6 q-mt-none">{{ s.title }} {{ s.passed_at ? '⭐' : '' }}</h3>
+            <q-btn color="primary" :label="s.unlocked_at ? 'شروع' : 'هنوز باز نشده'" :disable="student.busy || !s.unlocked_at" class="full-width" @click="student.start(s)" />
+          </q-card>
+        </template>
+      </template>
+    </div>
   </q-page>
 </template>
+
+<style scoped>
+.student-shell { max-width: 40rem; }
+</style>

@@ -35,3 +35,54 @@ export async function loadRuntimeConfig(role: AppRole): Promise<RuntimeConfig> {
   if (!response.ok) throw new Error('Config unavailable');
   return parseRuntimeConfig(await response.json(), role, window.location.origin);
 }
+
+export class ApiError extends Error {
+  readonly status: number;
+  constructor(status: number, message: string) { super(message); this.status = status; }
+}
+
+export function createRoleClient(getConfig: () => RuntimeConfig | null) {
+let csrfToken = '';
+function resetCsrf() { csrfToken = ''; }
+
+async function api<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
+  const config = getConfig();
+  if (!config || config.role === 'public') throw new Error('تنظیمات برنامه در دسترس نیست.');
+  if (method !== 'GET' && !csrfToken) await api('csrf');
+  const headers: Record<string, string> = { Accept: 'application/json' };
+  if (method !== 'GET') {
+    headers['Content-Type'] = 'application/json';
+    headers['X-CSRF-TOKEN'] = csrfToken;
+  }
+  const response = await fetch(config.apiBaseUrl + '/' + config.role + '/' + path, {
+    method, headers, credentials: 'include', redirect: 'error', cache: 'no-store',
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+  });
+  const result = await response.json() as { csrf_token?: string; message?: string };
+  if (!response.ok) {
+    if (response.status === 419) resetCsrf();
+    const messages: Record<number, string> = {
+      401: 'لطفاً دوباره وارد شوید.', 403: 'دسترسی مجاز نیست.', 404: 'این مورد در دسترس نیست.',
+      409: 'در حال حاضر انجام این کار ممکن نیست.', 419: 'نشست شما تغییر کرده است. دوباره تلاش کنید.',
+      422: 'اطلاعات واردشده معتبر نیست.', 429: 'لطفاً کمی صبر کنید و دوباره تلاش کنید.',
+    };
+    throw new ApiError(response.status, messages[response.status] || 'خطا در ارتباط با سامانه.');
+  }
+  if (result.csrf_token) csrfToken = result.csrf_token;
+  return result as T;
+}
+
+  return {api, resetCsrf};
+}
+
+export function ulid(): string {
+  const alphabet = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  let time = BigInt(Date.now());
+  let prefix = '';
+  for (let i = 0; i < 10; i++) {
+    prefix = alphabet[Number(time & 31n)] + prefix;
+    time >>= 5n;
+  }
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  return prefix + Array.from(bytes, (b) => alphabet[b & 31]).join('');
+}
