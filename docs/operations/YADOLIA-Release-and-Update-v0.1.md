@@ -63,3 +63,6 @@ CI release job کامیت‌های هر repo را از tag قبلی تا commit/
 
 ## استقلال artifact از دامنه
 CI/CD همان artifact را روی هر محیط با config runtime و تنظیمات Nginx/TLS/CORS متناظر deploy کند. تغییر دامنه نیازمند config validation، smoke، برنامه rollback و اطلاع‌رسانی PWA/session/لینک است، نه تغییر سورس یا rebuild. [راهنمای تغییر دامنه](YADOLIA-Domain-Configuration-and-Migration-v0.1.md).
+
+## استقرار خودکار در محیط اولیه
+برای دامنه اولیه `javid-tajrishi.ir` (config محیطی) و توسعه بعدی، [deploy/deploy.sh و راهنمای استقرار](../../deploy/README.md) هر ۳۰ ثانیه با دو ورودی cron شاخه main هر دو repo اجرایی را بررسی می‌کند. اگر هر کدام تغییر کند، همه appها و Backend از SHAهای pin شده Build/Deploy شوند؛ این سیاست rollout خودکار فعلی است و قابلیت build مستقل app در معماری حفظ می‌شود. هیچ build در پوشه live اجرا نشود؛ flock، release generation، rollback و smoke اجباری. فقط پس از موفقیت همه برنامه‌ها release metadata فعال شود. اجرای دستی با --force ممکن است. هوک‌های host و repoهای واقعی هنوز به هنگام پیاده‌سازی تکمیل و تست شوند.

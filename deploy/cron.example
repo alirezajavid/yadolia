@@ -1,0 +1,6 @@
+# Install in the deployment user's crontab (not /etc/crontab).
+# Create the log directory and install the script/config first.
+SHELL=/bin/bash
+PATH=/usr/local/bin:/usr/bin:/bin
+* * * * * /opt/yadolia/deploy/deploy.sh >> /opt/yadolia/log/deploy.log 2>&1
+* * * * * sleep 30 && /opt/yadolia/deploy/deploy.sh >> /opt/yadolia/log/deploy.log 2>&1

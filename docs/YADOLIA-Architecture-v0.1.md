@@ -124,3 +124,5 @@ ADR-14 (به‌روزشده): username/password برای چهار نقش؛ رو�
 ADR-15: استانداردهای پیاده‌سازی Laravel-native Modular Monolith و Quasar/Vue Composition API+TypeScript strict+Pinia؛ یک design system و فونت رسمی مشترک Vazirmatn با تایید محصول (۱۰ دسامبر ۲۰۲۶).
 
 ADR-16: Domain-agnostic deployment — دامنه‌ها/URLهای عمومی، API و originهای نقش از تنظیمات محیطی واحد؛ frontend runtime config و manifest relative؛ URL builder backend؛ تغییر دامنه بدون تغییر سورس یا rebuild artifacts و با مهاجرت کنترل‌شده PWA/session/QR. [قرارداد کامل](operations/YADOLIA-Domain-Configuration-and-Migration-v0.1.md).
+
+ADR-17: استقرار خودکار coordinated generation با cron هر ۳۰ ثانیه و flock، fetch هر دو repo از main، build کل مجموعه با SHAهای pin شده، activation واحد، smoke و سپس release metadata؛ در خطا حفظ/rollback نسخه قبلی. دامنه شروع javid-tajrishi.ir به‌صورت config محیطی. [اسکریپت و راهنما](../deploy/README.md).

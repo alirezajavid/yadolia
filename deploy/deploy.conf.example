@@ -1,0 +1,18 @@
+# Copy to /etc/yadolia/deploy.conf on the server. Operator-owned, not world writable.
+DEPLOY_ROOT=/opt/yadolia
+# Set these to the two actual source repository URLs at kickoff.
+BACKEND_REPO=
+FRONTEND_REPO=
+BRANCH=main
+BASE_DOMAIN=temporary.example
+# Optional explicit role URLs; otherwise derived from BASE_DOMAIN.
+# API_URL=https://api.temporary.example
+FETCH_TIMEOUT=45
+# Default: deploy/build-release.sh, unless overridden.
+# BUILD_HOOK=/opt/yadolia/deploy/build-release.sh
+# Host-specific hooks MUST be implemented and executable before enabling cron.
+PREPARE_HOOK=/etc/yadolia/hooks/prepare-release
+RELOAD_HOOK=/etc/yadolia/hooks/reload-services
+SMOKE_HOOK=/etc/yadolia/hooks/smoke-release
+PUBLISH_HOOK=/etc/yadolia/hooks/publish-release
+ROLLBACK_HOOK=/etc/yadolia/hooks/rollback-release

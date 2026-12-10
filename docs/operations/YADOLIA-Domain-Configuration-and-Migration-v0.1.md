@@ -38,3 +38,6 @@ BASE_DOMAIN پیش‌فرض قابل استفاده برای تولید URLها�
 - داده‌ها و شناسه‌های تاریخی یکسان باقی بمانند؛ تغییر origin به کاربر پیام ورود/نصب مجدد صحیح دهد؛ rollback تست شود. اعتبار لینک چاپ‌شده قدیمی وابسته به دامنه و سیاست انتقال است، تضمین بی‌قید نیست.
 
 منابع فنی: [MDN Manifest id](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/id)، [MDN Same-origin policy](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy).
+
+## دامنه آغازین تاییدشده
+برای شروع، `javid-tajrishi.ir` آماده است. در config خارج repo روی سرور `BASE_DOMAIN=javid-tajrishi.ir` قرار گیرد؛ با همان generator همه URLها مشتق می‌شوند. هنگام تغییر دامنه، فقط configuration و تنظیمات محیطی طبق برنامه مهاجرت تغییر کنند. [راهنمای deploy](../../deploy/README.md).

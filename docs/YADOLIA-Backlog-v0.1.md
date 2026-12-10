@@ -38,7 +38,7 @@
 | YAD-032 | outbox و گزارش projection پایه | 029,031 | retry idempotent؛ timestamps freshness |
 | YAD-033 | audit export/security controls | 004,031 | تغییر حساس audit، گزارش/CSV unauthorized blocked |
 | YAD-034 | deployment staging/backup | 001,032 | TLS، worker، scheduler، smoke و restore test |
-| YAD-035 | تست E2E vertical slice | 034,040,049,050,054,057,059 | manager→teacher→builder→assign→student→report/unlock |
+| YAD-035 | تست E2E vertical slice | 034,040,049,050,054,057,059,060 | manager→teacher→builder→assign→student→report/unlock |
 | YAD-036 | کاتالوگ پلن‌ها، نسخه و اشتراک مدرسه | 004 | seed Trial 5/10، پلن Paid configurable، tenant مستقل، نسخه منتشرشده immutable |
 | YAD-037 | EntitlementService و enforcement سهمیه | 036 | کلاس ۶ و نفر ۱۱ رد؛ bulk/activation/transfer و race آزمایش شوند؛ مجوز معلم مستقل |
 | YAD-038 | فعال‌سازی، ارتقا، انقضا و تمدید دستی | 036 | همان school_id و حفظ سوابق؛ transition audit، expiry/cancel، رد تغییر از مدیر مدرسه |
@@ -63,8 +63,9 @@
 | YAD-057 | Quasar workspace patterns و ابزارهای Frontend | 001,055 | Vue TS strict/Pinia/Axios/i18n/Ajv، structure یکسان، lint/vitest/playwright، API types و no cross-app import |
 | YAD-058 | تنظیم روش ورود دانش‌آموز توسط مدیر مدرسه و راه‌اندازی رمز | 003,008,051 | link_only پیش‌فرض؛ password_only/both، دعوت/reset امن، آمادگی حساب‌ها، رد روش غیرفعال در API، ابطال session/لینک، audit و عدم اثر روی مدارس دیگر |
 | YAD-059 | تنظیم مستقل دامنه و تمرین مهاجرت A→B | 052,057 | runtime config، Laravel URL builder، origin validation، یک artifact روی دو دامنه، PWA/session/QR migration، rollback و حفظ داده؛ بدون hardcode |
+| YAD-060 | استقرار خودکار cron هر ۳۰ ثانیه روی دامنه اولیه | 034,052,056,057,059 | fetch هر دو main، SHA compare، build همه appها، flock، migration سازگار، smoke، publish و rollback؛ تست mock آماده، تکمیل host hooks و staging واقعی باقی |
 
-**Gate فاز ۱:** ۵۹ کار و مسیر واقعی آزمایشی MCQ؛ هیچ leakage، grading کلاینتی یا duplicate unlock. فاز ۱ شامل پیش‌نیاز یک موتور نمونه است، نه عرضه کامل همه موتورها.
+**Gate فاز ۱:** ۶۰ کار و مسیر واقعی آزمایشی MCQ؛ هیچ leakage، grading کلاینتی یا duplicate unlock. فاز ۱ شامل پیش‌نیاز یک موتور نمونه است، نه عرضه کامل همه موتورها.
 
 ## فاز ۲ — موتورهای قابل استفاده مجدد
 | ID | کار | وابستگی | پذیرش |

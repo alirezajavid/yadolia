@@ -15,3 +15,5 @@ This repository holds the canonical product documentation and architecture contr
 - Make Persian RTL, mobile, accessibility and shared design tokens first-class. Use Vazirmatn as the approved common font centrally; self-host it and follow the documented typography and accessibility requirements.
 - Add/maintain relevant tests, lint, typecheck, documentation, and acceptance criteria. Report any checks not run. Do not claim a deployed feature unless verified.
 - Keep release/version/build contracts and user-facing changelog synchronized. Conventional Commits. Do not change architectural decisions without an ADR.
+
+- Production auto-deploy polls main in both application repositories every 30 seconds; changes in either trigger coordinated build of backend and all six frontend apps. Use deploy/deploy.sh and its mandatory activation, smoke, and rollback gates; never publish release metadata before smoke.
