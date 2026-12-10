@@ -119,4 +119,4 @@ ADR-11: Semantic Version + build ID، release metadata و changelog تولیدش
 ADR-12: وب‌سایت عمومی و Lead pre-tenant؛ تبدیل درخواست به مدرسه و Trial فقط با تایید ادمین و idempotency.
 ADR-13: یک API مرکزی و پنج برنامه Frontend مستقل روی زیردامنه‌های نقش، به علاوه public مستقل؛ workspace مشترک پیشنهادی، build/deploy مستقل.
 ADR-14: ورود username/password برای چهار نقش، لینک مستقیم opaque برای دانش‌آموز، session role-bound، کنترل رابطه والد/فرزند و tenant در API.
-ADR-15: استانداردهای پیاده‌سازی Laravel-native Modular Monolith و Quasar/Vue Composition API+TypeScript strict+Pinia؛ یک design system و فونت اصلی مشترک پیشنهادی Vazirmatn با تایید محصول.
+ADR-15: استانداردهای پیاده‌سازی Laravel-native Modular Monolith و Quasar/Vue Composition API+TypeScript strict+Pinia؛ یک design system و فونت رسمی مشترک Vazirmatn با تایید محصول (۱۰ دسامبر ۲۰۲۶).

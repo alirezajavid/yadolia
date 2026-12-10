@@ -58,7 +58,7 @@
 | YAD-052 | ۵ زیردامنه نقش و public، API مرکزی | 001,003 | جداگانه build/deploy؛ Nginx/TLS/CORS/CSRF، session role isolation |
 | YAD-053 | نقش Parent و رابطه تاییدشده والد/فرزند | 003,004,008 | چند فرزند و چند والد، دعوت با رمز، تایید/ابطال و عدم دسترسی به غیرمرتبط |
 | YAD-054 | E2E ورود مستقیم/چهار نقش و origin isolation | 051,052,053 | نقش غلط، token expired/revoked، scope مدرسه، چند نقش، CORS و PWA expiry |
-| YAD-055 | design system و فونت اصلی مشترک | 001 | تایید نمونه وزیرمتن، self-host WOFF2، RTL/typography tokens، school font ثابت، خوانایی موبایل/PDF |
+| YAD-055 | design system و فونت اصلی مشترک | 001 | پیاده‌سازی فونت رسمی تاییدشده وزیرمتن، self-host WOFF2، RTL/typography tokens، school font ثابت، خوانایی موبایل/PDF |
 | YAD-056 | Laravel module scaffold و کیفیت | 001 | controller/request/policy/action/resource، Pint/Pest/Larastan، OpenAPI و tenant tests |
 | YAD-057 | Quasar workspace patterns و ابزارهای Frontend | 001,055 | Vue TS strict/Pinia/Axios/i18n/Ajv، structure یکسان، lint/vitest/playwright، API types و no cross-app import |
 

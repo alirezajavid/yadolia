@@ -82,7 +82,7 @@ Laravel/PHP، MySQL، Vue/Quasar، REST، Ubuntu/Nginx، دو مخزن مستق�
 نسخه محصول و build id واقعی نمایش داده شود. ادمین، مدیر و معلم در وب/PWA هنگام release جدید پیام نسخه فعلی/جدید و changelog مناسب نقش را ببینند؛ update فقط پس از تایید و پایان کار ذخیره‌نشده. Changelog از کامیت‌های Git در CI تولید و قبل از عرضه پالایش شود. نسخه حداقل سازگار، rollout/rollback و assets نسخه قبلی کنترل شوند. [نسخه و به‌روزرسانی](operations/YADOLIA-Release-and-Update-v0.1.md).
 
 ### استانداردهای توسعه و فونت
-از یک فونت مشترک فارسی خوانا برای همه appها و سایت عمومی استفاده شود؛ پیشنهاد استاندارد وزیرمتن (Vazirmatn) با تایید نهایی محصول و تست دانش‌آموز، فونت مستقل هر مدرسه ممنوع به‌طور پیش‌فرض. پیاده‌سازی مطابق سند [Engineering](engineering/YADOLIA-Engineering-Standards-v0.1.md)، [Laravel](engineering/YADOLIA-Backend-Standards-v0.1.md)، [Frontend](engineering/YADOLIA-Frontend-Standards-v0.1.md)؛ Pinia، Vue 3 Composition API و TypeScript strict، Quasar، ساختار فولدر یکسان، API client و library مشترک.
+از یک فونت مشترک فارسی خوانا برای همه appها و سایت عمومی استفاده شود؛ فونت رسمی تاییدشده وزیرمتن (Vazirmatn) با تست خوانایی دانش‌آموز هنگام پیاده‌سازی، فونت مستقل هر مدرسه ممنوع به‌طور پیش‌فرض. پیاده‌سازی مطابق سند [Engineering](engineering/YADOLIA-Engineering-Standards-v0.1.md)، [Laravel](engineering/YADOLIA-Backend-Standards-v0.1.md)، [Frontend](engineering/YADOLIA-Frontend-Standards-v0.1.md)؛ Pinia، Vue 3 Composition API و TypeScript strict، Quasar، ساختار فولدر یکسان، API client و library مشترک.
 
 ## ۸. انتشار و فازها
 | فاز | خروجی قابل پذیرش |

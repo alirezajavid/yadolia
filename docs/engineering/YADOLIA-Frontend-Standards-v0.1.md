@@ -86,8 +86,8 @@ Quasar convention حفظ شود. هیچ import از داخل app دیگر؛ فق
 - دسترسی موبایل: input font >=16px، بدون auto zoom، viewport، safe-area، breakpoints Quasar، 320px عرض و tablet/desktop، بدون horizontal overflow. zoom عمدی برای accessibility حفظ شود.
 - PWA سه role، cache static فقط، auth/private no-store؛ update طبق نسخه و تایید؛ safe point بازی و فرم. CSS scoped یا design tokens؛ inline styles پراکنده و !important بی‌دلیل ممنوع؛ از یک stylesheet/token set مشترک استفاده شود.
 
-## ۵. فونت اصلی — پیشنهاد استاندارد: Vazirmatn (وزیرمتن)
-فونت اصلی مشترک همه appها، سایت معرفی، متن بازی و PDF تا حد سازگاری renderer، وزیرمتن پیشنهاد می‌شود. فونت فارسی/عربی sans-serif با وزن‌های متنوع و مجوز OFL؛ از upstream رسمی، نسخه pin شده و فایل WOFF2 variable self-hosted در packages/design-system/fonts همراه OFL.txt؛ TTF همان خانواده برای PDF در صورت نیاز. هیچ CDN خارجی برای فونت؛ fallback sans-serif فقط در خطای بارگذاری. اگر متن کتاب/مبحث خاص نیاز به شکل آموزشی خاص داشته باشد، مورد استثنا با تایید محصول، نه فونت متفاوت در هر مدرسه. School Branding فونت اصلی را عوض نمی‌کند.
+## ۵. فونت رسمی تاییدشده: Vazirmatn (وزیرمتن)
+فونت اصلی مشترک همه appها، سایت معرفی، متن بازی و PDF تا حد سازگاری renderer، وزیرمتن الزام استاندارد است. فونت فارسی/عربی sans-serif با وزن‌های متنوع و مجوز OFL؛ از upstream رسمی، نسخه pin شده و فایل WOFF2 variable self-hosted در packages/design-system/fonts همراه OFL.txt؛ TTF همان خانواده برای PDF در صورت نیاز. هیچ CDN خارجی برای فونت؛ fallback sans-serif فقط در خطای بارگذاری. اگر متن کتاب/مبحث خاص نیاز به شکل آموزشی خاص داشته باشد، مورد استثنا با تایید محصول، نه فونت متفاوت در هر مدرسه. School Branding فونت اصلی را عوض نمی‌کند.
 | کاربرد | اندازه پیشنهادی پایه | وزن |
 |---|---|---|
 | متن پنل مدیر/معلم/والد | 16px | 400–500 |
@@ -97,7 +97,7 @@ Quasar convention حفظ شود. هیچ import از داخل app دیگر؛ فق
 | دکمه و input | 16–18px | 500–600 |
 | راهنما/برچسب ثانویه | 14–16px | 400–500 |
 
-line-height فارسی حدود 1.7 به عنوان نقطه شروع، متن دانش‌آموز بدون فشردگی؛ با نمونه حروف مشابه، اعداد فارسی، ی/ک، نیم‌فاصله، کسر، علائم و دستگاه واقعی بررسی خوانایی شود. این انتخاب پیشنهاد اولیه برای تایید نهایی محصول است؛ پس از تایید، همه appها یک فونت یکسان و تنظیمات متمرکز خواهند داشت.
+line-height فارسی حدود 1.7 به عنوان نقطه شروع، متن دانش‌آموز بدون فشردگی؛ با نمونه حروف مشابه، اعداد فارسی، ی/ک، نیم‌فاصله، کسر، علائم و دستگاه واقعی بررسی خوانایی شود. این انتخاب در ۱۰ دسامبر ۲۰۲۶ تایید شد؛ همه appها باید یک فونت یکسان و تنظیمات متمرکز داشته باشند. تست خوانایی روی دستگاه واقعی همچنان معیار پذیرش پیاده‌سازی است.
 
 ## ۶. آزمون و تحویل
 Vitest/VTU برای component, composable و Pinia (mock API، role/tenant reset)، Playwright برای flowهای هر app، موبایل/PWA/زوم، login، update/reload/unsaved form، public lead؛ cross-origin و invalid role. lint + vue-tsc + tests + quasar build در CI per app. Bundle size و lazy loading پایش؛ no devtool/secret در production و no personal data cache. منابع:
