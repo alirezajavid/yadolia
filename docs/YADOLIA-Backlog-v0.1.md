@@ -1,0 +1,107 @@
+# Backlog یادولیا
+نسخه پیشنهادی 0.1؛ شناسه‌ها داخلی این سندند، نه issue ثبت‌شده. اندازه هر ردیف تا حد امکان یک PR مستقل؛ موارد پیچیده به یک PR design + implementation تفکیک شوند. P0 ضروری، P1 تکمیل فاز، P2 آینده. هر ردیف شامل پذیرش قابل تست است.
+
+## فاز ۱ — زیرساخت و vertical slice
+| ID | کار | وابستگی | پذیرش |
+|---|---|---|---|
+| YAD-001 | ایجاد repoهای backend و frontend، lint و CI | — | CI روی PR lint/test/build و env نمونه بدون secret |
+| YAD-002 | migrations هویت و مدارس | 001 | عضویت چند مدرسه با role مستقل؛ FK tenant mismatch رد |
+| YAD-003 | login/logout/session/me | 002 | login معتبر، password hash، invalid 401، rate limit، revoke |
+| YAD-004 | TenantContext و policy | 003 | درخواست با school header جعلی، id مدرسه دیگر یا job اشتباه رد |
+| YAD-005 | UI مدیریت مدارس و مدیران | 004 | فقط super admin ایجاد/ویرایش، audit |
+| YAD-006 | سال/ترم/پایه/کلاس | 004,036,037 | manager مدرسه خود، سال معتبر و کلاس‌های متعدد |
+| YAD-007 | تعریف مستقل معلمان و دروس کلاس؛ تخصیص چندبه‌چند کلاس/درس توسط مدیر | 006 | یک معلم چند درس و چند کلاس، کلاس دبستان با ۱ یا ۳ معلم و متوسطه با بیش از ۳ معلم؛ عدم وجود سقف سخت؛ تخصیص bulk، جلوگیری از تکرار هم‌پوشان، خاتمه با حفظ سابقه؛ ریاضی الف و علوم ب مجوز علوم الف نیست؛ tenant mismatch رد |
+| YAD-008 | دانش‌آموز، enrollment، گروه | 007,037 | teacher در دامنه مجاز ایجاد و تخصیص؛ انتقال تاریخچه حفظ |
+| YAD-009 | curriculum catalog & version | 004 | سلسله‌مراتب بدون cycle و نسخه کتاب immutable |
+| YAD-010 | skill/subskill، mapping | 009 | mapping چند مهارت و تاریخچه نسخه دقیق |
+| YAD-011 | بانک سؤال CRUD + scope | 010 | draft قابل اصلاح، انتشار immutable؛ private access protected |
+| YAD-012 | موتور registry + interfaces | 011 | contract stub دیگر بدون تغییر runtime ثبت شود |
+| YAD-013 | schema/version validation | 012 | config نامعتبر 422؛ schema version ناشناخته رد |
+| YAD-014 | Theme registry و قالب پایه | 012 | theme ناسازگار رد؛ RTL و reduced motion |
+| YAD-015 | MCQ Backend adapter پایلوت | 012 | single/multi، shuffled option، grading server صحیح؛ private جواب محفوظ |
+| YAD-016 | MCQ renderer + runtime | 014,015 | submit از موبایل و کیبورد، timer از runtime، retry safe |
+| YAD-017 | Game Builder draft + preview | 013,016 | ساخت دو بازی از engine واحد بدون code؛ preview بدون assessment رسمی |
+| YAD-018 | publish/revision private & school | 017 | نسخه یخ زده، تغییر نسخه جدید؛ permission isolation |
+| YAD-019 | تخصیص کلاس/گروه/فرد | 018,008 | deadline/attempt limit/mandatory و override whitelist؛ source immutable |
+| YAD-020 | تخصیص مدرسه/پایه/چند مدرسه | 019 | فقط مدیر مجاز؛ ایجاد assignment جداگانه و بدون PII بین tenant |
+| YAD-021 | student portal + start/resume | 019 | فقط assigned و stage unlocked؛ reload session درست؛ دو start همزمان کنترل |
+| YAD-022 | item instance و generator contract | 021 | snapshot/seed private، retry همان item؛ concept/variant پایدار |
+| YAD-023 | event ingestion و idempotency | 022 | duplicate یک نتیجه، mismatch 409، concurrent no duplicate، forged actor رد |
+| YAD-024 | grade/attempt canonical | 023 | دستکاری score و answer flags بی‌اثر؛ hint/retry ثبت |
+| YAD-025 | timing & flags | 024 | pause cap، invalid timing نه غلط، client clock trust ندارد |
+| YAD-026 | assessment profiles/visibility | 025 | Free Play excluded؛ explicit/embedded/diagnostic؛ hidden no disclosure |
+| YAD-027 | Accuracy/speed/completion score | 026 | fixture 90/85/88 و fast wrong صفر؛ null data |
+| YAD-028 | stage graph + condition validation | 018 | DAG، all/any، metric whitelist، unknown false |
+| YAD-029 | session finalize & progression | 027,028 | حداقل accuracy و دفعات مستقل، atomic unlock & duplicate safe |
+| YAD-030 | teacher stage override | 029 | فقط دامنه مجاز؛ reason/audit و بدون تغییر mastery |
+| YAD-031 | teacher report پایه | 027 | accuracy و evidence counts تا skill؛ filtering class/student |
+| YAD-032 | outbox و گزارش projection پایه | 029,031 | retry idempotent؛ timestamps freshness |
+| YAD-033 | audit export/security controls | 004,031 | تغییر حساس audit، گزارش/CSV unauthorized blocked |
+| YAD-034 | deployment staging/backup | 001,032 | TLS، worker، scheduler، smoke و restore test |
+| YAD-035 | تست E2E vertical slice | 034,040 | manager→teacher→builder→assign→student→report/unlock |
+| YAD-036 | کاتالوگ پلن‌ها، نسخه و اشتراک مدرسه | 004 | seed Trial 5/10، پلن Paid configurable، tenant مستقل، نسخه منتشرشده immutable |
+| YAD-037 | EntitlementService و enforcement سهمیه | 036 | کلاس ۶ و نفر ۱۱ رد؛ bulk/activation/transfer و race آزمایش شوند؛ مجوز معلم مستقل |
+| YAD-038 | فعال‌سازی، ارتقا، انقضا و تمدید دستی | 036 | همان school_id و حفظ سوابق؛ transition audit، expiry/cancel، رد تغییر از مدیر مدرسه |
+| YAD-039 | پنل اشتراک مدیر مدرسه و ادمین کل | 037,038 | ظرفیت مصرف‌شده واقعی، پیام فارسی quota، درخواست خرید و پنل تغییر پلن با RBAC |
+| YAD-040 | تست یکپارچه و E2E اشتراک | 039,008 | دو مدرسه مستقل، 5×10، concurrent request، import و انتقال، ارتقا و کاهش بدون حذف داده |
+
+**Gate فاز ۱:** ۴۰ کار و مسیر واقعی آزمایشی MCQ؛ هیچ leakage، grading کلاینتی یا duplicate unlock. فاز ۱ شامل پیش‌نیاز یک موتور نمونه است، نه عرضه کامل همه موتورها.
+
+## فاز ۲ — موتورهای قابل استفاده مجدد
+| ID | کار | وابستگی | پذیرش |
+|---|---|---|---|
+| YAD-101 | arithmetic generator + basic ops | 035 | range، remainder distribution؛ seed deterministic، variant key |
+| YAD-102 | arithmetic fractions/decimal/power/root/equation | 101 | exact rational؛ رد division zero و input نامعتبر |
+| YAD-103 | Fill Blank | 035 | normalization فارسی عدد/متن و چند جای خالی |
+| YAD-104 | Matching | 035 | pair cardinality و outcomes درست |
+| YAD-105 | Classification | 035 | گروه‌های تک/چند عضوی validated |
+| YAD-106 | Sequencing | 035 | order/ties؛ keyboard reorder |
+| YAD-107 | Coloring | 035 | مستطیل/دایره/پیتزا/شکلات/محور؛ fraction equivalent |
+| YAD-108 | Memory | 035 | جفت‌ها hidden و turn validation؛ no duplicate rewards |
+| YAD-109 | Secret Code | 101,103 | رمز/جمله از سوال child؛ پاسخ خصوصی و چاپ DTO |
+| YAD-110 | True/False | 035 | boolean canonical و feedback policy |
+| YAD-111 | Image Labeling | 035 | normalized bounds و keyboard alternative |
+| YAD-112 | Find Mistake | 035 | خطای متن/تصویر/محاسبه با IDs و پاسخ معتبر |
+| YAD-113 | builder schema registry برای همه فاز ۲ | 101–112 | هر موتور schema و response schema + semantic validation + preview |
+| YAD-114 | theme catalog (سن‌های مختلف) | 113 | themes compatible reuse، reduced motion، موبایل |
+| YAD-115 | بازی ترکیبی چند stage | 113 | در یک game version stage engine متفاوت و skill reporting درست |
+| YAD-116 | migration بازی قبلی (اختیاری) | 115 | بدون کد مدرسه اختصاصی، تایید mapping و حفظ تاریخچه فقط اگر قابل اعتماد |
+
+## فاز ۳ — هوشمندی آموزشی و گزارش
+| ID | کار | وابستگی | پذیرش |
+|---|---|---|---|
+| YAD-201 | skill evidence pipeline | 032 | فقط evidence eligible، first attempt، weights و version |
+| YAD-202 | mastery, weak/consolidating/insufficient | 201 | ۱ نمونه ۱۰۰٪ mastery نیست؛ coverage و recency |
+| YAD-203 | independence/retry/improvement/consistency | 201 | null کمبود داده، denominator مشخص |
+| YAD-204 | adaptive sampling | 202,101 | quota 12/5/3 برای 20؛ fallback بدون خارج شدن از scope |
+| YAD-205 | mastery & delayed stage gates | 202,029 | ضعف زیرمهارت مانع عبور حتی نمره بالا؛ عبور بعد از مرور |
+| YAD-206 | spaced repetition | 202 | 1/3/7/14/30؛ failure دوباره practice، no automatic relock |
+| YAD-207 | placement | 205 | شروع متناسب فقط با evidence؛ override audited |
+| YAD-208 | skill individual dashboard | 203 | نقاط قوت/ضعف و سرعت/صحت، unknown و dates |
+| YAD-209 | class heatmap & groups | 208 | cell unknown، denominator و recommendation قابل تخصیص |
+| YAD-210 | school/period dashboard | 209 | class/year/term/date و isolation |
+| YAD-211 | Reward ledger + stars/medals | 032 | duplicate ندارد و آموزشی جدا؛ hidden safe |
+| YAD-212 | Reward UI / animation | 211,114 | encouragement و کاهش حرکت؛ بدون public weakness |
+| YAD-213 | PDF rendering foundation | 101,107,109 | A4 RTL، font embedded، no cut-off، answer sheet separately |
+| YAD-214 | personalized worksheet selection | 204,213 | متفاوت براساس نقاط ضعف، reproducible snapshot |
+| YAD-215 | QR online exercise | 213,021 | random limited token، expiry/revoke، unauth unauthorized blocked |
+| YAD-216 | student progress visibility | 208,211 | فقط خود و visibility setting؛ بدون رتبه تحقیرآمیز |
+
+## فاز ۴ — توسعه پیشرفته
+| ID | کار | وابستگی | پذیرش |
+|---|---|---|---|
+| YAD-301 | Map Navigation | 113 | مبدا/مقصد/راهنما و پذیرش شعاع configurable؛ data/provider licensing قبل عرضه |
+| YAD-302 | Listening | 113 | صوت مجاز و replay limits؛ پاسخ via adapter |
+| YAD-303 | Virtual Lab | 113 | simulation server deterministic؛ action constraints |
+| YAD-304 | Adventure | 115 | mission DAG، اجرای child engine، evidence مستقل |
+| YAD-305 | public gallery + moderation | 018 | approve version، بدون PII، reject/withdraw و source attribution |
+| YAD-306 | Parent access & consent | 004,208 | فقط فرزند تاییدشده، محدود و قابل لغو |
+| YAD-307 | scale/performance/operations | 034 | load test مطابق SLA مصوب، backup + disaster recovery drill |
+| YAD-308 | اتصال درگاه پرداخت پس از انتخاب ارائه‌دهنده | 038,039 | callback امضاشده و idempotent، فعال‌سازی تنها پس از تایید معتبر، عدم نگهداری کارت، تست replay |
+
+## آزمون‌های غیرقابل حذف (Definition of Done)
+- Unit: pure scoring, conditions, schema, selection, generators, normalization؛ fixture edge cases و invalid data.
+- Integration: quota boundary و concurrent enforcement، tenant composite FK، cross-scope CRUD/export/media/cache/jobs؛ بازی version pin؛ server canonical grade، duplicate/replay/concurrency، outbox rollback؛ API auth & visibility؛ rule evaluator.
+- E2E: مدیر/معلم/دانش‌آموز با دو مدرسه؛ ساخت بازی، تخصیص، پاسخ غلط، تمرین، ارزیابی مجدد، گزارش، unlock و QR؛ mobile viewport/RTL/keyboard/reduced-motion.
+- هر PR دارای معیار پذیرش اجراشده، migration و rollback plan در صورت نیاز، docs/contracts به روز، آزمون مثبت و منفی، no secrets، no unnecessary PII.
+- Gate هر فاز: staging demo، گزارش آزمون، accessibility spot-check، امنیت isolation، sign-off محصول. موارد ابهام در ADR/PRD ثبت شوند.

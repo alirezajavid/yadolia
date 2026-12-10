@@ -1,0 +1,101 @@
+# معماری فنی یادولیا
+نسخه پیشنهادی 0.1
+
+## ۱. معماری و مرز ماژول‌ها
+Modular Monolith در Laravel؛ ارتباط از طریق Application Services و قراردادهای DTO/Event؛ خواندن جدول داخلی ماژول دیگر از Repository عمومی ممنوع (کلید خارجی DB و read model گزارش مجاز با قرارداد). تراکنش نهایی ثبت پاسخ و امتیاز قطعی در یک DB؛ outbox برای Projection گزارش و پاداش، پردازش قابل تکرار. Redis/queue اختیاری بعد از سنجش، نه وابستگی الزامی؛ ابتدا database queue. طراحی سایت SPA با Quasar و API نسخه‌دار.
+
+| ماژول | مالکیت | وابستگی منطقی |
+|---|---|---|
+| Identity and Access | identities, permissions, sessions | school membership policy |
+| School Management | schools, terms, classrooms, enrollment, teacher assignments | identity, entitlement |
+| Subscription & Entitlement | plans, versions, subscriptions, effective quotas, purchase requests, audit | identity / school registry |
+| Curriculum | catalog/versions/skills | مستقل |
+| Question Bank | سوالات و نسخ و مفاهیم | curriculum |
+| Game Engine | registry, session, item instances, grading adapter | question bank |
+| Theme Engine | theme releases, asset compatibility | engine registry |
+| Game Builder | definitions, versions, publish approvals | curriculum/engine/theme/profiles |
+| Game Assignment | targets, effective rules, availability | school/game builder |
+| Assessment | contracts, evidence, educational outcomes | validated engine attempts |
+| Progression | stage graph, conditions, student status | assessment |
+| Adaptive | next item selection, practice weights | assessment/question bank |
+| Spaced Repetition | due dates, review state | assessment |
+| Placement | diagnostic policy, initial stage | assessment/progression |
+| Analytics | scoped read models, heatmaps | assessment/progression/school |
+| Reward | reward rules & ledger | validated events |
+| PDF/Worksheet | worksheet snapshots, rendering, secure QR | bank/adaptive/assignment |
+
+  Client → REST → Authentication → Tenant + Scope policy → Application Command → Domain + DB
+  DB transaction → Outbox → queue worker → Analytics/Reward projections
+
+## ۲. مخازن و اجزا
+```
+yadolia-backend/
+  app/Modules/{Identity,School,Subscription,Curriculum,QuestionBank,Game,Theme,Builder,
+    Assignment,Assessment,Progression,Adaptive,Review,Placement,Analytics,Reward,Worksheet}/
+    Domain/ Application/ Infrastructure/ Http/
+  app/Shared/ (TenantContext, IDs, clock, event envelope, validation)
+  routes/api.php
+  database/migrations/
+  tests/{Unit,Feature,Integration}/
+  docs/contracts/
+yadolia-frontend/
+  src/{boot,router,layouts, pages, components, modules, i18n}/
+  src/modules/game/{runtime,engines,themes,contracts}/
+  src/modules/{teacher,student,school,admin}/
+  src/services/api/
+  tests/{unit,e2e}/
+```
+No frontend DB assumptions. TypeScript برای DTO و engine adapter پیشنهاد می‌شود. OpenAPI از قراردادها تولید/نگهداری و در CI اختلاف بررسی شود. یک نسخه منبع حقیقت برای schema (Backend)، frontend فقط نسخه بسته‌بندی/دریافت‌شده را مصرف کند.
+
+## ۳. امنیت و جداسازی
+یک DB با school_id اجباری روی داده‌های عملیاتی مدرسه (پیشنهادی، نه DB جدا). Global scope + policies + scoped repositories + composite FK (school_id,id) برای روابط حساس. Tenant از هویت و membership معتبر انتخاب شود، نه صرف Header، query یا body. Global catalog جدا از school data؛ محتوای عمومی بعد از تایید و پاک‌سازی داده شخصی. برای دسترسی میان‌مدرسه‌ای، ادمین عملیات انتشار/تخصیص مجاز را به ثبت‌های جداگانه هر مدرسه تبدیل کند؛ نه query بدون scope. Cache keys، job payloads، logs و فایل‌های object/private storage نیز school scoped. هیچ توکن QR حاوی نام/شناسه قابل حدس کافی برای ورود نباشد؛ random token با hash ذخیره‌شده، expiry، audience و revoke، محدود به تمرین و در صورت نیاز احراز هویت. پاسخ صحیح و seed خصوصی به client ارسال نشوند. Rate limit، CSRF برای session cookie، HTTPS، password hash، backup encryption، audit log. محدودیت دسترسی گزارش تا کلاس/درس، عضویت و بازه زمانی؛ export همان سیاست API. اطلاعات حساس در لاگ عمومی ممنوع. retention و deletion با نظر مدرسه و قانون؛ اطلاعات مالی خرید فقط در محدوده مجاز مدیریت اشتراک و جدا از گزارش آموزشی؛ اطلاعات کارت ذخیره نشود.
+
+### محدوده دسترسی تدریس
+مبنای مجوز معلم یک تخصیص فعال (teacher_membership_id, classroom_subject_id) است؛ مجوز کلاس و درس نباید به طور مستقل union یا ضرب دکارتی شوند. مثلا تخصیص ریاضی کلاس الف و علوم کلاس ب مجوز علوم کلاس الف نیست. تخصیص چندگانه فقط توسط مدیر مدرسه با کنترل نقش معلم، سال، پایه/رشته و tenant معتبر ایجاد می‌شود؛ عملیات bulk اتمیک و audit شده است. گزارش/تخصیص بازی بین چند درس فقط وقتی مجاز است که همه درس‌های هدف در همان کلاس پوشش مجاز داشته باشند. پایان تخصیص، دسترسی جاری را لغو می‌کند، با حفظ سابقه.
+
+### کنترل مجوز تجاری
+Subscription & Entitlement مالک پلن‌ها و وضعیت مدرسه است. School Management برای ظرفیت کلاس و enrollment، و سایر ماژول‌ها برای feature flags از EntitlementService استفاده می‌کنند. تصمیم مجوز = authentication + tenant/role/class/subject policy + subscription entitlement. سهمیه در server transaction به همراه lock مشترک مدرسه و کلاس، پیش از mutation و در bulk/import/reactivation کنترل شود؛ cache نمایشی جایگزین بررسی معتبر نیست. PlanVersion منتشرشده تغییرناپذیر است؛ ارتقای اشتراک تراکنشی و دارای audit. جزئیات [مدل اشتراک](business/YADOLIA-Subscriptions-v0.1.md).
+
+## ۴. REST API
+تمام مسیرها زیر /api/v1؛ tenant انتخاب‌شده از context احراز شده؛ JSON با UTF-8، شناسه ULID رشته‌ای، timestamp UTC ISO 8601، pagination cursor، error:{code,message,fields,request_id}. برای create/start/submit/publish/override کلید idempotency با payload hash و پاسخ ذخیره‌شده؛ اختلاف payload با کلید یکسان → 409. 401 unauthenticated؛ 403 مجوز دامنه؛ 404 برای عدم افشای موجودیت خارج tenant؛ 422 اعتبارسنجی.
+
+| Method/Path | کاربرد |
+|---|---|
+| POST /auth/login ; POST /auth/logout ; GET /me | آغاز/پایان و نقش‌ها |
+| GET/POST /schools ; PATCH /schools/{id} | ادمین |
+| GET/POST /admin/plans ; POST /admin/plans/{id}/versions | Super Admin: پلن و نسخه‌ها |
+| GET /admin/schools/{id}/subscription ; POST /admin/schools/{id}/subscription/transitions | Super Admin: فعال‌سازی Trial/Paid، تغییر و تمدید |
+| GET /subscription ; GET /subscription/usage ; POST /subscription/upgrade-requests | مدیر مدرسه: مشاهده مصرف و درخواست خرید/تمدید |
+| GET/POST /academic-years ; /classes ; /users ; /enrollments ; /teacher-assignments | دامنه مدرسه |
+| GET/POST /classes/{id}/subjects ; POST /teacher-assignments/bulk ; PATCH /teacher-assignments/{id} | مدیر مدرسه: درس‌های کلاس، تخصیص چند کلاس/درس، خاتمه تخصیص |
+| GET /curriculum ; GET /skills/{id} ; POST /curriculum/versions | کاتالوگ و نسخه |
+| GET/POST /questions ; POST /questions/{id}/versions | بانک سوال |
+| GET /engines ; GET /engines/{key}/versions/{version}/schema ; GET /themes | موتور/قالب مجاز |
+| GET/POST /games ; POST /games/{id}/versions ; POST /game-versions/{id}/preview | ساخت |
+| POST /game-versions/{id}/publish ; POST /game-versions/{id}/moderation | انتشار/بازبینی |
+| GET/POST /assignments ; PATCH /assignments/{id} | تخصیص و مجوز تغییر آینده |
+| GET /student/assignments ; GET /student/progress | بازی‌ها و مراحل فردی |
+| POST /assignments/{id}/sessions ; GET /sessions/{id} | شروع/ازسرگیری |
+| POST /sessions/{id}/items/next | تولید/دریافت سوال فعال؛ retry همان item |
+| POST /sessions/{id}/events ; POST /sessions/{id}/submissions | رویداد و ارسال پاسخ |
+| POST /sessions/{id}/complete | نهایی‌سازی (idempotent) |
+| GET /students/{id}/skills ; GET /classes/{id}/analytics ; GET /school/analytics | گزارش‌های مجاز |
+| POST /students/{id}/stage-overrides ; POST /students/{id}/placement | تعیین سطح/override با دلیل |
+| GET /student/reviews ; POST /worksheets ; GET /worksheets/{id}/file | مرور و PDF؛ ایجاد async |
+| POST /worksheet-access/redeem | QR محدود |
+
+APIهای mutation از schema تعیین کنند چه فیلدهایی قابل ویرایش یا override هستند. کلاینت stage unlock و grade اعلام نکند؛ سرور نتیجه را با filtering طبق visibility برگرداند. خروجی گزارش زمان آخرین projection را نشان دهد؛ unlock در Backend قبل از پاسخ یا با status pending.
+
+## ۵. استقرار و آزمون
+دو repo، main محافظت‌شده، PR + CI، lint و unit/integration/e2e، artifact نسخه‌دار. Nginx روی Ubuntu: HTTPS، SPA fallback و /api به Laravel PHP-FPM؛ worker تحت systemd؛ scheduler cron؛ DB backup و health check. انتشار staging → migrations سازگار عقب‌رو → release → smoke test → rollback code در صورت خطا؛ migration destructive نیازمند برنامه جداگانه. Secret در ENV خارج repo. نسخه دقیق PHP/Laravel/MySQL/Node/Quasar در kickoff و با آزمون سازگاری تثبیت شود. لاگ ساختاریافته با request/session correlation بدون متن حساس، health endpoint محدود، queue backlog، error rate، latency و backup restore tests.
+
+## ۶. ADR اولیه (پیشنهادی)
+ADR-01: Modular Monolith به جای Microservices برای تراکنش ساده و هزینه کم؛ قرارداد ماژول امکان جداسازی بعدی.
+ADR-02: Single DB tenant-scoped + composite constraints + policies؛ اگر الزامات قانونی DB جدا بخواهد بازبینی شود.
+ADR-03: Immutable published versions + effective assignment snapshot + deterministic item instances برای اعتبار تاریخچه.
+ADR-04: Backend grading و امتیاز canonical؛ frontend صرف UX و telemetry غیرقطعی.
+ADR-05: Event envelope + idempotency + transactional outbox؛ بدون event-sourcing کامل.
+ADR-06: Rules declarative بدون اجرای کد معلم؛ engine extension فقط توسط توسعه‌دهنده.
+ADR-07: الگوریتم تطبیقی توضیح‌پذیر و فاقد وابستگی ضروری به AI.
+ADR-08: ابتدا یک vertical slice چندگزینه‌ای؛ موتورهای بعدی با همان قرارداد بدون تخصیص اختصاصی به مدرسه.
+ADR-09: Subscription & Entitlement مستقل از RBAC، نسخه پلن immutable، سهمیه تراکنشی در Backend و ارتقای همان tenant بدون حذف اطلاعات. MVP بدون وابستگی به درگاه آنلاین.

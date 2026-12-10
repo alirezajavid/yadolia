@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "title": "ضرب در ۷",
+  "locale": "fa-IR",
+  "gradeIds": [
+    "grade-4"
+  ],
+  "skillVersionIds": [
+    "multiplication-seven-v1"
+  ],
+  "engine": {
+    "key": "arithmetic",
+    "version": "1.0.0",
+    "config": {
+      "operations": [
+        "multiply"
+      ],
+      "operandMin": 1,
+      "operandMax": 9,
+      "answerFormat": "integer",
+      "generatorVersion": "1"
+    }
+  },
+  "theme": {
+    "key": "space",
+    "version": "1.0.0"
+  },
+  "content": {
+    "source": "generator",
+    "generatorKey": "multiplication-table-seven"
+  },
+  "rules": {
+    "questionCount": 20,
+    "hintLimit": 0,
+    "retryLimit": 1
+  },
+  "assessment": {
+    "eligible": true,
+    "visibility": "embedded",
+    "purpose": "formative",
+    "weights": {
+      "accuracy": 60,
+      "speed": 40
+    },
+    "display": {
+      "timer": false,
+      "educationalScore": false,
+      "correctness": false,
+      "explanation": false,
+      "progress": true,
+      "gameScore": true
+    },
+    "minTimingCoveragePercent": 80
+  },
+  "progression": {
+    "type": "linear",
+    "stages": [
+      {
+        "key": "stage-1",
+        "title": "تمرین و تثبیت",
+        "prerequisites": [],
+        "targetSkillIds": [
+          "multiplication-seven-v1"
+        ],
+        "successRule": {
+          "all": [
+            {
+              "metric": "session.accuracy",
+              "op": "gte",
+              "value": 90
+            },
+            {
+              "metric": "session.speed",
+              "op": "gte",
+              "value": 75
+            }
+          ]
+        },
+        "unlockRule": {
+          "all": [
+            {
+              "metric": "session.successfulDistinctCount",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "skills.allMastered",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "metric": "review.delayedSuccess",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      },
+      {
+        "key": "stage-2",
+        "title": "مرور ترکیبی",
+        "prerequisites": [
+          "stage-1"
+        ],
+        "targetSkillIds": [
+          "multiplication-seven-v1"
+        ],
+        "successRule": {
+          "metric": "session.accuracy",
+          "op": "gte",
+          "value": 90
+        },
+        "unlockRule": {
+          "metric": "skills.allMastered",
+          "op": "eq",
+          "value": true
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "stage-1",
+        "to": "stage-2"
+      }
+    ]
+  },
+  "rewards": {
+    "enabled": true,
+    "profileVersionId": "participation-v1"
+  },
+  "adaptive": {
+    "enabled": true,
+    "weakPercent": 60,
+    "consolidatingPercent": 25,
+    "reviewPercent": 15
+  },
+  "review": {
+    "enabled": true,
+    "intervalDays": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  "overridePaths": [
+    "/rules/questionCount",
+    "/assessment/visibility",
+    "/assessment/display"
+  ]
+}

@@ -1,0 +1,1334 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "YADOLIA GameVersion draft design",
+  "$defs": {
+    "coordinate": {
+      "type": "object",
+      "properties": {
+        "lat": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "lng": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        }
+      },
+      "required": [
+        "lat",
+        "lng"
+      ],
+      "additionalProperties": false
+    },
+    "condition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "all": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/condition"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "all"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "any": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/condition"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "any"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "metric": {
+              "enum": [
+                "prerequisite.completed",
+                "session.accuracy",
+                "session.educationalScore",
+                "session.speed",
+                "session.activeTimeMs",
+                "session.successfulDistinctCount",
+                "session.consecutiveSuccesses",
+                "skills.mastery",
+                "skills.allMastered",
+                "skills.unresolvedWeakCount",
+                "skills.coverage",
+                "review.delayedSuccess",
+                "schedule.after",
+                "teacher.approved"
+              ]
+            },
+            "op": {
+              "enum": [
+                "eq",
+                "gte",
+                "lte"
+              ]
+            },
+            "value": {
+              "type": [
+                "number",
+                "boolean",
+                "string"
+              ]
+            },
+            "targetKey": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "metric",
+            "op",
+            "value"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "engine": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "enum": [
+            "multiple_choice",
+            "fill_blank",
+            "matching",
+            "classification",
+            "sequencing",
+            "arithmetic",
+            "interactive_coloring",
+            "memory_cards",
+            "map_navigation",
+            "secret_code",
+            "image_labeling",
+            "find_mistake",
+            "true_false",
+            "listening",
+            "virtual_laboratory",
+            "adventure"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "config": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "key",
+        "version",
+        "config"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "const": "multiple_choice"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "config": {
+                "$ref": "#/$defs/config_multiple_choice"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "const": "fill_blank"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "config": {
+                "$ref": "#/$defs/config_fill_blank"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "const": "matching"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "config": {
+                "$ref": "#/$defs/config_matching"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "const": "classification"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "config": {
+                "$ref": "#/$defs/config_classification"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "const": "sequencing"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "config": {
+                "$ref": "#/$defs/config_sequencing"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "const": "arithmetic"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "config": {
+                "$ref": "#/$defs/config_arithmetic"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "const": "interactive_coloring"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "config": {
+                "$ref": "#/$defs/config_interactive_coloring"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "const": "memory_cards"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "config": {
+                "$ref": "#/$defs/config_memory_cards"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "const": "map_navigation"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "config": {
+                "$ref": "#/$defs/config_map_navigation"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "const": "secret_code"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "config": {
+                "$ref": "#/$defs/config_secret_code"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "const": "image_labeling"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "config": {
+                "$ref": "#/$defs/config_image_labeling"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "const": "find_mistake"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "config": {
+                "$ref": "#/$defs/config_find_mistake"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "const": "true_false"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "config": {
+                "$ref": "#/$defs/config_true_false"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "const": "listening"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "config": {
+                "$ref": "#/$defs/config_listening"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "const": "virtual_laboratory"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "config": {
+                "$ref": "#/$defs/config_virtual_laboratory"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "const": "adventure"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "config": {
+                "$ref": "#/$defs/config_adventure"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "config_multiple_choice": {
+      "type": "object",
+      "properties": {
+        "selectionMode": {
+          "enum": [
+            "single",
+            "multi"
+          ]
+        },
+        "shuffleOptions": {
+          "type": "boolean"
+        },
+        "maxSelections": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "selectionMode",
+        "shuffleOptions"
+      ],
+      "additionalProperties": false
+    },
+    "config_fill_blank": {
+      "type": "object",
+      "properties": {
+        "normalization": {
+          "enum": [
+            "persian_text",
+            "numeric",
+            "exact"
+          ]
+        },
+        "allowPartial": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "normalization",
+        "allowPartial"
+      ],
+      "additionalProperties": false
+    },
+    "config_matching": {
+      "type": "object",
+      "properties": {
+        "cardinality": {
+          "enum": [
+            "one_to_one",
+            "one_to_many",
+            "many_to_many"
+          ]
+        },
+        "shuffle": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "cardinality",
+        "shuffle"
+      ],
+      "additionalProperties": false
+    },
+    "config_classification": {
+      "type": "object",
+      "properties": {
+        "allowMultipleGroups": {
+          "type": "boolean"
+        },
+        "shuffle": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "allowMultipleGroups",
+        "shuffle"
+      ],
+      "additionalProperties": false
+    },
+    "config_sequencing": {
+      "type": "object",
+      "properties": {
+        "allowTies": {
+          "type": "boolean"
+        },
+        "shuffle": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "allowTies",
+        "shuffle"
+      ],
+      "additionalProperties": false
+    },
+    "config_arithmetic": {
+      "type": "object",
+      "properties": {
+        "operations": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "add",
+              "subtract",
+              "multiply",
+              "divide",
+              "fraction",
+              "decimal",
+              "power",
+              "root",
+              "equation"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "operandMin": {
+          "type": "integer",
+          "minimum": -1000000
+        },
+        "operandMax": {
+          "type": "integer",
+          "minimum": -1000000
+        },
+        "divisionRemainderPercent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "answerFormat": {
+          "enum": [
+            "integer",
+            "quotient_remainder",
+            "rational",
+            "decimal",
+            "expression"
+          ]
+        },
+        "generatorVersion": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "operations",
+        "operandMin",
+        "operandMax",
+        "answerFormat",
+        "generatorVersion"
+      ],
+      "additionalProperties": false
+    },
+    "config_interactive_coloring": {
+      "type": "object",
+      "properties": {
+        "shapes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "rectangle",
+              "circle",
+              "pizza",
+              "chocolate",
+              "number_line",
+              "custom"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "segmentCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "taskType": {
+          "enum": [
+            "fraction",
+            "geometry",
+            "symmetry"
+          ]
+        },
+        "randomize": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "shapes",
+        "segmentCount",
+        "taskType",
+        "randomize"
+      ],
+      "additionalProperties": false
+    },
+    "config_memory_cards": {
+      "type": "object",
+      "properties": {
+        "pairCount": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 50
+        },
+        "maxFlips": {
+          "type": "integer",
+          "minimum": 4
+        },
+        "revealMs": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "pairCount",
+        "revealMs"
+      ],
+      "additionalProperties": false
+    },
+    "config_map_navigation": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "$ref": "#/$defs/coordinate"
+        },
+        "destination": {
+          "$ref": "#/$defs/coordinate"
+        },
+        "hint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "acceptanceRadiusM": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "origin",
+        "destination",
+        "hint",
+        "acceptanceRadiusM"
+      ],
+      "additionalProperties": false
+    },
+    "config_secret_code": {
+      "type": "object",
+      "properties": {
+        "sourceEngineKey": {
+          "enum": [
+            "arithmetic",
+            "multiple_choice",
+            "fill_blank"
+          ]
+        },
+        "sourceEngineVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceConfig": {
+          "type": "object"
+        },
+        "encoding": {
+          "enum": [
+            "letters",
+            "symbols",
+            "digits"
+          ]
+        },
+        "hiddenTextRef": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "sourceEngineKey",
+        "sourceEngineVersion",
+        "sourceConfig",
+        "encoding",
+        "hiddenTextRef"
+      ],
+      "additionalProperties": false
+    },
+    "config_image_labeling": {
+      "type": "object",
+      "properties": {
+        "imageAssetId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inputMode": {
+          "enum": [
+            "label",
+            "hotspot"
+          ]
+        },
+        "toleranceNormalized": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "imageAssetId",
+        "inputMode"
+      ],
+      "additionalProperties": false
+    },
+    "config_find_mistake": {
+      "type": "object",
+      "properties": {
+        "sourceType": {
+          "enum": [
+            "text",
+            "image",
+            "calculation"
+          ]
+        },
+        "allowCorrection": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "sourceType",
+        "allowCorrection"
+      ],
+      "additionalProperties": false
+    },
+    "config_true_false": {
+      "type": "object",
+      "properties": {
+        "shuffle": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "shuffle"
+      ],
+      "additionalProperties": false
+    },
+    "config_listening": {
+      "type": "object",
+      "properties": {
+        "audioAssetId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "replayLimit": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "childEngineKey": {
+          "enum": [
+            "multiple_choice",
+            "fill_blank",
+            "true_false"
+          ]
+        },
+        "childEngineVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "childConfig": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "audioAssetId",
+        "replayLimit",
+        "childEngineKey",
+        "childEngineVersion",
+        "childConfig"
+      ],
+      "additionalProperties": false
+    },
+    "config_virtual_laboratory": {
+      "type": "object",
+      "properties": {
+        "scenarioVersionId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "maxActions": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "showHints": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "scenarioVersionId",
+        "maxActions",
+        "showHints"
+      ],
+      "additionalProperties": false
+    },
+    "config_adventure": {
+      "type": "object",
+      "properties": {
+        "missionGraphVersionId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "allowReplay": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "missionGraphVersionId",
+        "allowReplay"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "locale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "gradeIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "skillVersionIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "engine": {
+      "$ref": "#/$defs/engine"
+    },
+    "theme": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "key",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "content": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "enum": [
+            "bank",
+            "generator",
+            "mixed"
+          ]
+        },
+        "questionVersionIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "generatorKey": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "rules": {
+      "type": "object",
+      "properties": {
+        "questionCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "hintLimit": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "retryLimit": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "timeLimitMs": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "questionCount",
+        "hintLimit",
+        "retryLimit"
+      ],
+      "additionalProperties": false
+    },
+    "assessment": {
+      "type": "object",
+      "properties": {
+        "eligible": {
+          "type": "boolean"
+        },
+        "visibility": {
+          "enum": [
+            "explicit",
+            "embedded"
+          ]
+        },
+        "purpose": {
+          "enum": [
+            "practice",
+            "formative",
+            "diagnostic",
+            "placement",
+            "review"
+          ]
+        },
+        "weights": {
+          "type": "object",
+          "properties": {
+            "accuracy": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "speed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "mastery": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "improvement": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "consistency": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "independence": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "retry": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "completion": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "display": {
+          "type": "object",
+          "properties": {
+            "timer": {
+              "type": "boolean"
+            },
+            "educationalScore": {
+              "type": "boolean"
+            },
+            "correctness": {
+              "type": "boolean"
+            },
+            "explanation": {
+              "type": "boolean"
+            },
+            "progress": {
+              "type": "boolean"
+            },
+            "gameScore": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "timer",
+            "educationalScore",
+            "correctness",
+            "explanation",
+            "progress",
+            "gameScore"
+          ],
+          "additionalProperties": false
+        },
+        "expectedMs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "minTimingCoveragePercent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "eligible",
+        "visibility",
+        "purpose",
+        "weights",
+        "display",
+        "minTimingCoveragePercent"
+      ],
+      "additionalProperties": false
+    },
+    "progression": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "none",
+            "linear",
+            "branching",
+            "adaptive"
+          ]
+        },
+        "stages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "engine": {
+                "$ref": "#/$defs/engine"
+              },
+              "prerequisites": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0,
+                "uniqueItems": true
+              },
+              "targetSkillIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "successRule": {
+                "$ref": "#/$defs/condition"
+              },
+              "unlockRule": {
+                "$ref": "#/$defs/condition",
+                "description": "Conditions evaluated to complete this stage and release eligible outgoing stages."
+              }
+            },
+            "required": [
+              "key",
+              "title",
+              "prerequisites",
+              "targetSkillIds",
+              "successRule",
+              "unlockRule"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "type": "string",
+                "minLength": 1
+              },
+              "to": {
+                "type": "string",
+                "minLength": 1
+              },
+              "when": {
+                "$ref": "#/$defs/condition"
+              }
+            },
+            "required": [
+              "from",
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "type",
+        "stages",
+        "edges"
+      ],
+      "additionalProperties": false
+    },
+    "rewards": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "profileVersionId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "enabled"
+      ],
+      "additionalProperties": false
+    },
+    "adaptive": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "weakPercent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "consolidatingPercent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "reviewPercent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "enabled"
+      ],
+      "additionalProperties": false
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "intervalDays": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "enabled"
+      ],
+      "additionalProperties": false
+    },
+    "overridePaths": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "title",
+    "locale",
+    "gradeIds",
+    "skillVersionIds",
+    "engine",
+    "theme",
+    "content",
+    "rules",
+    "assessment",
+    "progression",
+    "rewards",
+    "adaptive",
+    "review",
+    "overridePaths"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "progression": {
+            "properties": {
+              "type": {
+                "const": "none"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "progression": {
+            "properties": {
+              "stages": {
+                "maxItems": 0
+              },
+              "edges": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "progression": {
+            "properties": {
+              "stages": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "content": {
+            "properties": {
+              "source": {
+                "enum": [
+                  "bank",
+                  "mixed"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "content": {
+            "required": [
+              "questionVersionIds"
+            ],
+            "properties": {
+              "questionVersionIds": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "content": {
+            "properties": {
+              "source": {
+                "enum": [
+                  "generator",
+                  "mixed"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "content": {
+            "required": [
+              "generatorKey"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

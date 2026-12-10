@@ -1,0 +1,95 @@
+{
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "eventId": {
+      "type": "string",
+      "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "sessionId": {
+      "type": "string",
+      "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "itemId": {
+      "type": "string",
+      "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "type": {
+      "enum": [
+        "item.presented",
+        "activity.paused",
+        "activity.resumed",
+        "hint.requested",
+        "answer.submitted",
+        "session.complete_requested"
+      ]
+    },
+    "clientSequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "clientOccurredAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "payload": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "eventId",
+    "sessionId",
+    "type",
+    "payload"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "answer.submitted"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "itemId"
+        ],
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {
+              "answer": {}
+            },
+            "required": [
+              "answer"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "enum": [
+              "item.presented",
+              "hint.requested"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "itemId"
+        ]
+      }
+    }
+  ]
+}
