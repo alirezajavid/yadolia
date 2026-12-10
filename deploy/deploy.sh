@@ -17,16 +17,19 @@ die() { log "ERROR: $*" >&2; exit 1; }
 source "$CONFIG"
 : "${DEPLOY_ROOT:?Set DEPLOY_ROOT}" "${PROJECT_REPO:?Set PROJECT_REPO}" "${BASE_DOMAIN:?Set BASE_DOMAIN}"
 BRANCH="${BRANCH:-main}"
-BUILD_HOOK="${BUILD_HOOK:-$SCRIPT_DIR/build-release.sh}"
+BUILD_HOOK="${BUILD_HOOK:-}"
+CI_GATE_HOOK="${CI_GATE_HOOK:-}"
 : "${PREPARE_HOOK:?Set PREPARE_HOOK}" "${RELOAD_HOOK:?Set RELOAD_HOOK}" "${SMOKE_HOOK:?Set SMOKE_HOOK}" "${PUBLISH_HOOK:?Set PUBLISH_HOOK}" "${ROLLBACK_HOOK:?Set ROLLBACK_HOOK}"
 FETCH_TIMEOUT="${FETCH_TIMEOUT:-45}"
 [[ "$DEPLOY_ROOT" = /* && "$DEPLOY_ROOT" != / ]] || die 'DEPLOY_ROOT must be an absolute non-root directory'
 [[ "$BASE_DOMAIN" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*[a-zA-Z0-9]$ && "$BASE_DOMAIN" == *.* ]] || die 'Invalid BASE_DOMAIN'
 [[ "$FETCH_TIMEOUT" =~ ^[1-9][0-9]*$ ]] || die 'Invalid FETCH_TIMEOUT'
 git check-ref-format "refs/heads/$BRANCH" >/dev/null || die 'Invalid branch'
-for hook in "$BUILD_HOOK" "$PREPARE_HOOK" "$RELOAD_HOOK" "$SMOKE_HOOK" "$PUBLISH_HOOK" "$ROLLBACK_HOOK"; do
+for hook in "$PREPARE_HOOK" "$RELOAD_HOOK" "$SMOKE_HOOK" "$PUBLISH_HOOK" "$ROLLBACK_HOOK"; do
   [[ "$hook" = /* && -x "$hook" ]] || die "Hook must be absolute and executable: $hook"
 done
+[[ -z "$BUILD_HOOK" || ( "$BUILD_HOOK" = /* && -x "$BUILD_HOOK" ) ]] || die 'Invalid BUILD_HOOK'
+[[ -z "$CI_GATE_HOOK" || ( "$CI_GATE_HOOK" = /* && -x "$CI_GATE_HOOK" ) ]] || die 'Invalid CI_GATE_HOOK'
 
 mkdir -p "$DEPLOY_ROOT"/{git,releases,state}
 exec 9>"$DEPLOY_ROOT/state/deploy.lock"
@@ -67,11 +70,12 @@ if [[ -f "$current/.deployed" ]]; then
   git -C "$PROJECT_GIT_DIR" merge-base --is-ancestor "$old_sha" "$PROJECT_SHA" || die 'New main is not descended from deployed SHA'
   if (( ! force )) && [[ "$old_sha" == "$PROJECT_SHA" ]]; then exit 0; fi
 fi
+if [[ -n "$CI_GATE_HOOK" ]]; then "$CI_GATE_HOOK" "$PROJECT_SHA"; fi
 previous=""
 [[ ! -L "$current" ]] || previous="$(readlink -f "$current")"
 export PREVIOUS_RELEASE="$previous"
 release="$(mktemp -d "$DEPLOY_ROOT/releases/$(date -u +%Y%m%dT%H%M%SZ)-${PROJECT_SHA:0:12}-XXXXXX")"
-chmod 0750 "$release"
+chmod 2750 "$release"
 export RELEASE_DIR="$release"
 export RELEASE_ID="${release##*/}"
 switched=0
@@ -109,7 +113,7 @@ trap 'exit 130' INT
 trap 'exit 143' TERM
 log "Building $RELEASE_ID ($PROJECT_SHA)"
 # Export both application trees from exactly the same Git commit.
-git -C "$PROJECT_GIT_DIR" archive "$PROJECT_SHA" backend frontend | tar -x -C "$release"
+git -C "$PROJECT_GIT_DIR" archive "$PROJECT_SHA" backend frontend deploy release | tar -x -C "$release"
 [[ -f "$release/backend/VERSION" ]] || die 'Missing Backend VERSION'
 VERSION="$(cat "$release/backend/VERSION")"
 export VERSION
@@ -123,8 +127,8 @@ else
   [[ "$baseline" =~ ^[0-9a-f]{40,64}$ ]] || die 'Invalid first-release changelog baseline'
   notes_args+=(--from "$baseline")
 fi
-python3 "$SCRIPT_DIR/../release/generate-changelog.py" "${notes_args[@]}"
-"$BUILD_HOOK" "$release"
+python3 "$release/release/generate-changelog.py" "${notes_args[@]}"
+"${BUILD_HOOK:-$release/deploy/build-release.sh}" "$release"
 # Prepare host configuration, shared storage, tested backward-compatible DB migrations.
 # Journal before any production preparation, so interruption cannot silently retry.
 printf 'previous=%s\ncandidate=%s\n' "$previous" "$release" > "$pending"

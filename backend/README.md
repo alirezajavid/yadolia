@@ -143,3 +143,7 @@ fill_in_blank: پاسخ text با تطبیق ی/ک و ارقام؛ sequencing: �
 ### گزارش مهارت کلاس و والد (0.11.0)
 
 GET /{role}/classrooms/{id}/subjects و /{role}/classrooms/{id}/skill-report?subject_id=...&from=YYYY-MM-DD&to=YYYY-MM-DD برای manager/teacher؛ teacher فقط درس تخصیص‌یافته. والد GET /parent/children/{student}/skill-report با رابطه فعال. بازه پیش‌فرض ۳۰ روز، حداکثر ۳۶۶ روز؛ کلاس بزرگ‌تر از ۵۰۰ نفر یا خروجی بیش از ۱۰۰۰ سلول نیاز به تقسیم گزارش دارد. شاخص سرعت فقط پاسخ صحیح دارای زمان معتبر؛ ۵ پاسخ و ۲ جلسه برای توصیف اولیه جهت گزارش، نه تسلط تثبیت‌شده. بازه‌ها YYYY-MM-DD میلادی/UTC هستند.
+
+### کنترل production (0.12.0)
+
+`php artisan yadolia:check-production yadolia` قبل از migration محیط امن، DB و originهای تنظیم‌شده را بررسی می‌کند. مسیر استقرار: `deploy/README.md` در ریشه.

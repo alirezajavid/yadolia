@@ -1,17 +1,19 @@
-# Copy to /etc/yadolia/deploy.conf on the server. Operator-owned, not world writable.
+# Copy to /etc/yadolia/deploy.conf (root-owned, 0644; no secrets here).
 DEPLOY_ROOT=/opt/yadolia
-# Single repository, with backend/ and frontend/ as independent build trees.
 PROJECT_REPO=git@github.com:alirezajavid/yadolia.git
+GITHUB_REPOSITORY=alirezajavid/yadolia
 BRANCH=main
 BASE_DOMAIN=temporary.example
-# Optional explicit role URLs; otherwise derived from BASE_DOMAIN.
-# API_URL=https://api.temporary.example
 FETCH_TIMEOUT=45
-# Default: deploy/build-release.sh, unless overridden.
-# BUILD_HOOK=/opt/yadolia/deploy/build-release.sh
-# Host-specific hooks MUST be implemented and executable before enabling cron.
-PREPARE_HOOK=/etc/yadolia/hooks/prepare-release
-RELOAD_HOOK=/etc/yadolia/hooks/reload-services
-SMOKE_HOOK=/etc/yadolia/hooks/smoke-release
-PUBLISH_HOOK=/etc/yadolia/hooks/publish-release
-ROLLBACK_HOOK=/etc/yadolia/hooks/rollback-release
+PHP_FPM_SERVICE=php8.4-fpm.service
+# MySQL credentials outside repo, mode 0600, owner deploy user:
+DB_BACKUP_CONFIG=/opt/yadolia/shared/mysql-backup.cnf
+DB_BACKUP_NAME=yadolia
+# GitHub CLI must be authenticated as deploy user with Actions: read.
+CI_GATE_HOOK=/opt/yadolia/control/deploy/hooks/ci-gate
+PREPARE_HOOK=/opt/yadolia/control/deploy/hooks/prepare-release
+RELOAD_HOOK=/opt/yadolia/control/deploy/hooks/reload-services
+SMOKE_HOOK=/opt/yadolia/control/deploy/hooks/smoke-release
+PUBLISH_HOOK=/opt/yadolia/control/deploy/hooks/publish-release
+ROLLBACK_HOOK=/opt/yadolia/control/deploy/hooks/rollback-release
+# BUILD_HOOK unset: uses candidate's pinned deploy/build-release.sh.

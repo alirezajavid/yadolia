@@ -50,3 +50,12 @@ jobs:
       - run: vendor/bin/pint --test
       - run: composer analyse
       - run: vendor/bin/pest
+  deployment:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash -n deploy/deploy.sh deploy/build-release.sh deploy/host-hook.sh
+      - run: python3 deploy/tests/test-host.py
+      - run: python3 deploy/tests/test-app-release.py
+      - run: bash deploy/tests/test-deploy.sh
+      - run: python3 -m unittest discover -s release/tests

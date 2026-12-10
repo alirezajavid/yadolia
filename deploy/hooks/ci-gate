@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+source "${DEPLOY_CONFIG:-/etc/yadolia/deploy.conf}"
+python3 "$(dirname "$0")/../check-ci.py" "${GITHUB_REPOSITORY:?}" "${1:?}"

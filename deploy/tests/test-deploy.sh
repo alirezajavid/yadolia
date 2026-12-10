@@ -7,10 +7,12 @@ trap 'rm -rf "$tmp"' EXIT
 export HOOK_LOG="$tmp/hook.log"
 export FAIL_HOOK=""
 git init -q -b main "$tmp/project"
-mkdir -p "$tmp/project"/{backend,frontend,release}
+mkdir -p "$tmp/project"/{backend,frontend,release,deploy}
+cp "$here/../release/generate-changelog.py" "$tmp/project/release/"
+cp "$here/build-release.sh" "$tmp/project/deploy/"
 printf "0.1.0\n" > "$tmp/project/backend/VERSION"
 printf "frontend fixture\n" > "$tmp/project/frontend/README.md"
-git -C "$tmp/project" add backend frontend
+git -C "$tmp/project" add backend frontend deploy release
 git -C "$tmp/project" -c user.name=Test -c user.email=test@example.invalid commit -qm "chore: initial"
 git -C "$tmp/project" rev-parse HEAD > "$tmp/project/release/CHANGELOG_BASE"
 git -C "$tmp/project" add release/CHANGELOG_BASE
@@ -48,6 +50,8 @@ assert test -f "$current/.deployed"
 assert test -s "$current/release-notes/changelog.fa.json"
 assert test -f "$current/backend/VERSION"
 assert test -f "$current/frontend/README.md"
+assert test -f "$current/deploy/build-release.sh"
+assert test -f "$current/release/generate-changelog.py"
 assert test "$(wc -l < "$HOOK_LOG")" -eq 5
 run
 assert test "$(readlink -f "$current")" = "$first"

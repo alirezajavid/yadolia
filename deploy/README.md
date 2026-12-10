@@ -1,60 +1,122 @@
-# استقرار خودکار یادولیا (Ubuntu / Nginx)
+# استقرار یادولیا روی Ubuntu / Nginx
 
-## وضعیت
-اسکریپت هماهنگ‌کننده و build adapter واقعی آماده و با Git محلی/هوک‌های آزمایشی تست شده‌اند. اسکلت Quasar و Backend Laravel 13 نسخه 0.11.0 با composer.lock و endpoint /api/v1/health در مخزن موجودند؛ آزمون CI نسخه 0.10.0 با SQLite و MySQL موفق شده است و آزمون نسخه جدید باید تایید شود، اما تنظیمات عملیاتی PHP-FPM، runtime configuration سرور، سرویس worker، endpoint metadata انتشار و هوک‌های host تکمیل نشده‌اند؛ در نتیجه این اسکریپت هنوز برای فعال‌سازی روی سرور production آماده نیست. پس از ساخت برنامه‌ها و تکمیل هوک‌های اجباری، تست staging و تایید عملیاتی لازم است.
+نسخه 0.12.0: اسکریپت دپلوی، هوک‌های Ubuntu، تنظیم Nginx، ساخت محیط ثابت، CI gate، بکاپ MySQL، Migration، smoke و rollback پیاده‌سازی شده‌اند. تست‌های خودکار با محیط شبیه‌سازی‌شده موفق‌اند. اجرای واقعی روی سرور و بررسی موبایل/HTTPS هنوز لازم است. این راهنما سرور اختصاصی یا فضای مستقل از سرویس‌های دیگر را فرض می‌کند؛ فایل‌های سایر سایت‌ها را تغییر ندهید.
 
-دامنه اولیه تاییدشده: `javid-tajrishi.ir`. در فایل محیطی روی سرور مقدار `BASE_DOMAIN=javid-tajrishi.ir` تنظیم شود، نه در سورس/manifest. سپس public روی دامنه اصلی و API، admin، manager، teacher، student و parent روی زیردامنه‌های همنام قرار می‌گیرند. تغییر بعدی دامنه از طریق config/هوک آماده‌سازی/DNS/TLS و طبق سند مهاجرت انجام می‌شود.
+## ۱. پیش‌نیازها
 
-## فایل‌ها
-- `deploy.sh`: polling مخزن واحد، fetch شاخه main، مقایسه SHA پروژه با آخرین انتشار موفق، ساخت generation تازه، تولید Changelog فارسی از VERSION و کامیت‌های pin شده مخزن واحد، اجرای هوک‌ها، فعال‌سازی یکپارچه با symlink، rollback و journal.
-- `build-release.sh`: نصب dependencyهای قفل‌شده Composer/pnpm، build مستقل شش app (PWA برای manager/teacher/student، SPA برای admin/parent/public) در candidate، نه پوشه live.
-- `deploy.conf.example`: نمونه config قابل تنظیم خارج repo.
-- `cron.example`: دو زمان‌بندی در دقیقه (در ثانیه ۰ و ۳۰؛ اگر اجرای قبلی فعال باشد skip).
-- `tests/test-deploy.sh`: تست محلی بدون دسترسی به سرور واقعی.
+- Ubuntu، Nginx، PHP 8.4 CLI/FPM (با mbstring, xml, curl, mysql, zip, intl)، Composer 2، MySQL 8.4 یا MySQL سازگار، Python 3، Git، flock، gzip، SSH، gh و Node.js 24 + pnpm 11.25.0.
+- دامنه پایه و همه زیردامنه‌ها به IP سرور اشاره کنند: دامنه اصلی، api، admin، manager، teacher، student، parent. گواهی TLS معتبر باید همه هفت میزبان را پوشش دهد (wildcard همراه با خود دامنه پایه). DNS و TLS با اپراتور است؛ اسکریپت گواهی صادر نمی‌کند.
+- نصب ابزارها از مخازن معتبر و متناسب با نسخه Ubuntu انجام شود. برای نمونه اگر مخزن سرور PHP 8.4 دارد: `php8.4-cli php8.4-fpm php8.4-mysql php8.4-mbstring php8.4-xml php8.4-curl php8.4-zip php8.4-intl`. Node و pnpm را در PATH قابل دسترس cron نصب کنید.
+- مخزن `git@github.com:alirezajavid/yadolia.git`. کلید deploy فقط read-only؛ GitHub CLI نیز برای بررسی Actions همان مخزن نیاز به دسترسی خواندن دارد، بدون مجوز نوشتن. برای main حفاظت شاخه و جلوگیری از force push پیشنهاد می‌شود.
+- دیتابیس خالی اختصاصی، کاربر MySQL محدود به همان DB؛ رمز قوی تولیدشده `openssl rand -hex 24` را در محیط تعاملی تنظیم کنید، نه command line و git. کاربر به عملیات معمول اپ و migration روی همین DB (شامل DDL) نیاز دارد؛ بکاپ از همان حساب با single-transaction گرفته می‌شود. در صورت استفاده از حساب backup جداگانه، تنظیم cnf و مجوزها را بررسی کنید.
 
-## نصب بعد از تکمیل زیرساخت
-1. کاربر اختصاصی deploy، کلید GitHub read-only و known_hosts معتبر، PATH شامل git/python3/php/composer/node/pnpm، فایل‌های runtime و دسترسی گروهی مناسب PHP-FPM/Nginx ایجاد شوند. اسکریپت و config/هوک‌ها تحت مالکیت و کنترل اپراتور؛ نه root یا www-data. فقط دسترسی محدود به reload سرویس‌های مجاز؛ secret خارج repo و log.
-2. پوشه deploy را در `/opt/yadolia/deploy` و پوشه release را در `/opt/yadolia/release` نصب کنید، `/opt/yadolia/log` بسازید، config نمونه را به `/etc/yadolia/deploy.conf` منتقل و PROJECT_REPO (مخزن واحد)، BASE_DOMAIN و هوک‌ها را تعیین کنید. Branch پیش‌فرض main، قابل تنظیم.
-3. Nginx و PHP-FPM از /opt/yadolia/current/backend/public و /opt/yadolia/current/frontend/apps/ROLE/dist/MODE سرو کنند. انتقال config، storage مشترک Laravel، PHP-FPM opcache و worker restart، access modes، TLS، trusted origins و runtime config در هوک‌ها هماهنگ شوند؛ نگهداری و سرو assetهای hash شده نسل قبلی تا پایان پنجره پشتیبانی الزامی است. release generation و symlink باید در یک filesystem باشند.
-4. هوک‌های زیر را تکمیل و با محیط staging و DB مجزا تست کنید؛ قبل از فعال کردن cron، protected main و CI موفق برای پذیرش الزامی است. deploy به commitهای تاییدشده محدود شود؛ اعتبارسنجی/جلوگیری از انتشار commit بدون CI در هوک build یا prepare اعمال شود.
-5. یک بار دستی اجرا و سلامت همه مسیرها/roles بررسی شود. سپس دو خط cron را در crontab کاربر deploy قرار دهید. log rotation و مانیتورینگ خطای deployment و مصرف دیسک تنظیم شود؛ پاک‌سازی generationهای قدیمی فقط با سیاست نگهداری و پس از اطمینان از عدم وابستگی clientها.
+## ۲. کاربر و ساختار نصب (یک بار، توسط اپراتور)
 
-## قرارداد هوک‌های اجباری
-همه executable و مسیر مطلق در فایل config (trusted shell config)؛ exit 0 فقط در موفقیت. fail closed؛ timeout متناسب برای عملیات طولانی در خود هوک، secret چاپ نشود. متغیرهای محیطی RELEASE_DIR، RELEASE_ID، PROJECT_SHA، PROJECT_GIT_DIR، PREVIOUS_RELEASE، DEPLOY_ROOT، BRANCH، BASE_DOMAIN و URLهای نقش‌ها قابل استفاده‌اند.
+دستورهای زیر نمونه نصب روی سرور تازه‌اند. در سرور موجود ابتدا مالکیت و مسیرها را بررسی کنید؛ حساب کاربری یا فایل موجود را بی‌دلیل تغییر ندهید.
 
-| هوک | وظیفه |
-|---|---|
-| BUILD_HOOK (پیش‌فرض آماده) | ساخت از SHA واحد pin شده و بررسی خروجی؛ اجرای quality gates مورد تایید در CI/staging؛ composer scripts موردنیاز بعد از آماده بودن runtime در prepare، بدون دسترسی build به DB عملیاتی |
-| PREPARE_HOOK | اعتبارسنجی config، ایجاد runtime config هر app، تنظیم .env/shared storage Laravel، package discovery/cache، backup/بررسی و اجرای migration سازگار عقب‌رو؛ بدون جابه‌جایی current یا انتشار metadata |
-| RELOAD_HOOK | بعد از جابه‌جایی current، reload PHP-FPM/queue و سرویس‌های مرتبط؛ بدون انتشار نسخه |
-| SMOKE_HOOK | سلامت API، صفحه هر شش app، build ID و config/manifest صحیح، دسترسی TLS و عدم leakage؛ خروج غیرصفر در هر خطا |
-| PUBLISH_HOOK | بعد از smoke، فعال‌سازی اتمیک و idempotent metadata نسخه و changelog فارسی تولیدشده در RELEASE_DIR/release-notes، با حفظ تاریخچه buildهای موفق؛ نسخه SemVer/compatibility طبق قرارداد انتشار |
-| ROLLBACK_HOOK | دو آرگومان previous release (ممکن است خالی باشد) و candidate؛ بعد از برگشت symlink، بازگرداندن metadata و reload serviceها و بررسی سلامت قبلی؛ در نخستین deploy ناموفق، عدم ارائه برنامه ناقص. rollback خودکار DB ممنوع |
+```bash
+sudo useradd --system --create-home --shell /bin/bash --gid www-data yadolia-deploy
+sudo install -d -o yadolia-deploy -g www-data -m 2750 /opt/yadolia
+sudo install -d -o yadolia-deploy -g www-data -m 2750 /opt/yadolia/{git,releases,state,shared,log}
+sudo install -d -o root -g www-data -m 0750 /opt/yadolia/control
+sudo install -d -o root -g root -m 0755 /etc/yadolia
+```
 
-هوک‌های محیطی هنوز باید با ساخت برنامه‌ها پیاده شوند. اسکریپت اجازه اجرای انتشار بدون آنها نمی‌دهد. اگر crash در مرحله activation (journal pending) رخ دهد، اجراهای بعد متوقف می‌شوند تا اپراتور وضعیت symlink، سرویس، schema و release metadata را reconcile کند. فقط پس از تایید رفع مغایرت journal پاک شود. در خطا قبل از activation، نسل قبلی باقی می‌ماند؛ در خطا بعد از switch، rollback به نسل قبلی تلاش می‌شود. migration باید عقب‌سازگار باشد، نه down خودکار.
+کد کنترل را از checkout مورد اعتماد و بررسی‌شده main نصب کنید (نه از candidate فعال). این بخش root-owned است و در صورت تغییر قرارداد دپلوی باید به‌طور آگاهانه بروزرسانی شود:
 
-## Cron و اجرای دستی
+```bash
+# از ریشه ریپوزیتوری
+sudo cp -a deploy /opt/yadolia/control/
+sudo chown -R root:www-data /opt/yadolia/control/deploy
+sudo chmod -R g+rX,o-rwx /opt/yadolia/control/deploy
+sudo install -m 0644 deploy/deploy.conf.example /etc/yadolia/deploy.conf
+sudoedit /etc/yadolia/deploy.conf
+```
+
+مقدار `BASE_DOMAIN=javid-tajrishi.ir` (یا دامنه مورد نظر) و سرویس PHP-FPM واقعی را تنظیم کنید؛ دامنه در کد hardcode نشده است. پیکربندی پیش‌فرض تمام URLها را از BASE_DOMAIN می‌سازد. در صورت override همزمان Nginx و .env و URLهای نقش‌ها را تطبیق دهید؛ مولد Nginx فقط الگوی استاندارد زیردامنه‌ها را تولید می‌کند. اجازه reload فقط به سرویس مشخص از طریق `sudo visudo -f /etc/sudoers.d/yadolia-deploy`، نمونه برای PHP 8.4:
+
+```
+yadolia-deploy ALL=(root) NOPASSWD: /usr/bin/systemctl reload php8.4-fpm.service
+```
+
+کاربر deploy نباید sudo عمومی داشته باشد. به همین کاربر SSH deploy key و known_hosts معتبر بدهید و `gh auth login` را با مجوز read-only Actions انجام دهید؛ رمز و token در فایل repo یا log قرار ندهید. با این کاربر `git ls-remote git@github.com:alirezajavid/yadolia.git refs/heads/main` و `gh auth status` را بررسی کنید.
+
+## ۳. تنظیم محیط دائمی
+
+بعد از ساخت دیتابیس و کاربر، با کاربر deploy اجرا کنید. رمز در ورودی مخفی وارد می‌شود؛ APP_KEY با CSPRNG تولید و فایل‌های موجود هرگز جایگزین نمی‌شوند.
+
+```bash
+sudo -u yadolia-deploy -H python3 /opt/yadolia/control/deploy/init-env.py \
+  --domain javid-tajrishi.ir --database yadolia --user yadolia
+```
+
+فایل‌های `/opt/yadolia/shared/backend.env` (0640) و `mysql-backup.cnf` (0600) ایجاد می‌شوند. APP_KEY، DB و storage در تمام releaseها ثابت و خارج git هستند. این فایل‌ها را امن بکاپ بگیرید؛ حذف یا تغییر APP_KEY نشست‌ها را نامعتبر می‌کند. تنظیمات production قبل از migration معتبرسازی می‌شوند؛ APP_DEBUG=false، Secure/HttpOnly session، role-specific origin، و DB مشترک لازم‌اند. برای DB remote از --host/--port و تنظیمات هماهنگ استفاده کنید.
+
+## ۴. تولید تنظیم Nginx
+
+مسیر گواهی و socket واقعی را کنترل کنید. دستور زیر صرفاً فایل تنظیمات تولید می‌کند؛ cert صادر یا Nginx را تغییر نمی‌دهد.
+
+```bash
+python3 deploy/nginx-config.py --domain javid-tajrishi.ir \
+  --php-socket /run/php/php8.4-fpm.sock \
+  --cert /etc/letsencrypt/live/javid-tajrishi.ir/fullchain.pem \
+  --key /etc/letsencrypt/live/javid-tajrishi.ir/privkey.pem > /tmp/yadolia.nginx.conf
+# پس از بررسی فایل:
+sudo install -m 0644 /tmp/yadolia.nginx.conf /etc/nginx/sites-available/yadolia
+sudo ln -s /etc/nginx/sites-available/yadolia /etc/nginx/sites-enabled/yadolia
+sudo nginx -t
+sudo systemctl reload nginx
+```
+
+فایل سایت دیگری را حذف نکنید. اگر لینک یادولیا از قبل موجود است، همان را بررسی کنید. قبل از نخستین deploy، 404/502 برای مسیرهای جدید طبیعی است. Nginx از `current` سرو می‌کند، API را با realpath به PHP-FPM می‌فرستد، runtime config و metadata بدون cache هستند، و assets نام‌هش‌دار نسل‌های پیشین در shared نگهداری می‌شوند. انتشار `release.json` از symlink جداگانه `published` تنها بعد از smoke است.
+
+## ۵. اولین انتشار و ساخت ادمین
+
+```bash
+sudo -u yadolia-deploy -H /opt/yadolia/control/deploy/deploy.sh
+```
+
+اسکریپت fail closed است: commit بدون موفقیت هر دو Workflow لازم روی همان SHA منتشر نمی‌شود، fetch/build ناموفق symlink فعال را تغییر نمی‌دهد، قبل از migration نسخه پشتیبان MySQL تهیه می‌شود، seed پایه‌ها و پلن آزمایشی idempotent است، پس از switch PHP-FPM reload، سلامت HTTPS هر شش پنل و API و CORS/عدم دسترسی مهمان بررسی می‌شود، سپس metadata منتشر می‌شود. در شکست بعد از switch نسخه قبلی برمی‌گردد؛ rollback خودکار دیتابیس عمداً ممنوع است. در صورت قطع ناگهانی و باقی‌ماندن journal، cron ادامه نمی‌دهد تا وضعیت بررسی شود.
+
+پس از نخستین انتشار موفق، ادمین بدون ثبت رمز در command line ساخته شود:
+
+```bash
+sudo -u yadolia-deploy -H bash -c 'cd /opt/yadolia/current/backend && php artisan yadolia:create-admin admin "مدیر سامانه"'
+```
+
+پنل admin را باز کنید و ورود را عملاً بررسی کنید. پس از تست همه نقش‌ها Cron را فعال کنید.
+
+## ۶. Cron و آپدیت دستی
+
+```bash
+sudo -u yadolia-deploy crontab -e
+```
+
 ```cron
-* * * * * /opt/yadolia/deploy/deploy.sh >> /opt/yadolia/log/deploy.log 2>&1
-* * * * * sleep 30 && /opt/yadolia/deploy/deploy.sh >> /opt/yadolia/log/deploy.log 2>&1
+SHELL=/bin/bash
+PATH=/usr/local/bin:/usr/bin:/bin
+* * * * * /opt/yadolia/control/deploy/deploy.sh >> /opt/yadolia/log/deploy.log 2>&1
+* * * * * sleep 30 && /opt/yadolia/control/deploy/deploy.sh >> /opt/yadolia/log/deploy.log 2>&1
 ```
-```bash
-/opt/yadolia/deploy/deploy.sh
-/opt/yadolia/deploy/deploy.sh --force   # حتی با SHA یکسان؛ همان lock و گیت‌ها
-```
-هر poll مخزن واحد را fetch می‌کند؛ اگر SHA همان نسخه موفق باشد، بدون build خارج می‌شود. تغییر SHA موجب build و به‌روزرسانی یکپارچه کل مجموعه می‌شود. خطای شبکه نسخه فعال را تغییر نمی‌دهد. اجرای concurrent با flock رد می‌شود. تکرار شکست در log قابل مشاهده است؛ برای شکست مداوم cron را متوقف/رفع عیب کنید. پیشنهاد update کاربر پس از انتشار موفق و طبق safe point PWA است.
 
-## تست
+اجرای دستی: `sudo -u yadolia-deploy -H /opt/yadolia/control/deploy/deploy.sh --force`؛ lock و CI همچنان اعمال می‌شوند. اگر Node/Composer/gh در مسیر دیگری نصب شده‌اند PATH cron را تنظیم کنید. برنامه هر ۳۰ ثانیه SHA main را بررسی می‌کند؛ در صورت عدم تغییر خروج سریع، و در صورت اجرای همزمان با flock skip می‌کند.
+
+## ۷. عملیات و محدودیت‌ها
+
+- MySQL backup در پوشه خصوصی backups قبل از هر migration. صحت gzip کنترل می‌شود؛ restore drill، بکاپ offsite رمزگذاری‌شده، سیاست retention و monitoring مصرف دیسک را قبل از استفاده واقعی تنظیم کنید. حذف خودکار نسخه و بکاپ وجود ندارد تا تاریخچه از بین نرود.
+- هوک‌ها root-owned و executable، اجرا با deploy user؛ reload فقط PHP-FPM. API فعلاً job غیرهمزمان عملیاتی ندارد؛ در صورت افزودن job، worker supervisor و restart امن را جداگانه تکمیل کنید.
+- اگر migration جدید ناسازگار باشد، rollback کد به تنهایی کافی نیست. Migrationها باید به روش expand/contract و با staging ارزیابی شوند.
+- `pending` را بدون بررسی وضعیت current/published و DB پاک نکنید. در صورت خرابی DB، recovery از بکاپ با مجوز اپراتور؛ نه خودکار.
+- تغییر دامنه با DNS/TLS، config، shared backend.env، Nginx و deploy --force؛ کاربران نشست جدید خواهند داشت. گواهی TLS و CORS واقعی باید بررسی شوند.
+- اپ‌های بسیار قدیمی فقط یادداشت آخرین انتشار را مشاهده می‌کنند؛ تجمیع تاریخچه چند انتشار هنوز کامل نیست.
+- هیچ دسترسی به سرور واقعی در تست‌های repo وجود ندارد: `nginx -t`، آزمون HTTPS، ورود واقعی، backup/restore، PHP-FPM و PWA موبایل در staging/سرور شما باید تایید شوند.
+
+## تست‌های repository
+
 ```bash
-bash -n deploy/deploy.sh
-bash -n deploy/build-release.sh
+python3 deploy/tests/test-host.py
+python3 deploy/tests/test-app-release.py
 bash deploy/tests/test-deploy.sh
 ```
-تست پوشش initial deploy، no-op، تغییر SHA، build/smoke/publish failure، rollback، retry، اجرای دستی، flock و crash guard. CI Backend (Pest/Pint/Larastan و Composer audit در SQLite/MySQL) برای 0.3.0 موفق است. تست عملی کل انتشار روی Ubuntu و دامنه اولیه هنوز باقی است.
 
-تولید Changelog پیش از Build اجباری است؛ [قرارداد و راهنما](../release/README.md). فایل backend/VERSION باید معتبر باشد؛ در اولین انتشار از مرز release/CHANGELOG_BASE استفاده می‌شود. بدون اطلاعات فارسی بازبینی‌شده برای commit کاربرمحور، استقرار متوقف می‌شود.
-
-Quasar CLI Vite v3 برای سه app PWA lockfile جدا در src-pwa دارد؛ build adapter علاوه بر lockfile workspace، هر lockfile حالت PWA را با --frozen-lockfile نصب می‌کند.
-
-### بروزرسانی برنامه (0.10.0)
-Build adapter شناسه نسخه و Build را در کد فرانت pin و فایل `release.json` حاوی یادداشت فارسی مجاز همان نقش را بعد از Build تولید می‌کند. در Nginx برای `release.json`، `runtime-config.json`، `sw.js` و `index.html` Cache-Control: no-store/no-cache تنظیم شود؛ assetهای hash شده immutable. عدم حذف فوری assetهای نسل قبلی لازمه ادامه نشست‌های باز است و در تنظیم host باید تامین شود. metadata با candidate و symlink همزمان جابه‌جا می‌شود. در حال حاضر کاربران نسخه‌های خیلی قدیمی صرفاً تغییرات آخرین release را می‌بینند؛ تاریخچه چند نسخه و policy سازگاری هنوز کامل نیست. آزمون روی مرورگر و موبایل واقعی staging و هوک‌های host باقی‌اند.
+تست‌ها پیکربندی امنیتی، جداسازی نقش، نگهداری assets، CI gate exact SHA، عدم جایگزینی secret، no-op، lock، rollback و crash guard را پوشش می‌دهند. [Changelog](../CHANGELOG.fa.md).
