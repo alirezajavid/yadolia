@@ -38,14 +38,24 @@
 | YAD-032 | outbox و گزارش projection پایه | 029,031 | retry idempotent؛ timestamps freshness |
 | YAD-033 | audit export/security controls | 004,031 | تغییر حساس audit، گزارش/CSV unauthorized blocked |
 | YAD-034 | deployment staging/backup | 001,032 | TLS، worker، scheduler، smoke و restore test |
-| YAD-035 | تست E2E vertical slice | 034,040 | manager→teacher→builder→assign→student→report/unlock |
+| YAD-035 | تست E2E vertical slice | 034,040,049,050 | manager→teacher→builder→assign→student→report/unlock |
 | YAD-036 | کاتالوگ پلن‌ها، نسخه و اشتراک مدرسه | 004 | seed Trial 5/10، پلن Paid configurable، tenant مستقل، نسخه منتشرشده immutable |
 | YAD-037 | EntitlementService و enforcement سهمیه | 036 | کلاس ۶ و نفر ۱۱ رد؛ bulk/activation/transfer و race آزمایش شوند؛ مجوز معلم مستقل |
 | YAD-038 | فعال‌سازی، ارتقا، انقضا و تمدید دستی | 036 | همان school_id و حفظ سوابق؛ transition audit، expiry/cancel، رد تغییر از مدیر مدرسه |
 | YAD-039 | پنل اشتراک مدیر مدرسه و ادمین کل | 037,038 | ظرفیت مصرف‌شده واقعی، پیام فارسی quota، درخواست خرید و پنل تغییر پلن با RBAC |
 | YAD-040 | تست یکپارچه و E2E اشتراک | 039,008 | دو مدرسه مستقل، 5×10، concurrent request، import و انتقال، ارتقا و کاهش بدون حذف داده |
+| YAD-041 | school branding profile + theme tokens | 004,005 | دو مدرسه تم متفاوت؛ manager edit مجاز، fallback و logout/reset، بدون deploy |
+| YAD-042 | سه PWA role shell/manifest/service worker | 003,041 | id/scope مستقل، نصب نقش‌ها هم‌زمان، HTTPS و auth؛ no private cache |
+| YAD-043 | اولین login و پیشنهاد نصب | 042 | native prompt یا راهنمای دستی؛ نصب قبلی/رد بدون مزاحمت و مسیر نصب در تنظیمات |
+| YAD-044 | جلوگیری از زوم ناخواسته و mobile UI | 042 | focus/keyboard و لمس در iOS/Android بدون auto-zoom، responsive و accessibility |
+| YAD-045 | release metadata و SemVer در UI/API | 001,004 | نسخه/build واقعی و minimum، no-store، 1.10 > 1.9، per-role channel |
+| YAD-046 | Changelog و build release pipeline | 045 | تولید از tag/commits دو repo، نقش‌ها و متن فارسی؛ بدون PII، release پس از smoke |
+| YAD-047 | پیام update و تایید کاربر | 042,045,046 | مدیر/ادمین/معلم update یا بعداً؛ safe point، تازه‌سازی یک بار و بررسی build |
+| YAD-048 | سایت عمومی معرفی و Trial | 036,041 | responsive RTL، امکانات واقعی، CTA و اعداد Trial از پلن |
+| YAD-049 | فرم درخواست مدرسه و پنل ادمین | 048,038 | validation/rate limit، review، تبدیل idempotent به tenant+Trial، دعوت امن |
+| YAD-050 | آزمون branding/PWA/update/onboarding | 043,044,047,049 | device matrix، offline/multi-tab/rollback، no data loss، lead isolation و تبدیل |
 
-**Gate فاز ۱:** ۴۰ کار و مسیر واقعی آزمایشی MCQ؛ هیچ leakage، grading کلاینتی یا duplicate unlock. فاز ۱ شامل پیش‌نیاز یک موتور نمونه است، نه عرضه کامل همه موتورها.
+**Gate فاز ۱:** ۵۰ کار و مسیر واقعی آزمایشی MCQ؛ هیچ leakage، grading کلاینتی یا duplicate unlock. فاز ۱ شامل پیش‌نیاز یک موتور نمونه است، نه عرضه کامل همه موتورها.
 
 ## فاز ۲ — موتورهای قابل استفاده مجدد
 | ID | کار | وابستگی | پذیرش |

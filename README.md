@@ -12,6 +12,9 @@
 | [YADOLIA-Data-Model-v0.1.md](docs/YADOLIA-Data-Model-v0.1.md) | جداول، ERD، قیود جداسازی، نسخه‌ها، شاخص‌ها |
 | [YADOLIA-Game-Contract-v0.1.md](docs/YADOLIA-Game-Contract-v0.1.md) | قرارداد ۱۶ موتور، قالب، runtime، event و server grading |
 | [YADOLIA-Learning-Algorithms-v0.1.md](docs/YADOLIA-Learning-Algorithms-v0.1.md) | امتیاز، mastery، مرحله‌بندی، تطبیق، مرور و گزارش |
+| [YADOLIA-Branding-and-PWA-v0.1.md](docs/frontend/YADOLIA-Branding-and-PWA-v0.1.md) | برند اختصاصی مدارس، سه PWA و نصب هنگام ورود |
+| [YADOLIA-Public-Website-v0.1.md](docs/frontend/YADOLIA-Public-Website-v0.1.md) | وب‌سایت معرفی، فرم درخواست مدرسه و تایید ادمین |
+| [YADOLIA-Release-and-Update-v0.1.md](docs/operations/YADOLIA-Release-and-Update-v0.1.md) | مدیریت نسخه، تایید به‌روزرسانی، Changelog از کامیت‌ها |
 | [YADOLIA-Subscriptions-v0.1.md](docs/business/YADOLIA-Subscriptions-v0.1.md) | فروش سرویس به مدارس، Trial با ظرفیت ۵ کلاس × ۱۰ دانش‌آموز، ارتقا و مدیریت اشتراک |
 | [YADOLIA-Backlog-v0.1.md](docs/YADOLIA-Backlog-v0.1.md) | تسک‌ها، وابستگی‌ها، پذیرش و تست |
 | [YADOLIA-GameVersion.schema.json](docs/contracts/YADOLIA-GameVersion.schema.json) | پیش‌نویس ساختار استاندارد و تنظیمات هر ۱۶ موتور |

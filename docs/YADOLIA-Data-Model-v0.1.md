@@ -69,6 +69,20 @@ erDiagram
 - Index classrooms(school_id,state) و enrollments(school_id,classroom_id,student_id,joined_at,left_at)، subscriptions(school_id,starts_at,ends_at,state). بررسی ظرفیت در تراکنش و قفل ردیف entitlement مدرسه و کلاس‌های متاثر؛ ایجاد/فعال‌سازی، reactivation، import، انتقال و ارتقا همگی از همان مسیر عبور کنند.
 - اشتراک به داده‌های آموزشی FK حذف cascading ندارد؛ انقضا یا تغییر پلن هیچ نتیجه گذشته را پاک نمی‌کند. مدل تفصیلی [اشتراک](business/YADOLIA-Subscriptions-v0.1.md).
 
+### برند، درخواست عمومی مدرسه و انتشار نسخه
+| جدول | فیلدهای کلیدی |
+|---|---|
+| school_branding_versions | school_id, version, display_name, logo_asset_id?, design_tokens_json, font_key?, state, updated_by_user_id, published_at; unique(school_id,version) |
+| school_access_requests (global pre-tenant) | id, opaque_reference unique, school_name, city?, contact_name, contact_role?, contact_phone?, contact_email?, message?, consent_at, consent_version, state, created_at, updated_at, converted_school_id?, reviewed_by_user_id?, reviewed_at? |
+| school_request_transitions (global) | request_id, previous_state, next_state, actor_user_id, reason?, created_at |
+| school_manager_invitations | school_id, request_id?, membership_id?, token_hash unique, expires_at, redeemed_at?, revoked_at?, created_by_user_id |
+| product_releases (global) | id, product_version, build_id unique, frontend_version, frontend_sha, backend_version, backend_sha, api_version, released_at, status |
+| release_notes (global) | release_id, audience, type, title_fa, description_fa, source_commit_refs_json, display_order |
+| release_channels (global) | environment, app_role, current_release_id, minimum_supported_version, update_policy, updated_at; unique(environment,app_role) |
+| release_deployments (global) | release_id, environment, state, smoke_passed_at?, activated_at?, actor, created_at |
+
+Branding tenant-scoped، tokens whitelist و asset tenant-valid؛ یک نسخه فعال تحت lock. Branding fallback عمومی. Lead قبل tenant، دسترسی فقط ادمین کل، حداقل یک contact و consent؛ conversion فقط از state approved و ایندکس/قفل request، یک school و Trial؛ token دعوت hash و محدود به مدرسه. نسخه‌ها و release notes immutable بعد از publish؛ channel pointer فقط با تایید smoke و audit؛ metadata PWA install preference در دستگاه/نقش بدون PII، ثبت نسخه مشاهده‌شده در کلاینت، telemetry اختیاری حداقلی.
+
 ## ۲. ساختار آموزشی و سوال
 | جدول | فیلدهای کلیدی |
 |---|---|

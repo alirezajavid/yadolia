@@ -9,6 +9,8 @@ Modular Monolith در Laravel؛ ارتباط از طریق Application Services 
 | Identity and Access | identities, permissions, sessions | school membership policy |
 | School Management | schools, terms, classrooms, enrollment, teacher assignments | identity, entitlement |
 | Subscription & Entitlement | plans, versions, subscriptions, effective quotas, purchase requests, audit | identity / school registry |
+| School Management (branding & onboarding) | tenant branding, pre-tenant school requests, invitation/conversion | identity / entitlement |
+| Release Management (shared infrastructure) | version/build metadata, compatibility, release notes, rollout | CI/CD / identity |
 | Curriculum | catalog/versions/skills | مستقل |
 | Question Bank | سوالات و نسخ و مفاهیم | curriculum |
 | Game Engine | registry, session, item instances, grading adapter | question bank |
@@ -41,7 +43,8 @@ yadolia-backend/
 yadolia-frontend/
   src/{boot,router,layouts, pages, components, modules, i18n}/
   src/modules/game/{runtime,engines,themes,contracts}/
-  src/modules/{teacher,student,school,admin}/
+  src/modules/{teacher,student,school,admin,public,branding,release}/
+  src/pwa/{student,teacher,manager}/ (entry points, manifests, scoped service workers)
   src/services/api/
   tests/{unit,e2e}/
 ```
@@ -56,12 +59,20 @@ No frontend DB assumptions. TypeScript برای DTO و engine adapter پیشنه
 ### کنترل مجوز تجاری
 Subscription & Entitlement مالک پلن‌ها و وضعیت مدرسه است. School Management برای ظرفیت کلاس و enrollment، و سایر ماژول‌ها برای feature flags از EntitlementService استفاده می‌کنند. تصمیم مجوز = authentication + tenant/role/class/subject policy + subscription entitlement. سهمیه در server transaction به همراه lock مشترک مدرسه و کلاس، پیش از mutation و در bulk/import/reactivation کنترل شود؛ cache نمایشی جایگزین بررسی معتبر نیست. PlanVersion منتشرشده تغییرناپذیر است؛ ارتقای اشتراک تراکنشی و دارای audit. جزئیات [مدل اشتراک](business/YADOLIA-Subscriptions-v0.1.md).
 
+### پوسته برنامه و انتشار
+Public website فقط محتوای معرفی و ثبت درخواست؛ مسیرهای /student/, /teacher/, /manager/ PWA با manifest و SW scope مستقل، /admin/ پنل ادمین کل، یک codebase مشترک. Tenant brand با مجوز و reset هنگام logout/switch؛ private API و داده ارزیابی خارج cache SW؛ default public branding. نسخه product و build و compatibility از CI/CD؛ release metadata تنها بعد از smoke معتبر و update با user confirmation/safe point. اسناد: [برند و PWA](frontend/YADOLIA-Branding-and-PWA-v0.1.md)، [وب‌سایت](frontend/YADOLIA-Public-Website-v0.1.md)، [انتشار](operations/YADOLIA-Release-and-Update-v0.1.md).
+
 ## ۴. REST API
 تمام مسیرها زیر /api/v1؛ tenant انتخاب‌شده از context احراز شده؛ JSON با UTF-8، شناسه ULID رشته‌ای، timestamp UTC ISO 8601، pagination cursor، error:{code,message,fields,request_id}. برای create/start/submit/publish/override کلید idempotency با payload hash و پاسخ ذخیره‌شده؛ اختلاف payload با کلید یکسان → 409. 401 unauthenticated؛ 403 مجوز دامنه؛ 404 برای عدم افشای موجودیت خارج tenant؛ 422 اعتبارسنجی.
 
 | Method/Path | کاربرد |
 |---|---|
 | POST /auth/login ; POST /auth/logout ; GET /me | آغاز/پایان و نقش‌ها |
+| GET /school/branding ; PATCH /school/branding | برند tenant، ویرایش فقط مدیر مجاز |
+| GET /releases/current?app=... ; GET /releases/notes?from=...&to=... | نسخه و changelog پالایش‌شده، no-store |
+| GET /admin/releases ; POST /admin/releases/{id}/activate | مدیریت انتشار با Super Admin یا pipeline مجاز |
+| GET /public/plans/trial ; POST /public/school-requests | معرفی و ثبت درخواست مدرسه عمومی، rate limit |
+| GET /admin/school-requests ; POST /admin/school-requests/{id}/transitions ; POST /admin/school-requests/{id}/convert | بررسی، تایید و تبدیل به مدرسه + Trial |
 | GET/POST /schools ; PATCH /schools/{id} | ادمین |
 | GET/POST /admin/plans ; POST /admin/plans/{id}/versions | Super Admin: پلن و نسخه‌ها |
 | GET /admin/schools/{id}/subscription ; POST /admin/schools/{id}/subscription/transitions | Super Admin: فعال‌سازی Trial/Paid، تغییر و تمدید |
@@ -99,3 +110,6 @@ ADR-06: Rules declarative بدون اجرای کد معلم؛ engine extension �
 ADR-07: الگوریتم تطبیقی توضیح‌پذیر و فاقد وابستگی ضروری به AI.
 ADR-08: ابتدا یک vertical slice چندگزینه‌ای؛ موتورهای بعدی با همان قرارداد بدون تخصیص اختصاصی به مدرسه.
 ADR-09: Subscription & Entitlement مستقل از RBAC، نسخه پلن immutable، سهمیه تراکنشی در Backend و ارتقای همان tenant بدون حذف اطلاعات. MVP بدون وابستگی به درگاه آنلاین.
+ADR-10: برند tenant مستقل از theme بازی؛ سه PWA با scope و manifest ثابت و codebase مشترک؛ عدم ذخیره داده خصوصی در SW.
+ADR-11: Semantic Version + build ID، release metadata و changelog تولیدشده در CI، آپدیت تاییدشده با safe point.
+ADR-12: وب‌سایت عمومی و Lead pre-tenant؛ تبدیل درخواست به مدرسه و Trial فقط با تایید ادمین و idempotency.
