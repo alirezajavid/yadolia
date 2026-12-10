@@ -465,6 +465,47 @@ it('changes only the authenticated admin password and invalidates previous admin
     api($this, 'admin', 'POST', 'login', ['username' => 'root-test', 'password' => 'NewPassword123456'], $fresh)->assertOk();
 });
 
+it('resets an active admin password from the console and revokes existing sessions', function (): void {
+    $old = login($this, 'admin', 'root-test');
+    $this->artisan('yadolia:reset-admin-password', ['username' => 'ROOT-TEST'])
+        ->expectsQuestion('New password', 'NewConsolePassword123')
+        ->expectsQuestion('Confirm password', 'NewConsolePassword123')
+        ->assertSuccessful();
+
+    $admin = DB::table('users')->where('username', 'root-test')->first();
+    expect(Hash::check('NewConsolePassword123', $admin->password))->toBeTrue();
+    $this->assertDatabaseHas('audit_logs', ['actor_id' => null, 'entity_id' => $admin->id, 'action' => 'admin.password.reset']);
+    api($this, 'admin', 'GET', 'me', [], $old)->assertUnauthorized();
+    $fresh = [];
+    api($this, 'admin', 'GET', 'csrf', [], $fresh)->assertOk();
+    api($this, 'admin', 'POST', 'login', ['username' => 'root-test', 'password' => 'Testing123456'], $fresh)->assertUnauthorized();
+    api($this, 'admin', 'POST', 'login', ['username' => 'root-test', 'password' => 'NewConsolePassword123'], $fresh)->assertOk();
+});
+
+it('rejects admin login when the password exceeds the hashing byte limit', function (): void {
+    $password = str_repeat('a', 72);
+    DB::table('users')->where('username', 'root-test')->update(['password' => Hash::make($password)]);
+    $client = [];
+    api($this, 'admin', 'GET', 'csrf', [], $client)->assertOk();
+    api($this, 'admin', 'POST', 'login', ['username' => 'root-test', 'password' => $password.'b'], $client)->assertUnauthorized();
+    api($this, 'admin', 'POST', 'login', ['username' => 'root-test', 'password' => $password], $client)->assertOk();
+});
+
+it('rejects a console reset for a non-admin or unconfirmed password', function (): void {
+    $hash = DB::table('users')->where('username', 'root-test')->value('password');
+    $this->artisan('yadolia:reset-admin-password', ['username' => 'root-test'])
+        ->expectsQuestion('New password', 'NewConsolePassword123')
+        ->expectsQuestion('Confirm password', 'DifferentPassword123')
+        ->assertFailed();
+    DB::table('users')->where('username', 'root-test')->update(['super_admin' => false]);
+    $this->artisan('yadolia:reset-admin-password', ['username' => 'root-test'])
+        ->expectsQuestion('New password', 'NewConsolePassword123')
+        ->expectsQuestion('Confirm password', 'NewConsolePassword123')
+        ->assertFailed();
+    expect(DB::table('users')->where('username', 'root-test')->value('password'))->toBe($hash);
+    $this->assertDatabaseMissing('audit_logs', ['action' => 'admin.password.reset']);
+});
+
 it('allows admin CRUD for unused plans and denies school managers', function (): void {
     $admin = login($this, 'admin', 'root-test');
     [$school, $manager] = createSchool($this, $admin, 'crud');

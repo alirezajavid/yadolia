@@ -75,9 +75,12 @@ final class AuthController
         $context->allow(Role::Admin);
         $data = $request->validate(['current_password' => 'required|string|max:72', 'password' => 'required|string|min:12|max:72|confirmed|different:current_password']);
         abort_if(strlen($data['password']) > 72 || strlen($data['current_password']) > 72, 422, 'رمز عبور بیش از حد طولانی است.');
-        DB::transaction(function () use ($context, $data): void {
+        abort_if(str_contains($data['password'], "\0") || str_contains($data['current_password'], "\0"), 422, 'رمز عبور معتبر نیست.');
+        $credential = $request->session()->get('identity.credential');
+        DB::transaction(function () use ($context, $data, $credential): void {
             $user = DB::table('users')->where('id', $context->userId)->where('super_admin', true)->where('active', true)->lockForUpdate()->first();
-            abort_unless($user && Hash::check($data['current_password'], $user->password), 422, 'رمز فعلی معتبر نیست.');
+            abort_unless($user && is_string($credential) && hash_equals(hash('sha256', (string) $user->password), $credential), 401);
+            abort_unless($user->password && Hash::check($data['current_password'], $user->password), 422, 'رمز فعلی معتبر نیست.');
             DB::table('users')->where('id', $context->userId)->update(['password' => Hash::make($data['password']), 'updated_at' => now()]);
             DB::table('audit_logs')->insert(['id' => (string) Str::ulid(), 'actor_id' => $context->userId, 'entity_id' => $context->userId, 'action' => 'admin.password.changed', 'created_at' => now()]);
         });

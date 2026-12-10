@@ -1,6 +1,7 @@
 <?php
 
 declare(strict_types=1);
+
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -19,10 +20,10 @@ Artisan::command('yadolia:create-admin {username} {name}', function (): int {
 
         return 1;
     }
-    $password = $this->secret('Password');
-    $confirmation = $this->secret('Confirm password');
-    if (! is_string($password) || strlen($password) < 12 || strlen($password) > 72 || $password !== $confirmation) {
-        $this->error('Password must match and be 12–72 bytes.');
+    $password = $this->secret('Password', false);
+    $confirmation = $this->secret('Confirm password', false);
+    if (! is_string($password) || trim($password) === '' || mb_strlen($password) < 12 || strlen($password) > 72 || str_contains($password, "\0") || $password !== $confirmation) {
+        $this->error('Password must be non-blank, match the confirmation and contain at least 12 characters within 72 bytes.');
 
         return 1;
     }
@@ -31,6 +32,38 @@ Artisan::command('yadolia:create-admin {username} {name}', function (): int {
 
     return 0;
 })->purpose('Create a super administrator interactively without storing plaintext credentials');
+
+Artisan::command('yadolia:reset-admin-password {username}', function (): int {
+    $username = Str::lower((string) $this->argument('username'));
+    $password = $this->secret('New password', false);
+    $confirmation = $this->secret('Confirm password', false);
+    if (! is_string($password) || trim($password) === '' || mb_strlen($password) < 12 || strlen($password) > 72 || str_contains($password, "\0") || $password !== $confirmation) {
+        $this->error('Password must be non-blank, match the confirmation and contain at least 12 characters within 72 bytes.');
+
+        return 1;
+    }
+
+    $updated = DB::transaction(function () use ($username, $password): bool {
+        $admin = DB::table('users')->where('username', $username)->where('super_admin', true)->where('active', true)->lockForUpdate()->first();
+        if (! $admin) {
+            return false;
+        }
+
+        DB::table('users')->where('id', $admin->id)->update(['password' => Hash::make($password), 'updated_at' => now()]);
+        DB::table('audit_logs')->insert(['id' => (string) Str::ulid(), 'entity_id' => $admin->id, 'action' => 'admin.password.reset', 'created_at' => now()]);
+
+        return true;
+    });
+
+    if (! $updated) {
+        $this->error('Active administrator not found.');
+
+        return 1;
+    }
+    $this->info('Administrator password reset. Sign in again.');
+
+    return 0;
+})->purpose('Reset an active administrator password from a trusted server console');
 
 Artisan::command('yadolia:check-production {database}', function (): int {
     $expectedDatabase = (string) $this->argument('database');

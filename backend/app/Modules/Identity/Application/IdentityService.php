@@ -60,6 +60,7 @@ final class IdentityService
 
     public function passwordSession(Role $role, string $username, string $password, ?string $school): array
     {
+        abort_if($role === Role::Admin && (strlen($password) > 72 || str_contains($password, "\0")), 401, 'نام کاربری یا رمز عبور معتبر نیست.');
         $user = DB::table('users')->where('username', Str::lower($username))->first();
         $hash = $user?->password ?? '$2y$12$4T5.d84nQM8hZfN3k2R3kOe7HbHnFbOkeuPH/pmj0zpd9kZEIUS4C';
         $valid = Hash::check($password, $hash);
