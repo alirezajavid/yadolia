@@ -35,6 +35,8 @@ final class GameController
             'stages.*.generator.remainder' => 'nullable|in:any,zero,nonzero', 'stages.*.generator.allow_negative' => 'nullable|boolean', 'stages.*.generator.difficulty' => 'required_with:stages.*.generator|integer|min:1|max:5',
             'stages.*.generator.expected_time_ms' => 'nullable|integer|min:100|max:3600000', 'stages.*.generator.skill_version_id' => 'required_with:stages.*.generator|ulid',
             'stages.*.generator.concept_skills' => 'nullable|array|max:100', 'stages.*.generator.concept_skills.*' => 'ulid'];
+        $rules += ['reward' => 'nullable|array:enabled,stars,coins', 'reward.enabled' => 'required_with:reward|boolean',
+            'reward.stars' => 'required_with:reward|integer|min:0|max:3', 'reward.coins' => 'required_with:reward|integer|min:0|max:100'];
         if ($create) {
             $rules += ['scope' => 'required|in:global,private,school'];
         }

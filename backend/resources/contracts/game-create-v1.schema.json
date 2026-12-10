@@ -257,6 +257,33 @@
         ],
         "additionalProperties": false
       }
+    },
+    "reward": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "stars",
+        "coins"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "stars": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "coins": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
     }
   },
   "required": [

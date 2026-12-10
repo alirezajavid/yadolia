@@ -6,13 +6,16 @@ type Student = { name: string };
 type Assignment = { id: string; title: string; starts_at: string; due_at: string | null };
 type Stage = { id: string; title: string; unlocked_at: string | null; passed_at: string | null };
 type Item = { id: string; position: number; kind: string; prompt: { text: string; options?: {id: string; text: string}[]; items?: {id: string; text: string}[]; operation?: string } };
-type Result = { game_score: number; accuracy_bp?: number; educational_bp?: number };
+type Reward = {stars: number; coins: number};
+type RewardSummary = Reward & {badges: string[]};
+type Result = { game_score: number; reward?: Reward | null; accuracy_bp?: number; educational_bp?: number };
 type Next = { state: string; item?: Item; total?: number } & Partial<Result>;
 type Event = { schemaVersion: number; eventId: string; sessionId: string; type: string; payload: {answer: Record<string, unknown>} | []; itemId?: string };
 
 export const useStudentStore = defineStore('student', () => {
   const me = ref<Student | null>(null);
   const assignments = ref<Assignment[]>([]);
+  const rewards = ref<RewardSummary | null>(null);
   const recommended = ref<{id: string; title: string}[]>([]);
   const stages = ref<Stage[]>([]);
   const assignment = ref<Assignment | null>(null);
@@ -39,7 +42,7 @@ export const useStudentStore = defineStore('student', () => {
     } finally { busy.value = false; ready.value = true; }
   }
   function clear() {
-    assignments.value = []; stages.value = []; recommended.value = []; assignment.value = null;
+    assignments.value = []; rewards.value = null; stages.value = []; recommended.value = []; assignment.value = null;
     sessionId.value = ''; item.value = null; result.value = null; feedback.value = '';
     pending = null; startKey = ''; startingStage = ''; interrupted = false;
   }
@@ -47,6 +50,7 @@ export const useStudentStore = defineStore('student', () => {
     me.value = await api<Student>('me');
     assignments.value = (await api<{data: Assignment[]}>('assignments')).data;
     recommended.value = await api('recommended-assignments');
+    rewards.value = await api<RewardSummary>('rewards');
   }
   async function init(token: string | null) {
     await run(async () => {
@@ -68,10 +72,10 @@ export const useStudentStore = defineStore('student', () => {
   }
   async function sendPending() {
     if (!pending) return;
-    const response = await api<{display?: {correct?: boolean}; state?: string; game_score?: number; accuracy_bp?: number; educational_bp?: number}>('sessions/' + sessionId.value + '/events', 'POST', pending);
+    const response = await api<{display?: {correct?: boolean}; state?: string; game_score?: number; reward?: Reward | null; accuracy_bp?: number; educational_bp?: number}>('sessions/' + sessionId.value + '/events', 'POST', pending);
     pending = null;
     if (response.state === 'completed') {
-      result.value = {game_score: response.game_score ?? 0, ...(response.accuracy_bp === undefined ? {} : {accuracy_bp: response.accuracy_bp}), ...(response.educational_bp === undefined ? {} : {educational_bp: response.educational_bp})};
+      result.value = {game_score: response.game_score ?? 0, reward: response.reward ?? null, ...(response.accuracy_bp === undefined ? {} : {accuracy_bp: response.accuracy_bp}), ...(response.educational_bp === undefined ? {} : {educational_bp: response.educational_bp})};
       item.value = null; feedback.value = '';
     } else {
       feedback.value = response.display?.correct === true ? 'آفرین! پاسخ درست بود.' : response.display?.correct === false ? 'خوب تلاش کردی؛ ادامه بده!' : 'عالیه، ادامه بده!';
@@ -115,5 +119,5 @@ export const useStudentStore = defineStore('student', () => {
   }
   async function advance() { await run(async () => { if (pending) await sendPending(); else await next(); }); }
   async function home() { await run(async () => { clear(); await load(); }); }
-  return {me, assignments, recommended, stages, assignment, sessionId, item, total, result, feedback, ready, busy, error, init, login, logout, select, start, submit, advance, home, noteInterruption};
+  return {me, assignments, rewards, recommended, stages, assignment, sessionId, item, total, result, feedback, ready, busy, error, init, login, logout, select, start, submit, advance, home, noteInterruption};
 });

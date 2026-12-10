@@ -6,6 +6,7 @@ namespace App\Modules\Game\Application;
 
 use App\Modules\Curriculum\Application\CatalogService;
 use App\Modules\Game\Domain\Arithmetic;
+use App\Modules\Reward\Application\Rewards;
 use App\Modules\Subscription\Application\Entitlements;
 use App\Shared\Auth\IdentityContext;
 use App\Shared\Auth\Role;
@@ -79,7 +80,7 @@ final class GameCatalog
         abort_unless($data['assessment']['accuracy_weight'] + $data['assessment']['speed_weight'] === 100, 422, 'مجموع وزن ارزیابی باید ۱۰۰ باشد.');
         abort_if($data['assessment']['mode'] === 'free_play' && count($data['stages']) > 1, 422, 'تمرین آزاد فقط یک مرحله دارد.');
         $id = (string) Str::ulid();
-        $definition = ['schema_version' => 1, 'assessment' => $data['assessment'], 'theme' => $data['theme'], 'stages' => $data['stages']];
+        $definition = ['schema_version' => 1, 'assessment' => $data['assessment'], 'reward' => $data['reward'] ?? Rewards::DEFAULT_PROFILE, 'theme' => $data['theme'], 'stages' => $data['stages']];
         DB::table('game_versions')->insert(['id' => $id, 'game_id' => $game->id, 'version' => (int) DB::table('game_versions')->where('game_id', $game->id)->max('version') + 1, 'title' => $data['title'], 'description' => $data['description'] ?? null, 'subject_id' => $data['subject_id'], 'definition_json' => json_encode($definition, JSON_THROW_ON_ERROR), 'content_hash' => hash('sha256', json_encode($definition, JSON_THROW_ON_ERROR)), 'created_at' => now(), 'updated_at' => now()]);
         foreach ($data['stages'] as $position => $stage) {
             abort_if(count(array_unique($stage['question_version_ids'])) !== count($stage['question_version_ids']), 422, 'سوال تکراری در مرحله.');

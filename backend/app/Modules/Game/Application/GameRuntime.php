@@ -11,6 +11,7 @@ use App\Modules\Game\Domain\Arithmetic;
 use App\Modules\Game\Domain\EngineRegistry;
 use App\Modules\Progression\Application\Progression;
 use App\Modules\Review\Application\ReviewScheduler;
+use App\Modules\Reward\Application\Rewards;
 use App\Modules\Subscription\Application\Entitlements;
 use App\Shared\Auth\IdentityContext;
 use Illuminate\Support\Carbon;
@@ -19,7 +20,7 @@ use Illuminate\Support\Str;
 
 final class GameRuntime
 {
-    public function __construct(private AssignmentService $assignments, private Entitlements $entitlements, private EngineRegistry $engines, private Assessment $assessment, private Progression $progression, private AdaptiveSelection $adaptive, private ReviewScheduler $reviews) {}
+    public function __construct(private AssignmentService $assignments, private Entitlements $entitlements, private EngineRegistry $engines, private Assessment $assessment, private Progression $progression, private AdaptiveSelection $adaptive, private ReviewScheduler $reviews, private Rewards $rewards) {}
 
     private function nowMs(): string
     {
@@ -175,7 +176,7 @@ final class GameRuntime
             abort_unless($s->state === 'active' || $event['type'] === 'session.complete_requested', 409, 'جلسه پایان یافته است.');
             $item = null;
             if ($event['type'] === 'session.complete_requested') {
-                $response = $this->complete($s, $profile);
+                $response = $this->complete($s, $profile, json_decode($a->definition_json, true)['reward'] ?? ['enabled' => false]);
             } else {
                 $item = DB::table('game_session_items')->where('school_id', $school)->where('session_id', $id)->whereNull('answered_at')->orderBy('position')->lockForUpdate()->first();
                 abort_unless($item && $item->served_at && $item->id === ($event['itemId'] ?? null), 409, 'سوال فعال نیست.');
@@ -208,7 +209,7 @@ final class GameRuntime
         });
     }
 
-    private function complete(object $s, array $profile): array
+    private function complete(object $s, array $profile, array $rewardProfile): array
     {
         if ($s->state === 'completed') {
             return $this->completedView($s, $profile);
@@ -231,6 +232,7 @@ final class GameRuntime
                 $this->progression->apply($s, $stage, $rules);
             }
         }
+        $this->rewards->grant($s, $rewardProfile);
         $row = DB::table('game_sessions')->where('school_id', $s->school_id)->where('id', $s->id)->first();
 
         return $this->completedView($row, $profile);
@@ -238,7 +240,7 @@ final class GameRuntime
 
     private function completedView(object $s, array $profile): array
     {
-        $view = ['state' => 'completed', 'game_score' => (int) $s->game_score];
+        $view = ['state' => 'completed', 'game_score' => (int) $s->game_score, 'reward' => $this->rewards->forSession($s)];
         if ($profile['mode'] === 'explicit') {
             $view += ['accuracy_bp' => $s->accuracy_bp, 'speed_bp' => $s->speed_bp, 'educational_bp' => $s->educational_bp];
         }

@@ -305,7 +305,7 @@ it('runs a versioned assigned game securely through multiple assessments and rep
         }
         api($this, 'student', 'POST', 'sessions/'.$session.'/next', [], $clients[0])->assertOk()->assertJsonPath('state', 'ready_to_complete');
         $done = api($this, 'student', 'POST', 'sessions/'.$session.'/events', $complete, $clients[0])->assertOk()->json();
-        expect($done)->toBe(['state' => 'completed', 'game_score' => 1]);
+        expect($done)->toBe(['state' => 'completed', 'game_score' => 1, 'reward' => $replay ? ['stars' => 1, 'coins' => 5] : null]);
         api($this, 'student', 'POST', 'sessions/'.$session.'/events', $complete, $clients[0])->assertOk()->assertExactJson($done);
     };
     $run(false, true);
@@ -315,6 +315,10 @@ it('runs a versioned assigned game securely through multiple assessments and rep
     $run(true);
     expect(api($this, 'student', 'GET', 'assignments/'.$assignment.'/stages', [], $clients[0])->assertOk()->json('1.unlocked_at'))->not->toBeNull();
     api($this, 'student', 'POST', 'assignments/'.$assignment.'/sessions', ['stage_id' => $stages[0]['id'], 'request_id' => (string) Str::ulid()], $clients[0])->assertStatus(409);
+    api($this, 'student', 'GET', 'rewards', [], $clients[0])->assertOk()->assertJsonPath('stars', 1)->assertJsonPath('coins', 5)->assertJsonPath('badges.0', 'first_step');
+    api($this, 'student', 'GET', 'rewards', [], $clients[1])->assertOk()->assertJsonPath('stars', 0);
+    api($this, 'teacher', 'GET', 'rewards', [], $teacher)->assertForbidden();
+    expect(DB::table('reward_grants')->where('assignment_id', $assignment)->count())->toBe(1);
     $report = api($this, 'teacher', 'GET', 'assignments/'.$assignment.'/report', [], $teacher)->assertOk()->assertJsonPath('total', 3)->json('data');
     expect(collect($report)->pluck('accuracy_bp')->sort()->values()->all())->toBe([0, 10000, 10000]);
     expect(collect($report)->pluck('game_score')->all())->toBe([1, 1, 1]);
@@ -327,7 +331,7 @@ it('runs a versioned assigned game securely through multiple assessments and rep
     api($this, 'teacher', 'POST', 'assignments/'.$assignment.'/stage-overrides', ['student_id' => $student, 'stage_id' => $stages[1]['id'], 'action' => 'approve', 'reason' => 'manual approved'], $teacher)->assertOk();
     expect(DB::table('stage_overrides')->where('assignment_id', $assignment)->count())->toBe(1);
 
-    $arithmetic = [...$game, 'title' => 'Generated multiplication', 'assessment' => ['mode' => 'explicit', 'accuracy_weight' => 100, 'speed_weight' => 0], 'stages' => [[...$stage, 'question_version_ids' => [], 'question_count' => 2, 'successes_required' => 1, 'min_gap_seconds' => 0, 'generator' => ['operation' => 'multiply', 'a_min' => 7, 'a_max' => 8, 'b_min' => 7, 'b_max' => 8, 'difficulty' => 3, 'skill_version_id' => $skill, 'concept_skills' => ['arithmetic/multiply/7/8' => $skill]]]]];
+    $arithmetic = [...$game, 'title' => 'Generated multiplication', 'reward' => ['enabled' => false, 'stars' => 3, 'coins' => 100], 'assessment' => ['mode' => 'explicit', 'accuracy_weight' => 100, 'speed_weight' => 0], 'stages' => [[...$stage, 'question_version_ids' => [], 'question_count' => 2, 'successes_required' => 1, 'min_gap_seconds' => 0, 'generator' => ['operation' => 'multiply', 'a_min' => 7, 'a_max' => 8, 'b_min' => 7, 'b_max' => 8, 'difficulty' => 3, 'skill_version_id' => $skill, 'concept_skills' => ['arithmetic/multiply/7/8' => $skill]]]]];
     $invalid = $arithmetic;
     $invalid['stages'][0]['question_count'] = 5;
     api($this, 'teacher', 'POST', 'games', $invalid, $teacher)->assertUnprocessable();
@@ -346,6 +350,7 @@ it('runs a versioned assigned game securely through multiple assessments and rep
     expect(DB::table('game_session_items')->where('session_id', $aid)->whereNull('question_version_id')->count())->toBe(2);
     expect(DB::table('game_session_items')->where('session_id', $aid)->distinct()->count('variant_key'))->toBe(2);
     expect(DB::table('game_sessions')->where('id', $aid)->value('accuracy_bp'))->toBe(10000);
+    api($this, 'student', 'GET', 'rewards', [], $clients[1])->assertOk()->assertJsonPath('stars', 0);
 
     // Four reusable bank engines in the same game, with no correct answers in public prompts.
     $options = [['id' => 'a', 'text' => 'A'], ['id' => 'b', 'text' => 'B']];

@@ -10,6 +10,7 @@ use App\Modules\Game\Http\GameController;
 use App\Modules\Game\Http\RuntimeController;
 use App\Modules\Identity\Http\AuthController;
 use App\Modules\QuestionBank\Http\QuestionController;
+use App\Modules\Reward\Http\RewardController;
 use App\Modules\School\Http\SchoolController;
 use App\Shared\Auth\RequireRoleSession;
 use App\Shared\Auth\RoleCsrf;
@@ -94,6 +95,7 @@ Route::prefix('v1')->group(function (): void {
                 Route::get('assignments/{assignment}/skills', [ReportController::class, 'skills'])->whereUlid('assignment');
                 Route::post('assignments/{assignment}/stage-overrides', [AssignmentController::class, 'overrideStage'])->whereUlid('assignment');
                 Route::get('assignments/{assignment}/students/{student}/mastery', [ReportController::class, 'mastery'])->whereUlid(['assignment', 'student']);
+                Route::get('rewards', [RewardController::class, 'index']);
                 Route::get('recommended-assignments', [AssignmentController::class, 'recommendations']);
                 Route::get('grades', [CurriculumController::class, 'grades']);
                 Route::get('grades/{grade}/subjects', [CurriculumController::class, 'subjects'])->whereUlid('grade');

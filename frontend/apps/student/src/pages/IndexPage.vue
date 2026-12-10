@@ -59,6 +59,10 @@ onUnmounted(() => {
         </div>
         <q-btn v-if="install" outline color="primary" label="نصب برنامه" class="full-width q-mb-md" @click="installApp" />
         <template v-if="!student.assignment">
+          <q-card v-if="student.rewards" flat bordered class="q-pa-md q-mb-md">
+            <div class="row justify-around"><span>⭐ {{ student.rewards.stars }} ستاره</span><span>🪙 {{ student.rewards.coins }} سکه</span></div>
+            <p v-if="student.rewards.badges.length" class="q-mt-sm q-mb-none">🏅 {{ student.rewards.badges.length }} نشان تلاش</p>
+          </q-card>
           <h2 class="text-h5">بازی‌های من</h2>
           <p v-if="!student.assignments.length">هنوز بازی‌ای برای تو انتخاب نشده است.</p>
           <q-card v-for="a in student.assignments" :key="a.id" flat bordered class="q-mb-sm q-pa-md">
@@ -73,6 +77,7 @@ onUnmounted(() => {
           <q-card v-if="student.result" flat bordered class="q-pa-lg text-center">
             <h3 class="text-h5">آفرین! بازی تمام شد 🎉</h3>
             <p>امتیاز بازی: {{ student.result.game_score }}</p>
+            <p v-if="student.result.reward">⭐ {{ student.result.reward.stars }} ستاره و {{ student.result.reward.coins }} سکه برای تلاش تو!</p>
             <p v-if="student.result.accuracy_bp != null">درصد پاسخ صحیح: {{ student.result.accuracy_bp / 100 }}٪</p>
             <q-btn label="بازگشت به مراحل" color="primary" :disable="student.busy" @click="student.select(student.assignment!)" />
           </q-card>
