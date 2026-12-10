@@ -2,8 +2,10 @@
 
 declare(strict_types=1);
 
+use App\Modules\Curriculum\Http\CatalogController;
 use App\Modules\Curriculum\Http\CurriculumController;
 use App\Modules\Identity\Http\AuthController;
+use App\Modules\QuestionBank\Http\QuestionController;
 use App\Modules\School\Http\SchoolController;
 use App\Shared\Auth\RequireRoleSession;
 use App\Shared\Auth\RoleCsrf;
@@ -58,6 +60,20 @@ Route::prefix('v1')->group(function (): void {
                 Route::post('parents/{parent}/children/{student}', [SchoolController::class, 'verifyParent'])->whereUlid(['parent', 'student']);
                 Route::delete('parents/{parent}/children/{student}', [SchoolController::class, 'revokeParent'])->whereUlid(['parent', 'student']);
                 Route::get('children', [SchoolController::class, 'children']);
+                Route::get('education-systems', [CatalogController::class, 'systems']);
+                Route::post('education-systems', [CatalogController::class, 'createSystem']);
+                Route::get('education-systems/{system}/versions', [CatalogController::class, 'versions'])->whereUlid('system');
+                Route::post('education-systems/{system}/versions', [CatalogController::class, 'createVersion'])->whereUlid('system');
+                Route::post('education-systems/{system}/skills', [CatalogController::class, 'createSkill'])->whereUlid('system');
+                Route::get('curriculum-versions/{version}/nodes', [CatalogController::class, 'nodes'])->whereUlid('version');
+                Route::post('curriculum-versions/{version}/nodes', [CatalogController::class, 'createNode'])->whereUlid('version');
+                Route::post('curriculum-versions/{version}/publish', [CatalogController::class, 'publish'])->whereUlid('version');
+                Route::get('questions', [QuestionController::class, 'list']);
+                Route::post('questions', [QuestionController::class, 'create']);
+                Route::get('questions/{question}/versions', [QuestionController::class, 'versions'])->whereUlid('question');
+                Route::post('questions/{question}/versions', [QuestionController::class, 'revise'])->whereUlid('question');
+                Route::get('questions/{question}/versions/{questionVersion}', [QuestionController::class, 'version'])->whereUlid(['question', 'questionVersion']);
+                Route::post('questions/{question}/versions/{questionVersion}/publish', [QuestionController::class, 'publish'])->whereUlid(['question', 'questionVersion']);
                 Route::get('grades', [CurriculumController::class, 'grades']);
                 Route::get('grades/{grade}/subjects', [CurriculumController::class, 'subjects'])->whereUlid('grade');
                 Route::post('grades/{grade}/subjects', [CurriculumController::class, 'createSubject'])->whereUlid('grade');

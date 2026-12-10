@@ -133,3 +133,7 @@
 ### پیشرفت Backend — 0.2.0
 
 Laravel 13 و composer.lock، هویت و session مجزا، تفکیک مدرسه با FK مرکب و scope صریح، ایجاد مدرسه/پلن/سال/کلاس/درس/معلم/دانش‌آموز، رابطه والد و سه حالت ورود دانش‌آموز و audit پایه آماده شده‌اند. ۴ Feature test با ۵۰۳ assertion و SQLite موفق، Pint/Larastan موفق. CI MySQL تعریف شد؛ تست concurrency، مرورگر، OpenAPI کامل، بازیابی رمز، نسخه‌بندی کامل catalog/اشتراک/branding، مدیریت درخواست و گروه/انتقال و سرویس‌های آموزشی باقی هستند؛ تسک‌های دارای معیارهای تکمیل نشده بسته نشده‌اند. جزئیات [API و راهنمای Backend](../backend/README.md).
+
+### پیشرفت Backend — 0.3.0
+
+Catalog نسخه‌دار تا زیرمهارت، مهارت دارای stable_code و revision مستقل، بانک سؤال MCQ/TF با scope و نسخه منتشرشده immutable و EngineRegistry اولیه اضافه شد. ۷ تست و ۷۳۶ assertion در SQLite، تحلیل Larastan و Pint با cache تازه موفق. کتاب‌های نسخه‌دار، taxonomy کامل، Game Builder، قرارداد JSON Schema runtime، اجرای session، ثبت رویداد/ارزیابی و پیشروی در مراحل بعد باقی هستند. CI MySQL و E2E قبل از عرضه ضروری است.

@@ -174,8 +174,61 @@ it('protects parent links, public requests and historical classroom records', fu
     api($this, 'manager', 'POST', 'classrooms/'.$class.'/students', ['display_name' => 'Other'], $manager)->assertStatus(409);
     expect(DB::table('enrollments')->where('student_id', $student)->exists())->toBeTrue();
     $lead = ['school_name' => 'New school', 'contact_name' => 'Applicant', 'contact_phone' => '0000000000', 'consent' => true, 'consent_version' => 'v1'];
-    $this->postJson('/api/v1/public/school-requests',$lead,['Origin' => 'https://teacher.example.test'])->assertForbidden();
-    $this->postJson('/api/v1/public/school-requests',$lead,['Origin' => 'https://public.example.test'])->assertCreated();
-    api($this,'admin','GET','school-requests',[],$admin)->assertOk()->assertJsonPath('total',1);
-    api($this,'manager','GET','school-requests',[],$manager)->assertForbidden();
+    $this->postJson('/api/v1/public/school-requests', $lead, ['Origin' => 'https://teacher.example.test'])->assertForbidden();
+    $this->postJson('/api/v1/public/school-requests', $lead, ['Origin' => 'https://public.example.test'])->assertCreated();
+    api($this, 'admin', 'GET', 'school-requests', [], $admin)->assertOk()->assertJsonPath('total', 1);
+    api($this, 'manager', 'GET', 'school-requests', [], $manager)->assertForbidden();
+});
+
+it('publishes curriculum and immutable question versions with school and role isolation', function (): void {
+    $admin = login($this, 'admin', 'root-test');
+    [$school,$manager] = createSchool($this, $admin, 'catalog');
+    [$other,$otherManager] = createSchool($this, $admin, 'catalog-other');
+    $system = api($this, 'admin', 'POST', 'education-systems', ['code' => 'ir', 'title' => 'Iran', 'locale' => 'fa'], $admin)->assertCreated()->json('id');
+    $version = api($this, 'admin', 'POST', 'education-systems/'.$system.'/versions', ['title' => '1405'], $admin)->assertCreated()->json('id');
+    $skill = api($this, 'admin', 'POST', 'education-systems/'.$system.'/skills', ['stable_code' => 'math.mul.7.8', 'title' => 'Multiplication'], $admin)->assertCreated()->json('id');
+    $path = 'curriculum-versions/'.$version.'/nodes';
+    api($this, 'manager', 'GET', $path, [], $manager)->assertNotFound();
+    api($this, 'admin', 'POST', $path, ['title' => 'Wrong', 'kind' => 'topic'], $admin)->assertUnprocessable();
+    $parent = null;
+    foreach (['grade', 'subject', 'chapter', 'topic', 'skill'] as $kind) {
+        $data = ['kind' => $kind, 'title' => $kind, 'parent_id' => $parent];
+        if ($kind === 'skill') {
+            $data['skill_version_id'] = $skill;
+        }
+        $parent = api($this, 'admin', 'POST', $path, $data, $admin)->assertCreated()->json('id');
+    }
+    api($this, 'admin', 'POST', 'curriculum-versions/'.$version.'/publish', [], $admin)->assertOk();
+    api($this, 'admin', 'POST', $path, ['title' => 'Too late', 'kind' => 'grade'], $admin)->assertStatus(409);
+    api($this, 'manager', 'GET', $path, [], $manager)->assertOk()->assertJsonPath('total', 5);
+    $staff = api($this, 'manager', 'POST', 'staff', ['name' => 'Teacher One', 'role' => 'teacher'], $manager)->assertCreated()->json();
+    activateAccount($this, 'teacher', $staff['invitation_token'], 'catalog-t1');
+    $teacher = login($this, 'teacher', 'catalog-t1', $school);
+    $staff2 = api($this, 'manager', 'POST', 'staff', ['name' => 'Teacher Two', 'role' => 'teacher'], $manager)->assertCreated()->json();
+    activateAccount($this, 'teacher', $staff2['invitation_token'], 'catalog-t2');
+    $same = login($this, 'teacher', 'catalog-t2', $school);
+    $staff3 = api($this, 'manager', 'POST', 'staff', ['name' => 'Teacher Three', 'role' => 'teacher'], $otherManager)->assertCreated()->json();
+    activateAccount($this, 'teacher', $staff3['invitation_token'], 'catalog-t3');
+    $foreign = login($this, 'teacher', 'catalog-t3', $other);
+    $data = ['scope' => 'school', 'kind' => 'multiple_choice', 'prompt' => ['text' => '7 × 8?', 'options' => [['id' => 'a', 'text' => '56'], ['id' => 'b', 'text' => '54']]], 'answer_spec' => ['optionIds' => ['a']], 'difficulty' => 3, 'skills' => [['skill_version_id' => $skill, 'weight_bp' => 10000]]];
+    $invalid = $data;
+    $invalid['skills'][0]['weight_bp'] = 9000;
+    api($this, 'teacher', 'POST', 'questions', $invalid, $teacher)->assertUnprocessable();
+    $invalid = $data;
+    $invalid['answer_spec'] = ['optionIds' => ['wrong']];
+    api($this, 'teacher', 'POST', 'questions', $invalid, $teacher)->assertUnprocessable();
+    $question = api($this, 'teacher', 'POST', 'questions', $data, $teacher)->assertCreated()->json();
+    $qpath = 'questions/'.$question['id'].'/versions/'.$question['version_id'];
+    api($this, 'teacher', 'GET', $qpath, [], $same)->assertNotFound();
+    api($this, 'teacher', 'POST', $qpath.'/publish', [], $teacher)->assertOk();
+    api($this, 'teacher', 'GET', $qpath, [], $same)->assertOk()->assertJsonPath('answer_spec.optionIds.0', 'a');
+    api($this, 'teacher', 'GET', $qpath, [], $foreign)->assertNotFound();
+    api($this, 'manager', 'GET', $qpath, [], $manager)->assertForbidden();
+    $revision = $data;
+    $revision['prompt']['text'] = 'New wording';
+    $new = api($this, 'teacher', 'POST', 'questions/'.$question['id'].'/versions', $revision, $teacher)->assertCreated()->json('id');
+    api($this, 'teacher', 'GET', $qpath, [], $teacher)->assertOk()->assertJsonPath('prompt.text', '7 × 8?');
+    api($this, 'teacher', 'GET', 'questions/'.$question['id'].'/versions/'.$new, [], $same)->assertNotFound();
+    api($this, 'teacher', 'GET', 'questions/'.$question['id'].'/versions', [], $same)->assertOk()->assertJsonPath('total', 1);
+    api($this, 'teacher', 'POST', 'questions/'.$question['id'].'/versions', $revision, $same)->assertNotFound();
 });

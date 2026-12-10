@@ -54,6 +54,39 @@ Prefix: `/api/v1`. مسیرهای {} در جدول، پارامتر ULID یا ن
 | /{role}/grades/{grade}/subjects | GET | catalog دروس پایه |
 | /admin/grades/{grade}/subjects | POST | title |
 
+## برنامه درسی و بانک سؤال (0.3.0)
+
+| مسیر نسبی | روش | دسترسی / داده ضروری |
+|---|---|---|
+| /{role}/education-systems | GET | همه نقش‌های دارای جلسه |
+| /admin/education-systems | POST | code,title,locale |
+| /{role}/education-systems/{system}/versions | GET | فقط منتشرشده؛ admin همه |
+| /admin/education-systems/{system}/versions | POST | title؛ شماره نسخه خودکار |
+| /admin/education-systems/{system}/skills | POST | stable_code,title,definition?,expected_time_ms?؛ تکرار stable_code نسخه مستقل می‌سازد |
+| /{role}/curriculum-versions/{version}/nodes | GET | نسخه منتشرشده یا admin |
+| /admin/curriculum-versions/{version}/nodes | POST | kind,title,parent_id?,position?,skill_version_id برای skill/subskill |
+| /admin/curriculum-versions/{version}/publish | POST | پس از تعریف حداقل یک مهارت؛ نسخه immutable |
+| /{role}/questions | GET, POST | admin یا teacher؛ POST داده نمونه زیر |
+| /{role}/questions/{question}/versions | GET, POST | فهرست مجاز؛ POST فقط مالک |
+| /{role}/questions/{question}/versions/{questionVersion} | GET | admin/teacher مجاز؛ داده خصوصی پاسخ |
+| /{role}/questions/{question}/versions/{questionVersion}/publish | POST | فقط مالک؛ نسخه immutable |
+
+سلسله‌مراتب: grade → track (اختیاری) → subject → chapter → topic → skill → subskill. ایجاد node فقط با والد در همان نسخه و نوع مجاز. نسخه منتشرشده و skill version قابل بازنویسی نیست. مدل book و پیوند کامل catalog به کلاس در مرحله بعد تکمیل می‌شود.
+
+نمونه سؤال (teacher: private/school و admin: global):
+```json
+{
+  "scope": "school",
+  "kind": "multiple_choice",
+  "prompt": {"text": "۷ × ۸؟", "options": [{"id": "a", "text": "۵۶"}, {"id": "b", "text": "۵۴"}]},
+  "answer_spec": {"optionIds": ["a"]},
+  "difficulty": 3,
+  "expected_time_ms": 8000,
+  "skills": [{"skill_version_id": "01J00000000000000000000001", "weight_bp": 10000}]
+}
+```
+شناسه مهارت نمونه باید با ULID واقعی نسخه مهارت منتشرشده جایگزین شود. در true_false پاسخ answer_spec برابر {"value": true} یا false و prompt بدون options است. وزن مجموع ۱۰۰۰۰، پاسخ صحیح شناسه معتبر و بدون تکرار. داده صحیح فقط در API مدیریت بانک برای معلم مجاز/ادمین ارائه می‌شود؛ هیچ endpoint دانش‌آموز برای دریافت جواب وجود ندارد. EngineRegistry قرارداد کوچک AnswerEngine و دو adapter محاسبه سمت سرور را فراهم می‌کند؛ هنوز Game Builder یا اجرای جلسه آنلاین نیست.
+
 ## آزمون
 ```bash
 composer validate --strict --no-check-publish
@@ -67,4 +100,4 @@ composer audit --locked
 ## محدوده این نسخه
 زیرساخت اولیه؛ پلن آزمایشی seed با ۵ کلاس و ۱۰ نفر، lock مدرسه برای عملیات quota، FK مرکب برای روابط tenant، role cookie isolation، دعوت، links و auth mode، والد/فرزند، theme ساده و درخواست مدرسه. برای حالت password_only تمام دانش‌آموزان فعال فعلی باید رمز داشته باشند؛ تغییر mode همه sessionهای فعلی دانش‌آموز را نامعتبر می‌کند و password_only لینک‌ها را لغو می‌کند. TTL لینک پیش‌فرض ۳۰ روز قابل تنظیم؛ دعوت ۲۴ ساعت و session دو ساعت.
 
-در این نسخه هنوز workflow بررسی/تبدیل درخواست، حساب چندمدرسه‌ای قابل دعوت مجدد، reset/recovery، MFA، انتقال و گروه‌ها، گزارش، curriculum کامل، game/question/assessment/progression و metadata انتشار عملیاتی پیاده نشده‌اند. مدل داده فعلی پایه است و برای قرارداد کامل نسخه‌بندی پلن و branding و سایر اجزا migrationهای بعدی افزوده می‌شوند. اتصال UI، کنترل end-to-end در مرورگر، MySQL واقعی و hookهای deploy الزامی پیش از استفاده مدرسه‌اند.
+در این نسخه هنوز workflow بررسی/تبدیل درخواست، حساب چندمدرسه‌ای قابل دعوت مجدد، reset/recovery، MFA، انتقال و گروه‌ها، گزارش، مدیریت نسخه کتاب و پیوند کامل curriculum، game builder و اجرای session، assessment/progression و metadata انتشار عملیاتی پیاده نشده‌اند. مدل داده فعلی پایه است و برای قرارداد کامل نسخه‌بندی پلن و branding و سایر اجزا migrationهای بعدی افزوده می‌شوند. اتصال UI، کنترل end-to-end در مرورگر، MySQL واقعی و hookهای deploy الزامی پیش از استفاده مدرسه‌اند.

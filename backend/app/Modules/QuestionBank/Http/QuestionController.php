@@ -1,0 +1,74 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\QuestionBank\Http;
+
+use App\Modules\QuestionBank\Application\QuestionService;
+use App\Shared\Auth\IdentityContext;
+use App\Shared\Auth\Role;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+
+final class QuestionController
+{
+    public function __construct(private QuestionService $questions) {}
+
+    private function actor(Request $r): IdentityContext
+    {
+        $actor = IdentityContext::from($r);
+        $actor->allow(Role::Admin, Role::Teacher);
+
+        return $actor;
+    }
+
+    private function data(Request $r, bool $create): array
+    {
+        $rules = ['prompt' => 'required|array:text,options', 'prompt.text' => 'required|string|max:4000',
+            'prompt.options' => 'nullable|array|max:10', 'prompt.options.*' => 'required|array:id,text', 'prompt.options.*.id' => 'required|string|max:60', 'prompt.options.*.text' => 'required|string|max:1000',
+            'answer_spec' => 'required|array:optionIds,value', 'answer_spec.optionIds' => 'nullable|array|max:10', 'answer_spec.optionIds.*' => 'string|max:60', 'answer_spec.value' => 'nullable|boolean',
+            'explanation' => 'nullable|string|max:4000', 'difficulty' => 'required|integer|min:1|max:5', 'expected_time_ms' => 'nullable|integer|min:100|max:3600000', 'concept_key' => 'nullable|string|max:160',
+            'skills' => 'required|array|min:1|max:20', 'skills.*' => 'required|array:skill_version_id,weight_bp', 'skills.*.skill_version_id' => 'required|ulid|distinct', 'skills.*.weight_bp' => 'required|integer|min:1|max:10000'];
+        if ($create) {
+            $rules += ['kind' => 'required|in:multiple_choice,true_false', 'scope' => 'required|in:global,private,school'];
+        }
+
+        return $r->validate($rules);
+    }
+
+    public function list(Request $r): JsonResponse
+    {
+        return response()->json($this->questions->list($this->actor($r)));
+    }
+
+    public function create(Request $r): JsonResponse
+    {
+        $actor = $this->actor($r);
+
+        return response()->json($this->questions->create($actor, $this->data($r, true)), 201);
+    }
+
+    public function revise(Request $r): JsonResponse
+    {
+        $actor = $this->actor($r);
+
+        return response()->json(['id' => $this->questions->revise($actor, $r->route('question'), $this->data($r, false))], 201);
+    }
+
+    public function publish(Request $r): JsonResponse
+    {
+        $this->questions->publish($this->actor($r), $r->route('question'), $r->route('questionVersion'));
+
+        return response()->json(['message' => 'نسخه سوال منتشر شد.']);
+    }
+
+    public function versions(Request $r): JsonResponse
+    {
+        return response()->json($this->questions->versions($this->actor($r), $r->route('question')));
+    }
+
+    public function version(Request $r): JsonResponse
+    {
+        return response()->json($this->questions->version($this->actor($r), $r->route('question'), $r->route('questionVersion')));
+    }
+}

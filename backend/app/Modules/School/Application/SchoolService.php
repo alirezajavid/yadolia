@@ -295,6 +295,6 @@ final class SchoolService
     {
         $actor->allow(Role::Parent);
 
-        return DB::table('parent_links as l')->join('student_profiles as p','p.id','=','l.student_id')->where('l.school_id',$actor->school())->where('p.school_id',$actor->school())->where('l.parent_membership_id',$actor->membershipId)->whereNull('l.revoked_at')->where('p.active',true)->select('p.id','p.display_name')->orderBy('p.display_name')->paginate(50);
+        return DB::table('parent_links as l')->join('student_profiles as p', 'p.id', '=', 'l.student_id')->where('l.school_id', $actor->school())->where('p.school_id', $actor->school())->where('l.parent_membership_id', $actor->membershipId)->whereNull('l.revoked_at')->where('p.active', true)->select('p.id', 'p.display_name')->orderBy('p.display_name')->paginate(50);
     }
 }

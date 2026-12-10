@@ -118,9 +118,9 @@ final class IdentityService
             $user = DB::table('users')->where('id', $membership->user_id)->where('active', true)->lockForUpdate()->first();
             abort_unless($user && ! $user->password && ! $user->username, 409, 'حساب قبلاً فعال شده است.');
             $canonical = Str::lower($username);
-            abort_if(DB::table('users')->where('username',$canonical)->exists(), 422, 'نام کاربری قابل استفاده نیست.');
-            DB::table('users')->where('id',$user->id)->update(['username' => $canonical, 'password' => Hash::make($password), 'updated_at' => now()]);
-            DB::table('account_invitations')->where('id',$inv->id)->update(['redeemed_at' => now()]);
+            abort_if(DB::table('users')->where('username', $canonical)->exists(), 422, 'نام کاربری قابل استفاده نیست.');
+            DB::table('users')->where('id', $user->id)->update(['username' => $canonical, 'password' => Hash::make($password), 'updated_at' => now()]);
+            DB::table('account_invitations')->where('id', $inv->id)->update(['redeemed_at' => now()]);
         });
     }
 }
