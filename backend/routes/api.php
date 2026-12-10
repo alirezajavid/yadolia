@@ -53,6 +53,7 @@ Route::prefix('v1')->group(function (): void {
                 Route::post('academic-years', [SchoolController::class, 'createYear']);
                 Route::get('classrooms', [SchoolController::class, 'classrooms']);
                 Route::post('classrooms', [SchoolController::class, 'createClass']);
+                Route::get('classrooms/{classroom}/teacher-assignments', [SchoolController::class, 'assignments'])->whereUlid('classroom');
                 Route::post('classrooms/{classroom}/teacher-assignments', [SchoolController::class, 'assign'])->whereUlid('classroom');
                 Route::get('classrooms/{classroom}/students', [SchoolController::class, 'students'])->whereUlid('classroom');
                 Route::post('classrooms/{classroom}/students', [SchoolController::class, 'createStudent'])->whereUlid('classroom');

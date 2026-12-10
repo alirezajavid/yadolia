@@ -110,6 +110,10 @@ it('isolates schools, enforces trial caps and supports many teachers and subject
     foreach ([[$classIds[0], $subjectA], [$classIds[0], $subjectB], [$classIds[1], $subjectA]] as [$class,$subject]) {
         api($this, 'manager', 'POST', 'classrooms/'.$class.'/teacher-assignments', ['teacher_membership_id' => $staff['id'], 'subject_id' => $subject], $manager)->assertCreated();
     }
+    $path = 'classrooms/'.$classIds[0].'/teacher-assignments';
+    api($this, 'manager', 'GET', $path, [], $manager)->assertOk()->assertJsonPath('total', 2);
+    api($this, 'manager', 'GET', $path, [], $otherManager)->assertNotFound();
+    api($this, 'teacher', 'GET', $path, [], $teacher)->assertForbidden();
     api($this, 'teacher', 'GET', 'classrooms', [], $teacher)->assertOk()->assertJsonPath('total', 2);
     api($this, 'teacher', 'GET', 'classrooms/'.$classIds[0].'/students', [], $teacher)->assertOk()->assertJsonPath('total', 10);
     api($this, 'teacher', 'GET', 'schools', [], $teacher)->assertForbidden();
@@ -128,6 +132,9 @@ it('rotates and revokes links and enforces three student login modes', function 
     $linkPath = 'classrooms/'.$class.'/students/'.$student['id'].'/access-link';
     $token = api($this, 'manager', 'POST', $linkPath, [], $manager)->assertCreated()->json('token');
     expect(DB::table('student_access_grants')->value('token_hash'))->toBe(hash('sha256', $token));
+    $grant = api($this, 'manager', 'POST', $linkPath, [], $manager)->assertCreated()->json();
+    expect($grant['url'])->toBe(config('yadolia.origins.student').'/#token='.$grant['token']);
+    $token = $grant['token'];
     $client = [];
     api($this, 'student', 'GET', 'csrf', [], $client)->assertOk();
     api($this, 'student', 'POST', 'exchange', ['token' => $token], $client)->assertOk();

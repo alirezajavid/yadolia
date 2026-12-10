@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue';
 import { useRuntimeConfigStore } from '@/stores/runtime-config';
+import SchoolAdministration from '@/components/SchoolAdministration.vue';
 import { useSessionStore } from '@/stores/session';
 import { activateRelease, fetchReleaseNotice, type ReleaseNotice } from '@yadolia/runtime-config';
 const config = useRuntimeConfigStore();
@@ -58,11 +59,7 @@ onUnmounted(() => { window.removeEventListener('beforeinstallprompt', handleInst
         <div class="row justify-between items-center q-mb-md"><h1 class="text-h5 q-ma-none">سلام {{ session.me.name }}</h1><q-btn flat label="خروج" :disable="session.busy" @click="session.logout" /></div>
         <h2 v-if="session.school" class="text-h6">{{ session.school.branding?.display_name || session.school.name }}</h2>
         <q-btn v-if="install" outline color="primary" label="نصب برنامه" class="full-width q-mb-md" @click="installApp" />
-        <q-card flat bordered class="q-pa-md">
-          <h2 class="text-h6 q-mt-none">مدارس</h2>
-          <p v-if="!session.rows.length && !session.busy">هنوز موردی ثبت نشده است.</p>
-          <q-list separator><q-item v-for="row in session.rows" :key="row.id"><q-item-section>{{ row.name }}</q-item-section></q-item></q-list>
-        </q-card>
+        <SchoolAdministration />
       </template>
     </main>
   </q-page>

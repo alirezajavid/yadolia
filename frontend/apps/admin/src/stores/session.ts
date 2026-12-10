@@ -3,7 +3,7 @@ import { ref } from 'vue';
 import { setCssVar } from 'quasar';
 import { ApiError, createRoleClient } from '@yadolia/runtime-config';
 import { useRuntimeConfigStore } from '@/stores/runtime-config';
-const {api, resetCsrf} = createRoleClient(() => useRuntimeConfigStore().config);
+export const {api, resetCsrf} = createRoleClient(() => useRuntimeConfigStore().config);
 type School = {name: string; branding: {display_name: string; primary: string; secondary: string} | null};
 export const useSessionStore = defineStore('session', () => {
   const me = ref<{name:string} | null>(null);

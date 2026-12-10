@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue';
+import { api } from '@/stores/session';
+import { ApiError } from '@yadolia/runtime-config';
 import { useRuntimeConfigStore } from '@/stores/runtime-config';
 import { useSessionStore } from '@/stores/session';
 import ChildReport from '@/components/ChildReport.vue';
@@ -7,6 +9,25 @@ const config = useRuntimeConfigStore();
 const session = useSessionStore();
 const username = ref('');
 const password = ref('');
+const activating = ref(false);
+const inviteToken = ref('');
+const confirmPassword = ref('');
+const activationMessage = ref('');
+async function activateAccount() {
+  if (session.busy) return;
+  if (!/^[a-f0-9]{64}$/.test(inviteToken.value.trim()) || !/^[A-Za-z0-9_.-]{3,80}$/.test(username.value.trim()) ||
+      new TextEncoder().encode(password.value).length > 72 || password.value.length < 10 || password.value !== confirmPassword.value) {
+    activationMessage.value = 'کد دعوت، نام کاربری لاتین (۳ تا ۸۰ نویسه) و رمز حداقل ۱۰ نویسه با تکرار یکسان را بررسی کنید.'; return;
+  }
+  session.busy = true; activationMessage.value = '';
+  try {
+    await api('redeem-invitation','POST',{token:inviteToken.value.trim(),username:username.value.trim(),password:password.value,password_confirmation:confirmPassword.value});
+    inviteToken.value = ''; activating.value = false; activationMessage.value = 'حساب فعال شد. اکنون با نام کاربری و رمز عبور وارد شوید.';
+  } catch(e) { activationMessage.value = e instanceof ApiError && e.status === 401 ? 'کد دعوت معتبر نیست یا منقضی شده است.' : e instanceof ApiError ? e.message : 'ارتباط با سامانه برقرار نشد.'; }
+  finally { password.value = ''; confirmPassword.value = ''; session.busy = false; }
+}
+function toggleActivation() { activating.value = !activating.value; password.value = ''; confirmPassword.value = ''; inviteToken.value = ''; activationMessage.value = ''; }
+
 const schoolId = ref('');
 const install = ref<Event & {prompt: () => Promise<unknown>} | null>(null);
 function handleInstall(e: Event) { e.preventDefault(); install.value = e as typeof install.value; }
@@ -23,12 +44,22 @@ onUnmounted(() => window.removeEventListener('beforeinstallprompt', handleInstal
       <q-linear-progress v-if="session.busy" indeterminate class="q-mb-md" />
       <q-card v-if="session.ready && !session.me" flat bordered class="foundation-card q-pa-lg q-mx-auto">
         <h1 class="text-h5 q-mt-none">ورود والدین</h1>
-        <q-form class="q-gutter-md" @submit="login">
+        <q-banner v-if="activationMessage" role="status" class="bg-blue-1 q-mb-md">{{ activationMessage }}</q-banner>
+        <q-form v-if="activating" class="q-gutter-md" @submit="activateAccount">
+          <p>کد دعوت یک‌بارمصرف را از مسئول مدرسه دریافت کنید. اعتبار کد ۲۴ ساعت است.</p>
+          <q-input v-model="inviteToken" outlined label="کد دعوت" dir="ltr" type="password" autocomplete="off" required />
+          <q-input v-model="username" outlined label="نام کاربری دلخواه (لاتین)" dir="ltr" autocomplete="username" required />
+          <q-input v-model="password" outlined label="رمز عبور جدید" dir="ltr" type="password" autocomplete="new-password" required />
+          <q-input v-model="confirmPassword" outlined label="تکرار رمز عبور" dir="ltr" type="password" autocomplete="new-password" required />
+          <q-btn type="submit" color="primary" label="فعال‌سازی حساب" class="full-width" :disable="session.busy" />
+        </q-form>
+        <q-form v-else class="q-gutter-md" @submit="login">
           <q-input v-model="schoolId" outlined label="شناسه مدرسه (فقط در صورت عضویت در چند مدرسه)" dir="ltr" />
           <q-input v-model="username" outlined label="نام کاربری" dir="ltr" autocomplete="username" required />
           <q-input v-model="password" outlined label="رمز عبور" dir="ltr" type="password" autocomplete="current-password" required />
           <q-btn color="primary" label="ورود" type="submit" class="full-width" :disable="session.busy" />
         </q-form>
+        <q-btn flat color="primary" class="full-width q-mt-md" :label="activating ? 'بازگشت به ورود' : 'کد دعوت دارم'" :disable="session.busy" @click="toggleActivation" />
       </q-card>
       <template v-if="session.me">
         <div class="row justify-between items-center q-mb-md"><h1 class="text-h5 q-ma-none">سلام {{ session.me.name }}</h1><q-btn flat label="خروج" :disable="session.busy" @click="session.logout" /></div>

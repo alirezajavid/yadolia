@@ -49,3 +49,15 @@ test('release notice must match app role; same build does not trigger a prompt',
   assert.equal(await fetchReleaseNotice('teacher','new-build'),null);
   assert.equal((await fetchReleaseNotice('teacher','old-build'))?.buildId,'new-build');
 });
+
+import { collectPages } from '../index.ts';
+test('administrative selectors collect every page, preserving query parameters', async () => {
+  const calls: string[]=[];
+  async function fake<R>(path:string): Promise<R> {
+    calls.push(path);
+    const page=Number(new URL('https://api.example.test/'+path).searchParams.get('page'));
+    return {data:[{id:page}],last_page:3} as R;
+  }
+  assert.deepEqual(await collectPages<{id:number}>(fake,'staff?active=1'),[{id:1},{id:2},{id:3}]);
+  assert.deepEqual(calls,['staff?active=1&page=1','staff?active=1&page=2','staff?active=1&page=3']);
+});

@@ -25,7 +25,12 @@ final class SchoolController
     {
         $this->actor($r)->allow(Role::Admin);
 
-        return response()->json(DB::table('schools')->orderBy('name')->paginate(50));
+        return response()->json(DB::table('schools as sc')
+            ->leftJoin('school_subscriptions as sub', function ($join) {
+                $join->on('sub.school_id', '=', 'sc.id')->whereNull('sub.ended_at');
+            })->leftJoin('subscription_plans as p', 'p.id', '=', 'sub.plan_id')
+            ->select('sc.*', 'sub.state as subscription_state', 'p.title as plan_title', 'p.kind as plan_kind')
+            ->orderBy('sc.name')->paginate(50));
     }
 
     public function create(Request $r): JsonResponse
@@ -144,6 +149,11 @@ final class SchoolController
         return response()->json(['id' => $this->schools->createClass($this->actor($r), $data)], 201);
     }
 
+    public function assignments(Request $r): JsonResponse
+    {
+        return response()->json($this->schools->assignments($this->actor($r), $r->route('classroom')));
+    }
+
     public function assign(Request $r): JsonResponse
     {
         $this->actor($r)->allow(Role::Manager);
@@ -167,7 +177,13 @@ final class SchoolController
 
     public function issueLink(Request $r): JsonResponse
     {
-        return response()->json($this->schools->studentLink($this->actor($r), $r->route('classroom'), $r->route('student'), true), 201);
+        $grant = $this->schools->studentLink($this->actor($r), $r->route('classroom'), $r->route('student'), true);
+        $origin = config('yadolia.origins.student');
+        if (is_string($origin) && $origin !== '') {
+            $grant['url'] = rtrim($origin, '/').'/#token='.$grant['token'];
+        }
+
+        return response()->json($grant, 201);
     }
 
     public function revokeLink(Request $r): JsonResponse

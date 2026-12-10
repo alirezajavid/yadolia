@@ -147,3 +147,7 @@ GET /{role}/classrooms/{id}/subjects و /{role}/classrooms/{id}/skill-report?sub
 ### کنترل production (0.12.0)
 
 `php artisan yadolia:check-production yadolia` قبل از migration محیط امن، DB و originهای تنظیم‌شده را بررسی می‌کند. مسیر استقرار: `deploy/README.md` در ریشه.
+
+### مدیریت مدارس (0.13.0)
+
+GET /manager/classrooms/{classroom}/teacher-assignments: فهرست تخصیص‌های فعال همان مدرسه. پاسخ POST access-link شامل URL مبتنی بر origin تنظیم‌شده و fragment خصوصی است. GET /admin/schools وضعیت و عنوان پلن فعال را برمی‌گرداند.

@@ -134,6 +134,24 @@ final class SchoolService
         });
     }
 
+    public function assignments(IdentityContext $actor, string $classroom)
+    {
+        $actor->allow(Role::Manager);
+        $this->classroom($actor, $classroom);
+        $school = $actor->school();
+
+        return DB::table('teacher_assignments as a')
+            ->join('classroom_subjects as cs', function ($join) {
+                $join->on('cs.id', '=', 'a.classroom_subject_id')->on('cs.school_id', '=', 'a.school_id');
+            })->join('subjects as s', 's.id', '=', 'cs.subject_id')
+            ->join('memberships as m', function ($join) {
+                $join->on('m.id', '=', 'a.teacher_membership_id')->on('m.school_id', '=', 'a.school_id');
+            })->join('users as u', 'u.id', '=', 'm.user_id')
+            ->where('a.school_id', $school)->where('cs.classroom_id', $classroom)
+            ->whereNull('a.ends_at')->select('a.id', 'u.name as teacher_name', 's.title as subject_title')
+            ->orderBy('s.title')->orderBy('u.name')->paginate(50);
+    }
+
     public function assign(IdentityContext $actor, string $classroom, array $data): string
     {
         $actor->allow(Role::Manager);

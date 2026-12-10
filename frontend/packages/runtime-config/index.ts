@@ -144,3 +144,14 @@ export async function activateRelease(pwa: boolean): Promise<void> {
   });
   location.reload();
 }
+
+// Fetch all pages for bounded administrative selectors; never silently truncate.
+export async function collectPages<T>(api: <R>(path: string) => Promise<R>, path: string): Promise<T[]> {
+  const rows: T[] = [];
+  for (let page = 1; page <= 200; page++) {
+    const result = await api<{data:T[];last_page:number}>(path + (path.includes('?') ? '&' : '?') + 'page=' + page);
+    rows.push(...result.data);
+    if (page >= result.last_page) return rows;
+  }
+  throw new Error('فهرست بیش از حد بزرگ است.');
+}

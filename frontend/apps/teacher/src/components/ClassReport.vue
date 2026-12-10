@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref, computed } from 'vue';
 import { api } from '@/stores/session';
-import { ApiError } from '@yadolia/runtime-config';
+import { collectPages, ApiError } from '@yadolia/runtime-config';
 type Classroom = {id:string;name:string};
 type Skill = {skill_version_id:string;title:string;suggest_reteach:boolean;insufficient_students:number;need_practice_students:number;sufficient_students:number};
 type Cell = {student_id:string;skill_version_id:string;state:string;accuracy_bp:number;speed_bp:number|null;observations:number};
@@ -23,7 +23,8 @@ async function run(action:()=>Promise<void>) {
   try {await action();} catch(e) {error.value = e instanceof ApiError ? e.message : 'ارتباط با سامانه برقرار نشد.';}
   finally {loading.value = false;}
 }
-onMounted(() => void run(async()=> { classes.value = (await api<{data:Classroom[]}>('classrooms')).data; }));
+function refreshClasses() {void run(async()=>{classes.value=await collectPages<Classroom>(api,'classrooms');});}
+onMounted(refreshClasses);
 async function chooseClass(value: string) {
   classroom.value=value; subject.value=''; report.value=null; subjects.value=[];
   if(value) await run(async()=>{subjects.value=await api('classrooms/'+value+'/subjects');});
@@ -43,6 +44,7 @@ function cell(student: string, skill: string) {return cells.value.get(student+'/
   <q-card flat bordered class="q-pa-md q-mt-md">
     <h2 class="text-h6 q-mt-none">نقشه عملکرد کلاس</h2>
     <p>وضعیت هر مهارت بر اساس پاسخ‌های معتبر، نه امتیاز بازی.</p>
+    <q-btn flat color="primary" label="تازه‌سازی کلاس‌ها" :disable="loading" @click="refreshClasses" />
     <q-banner v-if="error" class="bg-orange-1" role="alert">{{ error }}</q-banner>
     <div class="row q-col-gutter-sm">
       <q-select class="col-12 col-sm-6" :model-value="classroom" :options="classes" option-label="name" option-value="id" emit-value map-options outlined label="کلاس" :disable="loading" @update:model-value="chooseClass" />

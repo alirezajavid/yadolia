@@ -1,11 +1,32 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref, watch } from 'vue';
+import { api } from '@/services/api';
+import { ApiError } from '@yadolia/runtime-config';
 import { useRuntimeConfigStore } from '@/stores/runtime-config';
 import { useStudentStore } from '@/stores/student';
 const config = useRuntimeConfigStore();
 const student = useStudentStore();
 const username = ref('');
 const password = ref('');
+const activating = ref(false);
+const inviteToken = ref('');
+const confirmPassword = ref('');
+const activationMessage = ref('');
+async function activateAccount() {
+  if (student.busy) return;
+  if (!/^[a-f0-9]{64}$/.test(inviteToken.value.trim()) || !/^[A-Za-z0-9_.-]{3,80}$/.test(username.value.trim()) ||
+      new TextEncoder().encode(password.value).length > 72 || password.value.length < 10 || password.value !== confirmPassword.value) {
+    activationMessage.value = 'کد دعوت، نام کاربری لاتین (۳ تا ۸۰ نویسه) و رمز حداقل ۱۰ نویسه با تکرار یکسان را بررسی کنید.'; return;
+  }
+  student.busy = true; activationMessage.value = '';
+  try {
+    await api('redeem-invitation','POST',{token:inviteToken.value.trim(),username:username.value.trim(),password:password.value,password_confirmation:confirmPassword.value});
+    inviteToken.value = ''; activating.value = false; activationMessage.value = 'حساب فعال شد. اکنون با نام کاربری و رمز عبور وارد شوید.';
+  } catch(e) { activationMessage.value = e instanceof ApiError && e.status === 401 ? 'کد دعوت معتبر نیست یا منقضی شده است.' : e instanceof ApiError ? e.message : 'ارتباط با سامانه برقرار نشد.'; }
+  finally { password.value = ''; confirmPassword.value = ''; student.busy = false; }
+}
+function toggleActivation() { activating.value = !activating.value; password.value = ''; confirmPassword.value = ''; inviteToken.value = ''; activationMessage.value = ''; }
+
 const school = ref('');
 const options = ref<string[]>([]);
 const blank = ref('');
@@ -45,12 +66,22 @@ onUnmounted(() => {
       <q-card v-if="student.ready && !student.me" flat bordered class="q-pa-lg">
         <h1 class="text-h5 q-mt-none">به یادولیا خوش اومدی!</h1>
         <p>با لینک مدرسه وارد شو یا نام کاربری و رمز عبورت را بنویس.</p>
-        <q-form class="q-gutter-md" @submit="login">
+        <q-banner v-if="activationMessage" role="status" class="bg-blue-1 q-mb-md">{{ activationMessage }}</q-banner>
+        <q-form v-if="activating" class="q-gutter-md" @submit="activateAccount">
+          <p>کد دعوت یک‌بارمصرف را از مسئول مدرسه دریافت کنید. اعتبار کد ۲۴ ساعت است.</p>
+          <q-input v-model="inviteToken" outlined label="کد دعوت" dir="ltr" type="password" autocomplete="off" required />
+          <q-input v-model="username" outlined label="نام کاربری دلخواه (لاتین)" dir="ltr" autocomplete="username" required />
+          <q-input v-model="password" outlined label="رمز عبور جدید" dir="ltr" type="password" autocomplete="new-password" required />
+          <q-input v-model="confirmPassword" outlined label="تکرار رمز عبور" dir="ltr" type="password" autocomplete="new-password" required />
+          <q-btn type="submit" color="primary" label="فعال‌سازی حساب" class="full-width" :disable="student.busy" />
+        </q-form>
+        <q-form v-else class="q-gutter-md" @submit="login">
           <q-input v-model="school" outlined label="شناسه مدرسه (در صورت داشتن چند مدرسه)" input-class="text-left" dir="ltr" />
           <q-input v-model="username" outlined label="نام کاربری" input-class="text-left" dir="ltr" autocomplete="username" required />
           <q-input v-model="password" outlined label="رمز عبور" type="password" dir="ltr" autocomplete="current-password" required />
           <q-btn type="submit" color="primary" label="ورود" class="full-width" :disable="student.busy" />
         </q-form>
+        <q-btn flat color="primary" class="full-width q-mt-md" :label="activating ? 'بازگشت به ورود' : 'کد دعوت دارم'" :disable="student.busy" @click="toggleActivation" />
       </q-card>
       <template v-if="student.me">
         <div class="row items-center justify-between q-mb-md">
