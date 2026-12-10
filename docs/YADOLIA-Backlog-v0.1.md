@@ -129,3 +129,7 @@
 
 ## وضعیت kickoff
 - اسکلت محلی Frontend (YAD-001/055/057): شش app، سه PWA، RTL، Pinia، وزیرمتن، runtime-config و CI starter؛ lint/typecheck، ۳ تست config و ۶ build موفق. اسکلت در پوشه `frontend/` مخزن واحد قرار گرفته است؛ اجرای CI ریموت هنوز نیاز به تایید دارد. Backend و API هنوز تکمیل نشده‌اند؛ تسک‌ها بسته نشده‌اند.
+
+### پیشرفت Backend — 0.2.0
+
+Laravel 13 و composer.lock، هویت و session مجزا، تفکیک مدرسه با FK مرکب و scope صریح، ایجاد مدرسه/پلن/سال/کلاس/درس/معلم/دانش‌آموز، رابطه والد و سه حالت ورود دانش‌آموز و audit پایه آماده شده‌اند. ۴ Feature test با ۵۰۳ assertion و SQLite موفق، Pint/Larastan موفق. CI MySQL تعریف شد؛ تست concurrency، مرورگر، OpenAPI کامل، بازیابی رمز، نسخه‌بندی کامل catalog/اشتراک/branding، مدیریت درخواست و گروه/انتقال و سرویس‌های آموزشی باقی هستند؛ تسک‌های دارای معیارهای تکمیل نشده بسته نشده‌اند. جزئیات [API و راهنمای Backend](../backend/README.md).

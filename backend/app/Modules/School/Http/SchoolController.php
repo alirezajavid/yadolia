@@ -1,0 +1,249 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\School\Http;
+
+use App\Modules\School\Application\SchoolService;
+use App\Shared\Auth\IdentityContext;
+use App\Shared\Auth\Role;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+
+final class SchoolController
+{
+    public function __construct(private SchoolService $schools) {}
+
+    private function actor(Request $r): IdentityContext
+    {
+        return IdentityContext::from($r);
+    }
+
+    public function index(Request $r): JsonResponse
+    {
+        $this->actor($r)->allow(Role::Admin);
+
+        return response()->json(DB::table('schools')->orderBy('name')->paginate(50));
+    }
+
+    public function create(Request $r): JsonResponse
+    {
+        $this->actor($r)->allow(Role::Admin);
+        $data = $r->validate(['name' => 'required|string|max:120', 'slug' => 'required|string|max:80|regex:/^[a-z0-9-]+$/|unique:schools,slug', 'manager_name' => 'required|string|max:120']);
+
+        return response()->json($this->schools->createSchool($this->actor($r), $data), 201);
+    }
+
+    public function planIndex(Request $r): JsonResponse
+    {
+        $this->actor($r)->allow(Role::Admin);
+
+        return response()->json(DB::table('subscription_plans')->orderBy('title')->paginate(50));
+    }
+
+    public function planCreate(Request $r): JsonResponse
+    {
+        $this->actor($r)->allow(Role::Admin);
+        $data = $r->validate(['key' => 'required|string|max:80|regex:/^[a-z0-9-]+$/|unique:subscription_plans,key', 'title' => 'required|string|max:120',
+            'max_classrooms' => 'present|nullable|integer|min:1|max:100000', 'max_students_per_classroom' => 'present|nullable|integer|min:1|max:100000']);
+        $id = (string) Str::ulid();
+        DB::table('subscription_plans')->insert(['id' => $id, ...$data, 'kind' => 'paid', 'created_at' => now(), 'updated_at' => now()]);
+
+        return response()->json(['id' => $id], 201);
+    }
+
+    public function activate(Request $r): JsonResponse
+    {
+        $this->actor($r)->allow(Role::Admin);
+        $data = $r->validate(['plan_id' => 'required|ulid']);
+        $this->schools->activatePlan($this->actor($r), $r->route('school'), $data['plan_id']);
+
+        return response()->json(['message' => 'پلن فعال شد.']);
+    }
+
+    public function school(Request $r): JsonResponse
+    {
+        $actor = $this->actor($r);
+        $actor->allow(Role::Manager, Role::Teacher, Role::Student, Role::Parent);
+        $school = DB::table('schools')->where('id', $actor->school())->select('id', 'name', 'slug', 'student_auth_mode', 'branding')->first();
+        abort_unless($school, 404);
+        $school->branding = $school->branding ? json_decode($school->branding, true) : null;
+
+        return response()->json($school);
+    }
+
+    public function branding(Request $r): JsonResponse
+    {
+        $actor = $this->actor($r);
+        $actor->allow(Role::Manager);
+        $data = $r->validate(['display_name' => 'required|string|max:120', 'primary' => 'required|regex:/^#[0-9A-Fa-f]{6}$/', 'secondary' => 'required|regex:/^#[0-9A-Fa-f]{6}$/']);
+        DB::transaction(function () use ($actor, $data) {
+            DB::table('schools')->where('id', $actor->school())->update(['branding' => json_encode($data, JSON_THROW_ON_ERROR), 'updated_at' => now()]);
+            DB::table('audit_logs')->insert(['id' => (string) Str::ulid(), 'school_id' => $actor->school(), 'actor_id' => $actor->userId, 'action' => 'school.branding.changed', 'entity_id' => $actor->school(), 'created_at' => now()]);
+        });
+
+        return response()->json($data);
+    }
+
+    public function subscription(Request $r): JsonResponse
+    {
+        $actor = $this->actor($r);
+        $actor->allow(Role::Manager);
+        $school = $actor->school();
+        $sub = DB::table('school_subscriptions as s')->join('subscription_plans as p', 'p.id', '=', 's.plan_id')->where('s.school_id', $school)
+            ->whereNull('s.ended_at')->select('s.state', 's.ends_at', 'p.title', 'p.kind', 'p.max_classrooms', 'p.max_students_per_classroom')->first();
+
+        return response()->json(['subscription' => $sub, 'active_classrooms' => DB::table('classrooms')->where('school_id', $school)->where('state', 'active')->count()]);
+    }
+
+    public function staff(Request $r): JsonResponse
+    {
+        $actor = $this->actor($r);
+        $actor->allow(Role::Manager);
+
+        return response()->json(DB::table('memberships as m')->join('users as u', 'u.id', '=', 'm.user_id')->join('membership_roles as mr', 'mr.membership_id', '=', 'm.id')
+            ->where('m.school_id', $actor->school())->whereIn('mr.role', ['teacher', 'parent'])->select('m.id', 'u.name', 'mr.role', 'm.active')->orderBy('u.name')->paginate(50));
+    }
+
+    public function inviteStaff(Request $r): JsonResponse
+    {
+        $this->actor($r)->allow(Role::Manager);
+        $data = $r->validate(['name' => 'required|string|max:120', 'role' => 'required|in:teacher,parent']);
+
+        return response()->json($this->schools->inviteStaff($this->actor($r), $data['name'], Role::from($data['role'])), 201);
+    }
+
+    public function years(Request $r): JsonResponse
+    {
+        $actor = $this->actor($r);
+        $actor->allow(Role::Manager);
+
+        return response()->json(DB::table('academic_years')->where('school_id', $actor->school())->orderByDesc('starts_on')->paginate(50));
+    }
+
+    public function createYear(Request $r): JsonResponse
+    {
+        $this->actor($r)->allow(Role::Manager);
+        $data = $r->validate(['title' => 'required|string|max:80', 'starts_on' => 'required|date_format:Y-m-d', 'ends_on' => 'required|date_format:Y-m-d|after:starts_on']);
+
+        return response()->json(['id' => $this->schools->createYear($this->actor($r), $data)], 201);
+    }
+
+    public function classrooms(Request $r): JsonResponse
+    {
+        return response()->json($this->schools->classrooms($this->actor($r)));
+    }
+
+    public function createClass(Request $r): JsonResponse
+    {
+        $this->actor($r)->allow(Role::Manager);
+        $data = $r->validate(['name' => 'required|string|max:100', 'academic_year_id' => 'required|ulid', 'grade_id' => 'required|ulid']);
+
+        return response()->json(['id' => $this->schools->createClass($this->actor($r), $data)], 201);
+    }
+
+    public function assign(Request $r): JsonResponse
+    {
+        $this->actor($r)->allow(Role::Manager);
+        $data = $r->validate(['teacher_membership_id' => 'required|ulid', 'subject_id' => 'required|ulid']);
+
+        return response()->json(['id' => $this->schools->assign($this->actor($r), $r->route('classroom'), $data)], 201);
+    }
+
+    public function students(Request $r): JsonResponse
+    {
+        return response()->json($this->schools->students($this->actor($r), $r->route('classroom')));
+    }
+
+    public function createStudent(Request $r): JsonResponse
+    {
+        $this->actor($r)->allow(Role::Manager, Role::Teacher);
+        $data = $r->validate(['display_name' => 'required|string|max:120']);
+
+        return response()->json($this->schools->createStudent($this->actor($r), $r->route('classroom'), $data['display_name']), 201);
+    }
+
+    public function issueLink(Request $r): JsonResponse
+    {
+        return response()->json($this->schools->studentLink($this->actor($r), $r->route('classroom'), $r->route('student'), true), 201);
+    }
+
+    public function revokeLink(Request $r): JsonResponse
+    {
+        $this->schools->studentLink($this->actor($r), $r->route('classroom'), $r->route('student'), false);
+
+        return response()->json(['message' => 'لینک باطل شد.']);
+    }
+
+    public function authMode(Request $r): JsonResponse
+    {
+        $this->actor($r)->allow(Role::Manager);
+        $data = $r->validate(['mode' => 'required|in:link_only,password_only,both']);
+        $this->schools->authMode($this->actor($r), $data['mode']);
+
+        return response()->json(['mode' => $data['mode']]);
+    }
+
+    public function requestSchool(Request $r): JsonResponse
+    {
+        $origin = config('yadolia.origins.public');
+        abort_unless(is_string($origin) && $origin !== '' && $r->header('Origin') === $origin, 403);
+        $data = $r->validate(['school_name' => 'required|string|max:120', 'contact_name' => 'required|string|max:120', 'contact_email' => 'nullable|required_without:contact_phone|email|max:254', 'contact_phone' => 'nullable|required_without:contact_email|string|max:40', 'message' => 'nullable|string|max:2000', 'consent' => 'required|accepted', 'consent_version' => 'required|string|max:30']);
+        unset($data['consent']);
+        $id = (string) Str::ulid();
+        DB::table('school_access_requests')->insert(['id' => $id, ...$data, 'consent_at' => now(), 'created_at' => now(), 'updated_at' => now()]);
+
+        return response()->json(['reference' => $id, 'message' => 'درخواست ثبت شد.'], 201);
+    }
+
+    public function requests(Request $r): JsonResponse
+    {
+        $this->actor($r)->allow(Role::Admin);
+
+        return response()->json(DB::table('school_access_requests')->orderByDesc('created_at')->paginate(50));
+    }
+
+    public function archiveClass(Request $r): JsonResponse
+    {
+        $this->schools->archiveClass($this->actor($r), $r->route('classroom'));
+
+        return response()->json(['message' => 'کلاس بایگانی شد.']);
+    }
+
+    public function endAssignment(Request $r): JsonResponse
+    {
+        $this->schools->endAssignment($this->actor($r), $r->route('classroom'), $r->route('assignment'));
+
+        return response()->json(['message' => 'تخصیص پایان یافت.']);
+    }
+
+    public function endEnrollment(Request $r): JsonResponse
+    {
+        $this->schools->endEnrollment($this->actor($r), $r->route('classroom'), $r->route('student'));
+
+        return response()->json(['message' => 'ثبت نام پایان یافت.']);
+    }
+
+    public function verifyParent(Request $r): JsonResponse
+    {
+        $this->actor($r)->allow(Role::Manager);
+        $r->validate(['consent_verified' => 'required|accepted']);
+        $this->schools->linkParent($this->actor($r), $r->route('parent'), $r->route('student'), true);
+
+        return response()->json(['message' => 'رابطه والد تایید شد.'], 201);
+    }
+
+    public function revokeParent(Request $r): JsonResponse
+    {
+        $this->schools->linkParent($this->actor($r), $r->route('parent'), $r->route('student'), false);
+
+        return response()->json(['message' => 'رابطه والد ابطال شد.']);
+    }
+
+    public function children(Request $r): JsonResponse
+    {
+        return response()->json($this->schools->children($this->actor($r)));
+    }
+}

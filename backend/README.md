@@ -1,2 +1,70 @@
-# یادولیا — Backend Laravel
-این پوشه محل API مرکزی Laravel خواهد بود. فایل VERSION نسخه محصول را مشخص می‌کند. هنوز scaffold Laravel، composer.lock، دیتابیس و احراز هویت پیاده نشده‌اند؛ به همین دلیل deploy عملیاتی تا تکمیل و تست Backend متوقف است. معماری و الزامات در docs/ این مخزن هستند.
+# یادولیا — Backend Laravel 13
+
+API مرکزی، PHP >= 8.3 (آزمون محلی با 8.4)، MySQL 8.4 هدف production؛ Modular Monolith. وابستگی‌ها در composer.lock قفل شده‌اند. Source در backend و برنامه‌های Quasar در frontend همان مخزن هستند.
+
+## اجرا در محیط توسعه
+```bash
+cd backend
+composer install
+cp .env.example .env
+php artisan key:generate
+# DB و originهای نقش‌ها را در .env تنظیم کنید.
+php artisan migrate --seed
+php artisan yadolia:create-admin admin "Administrator"
+php artisan serve
+```
+رمز ادمین تنها به‌صورت تعاملی و مخفی وارد می‌شود. هیچ حساب پیش‌فرض عملیاتی یا password در seed وجود ندارد. ابتدا DB خالی و امن بسازید؛ migrate:fresh فقط در محیط تست و نه production.
+
+برای local روی HTTP می‌توان SESSION_SECURE_COOKIE=false را فقط در محیط توسعه تعیین کرد؛ production باید HTTPS و Secure cookie داشته باشد. originهای مستقل و دقیق (scheme + host + port، بدون slash انتهایی) برای هر نقش در YADOLIA_*_ORIGIN الزامی‌اند. دامنه داخل سورس قرار نگرفته است. به API برای همه درخواست‌های خصوصی Origin صحیح و credentialed fetch ارسال شود. جدول‌های session/cache/queue توسط migrations ایجاد می‌شوند.
+
+## قرارداد REST اولیه
+
+Prefix: `/api/v1`. مسیرهای {} در جدول، پارامتر ULID یا نقش هستند. نقش‌ها admin/manager/teacher/student/parent؛ همه پاسخ‌ها JSON. ابتدا GET /{role}/csrf، سپس با cookie همان نقش و X-CSRF-TOKEN، POST login یا exchange؛ توکن CSRF پس از ورود/خروج عوض می‌شود. Cookie HttpOnly، secure در محیط HTTPS و host-only است. همه endpointهای خصوصی نقش و عضویت فعال و مدرسه را از session معتبر می‌گیرند؛ school_id در mutationها از client پذیرفته نمی‌شود. نقش غیرمجاز 403، مدرسه/کلاس خارج scope با 404، login نامعتبر 401، CSRF نامعتبر 419، ظرفیت 409، validation 422. پاسخ‌های احراز هویت no-store. توکن‌های دعوت/لینک فقط در پاسخ صدور قابل مشاهده‌اند؛ در لاگ، storage مرورگر یا URL query قرار نگیرند.
+
+| مسیر نسبی | روش | دسترسی / داده ضروری |
+|---|---|---|
+| /health | GET | بررسی DB و نسخه محصول |
+| /public/school-requests | POST | origin سایت عمومی؛ school_name, contact_name, contact_phone یا contact_email, consent, consent_version، message اختیاری |
+| /{role}/csrf | GET | origin نقش؛ csrf_token |
+| /{role}/login | POST | username,password,school_id برای غیر ادمین |
+| /student/exchange | POST | token |
+| /{role}/redeem-invitation | POST | token,username,password,password_confirmation |
+| /{role}/me, /{role}/logout | GET, POST | session معتبر |
+| /admin/schools | GET, POST | name,slug,manager_name در POST؛ دعوت ۲۴ساعته مدیر |
+| /admin/school-requests | GET | درخواست‌های ثبت‌شده |
+| /admin/plans | GET, POST | key,title,max_classrooms,max_students_per_classroom؛ null صریح = نامحدود |
+| /admin/schools/{school}/subscription | POST | plan_id؛ ارتقا دستی با حفظ مدرسه و تاریخچه |
+| /{role}/school | GET | نقش مدرسه؛ برند و تنظیم ورود |
+| /manager/school/branding | PATCH | display_name,primary,secondary رنگ HEX |
+| /manager/subscription | GET | اشتراک و تعداد کلاس فعال |
+| /manager/staff | GET, POST | name,role (teacher/parent)؛ دعوت یک‌بارمصرف |
+| /manager/academic-years | GET, POST | title,starts_on,ends_on میلادی ISO |
+| /{role}/classrooms | GET | manager یا teacher مجاز |
+| /manager/classrooms | POST | academic_year_id,grade_id,name |
+| /manager/classrooms/{classroom}/archive | POST | بایگانی بدون حذف تاریخچه |
+| /manager/classrooms/{classroom}/teacher-assignments | POST | subject_id,teacher_membership_id |
+| /manager/classrooms/{classroom}/teacher-assignments/{assignment} | DELETE | پایان تخصیص، نه حذف تاریخچه |
+| /{role}/classrooms/{classroom}/students | GET, POST | manager یا teacher تخصیص‌یافته؛ display_name در POST |
+| /manager/classrooms/{classroom}/students/{student} | DELETE | پایان ثبت‌نام |
+| /{role}/classrooms/{classroom}/students/{student}/access-link | POST, DELETE | manager/teacher مجاز؛ صدور/ابطال؛ token در پاسخ صدور (fragment URL فقط در Frontend) |
+| /manager/school/student-auth-mode | PATCH | mode: link_only, password_only, both |
+| /manager/parents/{parent}/children/{student} | POST, DELETE | consent_verified=true پس از تایید واقعی؛ revoke |
+| /parent/children | GET | فقط فرزندان تاییدشده همان مدرسه |
+| /{role}/grades | GET | catalog پایه‌های ۱ تا ۱۲ |
+| /{role}/grades/{grade}/subjects | GET | catalog دروس پایه |
+| /admin/grades/{grade}/subjects | POST | title |
+
+## آزمون
+```bash
+composer validate --strict --no-check-publish
+vendor/bin/pint --test
+composer analyse
+vendor/bin/pest
+composer audit --locked
+```
+آزمون‌های API از CAS یا actingAs مصنوعی استفاده نمی‌کنند؛ cookie رمزنگاری‌شده واقعی و CSRF بررسی می‌شوند. پیش‌فرض SQLite حافظه‌ای برای Feature؛ CI برای MySQL نیز تعریف شده. CI و E2E مرورگر/Ubuntu staging هنوز باید تایید شوند. مسیرهای پایدار در جدول بالا؛ OpenAPI کامل، Forms/Resources/Policies/refactor ماژول‌ها پس از تثبیت interfaceها تکمیل شود.
+
+## محدوده این نسخه
+زیرساخت اولیه؛ پلن آزمایشی seed با ۵ کلاس و ۱۰ نفر، lock مدرسه برای عملیات quota، FK مرکب برای روابط tenant، role cookie isolation، دعوت، links و auth mode، والد/فرزند، theme ساده و درخواست مدرسه. برای حالت password_only تمام دانش‌آموزان فعال فعلی باید رمز داشته باشند؛ تغییر mode همه sessionهای فعلی دانش‌آموز را نامعتبر می‌کند و password_only لینک‌ها را لغو می‌کند. TTL لینک پیش‌فرض ۳۰ روز قابل تنظیم؛ دعوت ۲۴ ساعت و session دو ساعت.
+
+در این نسخه هنوز workflow بررسی/تبدیل درخواست، حساب چندمدرسه‌ای قابل دعوت مجدد، reset/recovery، MFA، انتقال و گروه‌ها، گزارش، curriculum کامل، game/question/assessment/progression و metadata انتشار عملیاتی پیاده نشده‌اند. مدل داده فعلی پایه است و برای قرارداد کامل نسخه‌بندی پلن و branding و سایر اجزا migrationهای بعدی افزوده می‌شوند. اتصال UI، کنترل end-to-end در مرورگر، MySQL واقعی و hookهای deploy الزامی پیش از استفاده مدرسه‌اند.

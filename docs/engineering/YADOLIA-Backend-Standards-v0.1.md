@@ -5,7 +5,7 @@
 Laravel-native Modular Monolith با ماژول‌های domain-oriented؛ استفاده از Eloquent، Service Container، Form Requests، Policies، API Resources، Events/Listeners، Jobs و Migrations. Controller نازک، Action/UseCase منطق کاربردی، Domain service/value object برای قواعد واقعی؛ Infrastructure برای IO. از Repository برای هر مدل CRUD ساده یا interface بی‌دلیل استفاده نشود؛ Repository فقط جایی که قرارداد persistence/complex query یا decoupling واقعی وجود دارد. Eloquent در ماژول مالک داده مجاز؛ قواعد آموزشی pure تا حد امکان بدون DB.
 
 ```
-yadolia-backend/
+backend/
   app/
     Modules/
       School/
@@ -75,3 +75,5 @@ Unit: domain rules (scoring, mastery, DSL, generator, quota calculator). Feature
 
 ## پیکربندی محیط و URL
 همه URLها و originهای deployment از config مرکزی Laravel؛ env فقط در config files، URL builder واحد برای لینک/QR/PDF، trusted host/proxy و validation در startup. DB شناسه/مسیر مرجع نه URL مطلق ثابت پلتفرم. تغییر دامنه بدون تغییر کد؛ [سند مهاجرت دامنه](../operations/YADOLIA-Domain-Configuration-and-Migration-v0.1.md).
+
+ADR اجرایی 0.2.0: Laravel ^13.17، PHP ^8.3 با تست PHP 8.4، Pest 4، Larastan 3، Pint؛ composer.lock مرجع نسخه دقیق. Middleware نقش قبل از session اجرا می‌شود و Origin دقیق، نام cookie جدا، CSRF header و عضویت در هر درخواست لازم است. در این مرحله خدمات اولیه از Query Builder و FK مرکب با scope صریح استفاده می‌کنند؛ تفکیک FormRequest/Policy/Resource و Typeهای OpenAPI باید با تکمیل قابلیت‌ها ادامه یابد.
