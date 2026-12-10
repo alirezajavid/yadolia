@@ -95,9 +95,9 @@ composer analyse
 vendor/bin/pest
 composer audit --locked
 ```
-آزمون‌های API از CAS یا actingAs مصنوعی استفاده نمی‌کنند؛ cookie رمزنگاری‌شده واقعی و CSRF بررسی می‌شوند. پیش‌فرض SQLite حافظه‌ای برای Feature؛ CI برای MySQL نیز تعریف شده. CI و E2E مرورگر/Ubuntu staging هنوز باید تایید شوند. مسیرهای پایدار در جدول بالا؛ OpenAPI کامل، Forms/Resources/Policies/refactor ماژول‌ها پس از تثبیت interfaceها تکمیل شود.
+آزمون‌های API از CAS یا actingAs مصنوعی استفاده نمی‌کنند؛ cookie رمزنگاری‌شده واقعی و CSRF بررسی می‌شوند. پیش‌فرض SQLite حافظه‌ای برای Feature؛ CI نسخه 0.3.0 در هر دو محیط SQLite و MySQL 8.4 موفق شد. E2E مرورگر و Ubuntu staging هنوز باید تایید شوند. مسیرهای پایدار در جدول بالا؛ OpenAPI کامل، Forms/Resources/Policies/refactor ماژول‌ها پس از تثبیت interfaceها تکمیل شود.
 
 ## محدوده این نسخه
 زیرساخت اولیه؛ پلن آزمایشی seed با ۵ کلاس و ۱۰ نفر، lock مدرسه برای عملیات quota، FK مرکب برای روابط tenant، role cookie isolation، دعوت، links و auth mode، والد/فرزند، theme ساده و درخواست مدرسه. برای حالت password_only تمام دانش‌آموزان فعال فعلی باید رمز داشته باشند؛ تغییر mode همه sessionهای فعلی دانش‌آموز را نامعتبر می‌کند و password_only لینک‌ها را لغو می‌کند. TTL لینک پیش‌فرض ۳۰ روز قابل تنظیم؛ دعوت ۲۴ ساعت و session دو ساعت.
 
-در این نسخه هنوز workflow بررسی/تبدیل درخواست، حساب چندمدرسه‌ای قابل دعوت مجدد، reset/recovery، MFA، انتقال و گروه‌ها، گزارش، مدیریت نسخه کتاب و پیوند کامل curriculum، game builder و اجرای session، assessment/progression و metadata انتشار عملیاتی پیاده نشده‌اند. مدل داده فعلی پایه است و برای قرارداد کامل نسخه‌بندی پلن و branding و سایر اجزا migrationهای بعدی افزوده می‌شوند. اتصال UI، کنترل end-to-end در مرورگر، MySQL واقعی و hookهای deploy الزامی پیش از استفاده مدرسه‌اند.
+در این نسخه هنوز workflow بررسی/تبدیل درخواست، حساب چندمدرسه‌ای قابل دعوت مجدد، reset/recovery، MFA، انتقال و گروه‌ها، گزارش، مدیریت نسخه کتاب و پیوند کامل curriculum، game builder و اجرای session، assessment/progression و metadata انتشار عملیاتی پیاده نشده‌اند. مدل داده فعلی پایه است و برای قرارداد کامل نسخه‌بندی پلن و branding و سایر اجزا migrationهای بعدی افزوده می‌شوند. اتصال UI، کنترل end-to-end در مرورگر، بررسی concurrency و hookهای deploy الزامی پیش از استفاده مدرسه‌اند؛ تست CI MySQL موفق است.

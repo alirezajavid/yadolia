@@ -1,7 +1,7 @@
 # استقرار خودکار یادولیا (Ubuntu / Nginx)
 
 ## وضعیت
-اسکریپت هماهنگ‌کننده و build adapter واقعی آماده و با Git محلی/هوک‌های آزمایشی تست شده‌اند. اسکلت Quasar در مخزن موجود است، اما هنوز سورس Laravel، تنظیمات عملیاتی PHP-FPM، runtime configuration سرور، سرویس worker و endpointهای health/release تکمیل نشده‌اند؛ در نتیجه این اسکریپت هنوز برای فعال‌سازی روی سرور production آماده نیست. پس از ساخت برنامه‌ها و تکمیل هوک‌های اجباری، تست staging و تایید عملیاتی لازم است.
+اسکریپت هماهنگ‌کننده و build adapter واقعی آماده و با Git محلی/هوک‌های آزمایشی تست شده‌اند. اسکلت Quasar و Backend Laravel 13 نسخه 0.3.0 با composer.lock و endpoint /api/v1/health در مخزن موجودند؛ آزمون CI با SQLite و MySQL موفق شده است، اما تنظیمات عملیاتی PHP-FPM، runtime configuration سرور، سرویس worker، endpoint metadata انتشار و هوک‌های host تکمیل نشده‌اند؛ در نتیجه این اسکریپت هنوز برای فعال‌سازی روی سرور production آماده نیست. پس از ساخت برنامه‌ها و تکمیل هوک‌های اجباری، تست staging و تایید عملیاتی لازم است.
 
 دامنه اولیه تاییدشده: `javid-tajrishi.ir`. در فایل محیطی روی سرور مقدار `BASE_DOMAIN=javid-tajrishi.ir` تنظیم شود، نه در سورس/manifest. سپس public روی دامنه اصلی و API، admin، manager، teacher، student و parent روی زیردامنه‌های همنام قرار می‌گیرند. تغییر بعدی دامنه از طریق config/هوک آماده‌سازی/DNS/TLS و طبق سند مهاجرت انجام می‌شود.
 
@@ -50,7 +50,7 @@ bash -n deploy/deploy.sh
 bash -n deploy/build-release.sh
 bash deploy/tests/test-deploy.sh
 ```
-تست پوشش initial deploy، no-op، تغییر SHA، build/smoke/publish failure، rollback، retry، اجرای دستی، flock و crash guard. تست عملی روی مخزن واقعی، CI، Laravel/Quasar، سرویس‌های Ubuntu و دامنه اولیه هنوز باقی است.
+تست پوشش initial deploy، no-op، تغییر SHA، build/smoke/publish failure، rollback، retry، اجرای دستی، flock و crash guard. CI Backend (Pest/Pint/Larastan و Composer audit در SQLite/MySQL) برای 0.3.0 موفق است. تست عملی کل انتشار روی Ubuntu و دامنه اولیه هنوز باقی است.
 
 تولید Changelog پیش از Build اجباری است؛ [قرارداد و راهنما](../release/README.md). فایل backend/VERSION باید معتبر باشد؛ در اولین انتشار از مرز release/CHANGELOG_BASE استفاده می‌شود. بدون اطلاعات فارسی بازبینی‌شده برای commit کاربرمحور، استقرار متوقف می‌شود.
 

@@ -136,4 +136,4 @@ Laravel 13 و composer.lock، هویت و session مجزا، تفکیک مدرس
 
 ### پیشرفت Backend — 0.3.0
 
-Catalog نسخه‌دار تا زیرمهارت، مهارت دارای stable_code و revision مستقل، بانک سؤال MCQ/TF با scope و نسخه منتشرشده immutable و EngineRegistry اولیه اضافه شد. ۷ تست و ۷۳۶ assertion در SQLite، تحلیل Larastan و Pint با cache تازه موفق. کتاب‌های نسخه‌دار، taxonomy کامل، Game Builder، قرارداد JSON Schema runtime، اجرای session، ثبت رویداد/ارزیابی و پیشروی در مراحل بعد باقی هستند. CI MySQL و E2E قبل از عرضه ضروری است.
+Catalog نسخه‌دار تا زیرمهارت، مهارت دارای stable_code و revision مستقل، بانک سؤال MCQ/TF با scope و نسخه منتشرشده immutable و EngineRegistry اولیه اضافه شد. ۷ تست و ۷۳۶ assertion در SQLite، تحلیل Larastan و Pint با cache تازه موفق. کتاب‌های نسخه‌دار، taxonomy کامل، Game Builder، قرارداد JSON Schema runtime، اجرای session، ثبت رویداد/ارزیابی و پیشروی در مراحل بعد باقی هستند. CI MySQL و SQLite در نسخه 0.3.0 موفق شد (Pest، Pint، Larastan و Composer audit). E2E مرورگر، تست concurrency و staging همچنان قبل از عرضه ضروری هستند.
