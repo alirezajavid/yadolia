@@ -5,8 +5,11 @@
 
 مرجع اصلی: سند ۲۶ بخشی بنیان‌گذار در گفتگوی پروژه. این فایل‌ها آن نیازمندی را به طرح اجرایی تبدیل می‌کنند، جایگزین سند اصلی نیستند. این مخزن مرجع مستندات و قراردادهای محصول است؛ هنوز کد محصول یا استقرار ایجاد نشده است. یک API مرکزی Backend و پنج Frontend مستقل نقش‌ها به‌علاوه وب‌سایت عمومی، با زیردامنه/build/deploy جداگانه، در مراحل بعدی ایجاد می‌شوند.
 
+دامنه نهایی شرط شروع نیست؛ استقرار موقت و مهاجرت دامنه با config محیطی و بدون تغییر سورس الزامی است.
+
 | فایل | هدف |
 |---|---|
+| [YADOLIA-Domain-Configuration-and-Migration-v0.1.md](docs/operations/YADOLIA-Domain-Configuration-and-Migration-v0.1.md) | پیکربندی مرکزی دامنه، runtime config و مهاجرت امن |
 | [YADOLIA-PRD-v0.1.md](docs/YADOLIA-PRD-v0.1.md) | اهداف، نقش‌ها، قابلیت‌ها، فازها و معیار پذیرش محصول |
 | [YADOLIA-Architecture-v0.1.md](docs/YADOLIA-Architecture-v0.1.md) | Modular Monolith، ماژول‌ها، API، امنیت، repo و ADR |
 | [YADOLIA-Data-Model-v0.1.md](docs/YADOLIA-Data-Model-v0.1.md) | جداول، ERD، قیود جداسازی، نسخه‌ها، شاخص‌ها |

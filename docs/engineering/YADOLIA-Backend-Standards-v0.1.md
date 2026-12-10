@@ -72,3 +72,6 @@ Unit: domain rules (scoring, mastery, DSL, generator, quota calculator). Feature
 - [Laravel Directory Structure](https://laravel.com/docs/13.x/structure)
 - [Laravel Validation](https://laravel.com/docs/13.x/validation)
 - [Laravel Authorization](https://laravel.com/docs/13.x/authorization)
+
+## پیکربندی محیط و URL
+همه URLها و originهای deployment از config مرکزی Laravel؛ env فقط در config files، URL builder واحد برای لینک/QR/PDF، trusted host/proxy و validation در startup. DB شناسه/مسیر مرجع نه URL مطلق ثابت پلتفرم. تغییر دامنه بدون تغییر کد؛ [سند مهاجرت دامنه](../operations/YADOLIA-Domain-Configuration-and-Migration-v0.1.md).

@@ -69,3 +69,6 @@ Parent نقش مستقل و تاییدشده محصول است؛ یک والد �
 - [OWASP Session Management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
 - [OWASP Forgot Password – URL token safeguards](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html) (اصول حفاظت از توکن؛ لینک ورود دانش‌آموز با reset token یک‌بارمصرف تفاوت دارد).
 - [MDN RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/RequestInit)
+
+## ۷. Origin و تغییر دامنه
+Origin allowlist و mapping نقش، trusted hosts و callback URLها از config معتبر محیط بارگذاری شوند؛ هیچ دامنه واقعی یا موقت هاردکد نشود. لینک‌ساز از canonical URL همان نقش استفاده کند. در تغییر دامنه cookie/session به origin جدید منتقل نشود؛ ورود مجدد و مدیریت امن لینک‌های قبلی طبق [سند مهاجرت دامنه](../operations/YADOLIA-Domain-Configuration-and-Migration-v0.1.md).

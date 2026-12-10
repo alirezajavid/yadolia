@@ -53,3 +53,6 @@
 - [MDN — Making PWAs installable](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable)
 - [MDN — start_url](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/start_url)
 - [web.dev — Service workers](https://web.dev/learn/pwa/service-workers)
+
+## استقلال از دامنه و مهاجرت PWA
+Manifest id/scope/start_url، SW و assetهای داخلی relative و هم-origin؛ URLهای API و سایر appها از runtime config عمومی و معتبر. دامنه موقت نباید در bundle ثبت شود. تغییر origin نصب قبلی را خودکار به origin جدید منتقل نمی‌کند؛ مسیر اطلاع‌رسانی، ورود مجدد و نصب در دامنه جدید طبق [سند مهاجرت دامنه](../operations/YADOLIA-Domain-Configuration-and-Migration-v0.1.md).

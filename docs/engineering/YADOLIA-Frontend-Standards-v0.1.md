@@ -106,3 +106,6 @@ Vitest/VTU برای component, composable و Pinia (mock API، role/tenant reset
 - [Quasar TypeScript Support](https://quasar.dev/quasar-cli-vite/typescript-support/)
 - [Pinia Core Concepts](https://pinia.vuejs.org/core-concepts/)
 - [Vazirmatn official project](https://github.com/rastikerdar/vazirmatn)
+
+## Runtime configuration
+پیش از bootstrap، config عمومی versioned و validated از مسیر same-origin با no-store و خارج SW cache بارگذاری شود. API base URL و cross-app links فقط از آن، بدون دامنه ثابت یا fallback production. manifest/SW/internal route relative. همان artifact روی دو دامنه آزمایش شود. [سند مهاجرت دامنه](../operations/YADOLIA-Domain-Configuration-and-Migration-v0.1.md).

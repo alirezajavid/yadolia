@@ -60,3 +60,6 @@ CI release job کامیت‌های هر repo را از tag قبلی تا commit/
 - انتشار نصفه، آفلاین، cache stale، SW waiting و rollback؛ پیام موفق قبل از تایید build جدید داده نشود.
 - مقایسه 1.10.0 و 1.9.0 صحیح؛ نسخه حداقل ناسازگار به کنترل update هدایت شود؛ هیچ عملیات قدیمی خارج از API compatibility پذیرفته نشود.
 - release note بدون اطلاعات شخصی/secret؛ تغییرات مشترک و نقش خاص درست؛ version در UI و Release API یکسان باشد.
+
+## استقلال artifact از دامنه
+CI/CD همان artifact را روی هر محیط با config runtime و تنظیمات Nginx/TLS/CORS متناظر deploy کند. تغییر دامنه نیازمند config validation، smoke، برنامه rollback و اطلاع‌رسانی PWA/session/لینک است، نه تغییر سورس یا rebuild. [راهنمای تغییر دامنه](YADOLIA-Domain-Configuration-and-Migration-v0.1.md).
