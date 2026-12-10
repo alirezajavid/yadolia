@@ -126,3 +126,5 @@ ADR-15: استانداردهای پیاده‌سازی Laravel-native Modular Mo
 ADR-16: Domain-agnostic deployment — دامنه‌ها/URLهای عمومی، API و originهای نقش از تنظیمات محیطی واحد؛ frontend runtime config و manifest relative؛ URL builder backend؛ تغییر دامنه بدون تغییر سورس یا rebuild artifacts و با مهاجرت کنترل‌شده PWA/session/QR. [قرارداد کامل](operations/YADOLIA-Domain-Configuration-and-Migration-v0.1.md).
 
 ADR-17: استقرار خودکار coordinated generation با cron هر ۳۰ ثانیه و flock، fetch هر دو repo از main، build کل مجموعه با SHAهای pin شده، activation واحد، smoke و سپس release metadata؛ در خطا حفظ/rollback نسخه قبلی. دامنه شروع javid-tajrishi.ir به‌صورت config محیطی. [اسکریپت و راهنما](../deploy/README.md).
+
+ADR-18: Quasar CLI Vite v3 ساختار رسمی src-pwa با lockfile mode-specific؛ یک workspace مرکزی و سه lockfile PWA مطابق رفتار CLI، نصب frozen همه lockfileها در CI و Deploy. مستقل بودن appها و سایر استانداردها بدون تغییر.

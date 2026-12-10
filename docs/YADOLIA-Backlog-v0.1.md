@@ -126,3 +126,6 @@
 - پیاده‌سازی طبق [استاندارد مشترک](engineering/YADOLIA-Engineering-Standards-v0.1.md)، [Backend](engineering/YADOLIA-Backend-Standards-v0.1.md)، [Frontend](engineering/YADOLIA-Frontend-Standards-v0.1.md).
 - هر PR دارای معیار پذیرش اجراشده، migration و rollback plan در صورت نیاز، docs/contracts به روز، آزمون مثبت و منفی، no secrets، no unnecessary PII.
 - Gate هر فاز: staging demo، گزارش آزمون، accessibility spot-check، امنیت isolation، sign-off محصول. موارد ابهام در ADR/PRD ثبت شوند.
+
+## وضعیت kickoff
+- اسکلت محلی Frontend (YAD-001/055/057): شش app، سه PWA، RTL، Pinia، وزیرمتن، runtime-config و CI starter؛ lint/typecheck، ۳ تست config و ۶ build موفق. کامیت محلی `9e66fe5`، Push به مخزن مستقل هنوز به ایجاد/دسترسی repo وابسته است. Backend و API هنوز تکمیل نشده‌اند؛ تسک‌ها بسته نشده‌اند.

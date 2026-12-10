@@ -12,11 +12,11 @@
 | Vue I18n | ترجمه با key، fa پیش‌فرض، RTL و locale؛ UI text پراکنده hardcode نشود |
 | Axios | HTTP client مشترک در یک package با API base URL، credentials، timeout و error normalization؛ direct fetch/axios پراکنده ممنوع |
 | Ajv | validation JSON Schema فرم‌های بازی (همان schema نسخه‌دار Backend)؛ نه validator نهایی |
-| pnpm workspace | package manager و lockfile واحد؛ ۶ app مستقل و library مشترک |
+| pnpm workspace | package manager و lockfile مرکزی workspace؛ ۶ app مستقل و library مشترک؛ استثنای رسمی lockfile حالت PWA |
 | ESLint + Prettier + vue-tsc | style/typecheck اجباری |
 | Vitest + Vue Test Utils + Playwright | unit/component/integration/E2E |
 
-نسخه دقیق framework و library در kickoff و CI تثبیت شود. UI iconset یکسان از Quasar/Material Symbols یا مجموعه نهایی مصوب؛ استفاده از چند icon library ممنوع مگر استثنای مستند. import on demand و lazy route برای bundle. از Vuetify/Bootstrap/Vuex یا state/query/HTTP library دوم بدون ADR استفاده نشود.
+در scaffold اولیه Quasar CLI Vite v3 ساختار رسمی src-pwa را با package.json و lockfile مستقل نیاز دارد؛ برای سه حالت PWA، lockfile رسمی هر mode کنار lockfile اصلی workspace حفظ و install با --frozen-lockfile اجرا شود. هیچ dependency بدون lockfile resolve نشود. نسخه دقیق framework و library در kickoff و CI تثبیت شود. UI iconset یکسان از Quasar/Material Symbols یا مجموعه نهایی مصوب؛ استفاده از چند icon library ممنوع مگر استثنای مستند. import on demand و lazy route برای bundle. از Vuetify/Bootstrap/Vuex یا state/query/HTTP library دوم بدون ADR استفاده نشود.
 
 ## ۲. فولدر و مرز App
 ```

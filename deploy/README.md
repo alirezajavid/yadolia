@@ -53,3 +53,5 @@ bash deploy/tests/test-deploy.sh
 تست پوشش initial deploy، no-op، تغییر SHA، build/smoke/publish failure، rollback، retry، اجرای دستی، flock و crash guard. تست عملی روی دو repo واقعی، CI، Laravel/Quasar، سرویس‌های Ubuntu و دامنه اولیه هنوز باقی است.
 
 تولید Changelog پیش از Build اجباری است؛ [قرارداد و راهنما](../release/README.md). Backend باید فایل VERSION معتبر داشته باشد. بدون اطلاعات فارسی بازبینی‌شده برای commit کاربرمحور، استقرار متوقف می‌شود.
+
+Quasar CLI Vite v3 برای سه app PWA lockfile جدا در src-pwa دارد؛ build adapter علاوه بر lockfile workspace، هر lockfile حالت PWA را با --frozen-lockfile نصب می‌کند.

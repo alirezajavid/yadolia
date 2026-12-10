@@ -19,6 +19,10 @@ frontend="$release/frontend"
   for role in admin manager teacher student parent public; do
     mode=spa
     case "$role" in manager|teacher|student) mode=pwa;; esac
+    if [[ "$mode" == pwa ]]; then
+      test -f "apps/$role/src-pwa/pnpm-lock.yaml"
+      pnpm --dir "apps/$role/src-pwa" install --frozen-lockfile
+    fi
     pnpm --dir "apps/$role" exec quasar build -m "$mode"
     test -s "apps/$role/dist/$mode/index.html"
   done
