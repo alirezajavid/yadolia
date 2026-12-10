@@ -17,17 +17,33 @@ final class GameController
     private function data(Request $r, bool $create): array
     {
         $rules = ['title' => 'required|string|max:120', 'description' => 'nullable|string|max:3000', 'subject_id' => 'required|ulid', 'theme' => 'required|in:simple,space,forest',
-            'assessment' => 'required|array:mode,accuracy_weight,speed_weight', 'assessment.mode' => 'required|in:free_play,explicit,embedded',
+            'assessment' => 'required|array:mode,accuracy_weight,speed_weight,purpose,adaptive,review_intervals', 'assessment.mode' => 'required|in:free_play,explicit,embedded',
             'assessment.accuracy_weight' => 'required|integer|min:1|max:100', 'assessment.speed_weight' => 'required|integer|min:0|max:99',
-            'stages' => 'required|array|min:1|max:30', 'stages.*' => 'required|array:title,question_version_ids,question_count,min_accuracy,min_educational_score,successes_required,min_gap_seconds',
+            'stages' => 'required|array|min:1|max:30', 'stages.*' => 'required|array:title,question_version_ids,question_count,min_accuracy,min_educational_score,successes_required,min_gap_seconds,require_all_mastered,teacher_approval',
             'stages.*.title' => 'required|string|max:120', 'stages.*.question_version_ids' => 'required|array|min:1|max:200', 'stages.*.question_version_ids.*' => 'required|ulid',
             'stages.*.question_count' => 'required|integer|min:1|max:100', 'stages.*.min_accuracy' => 'required|integer|min:1|max:100',
             'stages.*.min_educational_score' => 'present|nullable|integer|min:1|max:100', 'stages.*.successes_required' => 'required|integer|min:1|max:20', 'stages.*.min_gap_seconds' => 'required|integer|min:0|max:2592000'];
+        $rules += ['assessment.purpose' => 'nullable|in:practice,diagnostic,placement,review', 'assessment.adaptive' => 'nullable|array:enabled,weak,consolidating,review',
+            'assessment.adaptive.enabled' => 'required_with:assessment.adaptive|boolean', 'assessment.adaptive.weak' => 'required_with:assessment.adaptive|integer|min:0|max:100',
+            'assessment.adaptive.consolidating' => 'required_with:assessment.adaptive|integer|min:0|max:100', 'assessment.adaptive.review' => 'required_with:assessment.adaptive|integer|min:0|max:100',
+            'assessment.review_intervals' => 'nullable|array|min:1|max:12', 'assessment.review_intervals.*' => 'integer|min:1|max:365',
+            'stages.*.require_all_mastered' => 'nullable|boolean', 'stages.*.teacher_approval' => 'nullable|boolean'];
         if ($create) {
             $rules += ['scope' => 'required|in:global,private,school'];
         }
         $data = $r->validate($rules);
         abort_unless(array_is_list($data['stages']), 422);
+        if (isset($data['assessment']['adaptive'])) {
+            $adaptive = $data['assessment']['adaptive'];
+            abort_unless($adaptive['weak'] + $adaptive['consolidating'] + $adaptive['review'] === 100, 422);
+        }
+        if (isset($data['assessment']['review_intervals'])) {
+            $intervals = $data['assessment']['review_intervals'];
+            $sorted = $intervals;
+            sort($sorted, SORT_NUMERIC);
+            abort_unless(array_is_list($intervals) && $sorted === $intervals && count(array_unique($intervals)) === count($intervals), 422);
+        }
+
         foreach ($data['stages'] as $s) {
             abort_unless(array_is_list($s['question_version_ids']), 422);
         }

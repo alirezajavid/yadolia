@@ -320,5 +320,59 @@ it('runs a versioned assigned game securely through multiple assessments and rep
     expect(collect($report)->pluck('game_score')->all())->toBe([1, 1, 1]);
     expect(DB::table('skill_evidence')->where('student_id', $student)->count())->toBe(3);
     api($this, 'teacher', 'GET', 'assignments/'.$assignment.'/skills', [], $teacher)->assertOk()->assertJsonPath('data.0.evidence_count', 3);
+
+    api($this, 'teacher', 'GET', 'assignments/'.$assignment.'/students/'.$student.'/mastery', [], $teacher)->assertOk()->assertJsonPath('skills.0.state', 'insufficient_data');
+    api($this, 'teacher', 'GET', 'assignments/'.$assignment.'/students/'.$student2.'/mastery', [], $teacher)->assertNotFound();
+    api($this, 'teacher', 'POST', 'assignments/'.$assignment.'/stage-overrides', ['student_id' => $student2, 'stage_id' => $stages[0]['id'], 'action' => 'approve', 'reason' => 'test'], $teacher)->assertNotFound();
+    api($this, 'teacher', 'POST', 'assignments/'.$assignment.'/stage-overrides', ['student_id' => $student, 'stage_id' => $stages[1]['id'], 'action' => 'approve', 'reason' => 'manual approved'], $teacher)->assertOk();
+    expect(DB::table('stage_overrides')->where('assignment_id', $assignment)->count())->toBe(1);
+
+    // Repeated spaced sessions of four items build enough evidence for mastery.
+    $pool = [$q['version_id']];
+    for ($i = 0; $i < 3; $i++) {
+        $revision = $data;
+        $revision['prompt']['text'] = 'Variation '.$i;
+        $version = api($this, 'teacher', 'POST', 'questions/'.$q['id'].'/versions', $revision, $teacher)->assertCreated()->json('id');
+        api($this, 'teacher', 'POST', 'questions/'.$q['id'].'/versions/'.$version.'/publish', [], $teacher)->assertOk();
+        $pool[] = $version;
+    }
+    config(['session.lifetime' => 10080]);
+    $masteryStage = [...$stage, 'question_version_ids' => $pool, 'question_count' => 4, 'min_gap_seconds' => 0, 'successes_required' => 1, 'require_all_mastered' => true];
+    $masteryGame = [...$game, 'assessment' => ['mode' => 'explicit', 'accuracy_weight' => 100, 'speed_weight' => 0, 'purpose' => 'practice', 'adaptive' => ['enabled' => true, 'weak' => 60, 'consolidating' => 25, 'review' => 15]], 'stages' => [$masteryStage, [...$masteryStage, 'title' => 'Next']]];
+    $mg = api($this, 'teacher', 'POST', 'games', $masteryGame, $teacher)->assertCreated()->json();
+    api($this, 'teacher', 'POST', 'games/'.$mg['id'].'/versions/'.$mg['version_id'].'/publish', [], $teacher)->assertOk();
+    $ma = api($this, 'teacher', 'POST', 'assignments', ['game_version_id' => $mg['version_id'], 'classroom_id' => $class, 'student_ids' => [$student]], $teacher)->assertCreated()->json('id');
+    $ms = api($this, 'student', 'GET', 'assignments/'.$ma.'/stages', [], $clients[0])->assertOk()->json();
+    $practice = function (bool $correct) use (&$clients, $ma, $ms): void {
+        $sid = api($this, 'student', 'POST', 'assignments/'.$ma.'/sessions', ['stage_id' => $ms[0]['id'], 'request_id' => (string) Str::ulid()], $clients[0])->assertCreated()->json('id');
+        for ($i = 0; $i < 4; $i++) {
+            $item = api($this, 'student', 'POST', 'sessions/'.$sid.'/next', [], $clients[0])->assertOk()->json('item');
+            api($this, 'student', 'POST', 'sessions/'.$sid.'/events', ['schemaVersion' => 1, 'eventId' => (string) Str::ulid(), 'sessionId' => $sid, 'itemId' => $item['id'], 'type' => 'answer.submitted', 'payload' => ['answer' => ['optionIds' => [$correct ? 'a' : 'b']]]], $clients[0])->assertOk()->assertJsonPath('display.correct', $correct);
+        }
+        api($this, 'student', 'POST', 'sessions/'.$sid.'/events', ['schemaVersion' => 1, 'eventId' => (string) Str::ulid(), 'sessionId' => $sid, 'type' => 'session.complete_requested', 'payload' => []], $clients[0])->assertOk();
+    };
+    $practice(true);
+    api($this, 'student', 'GET', 'assignments/'.$ma.'/stages', [], $clients[0])->assertOk()->assertJsonPath('1.unlocked_at', null);
+    $this->travel(65)->minutes();
+    $practice(true);
+    $this->travel(130)->minutes();
+    $practice(true);
+    api($this, 'teacher', 'GET', 'assignments/'.$ma.'/students/'.$student.'/mastery', [], $teacher)->assertOk()->assertJsonPath('skills.0.state', 'mastered');
+    expect(api($this, 'student', 'GET', 'assignments/'.$ma.'/stages', [], $clients[0])->assertOk()->json('1.unlocked_at'))->not->toBeNull();
+    expect(DB::table('skill_review_schedules')->where('student_id', $student)->count())->toBe(1);
+    // Refresh expired student session after time jump.
+    $this->travel(2)->days();
+    $token = api($this, 'manager', 'POST', 'classrooms/'.$class.'/students/'.$student.'/access-link', [], $manager);
+    // Manager session may have expired in a real database; renew role sessions for this future review.
+    if ($token->status() !== 201) {
+        $manager = login($this, 'manager', 'manager-runtime', $school);
+        $token = api($this, 'manager', 'POST', 'classrooms/'.$class.'/students/'.$student.'/access-link', [], $manager);
+    }
+    $clients[0] = [];
+    api($this, 'student', 'GET', 'csrf', [], $clients[0])->assertOk();
+    api($this, 'student', 'POST', 'exchange', ['token' => $token->assertCreated()->json('token')], $clients[0])->assertOk();
+    expect(collect(api($this, 'student', 'GET', 'recommended-assignments', [], $clients[0])->assertOk()->json())->pluck('id')->all())->toContain($ma);
+    $practice(false);
+    expect((bool) DB::table('skill_review_schedules')->where('student_id', $student)->value('needs_review_practice'))->toBeTrue();
     $this->travelBack();
 });

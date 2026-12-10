@@ -124,4 +124,40 @@ final class AssignmentService
             $j->on('p.stage_id', '=', 's.id')->where('p.school_id', $actor->school())->where('p.assignment_id', $id)->where('p.student_id', $student);
         })->where('s.game_version_id', $a->game_version_id)->select('s.id', 's.position', 's.title', 'p.unlocked_at', 'p.passed_at')->orderBy('s.position')->get()->all();
     }
+
+    public function overrideStage(IdentityContext $actor, string $assignment, array $data): void
+    {
+        DB::transaction(function () use ($actor, $assignment, $data) {
+            $school = $actor->school();
+            $this->entitlements->lock($school);
+            $a = $this->staffAssignment($actor, $assignment);
+            abort_unless(DB::table('game_recipients')->where('school_id', $school)->where('assignment_id', $assignment)->where('student_id', $data['student_id'])->exists(), 404);
+            $stage = DB::table('game_stages')->where('id', $data['stage_id'])->where('game_version_id', $a->game_version_id)->first();
+            abort_unless($stage, 404);
+            $key = ['school_id' => $school, 'assignment_id' => $assignment, 'student_id' => $data['student_id'], 'stage_id' => $stage->id];
+            if ($data['action'] === 'approve') {
+                abort_unless(DB::table('game_stage_progress')->where($key)->exists(), 409);
+                DB::table('game_stage_progress')->where($key)->whereNull('passed_at')->update(['passed_at' => now()]);
+                $next = DB::table('game_stages')->where('game_version_id', $a->game_version_id)->where('position', $stage->position + 1)->first();
+                if ($next) {
+                    DB::table('game_stage_progress')->insertOrIgnore([...$key, 'stage_id' => $next->id, 'unlocked_at' => now()]);
+                }
+            } else {
+                DB::table('game_stage_progress')->insertOrIgnore([...$key, 'unlocked_at' => now()]);
+            }
+            DB::table('stage_overrides')->insert(['id' => (string) Str::ulid(), ...$key, 'actor_membership_id' => $actor->membershipId, 'action' => $data['action'], 'reason' => $data['reason'], 'created_at' => now()]);
+        });
+    }
+
+    public function studentRecommendations(IdentityContext $actor): array
+    {
+        $student = $this->studentId($actor);
+        $school = $actor->school();
+
+        return $this->studentQuery($actor, $student)->where('a.starts_at', '<=', now())->where(fn ($q) => $q->whereNull('a.due_at')->orWhere('a.due_at', '>', now()))
+            ->whereExists(function ($q) use ($school, $student) {
+                $q->selectRaw('1')->from('game_stages as gs')->join('game_stage_questions as gq', 'gq.stage_id', '=', 'gs.id')->join('question_version_skills as qs', 'qs.question_version_id', '=', 'gq.question_version_id')
+                    ->join('skill_review_schedules as rs', 'rs.skill_version_id', '=', 'qs.skill_version_id')->whereColumn('gs.game_version_id', 'a.game_version_id')->where('rs.school_id', $school)->where('rs.student_id', $student)->where('rs.due_at', '<=', now());
+            })->select('a.id', 'v.title')->orderBy('a.due_at')->limit(20)->get()->all();
+    }
 }

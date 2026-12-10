@@ -34,4 +34,19 @@ final class AssignmentController
     {
         return response()->json($this->assignments->stages(IdentityContext::from($r), $r->route('assignment')));
     }
+
+    public function overrideStage(Request $r): JsonResponse
+    {
+        $actor = IdentityContext::from($r);
+        $actor->allow(Role::Teacher, Role::Manager);
+        $data = $r->validate(['student_id' => 'required|ulid', 'stage_id' => 'required|ulid', 'action' => 'required|in:unlock,approve', 'reason' => 'required|string|min:3|max:1000']);
+        $this->assignments->overrideStage($actor, $r->route('assignment'), $data);
+
+        return response()->json(['message' => 'تصمیم معلم ثبت شد.']);
+    }
+
+    public function recommendations(Request $r): JsonResponse
+    {
+        return response()->json($this->assignments->studentRecommendations(IdentityContext::from($r)));
+    }
 }

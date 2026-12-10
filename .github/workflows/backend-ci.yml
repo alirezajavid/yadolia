@@ -45,7 +45,8 @@ jobs:
           tools: composer:v2
       - run: composer validate --strict --no-check-publish
       - run: composer install --no-interaction --prefer-dist
-      - run: composer audit --locked
+      - run: python3 scripts/check-audit.py --self-test
+      - run: python3 scripts/check-audit.py
       - run: vendor/bin/pint --test
       - run: composer analyse
       - run: vendor/bin/pest

@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace App\Modules\Game\Application;
 
+use App\Modules\Adaptive\Application\AdaptiveSelection;
 use App\Modules\Assessment\Application\Assessment;
 use App\Modules\Assignment\Application\AssignmentService;
 use App\Modules\Game\Domain\EngineRegistry;
 use App\Modules\Progression\Application\Progression;
+use App\Modules\Review\Application\ReviewScheduler;
 use App\Modules\Subscription\Application\Entitlements;
 use App\Shared\Auth\IdentityContext;
 use Illuminate\Support\Carbon;
@@ -16,7 +18,7 @@ use Illuminate\Support\Str;
 
 final class GameRuntime
 {
-    public function __construct(private AssignmentService $assignments, private Entitlements $entitlements, private EngineRegistry $engines, private Assessment $assessment, private Progression $progression) {}
+    public function __construct(private AssignmentService $assignments, private Entitlements $entitlements, private EngineRegistry $engines, private Assessment $assessment, private Progression $progression, private AdaptiveSelection $adaptive, private ReviewScheduler $reviews) {}
 
     private function nowMs(): string
     {
@@ -65,8 +67,8 @@ final class GameRuntime
             $id = (string) Str::ulid();
             $rules = json_decode($stage->rules_json, true);
             $questions = DB::table('game_stage_questions as g')->join('question_versions as v', 'v.id', '=', 'g.question_version_id')->join('questions as q', 'q.id', '=', 'v.question_id')->where('g.stage_id', $stageId)->select('v.*', 'q.kind')->get()->all();
-            shuffle($questions);
-            $questions = array_slice($questions, 0, $rules['question_count']);
+            $profile = json_decode($a->definition_json, true)['assessment'];
+            $questions = $this->adaptive->choose($school, $student, $questions, $rules['question_count'], $profile['adaptive'] ?? null);
             DB::table('game_sessions')->insert(['id' => $id, 'school_id' => $school, 'assignment_id' => $assignment, 'student_id' => $student, 'stage_id' => $stageId, 'attempt' => $attempt, 'start_key' => $key, 'started_at' => $this->nowMs()]);
             DB::table('game_start_requests')->insert(['school_id' => $school, 'assignment_id' => $assignment, 'student_id' => $student, 'request_id' => $key, 'session_id' => $id]);
             foreach ($questions as $i => $q) {
@@ -187,6 +189,7 @@ final class GameRuntime
                     DB::table('skill_evidence')->insert(['id' => (string) Str::ulid(), 'school_id' => $s->school_id, 'student_id' => $s->student_id, 'session_id' => $s->id, 'item_id' => $item->id, 'skill_version_id' => $skill['skill_version_id'], 'weight_bp' => $skill['weight_bp'], 'correct' => $item->correct, 'active_ms' => $item->active_ms, 'observed_at' => $item->answered_at]);
                 }
             }
+            $this->reviews->onCompletion($s, $items, $profile['review_intervals'] ?? ReviewScheduler::INTERVALS);
             if ($success) {
                 $this->progression->apply($s, $stage, $rules);
             }

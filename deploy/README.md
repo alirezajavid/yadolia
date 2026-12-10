@@ -1,7 +1,7 @@
 # استقرار خودکار یادولیا (Ubuntu / Nginx)
 
 ## وضعیت
-اسکریپت هماهنگ‌کننده و build adapter واقعی آماده و با Git محلی/هوک‌های آزمایشی تست شده‌اند. اسکلت Quasar و Backend Laravel 13 نسخه 0.4.0 با composer.lock و endpoint /api/v1/health در مخزن موجودند؛ آزمون CI نسخه 0.3.0 با SQLite و MySQL موفق شده است و آزمون نسخه جدید باید تایید شود، اما تنظیمات عملیاتی PHP-FPM، runtime configuration سرور، سرویس worker، endpoint metadata انتشار و هوک‌های host تکمیل نشده‌اند؛ در نتیجه این اسکریپت هنوز برای فعال‌سازی روی سرور production آماده نیست. پس از ساخت برنامه‌ها و تکمیل هوک‌های اجباری، تست staging و تایید عملیاتی لازم است.
+اسکریپت هماهنگ‌کننده و build adapter واقعی آماده و با Git محلی/هوک‌های آزمایشی تست شده‌اند. اسکلت Quasar و Backend Laravel 13 نسخه 0.5.0 با composer.lock و endpoint /api/v1/health در مخزن موجودند؛ آزمون CI نسخه 0.3.0 با SQLite و MySQL موفق شده است و آزمون نسخه جدید باید تایید شود، اما تنظیمات عملیاتی PHP-FPM، runtime configuration سرور، سرویس worker، endpoint metadata انتشار و هوک‌های host تکمیل نشده‌اند؛ در نتیجه این اسکریپت هنوز برای فعال‌سازی روی سرور production آماده نیست. پس از ساخت برنامه‌ها و تکمیل هوک‌های اجباری، تست staging و تایید عملیاتی لازم است.
 
 دامنه اولیه تاییدشده: `javid-tajrishi.ir`. در فایل محیطی روی سرور مقدار `BASE_DOMAIN=javid-tajrishi.ir` تنظیم شود، نه در سورس/manifest. سپس public روی دامنه اصلی و API، admin، manager، teacher، student و parent روی زیردامنه‌های همنام قرار می‌گیرند. تغییر بعدی دامنه از طریق config/هوک آماده‌سازی/DNS/TLS و طبق سند مهاجرت انجام می‌شود.
 

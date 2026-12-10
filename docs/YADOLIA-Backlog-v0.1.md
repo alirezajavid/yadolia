@@ -141,3 +141,7 @@ Catalog نسخه‌دار تا زیرمهارت، مهارت دارای stable_c
 ### پیشرفت Backend — 0.4.0
 
 مسیر عمودی Game Builder پایه → publish → تخصیص کلاس/فرد با scope درس → اجرا و تصحیح MCQ/TF → event idempotency → ارزیابی صحت/سرعت → مرحله خطی با چند موفقیت فاصله‌دار → گزارش اولیه معلم پیاده شد. ۹ تست و ۱۱۲۴ assertion در SQLite، Pint با cache تازه و Larastan موفق. معیارهای کامل Frame/Theme/DSL، موتورهای دیگر، adaptive/mastery/review، placement، UI، آزمون concurrency/E2E/staging باقی هستند؛ تسک‌های ناقص بسته نمی‌شوند.
+
+### پیشرفت Backend — 0.5.0
+
+Mastery v1، انتخاب تطبیقی از pool، مرور دوره‌ای، شرط mastery/teacher approval، override با دلیل و گزارش فردی اضافه شد. تست‌ها شامل چند جلسه فاصله‌دار و شکست مرور هستند. Advanced concept/coverage و placement automatic، موتورهای جدید، بلوغ UI/PDF و استقرار هنوز باقی است. برای دو هشدار محدوده malformed Laravel، نسخه lock 13.46.0 با GHSA رسمی مقایسه و CI فقط همان دو مورد خارج از محدوده را می‌پذیرد؛ نسخه آسیب‌پذیر و هر هشدار دیگر رد می‌شود.

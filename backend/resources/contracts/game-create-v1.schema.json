@@ -52,6 +52,55 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 99
+        },
+        "purpose": {
+          "enum": [
+            "practice",
+            "diagnostic",
+            "placement",
+            "review"
+          ]
+        },
+        "adaptive": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "weak",
+            "consolidating",
+            "review"
+          ],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "weak": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "consolidating": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "review": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        },
+        "review_intervals": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 365
+          }
         }
       },
       "required": [
@@ -114,6 +163,12 @@
             "type": "integer",
             "minimum": 0,
             "maximum": 2592000
+          },
+          "require_all_mastered": {
+            "type": "boolean"
+          },
+          "teacher_approval": {
+            "type": "boolean"
           }
         },
         "required": [

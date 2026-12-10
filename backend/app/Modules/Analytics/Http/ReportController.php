@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Analytics\Http;
 
+use App\Modules\Assessment\Application\Mastery;
 use App\Modules\Assignment\Application\AssignmentService;
 use App\Shared\Auth\IdentityContext;
 use Illuminate\Http\JsonResponse;
@@ -12,7 +13,7 @@ use Illuminate\Support\Facades\DB;
 
 final class ReportController
 {
-    public function __construct(private AssignmentService $assignments) {}
+    public function __construct(private AssignmentService $assignments, private Mastery $mastery) {}
 
     public function report(Request $r): JsonResponse
     {
@@ -33,5 +34,17 @@ final class ReportController
             ->where('e.school_id', $actor->school())->where('s.school_id', $actor->school())->where('s.assignment_id', $a->id)
             ->select('e.student_id', 'e.skill_version_id', 'v.title')->selectRaw('COUNT(*) AS evidence_count, COUNT(DISTINCT e.session_id) AS session_count, SUM(e.weight_bp * e.correct) AS correct_weight, SUM(e.weight_bp) AS total_weight')
             ->groupBy('e.student_id', 'e.skill_version_id', 'v.title')->orderBy('e.student_id')->orderBy('e.skill_version_id')->paginate(50));
+    }
+
+    public function mastery(Request $r): JsonResponse
+    {
+        $actor = IdentityContext::from($r);
+        $a = $this->assignments->staffAssignment($actor, $r->route('assignment'));
+        $student = $r->route('student');
+        abort_unless(DB::table('game_recipients')->where('school_id', $actor->school())->where('assignment_id', $a->id)->where('student_id', $student)->exists(), 404);
+        $ids = DB::table('game_stages as gs')->join('game_stage_questions as q', 'q.stage_id', '=', 'gs.id')->join('question_version_skills as s', 's.question_version_id', '=', 'q.question_version_id')->where('gs.game_version_id', $a->game_version_id)->distinct()->pluck('s.skill_version_id')->all();
+        $states = array_values($this->mastery->summarize($actor->school(), $student, $ids));
+
+        return response()->json(['policy_version' => 1, 'skills' => $states]);
     }
 }

@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace App\Modules\Progression\Application;
 
+use App\Modules\Assessment\Application\Mastery;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
 final class Progression
 {
+    public function __construct(private ?Mastery $mastery = null) {}
+
     public function successful(array $result, array $rules): bool
     {
         return $result['accuracy_bp'] !== null && $result['accuracy_bp'] >= $rules['min_accuracy'] * 100
@@ -25,6 +28,16 @@ final class Progression
             if ($last === null || $last->diffInSeconds($at) >= ($rules['min_gap_seconds'] ?? 0)) {
                 $count++;
                 $last = $at;
+            }
+        }
+        if ($rules['teacher_approval'] ?? false) {
+            return false;
+        }
+        if ($rules['require_all_mastered'] ?? false) {
+            $ids = DB::table('game_stage_questions as q')->join('question_version_skills as s', 's.question_version_id', '=', 'q.question_version_id')->where('q.stage_id', $stage->id)->distinct()->pluck('s.skill_version_id')->all();
+            $states = ($this->mastery ?? new Mastery)->summarize($session->school_id, $session->student_id, $ids);
+            if (! $states || array_filter($states, fn ($s) => $s['state'] !== 'mastered')) {
+                return false;
             }
         }
         if ($count < $rules['successes_required']) {

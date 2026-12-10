@@ -92,6 +92,9 @@ Route::prefix('v1')->group(function (): void {
                 Route::post('sessions/{session}/events', [RuntimeController::class, 'event'])->whereUlid('session');
                 Route::get('assignments/{assignment}/report', [ReportController::class, 'report'])->whereUlid('assignment');
                 Route::get('assignments/{assignment}/skills', [ReportController::class, 'skills'])->whereUlid('assignment');
+                Route::post('assignments/{assignment}/stage-overrides', [AssignmentController::class, 'overrideStage'])->whereUlid('assignment');
+                Route::get('assignments/{assignment}/students/{student}/mastery', [ReportController::class, 'mastery'])->whereUlid(['assignment', 'student']);
+                Route::get('recommended-assignments', [AssignmentController::class, 'recommendations']);
                 Route::get('grades', [CurriculumController::class, 'grades']);
                 Route::get('grades/{grade}/subjects', [CurriculumController::class, 'subjects'])->whereUlid('grade');
                 Route::post('grades/{grade}/subjects', [CurriculumController::class, 'createSubject'])->whereUlid('grade');

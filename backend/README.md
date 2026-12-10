@@ -111,3 +111,13 @@ composer audit --locked
 - `GET /{role}/assignments/{assignment}/report` و `/skills`: teacher دارای تخصیص همان کلاس/درس یا manager مدرسه؛ آمار جلسه، وزن پاسخ‌های صحیح هر skill و تعداد شواهد. Free Play هیچ evidence رسمی تولید نمی‌کند. Embedded در پاسخ دانش‌آموز صحت/نمره تخصصی ندارد. Game score مستقل و به تعداد پاسخ‌های تکمیل‌شده؛ Educational score در basis points / 10000. مرحله‌های خطی تا رسیدن به حداقل صحت/امتیاز و تعداد موفقیت با فاصله زمانی باز نمی‌شوند.
 
 محدوده: MCQ و True/False از بانک سؤال، مراحل خطی، انتشار خصوصی/مدرسه‌ای/عمومی ادمین، تخصیص کلاس یا افراد. هنوز موتورهای دیگر، شاخه‌بندی و DSL کامل، override، adaptive/mastery پیشرفته، مرور، گزارش مدرسه، UI و staging باقی هستند. Pause زمان را نامعتبر می‌کند و زمان غیرقابل اعتماد به صحت آسیب نمی‌زند. این نسخه ادعای ضدتقلب کامل ندارد.
+
+## یادگیری تطبیقی و مرور (0.5.0)
+
+در assessment تنظیم اختیاری purpose (practice/diagnostic/placement/review)، adaptive={enabled,weak,consolidating,review} با مجموع ۱۰۰ و review_intervals=[1,3,7,14,30] (صعودی یکتا)؛ برای مرحله require_all_mastered و teacher_approval اختیاری. Mastery policy v1، حداقل ۱۰ مشاهده، ۳ جلسه و برای mastered حداقل یک ساعت فاصله بین سه جلسه، آستانه ۸۰/۹۰ درصد و وزن تازگی ۳۰/۹۰ روز. insufficient_data از needs_practice متمایز است. شواهد رسمی فقط session کامل؛ review schedule با موفقیت موعددار جلو می‌رود و شکست آن را از ابتدا به چرخه تمرین برمی‌گرداند. انتخاب سوال در pool مرحله و fallback از دسته دیگر، بدون تکرار سوال در جلسه.
+
+- `GET /teacher/assignments/{assignment}/students/{student}/mastery` (یا manager مجاز): وضعیت و شمارش شواهد و موعد مرور.
+- `POST /{role}/assignments/{assignment}/stage-overrides`: teacher/manager دارای scope، student_id,stage_id,action=unlock/approve,reason اجباری؛ ثبت تصمیم بدون حذف سوابق.
+- `GET /student/recommended-assignments`: پیشنهاد بازی تخصیص‌یافته دارای مهارت موعد مرور، بدون افشای جزئیات تخصصی Embedded.
+
+قواعد فوق مبنای نسخه اول شفاف هستند؛ placement خودکار، پوشش مفهوم/زیرمهارت پیشرفته، الگوریتم adaptive دقیق روی concept، DSL شاخه‌ای و تولید خودکار تمرین در نسخه‌های بعدی. هشدارهای Composer برای دو advisory دارای بازه malformed با بررسی دقیق نسخه قفل‌شده و GHSA رسمی کنترل می‌شوند؛ هیچ هشدار دیگر یا نسخه آسیب‌پذیر پذیرفته نمی‌شود. `python3 scripts/check-audit.py`.
