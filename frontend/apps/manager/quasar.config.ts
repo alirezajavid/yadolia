@@ -30,6 +30,8 @@ export default defineConfig((ctx) => {
 
     // https://v2.quasar.dev/quasar-cli-vite/quasar-config-file#build
     build: {
+      // Use Quasar's bidirectional styles for the Persian language pack.
+      alias: { 'quasar/dist/quasar.css': 'quasar/dist/quasar.rtl.css' },
       target: {
         // browser: 'baseline-widely-available',
         // node: 'node22'
