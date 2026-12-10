@@ -13,7 +13,7 @@ final class TrueFalse implements AnswerEngine
 
     public function isValidQuestion(array $prompt, array $answerSpec): bool
     {
-        return array_keys($answerSpec) === ['value'] && is_bool($answerSpec['value'] ?? null) && ! isset($prompt['options']);
+        return array_keys($prompt) === ['text'] && array_keys($answerSpec) === ['value'] && is_bool($answerSpec['value'] ?? null) && ! isset($prompt['options']);
     }
 
     public function grade(array $answerSpec, array $submitted): bool

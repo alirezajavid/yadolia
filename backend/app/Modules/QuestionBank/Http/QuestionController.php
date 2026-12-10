@@ -24,13 +24,14 @@ final class QuestionController
 
     private function data(Request $r, bool $create): array
     {
-        $rules = ['prompt' => 'required|array:text,options', 'prompt.text' => 'required|string|max:4000',
+        $rules = ['prompt' => 'required|array:text,options,items', 'prompt.text' => 'required|string|max:4000',
             'prompt.options' => 'nullable|array|max:10', 'prompt.options.*' => 'required|array:id,text', 'prompt.options.*.id' => 'required|string|max:60', 'prompt.options.*.text' => 'required|string|max:1000',
-            'answer_spec' => 'required|array:optionIds,value', 'answer_spec.optionIds' => 'nullable|array|max:10', 'answer_spec.optionIds.*' => 'string|max:60', 'answer_spec.value' => 'nullable|boolean',
+            'prompt.items' => 'nullable|array|max:10', 'prompt.items.*' => 'required|array:id,text', 'prompt.items.*.id' => 'required|string|max:60', 'prompt.items.*.text' => 'required|string|max:1000',
+            'answer_spec' => 'required|array:optionIds,value,text,pairs', 'answer_spec.optionIds' => 'nullable|array|max:10', 'answer_spec.optionIds.*' => 'string|max:60', 'answer_spec.value' => 'nullable|boolean', 'answer_spec.text' => 'nullable|string|max:500', 'answer_spec.pairs' => 'nullable|array|max:10', 'answer_spec.pairs.*' => 'required|array:itemId,optionId', 'answer_spec.pairs.*.itemId' => 'required|string|max:60', 'answer_spec.pairs.*.optionId' => 'required|string|max:60',
             'explanation' => 'nullable|string|max:4000', 'difficulty' => 'required|integer|min:1|max:5', 'expected_time_ms' => 'nullable|integer|min:100|max:3600000', 'concept_key' => 'nullable|string|max:160',
             'skills' => 'required|array|min:1|max:20', 'skills.*' => 'required|array:skill_version_id,weight_bp', 'skills.*.skill_version_id' => 'required|ulid|distinct', 'skills.*.weight_bp' => 'required|integer|min:1|max:10000'];
         if ($create) {
-            $rules += ['kind' => 'required|in:multiple_choice,true_false', 'scope' => 'required|in:global,private,school'];
+            $rules += ['kind' => 'required|in:multiple_choice,true_false,fill_in_blank,sequencing,matching,classification', 'scope' => 'required|in:global,private,school'];
         }
 
         return $r->validate($rules);

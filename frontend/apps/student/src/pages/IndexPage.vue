@@ -8,6 +8,10 @@ const username = ref('');
 const password = ref('');
 const school = ref('');
 const options = ref<string[]>([]);
+const blank = ref('');
+const pairs = ref<Record<string,string>>({});
+function appendOrder(id: string) { if (!options.value.includes(id)) options.value.push(id); }
+function pairAnswer() { return {pairs: Object.entries(pairs.value).map(([itemId, optionId]) => ({itemId, optionId}))}; }
 const value = ref<number | null>(null);
 const remainder = ref<number | null>(null);
 const install = ref<Event & {prompt: () => Promise<unknown>} | null>(null);
@@ -15,7 +19,7 @@ function handleInstall(e: Event) { e.preventDefault(); install.value = e as type
 async function installApp() { if (install.value) { await install.value.prompt(); install.value = null; } }
 function visibility() { if (document.hidden) student.noteInterruption(); }
 function login() { const secret = password.value; password.value = ''; void student.login(username.value.trim(), secret, school.value.trim()); }
-watch(() => student.item?.id, () => { options.value = []; value.value = null; remainder.value = null; });
+watch(() => student.item?.id, () => { options.value = []; value.value = null; remainder.value = null; blank.value = ''; pairs.value = {}; });
 onMounted(() => {
   window.addEventListener('beforeinstallprompt', handleInstall);
   document.addEventListener('visibilitychange', visibility);
@@ -88,6 +92,20 @@ onUnmounted(() => {
               <q-input v-model.number="value" outlined type="number" inputmode="numeric" :label="student.item.prompt.operation === 'divide' ? 'خارج قسمت' : 'پاسخ'" />
               <q-input v-if="student.item.prompt.operation === 'divide'" v-model.number="remainder" outlined type="number" inputmode="numeric" label="باقیمانده" class="q-mt-sm" />
               <q-btn color="primary" label="ثبت پاسخ" class="full-width q-mt-md" :disable="student.busy || !Number.isInteger(value) || (student.item.prompt.operation === 'divide' && !Number.isInteger(remainder))" @click="student.submit(student.item.prompt.operation === 'divide' ? {quotient: value, remainder} : {value})" />
+            </template>
+            <template v-else-if="student.item.kind === 'fill_in_blank'">
+              <q-input v-model="blank" outlined label="پاسخ جای خالی" maxlength="500" />
+              <q-btn color="primary" label="ثبت پاسخ" :disable="student.busy || !blank.trim()" class="full-width q-mt-md" @click="student.submit({text: blank})" />
+            </template>
+            <template v-else-if="student.item.kind === 'sequencing'">
+              <p>به ترتیب صحیح روی گزینه‌ها بزن.</p>
+              <q-btn v-for="o in student.item.prompt.options" :key="o.id" outline color="primary" class="full-width q-mb-sm" :disable="student.busy || options.includes(o.id)" :label="(options.includes(o.id) ? (options.indexOf(o.id)+1) + '. ' : '') + o.text" @click="appendOrder(o.id)" />
+              <q-btn flat label="از نو مرتب کن" :disable="student.busy" @click="options = []" />
+              <q-btn color="primary" label="ثبت ترتیب" class="full-width" :disable="student.busy || options.length !== student.item.prompt.options?.length" @click="student.submit({optionIds: options})" />
+            </template>
+            <template v-else-if="student.item.kind === 'matching' || student.item.kind === 'classification'">
+              <q-select v-for="o in student.item.prompt.items" :key="o.id" v-model="pairs[o.id]" outlined emit-value map-options :options="student.item.prompt.options || []" option-label="text" option-value="id" :label="o.text" class="q-mb-sm" />
+              <q-btn color="primary" label="ثبت پاسخ‌ها" class="full-width q-mt-md" :disable="student.busy || Object.keys(pairs).length !== student.item.prompt.items?.length || (student.item.kind === 'matching' && new Set(Object.values(pairs)).size !== Object.keys(pairs).length)" @click="student.submit(pairAnswer())" />
             </template>
             <q-banner v-else>این نوع بازی هنوز در این نسخه پشتیبانی نمی‌شود.</q-banner>
           </q-card>

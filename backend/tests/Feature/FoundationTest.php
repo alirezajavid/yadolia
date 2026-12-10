@@ -347,6 +347,35 @@ it('runs a versioned assigned game securely through multiple assessments and rep
     expect(DB::table('game_session_items')->where('session_id', $aid)->distinct()->count('variant_key'))->toBe(2);
     expect(DB::table('game_sessions')->where('id', $aid)->value('accuracy_bp'))->toBe(10000);
 
+    // Four reusable bank engines in the same game, with no correct answers in public prompts.
+    $options = [['id' => 'a', 'text' => 'A'], ['id' => 'b', 'text' => 'B']];
+    $items = [['id' => 'x', 'text' => 'X'], ['id' => 'y', 'text' => 'Y']];
+    $pairs = ['pairs' => [['itemId' => 'x', 'optionId' => 'a'], ['itemId' => 'y', 'optionId' => 'b']]];
+    $definitions = [
+        'fill_in_blank' => [['text' => 'جای خالی'], ['text' => 'کیک ۷']],
+        'sequencing' => [['text' => 'Sort', 'options' => $options], ['optionIds' => ['a', 'b']]],
+        'matching' => [['text' => 'Match', 'options' => $options, 'items' => $items], $pairs],
+        'classification' => [['text' => 'Classify', 'options' => $options, 'items' => $items], ['pairs' => [['itemId' => 'x', 'optionId' => 'a'], ['itemId' => 'y', 'optionId' => 'a']]]],
+    ];
+    $versions = [];
+    foreach ($definitions as $kind => [$prompt, $answer]) {
+        $created = api($this, 'teacher', 'POST', 'questions', [...$data, 'kind' => $kind, 'prompt' => $prompt, 'answer_spec' => $answer], $teacher)->assertCreated()->json();
+        api($this, 'teacher', 'POST', 'questions/'.$created['id'].'/versions/'.$created['version_id'].'/publish', [], $teacher)->assertOk();
+        $versions[] = $created['version_id'];
+    }
+    $mixed = api($this, 'teacher', 'POST', 'games', [...$arithmetic, 'title' => 'Mixed engines', 'stages' => [[...$stage, 'question_version_ids' => $versions, 'question_count' => 4, 'successes_required' => 1, 'min_gap_seconds' => 0]]], $teacher)->assertCreated()->json();
+    api($this, 'teacher', 'POST', 'games/'.$mixed['id'].'/versions/'.$mixed['version_id'].'/publish', [], $teacher)->assertOk();
+    $mixedAssignment = api($this, 'teacher', 'POST', 'assignments', ['game_version_id' => $mixed['version_id'], 'classroom_id' => $class, 'student_ids' => [$student2]], $teacher)->assertCreated()->json('id');
+    $mixedStage = api($this, 'student', 'GET', 'assignments/'.$mixedAssignment.'/stages', [], $clients[1])->assertOk()->json('0.id');
+    $mixedSession = api($this, 'student', 'POST', 'assignments/'.$mixedAssignment.'/sessions', ['stage_id' => $mixedStage, 'request_id' => (string) Str::ulid()], $clients[1])->assertCreated()->json('id');
+    for ($i = 0; $i < 4; $i++) {
+        $item = api($this, 'student', 'POST', 'sessions/'.$mixedSession.'/next', [], $clients[1])->assertOk()->json('item');
+        expect($item)->not->toHaveKey('answer_spec');
+        $answer = $definitions[$item['kind']][1];
+        api($this, 'student', 'POST', 'sessions/'.$mixedSession.'/events', ['schemaVersion' => 1, 'eventId' => (string) Str::ulid(), 'sessionId' => $mixedSession, 'itemId' => $item['id'], 'type' => 'answer.submitted', 'payload' => ['answer' => $answer]], $clients[1])->assertOk()->assertJsonPath('display.correct', true);
+    }
+    api($this, 'student', 'POST', 'sessions/'.$mixedSession.'/events', ['schemaVersion' => 1, 'eventId' => (string) Str::ulid(), 'sessionId' => $mixedSession, 'type' => 'session.complete_requested', 'payload' => []], $clients[1])->assertOk()->assertJsonPath('accuracy_bp', 10000);
+
     // Repeated spaced sessions of four items build enough evidence for mastery.
     $pool = [$q['version_id']];
     for ($i = 0; $i < 3; $i++) {

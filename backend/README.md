@@ -129,3 +129,7 @@ composer audit --locked
 ### ورود از پنل‌ها (0.7.0)
 
 برای حساب با دقیقاً یک عضویت فعال در نقش، school_id اختیاری است؛ در عضویت چند مدرسه شناسه لازم است. لینک دانش‌آموز با مسیر `/#token=TOKEN` تعریف شود تا secret به سرور وب فرانت ارسال نشود؛ پنل قبل از exchange fragment را از history حذف می‌کند.
+
+### موتورهای بانک (0.8.0)
+
+fill_in_blank: پاسخ text با تطبیق ی/ک و ارقام؛ sequencing: آرایه optionIds به ترتیب؛ matching و classification: pairs شامل itemId و optionId. matching نگاشت یک‌به‌یک و classification نگاشت چندبه‌یک است. گزینه‌ها و موارد در runtime درهم‌ریخته می‌شوند. هر پاسخ کامل یک رویداد است؛ ارزیابی جزئی در این نسخه انجام نمی‌شود.

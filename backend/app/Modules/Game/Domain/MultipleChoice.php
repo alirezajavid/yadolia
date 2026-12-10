@@ -13,7 +13,7 @@ final class MultipleChoice implements AnswerEngine
 
     public function isValidQuestion(array $prompt, array $answerSpec): bool
     {
-        if (array_keys($answerSpec) !== ['optionIds']) {
+        if (count($prompt) !== 2 || array_keys($answerSpec) !== ['optionIds']) {
             return false;
         }
         $options = $prompt['options'] ?? null;

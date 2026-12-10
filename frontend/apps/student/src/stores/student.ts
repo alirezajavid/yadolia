@@ -5,7 +5,7 @@ import { api, ApiError, resetCsrf, ulid } from '@/services/api';
 type Student = { name: string };
 type Assignment = { id: string; title: string; starts_at: string; due_at: string | null };
 type Stage = { id: string; title: string; unlocked_at: string | null; passed_at: string | null };
-type Item = { id: string; position: number; kind: string; prompt: { text: string; options?: {id: string; text: string}[]; operation?: string } };
+type Item = { id: string; position: number; kind: string; prompt: { text: string; options?: {id: string; text: string}[]; items?: {id: string; text: string}[]; operation?: string } };
 type Result = { game_score: number; accuracy_bp?: number; educational_bp?: number };
 type Next = { state: string; item?: Item; total?: number } & Partial<Result>;
 type Event = { schemaVersion: number; eventId: string; sessionId: string; type: string; payload: {answer: Record<string, unknown>} | []; itemId?: string };

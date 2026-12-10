@@ -103,8 +103,11 @@ final class GameRuntime
             DB::table('game_start_requests')->insert(['school_id' => $school, 'assignment_id' => $assignment, 'student_id' => $student, 'request_id' => $key, 'session_id' => $id]);
             foreach ($questions as $i => $q) {
                 $prompt = json_decode($q->prompt_json, true);
-                if ($q->kind === 'multiple_choice') {
+                if (in_array($q->kind, ['multiple_choice', 'sequencing', 'matching', 'classification'], true)) {
                     shuffle($prompt['options']);
+                }
+                if (isset($prompt['items'])) {
+                    shuffle($prompt['items']);
                 }
                 $skills = DB::table('question_version_skills')->where('question_version_id', $q->id)->get(['skill_version_id', 'weight_bp'])->all();
                 DB::table('game_session_items')->insert(['id' => (string) Str::ulid(), 'school_id' => $school, 'session_id' => $id, 'question_version_id' => $q->id, 'position' => $i + 1, 'prompt_json' => json_encode($prompt, JSON_THROW_ON_ERROR), 'answer_spec_json' => $q->answer_spec_json, 'kind' => $q->kind, 'expected_time_ms' => $q->expected_time_ms, 'difficulty' => $q->difficulty, 'concept_key' => $q->concept_key, 'skills_json' => json_encode($skills, JSON_THROW_ON_ERROR)]);

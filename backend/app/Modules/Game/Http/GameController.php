@@ -66,7 +66,7 @@ final class GameController
         IdentityContext::from($r)->allow(Role::Admin, Role::Teacher, Role::Manager);
         $read = fn (string $name) => json_decode(file_get_contents(resource_path('contracts/'.$name)), true, 512, JSON_THROW_ON_ERROR);
 
-        return response()->json(['game_schema' => $read('game-create-v1.schema.json'), 'engines' => [$read('multiple_choice-v1.json'), $read('true_false-v1.json'), $read('arithmetic-v1.json')]]);
+        return response()->json(['game_schema' => $read('game-create-v1.schema.json'), 'engines' => [$read('multiple_choice-v1.json'), $read('true_false-v1.json'), $read('arithmetic-v1.json'), $read('fill_in_blank-v1.json'), $read('sequencing-v1.json'), $read('matching-v1.json'), $read('classification-v1.json')]]);
     }
 
     public function index(Request $r): JsonResponse
