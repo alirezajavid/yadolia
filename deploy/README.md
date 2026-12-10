@@ -6,15 +6,15 @@
 دامنه اولیه تاییدشده: `javid-tajrishi.ir`. در فایل محیطی روی سرور مقدار `BASE_DOMAIN=javid-tajrishi.ir` تنظیم شود، نه در سورس/manifest. سپس public روی دامنه اصلی و API، admin، manager، teacher، student و parent روی زیردامنه‌های همنام قرار می‌گیرند. تغییر بعدی دامنه از طریق config/هوک آماده‌سازی/DNS/TLS و طبق سند مهاجرت انجام می‌شود.
 
 ## فایل‌ها
-- `deploy.sh`: polling هر دو repo، fetch شاخه main، مقایسه SHA هر دو با آخرین انتشار موفق، ساخت generation تازه، اجرای هوک‌ها، فعال‌سازی یکپارچه با symlink، rollback و journal.
+- `deploy.sh`: polling هر دو repo، fetch شاخه main، مقایسه SHA هر دو با آخرین انتشار موفق، ساخت generation تازه، تولید Changelog فارسی از VERSION و کامیت‌های pin شده، اجرای هوک‌ها، فعال‌سازی یکپارچه با symlink، rollback و journal.
 - `build-release.sh`: نصب dependencyهای قفل‌شده Composer/pnpm، build مستقل شش app (PWA برای manager/teacher/student، SPA برای admin/parent/public) در candidate، نه پوشه live.
 - `deploy.conf.example`: نمونه config قابل تنظیم خارج repo.
 - `cron.example`: دو زمان‌بندی در دقیقه (در ثانیه ۰ و ۳۰؛ اگر اجرای قبلی فعال باشد skip).
 - `tests/test-deploy.sh`: تست محلی بدون دسترسی به سرور واقعی.
 
 ## نصب بعد از تکمیل زیرساخت
-1. کاربر اختصاصی deploy، کلید GitHub read-only و known_hosts معتبر، PATH شامل git/php/composer/node/pnpm، فایل‌های runtime و دسترسی گروهی مناسب PHP-FPM/Nginx ایجاد شوند. اسکریپت و config/هوک‌ها تحت مالکیت و کنترل اپراتور؛ نه root یا www-data. فقط دسترسی محدود به reload سرویس‌های مجاز؛ secret خارج repo و log.
-2. پوشه deploy را در `/opt/yadolia/deploy` نصب کنید، `/opt/yadolia/log` بسازید، config نمونه را به `/etc/yadolia/deploy.conf` منتقل و دو URL مخازن واقعی، BASE_DOMAIN و هوک‌ها را تعیین کنید. Branch پیش‌فرض main، قابل تنظیم.
+1. کاربر اختصاصی deploy، کلید GitHub read-only و known_hosts معتبر، PATH شامل git/python3/php/composer/node/pnpm، فایل‌های runtime و دسترسی گروهی مناسب PHP-FPM/Nginx ایجاد شوند. اسکریپت و config/هوک‌ها تحت مالکیت و کنترل اپراتور؛ نه root یا www-data. فقط دسترسی محدود به reload سرویس‌های مجاز؛ secret خارج repo و log.
+2. پوشه deploy را در `/opt/yadolia/deploy` و پوشه release را در `/opt/yadolia/release` نصب کنید، `/opt/yadolia/log` بسازید، config نمونه را به `/etc/yadolia/deploy.conf` منتقل و دو URL مخازن واقعی، BASE_DOMAIN و هوک‌ها را تعیین کنید. Branch پیش‌فرض main، قابل تنظیم.
 3. Nginx و PHP-FPM از /opt/yadolia/current/backend/public و /opt/yadolia/current/frontend/apps/ROLE/dist/MODE سرو کنند. انتقال config، storage مشترک Laravel، PHP-FPM opcache و worker restart، access modes، TLS، trusted origins و runtime config در هوک‌ها هماهنگ شوند؛ نگهداری و سرو assetهای hash شده نسل قبلی تا پایان پنجره پشتیبانی الزامی است. release generation و symlink باید در یک filesystem باشند.
 4. هوک‌های زیر را تکمیل و با محیط staging و DB مجزا تست کنید؛ قبل از فعال کردن cron، protected main و CI موفق برای پذیرش الزامی است. deploy به commitهای تاییدشده محدود شود؛ اعتبارسنجی/جلوگیری از انتشار commit بدون CI در هوک build یا prepare اعمال شود.
 5. یک بار دستی اجرا و سلامت همه مسیرها/roles بررسی شود. سپس دو خط cron را در crontab کاربر deploy قرار دهید. log rotation و مانیتورینگ خطای deployment و مصرف دیسک تنظیم شود؛ پاک‌سازی generationهای قدیمی فقط با سیاست نگهداری و پس از اطمینان از عدم وابستگی clientها.
@@ -28,7 +28,7 @@
 | PREPARE_HOOK | اعتبارسنجی config، ایجاد runtime config هر app، تنظیم .env/shared storage Laravel، package discovery/cache، backup/بررسی و اجرای migration سازگار عقب‌رو؛ بدون جابه‌جایی current یا انتشار metadata |
 | RELOAD_HOOK | بعد از جابه‌جایی current، reload PHP-FPM/queue و سرویس‌های مرتبط؛ بدون انتشار نسخه |
 | SMOKE_HOOK | سلامت API، صفحه هر شش app، build ID و config/manifest صحیح، دسترسی TLS و عدم leakage؛ خروج غیرصفر در هر خطا |
-| PUBLISH_HOOK | بعد از smoke، تولید و فعال‌سازی اتمیک و idempotent metadata نسخه و changelog پالایش‌شده از commitهای هر repo در بازه انتشار قبلی تا SHA جدید؛ نسخه SemVer/compatibility طبق قرارداد انتشار |
+| PUBLISH_HOOK | بعد از smoke، فعال‌سازی اتمیک و idempotent metadata نسخه و changelog فارسی تولیدشده در RELEASE_DIR/release-notes، با حفظ تاریخچه buildهای موفق؛ نسخه SemVer/compatibility طبق قرارداد انتشار |
 | ROLLBACK_HOOK | دو آرگومان previous release (ممکن است خالی باشد) و candidate؛ بعد از برگشت symlink، بازگرداندن metadata و reload serviceها و بررسی سلامت قبلی؛ در نخستین deploy ناموفق، عدم ارائه برنامه ناقص. rollback خودکار DB ممنوع |
 
 هوک‌های محیطی هنوز باید با ساخت برنامه‌ها پیاده شوند. اسکریپت اجازه اجرای انتشار بدون آنها نمی‌دهد. اگر crash در مرحله activation (journal pending) رخ دهد، اجراهای بعد متوقف می‌شوند تا اپراتور وضعیت symlink، سرویس، schema و release metadata را reconcile کند. فقط پس از تایید رفع مغایرت journal پاک شود. در خطا قبل از activation، نسل قبلی باقی می‌ماند؛ در خطا بعد از switch، rollback به نسل قبلی تلاش می‌شود. migration باید عقب‌سازگار باشد، نه down خودکار.
@@ -51,3 +51,5 @@ bash -n deploy/build-release.sh
 bash deploy/tests/test-deploy.sh
 ```
 تست پوشش initial deploy، no-op، تغییر SHA، build/smoke/publish failure، rollback، retry، اجرای دستی، flock و crash guard. تست عملی روی دو repo واقعی، CI، Laravel/Quasar، سرویس‌های Ubuntu و دامنه اولیه هنوز باقی است.
+
+تولید Changelog پیش از Build اجباری است؛ [قرارداد و راهنما](../release/README.md). Backend باید فایل VERSION معتبر داشته باشد. بدون اطلاعات فارسی بازبینی‌شده برای commit کاربرمحور، استقرار متوقف می‌شود.

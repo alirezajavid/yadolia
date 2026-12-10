@@ -109,6 +109,20 @@ log "Building $RELEASE_ID ($BACKEND_SHA / $FRONTEND_SHA)"
 mkdir -p "$release/backend" "$release/frontend"
 git -C "$BACKEND_GIT_DIR" archive "$BACKEND_SHA" | tar -x -C "$release/backend"
 git -C "$FRONTEND_GIT_DIR" archive "$FRONTEND_SHA" | tar -x -C "$release/frontend"
+# Resolve the product version from the pinned Backend source, not a mutable host default.
+[[ -f "$release/backend/VERSION" ]] || die 'Missing Backend VERSION'
+VERSION="$(cat "$release/backend/VERSION")"
+export VERSION
+notes_args=(--version "$VERSION" --build-id "$RELEASE_ID"
+  --backend-repo "$BACKEND_GIT_DIR" --backend-to "$BACKEND_SHA"
+  --frontend-repo "$FRONTEND_GIT_DIR" --frontend-to "$FRONTEND_SHA"
+  --output "$release/release-notes")
+if [[ -n "$previous" ]]; then
+  read -r previous_backend previous_frontend < "$previous/.deployed"
+  [[ -n "$previous_backend" && -n "$previous_frontend" ]] || die 'Invalid previous release SHA state'
+  notes_args+=(--backend-from "$previous_backend" --frontend-from "$previous_frontend")
+fi
+python3 "$SCRIPT_DIR/../release/generate-changelog.py" "${notes_args[@]}"
 "$BUILD_HOOK" "$release"
 # Prepare host configuration, shared storage, tested backward-compatible DB migrations.
 # Journal before any production preparation, so interruption cannot silently retry.

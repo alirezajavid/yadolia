@@ -9,6 +9,8 @@
 
 دامنه اولیه استقرار: `javid-tajrishi.ir` (فقط تنظیم محیطی، نه hardcode). [اسکریپت و راهنمای استقرار خودکار](deploy/README.md).
 
+[تاریخچه تغییرات فارسی](CHANGELOG.fa.md) و [ابزار تولید Changelog هر نسخه](release/README.md).
+
 | فایل | هدف |
 |---|---|
 | [YADOLIA-Domain-Configuration-and-Migration-v0.1.md](docs/operations/YADOLIA-Domain-Configuration-and-Migration-v0.1.md) | پیکربندی مرکزی دامنه، runtime config و مهاجرت امن |

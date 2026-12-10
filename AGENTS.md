@@ -17,3 +17,5 @@ This repository holds the canonical product documentation and architecture contr
 - Keep release/version/build contracts and user-facing changelog synchronized. Conventional Commits. Do not change architectural decisions without an ADR.
 
 - Production auto-deploy polls main in both application repositories every 30 seconds; changes in either trigger coordinated build of backend and all six frontend apps. Use deploy/deploy.sh and its mandatory activation, smoke, and rollback gates; never publish release metadata before smoke.
+
+- For user-facing feat/fix/perf/security commits, use reviewed Persian Changelog-fa and Changelog-audience trailers (or explicitly internal); maintain product VERSION in Backend. Generate the Persian release notes from exact SHAs before activation; see release/README.md.

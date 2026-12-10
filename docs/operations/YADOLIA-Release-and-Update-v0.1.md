@@ -66,3 +66,6 @@ CI/CD همان artifact را روی هر محیط با config runtime و تنظ�
 
 ## استقرار خودکار در محیط اولیه
 برای دامنه اولیه `javid-tajrishi.ir` (config محیطی) و توسعه بعدی، [deploy/deploy.sh و راهنمای استقرار](../../deploy/README.md) هر ۳۰ ثانیه با دو ورودی cron شاخه main هر دو repo اجرایی را بررسی می‌کند. اگر هر کدام تغییر کند، همه appها و Backend از SHAهای pin شده Build/Deploy شوند؛ این سیاست rollout خودکار فعلی است و قابلیت build مستقل app در معماری حفظ می‌شود. هیچ build در پوشه live اجرا نشود؛ flock، release generation، rollback و smoke اجباری. فقط پس از موفقیت همه برنامه‌ها release metadata فعال شود. اجرای دستی با --force ممکن است. هوک‌های host و repoهای واقعی هنوز به هنگام پیاده‌سازی تکمیل و تست شوند.
+
+## پیاده‌سازی تولید Changelog فارسی
+ابزار [release/generate-changelog.py](../../release/README.md) از VERSION ریشه Backend و بازه SHA آخرین release موفق تا نسخه جدید هر دو مخزن، JSON تفکیک نقش و Markdown فارسی تولید می‌کند. release candidate قبل از Build آماده می‌شود؛ commitهای کاربرمحور بدون trailer فارسی بازبینی‌شده یا internal صریح رد می‌شوند. فقط PUBLISH_HOOK پس از smoke حق فعال‌کردن metadata و ذخیره تاریخچه را دارد. API و UI نمایش نسخه و تاریخچه هنوز در تسک‌های 045/047 تکمیل می‌شوند.

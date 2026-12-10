@@ -49,7 +49,7 @@
 | YAD-043 | اولین login و پیشنهاد نصب | 042 | native prompt یا راهنمای دستی؛ نصب قبلی/رد بدون مزاحمت و مسیر نصب در تنظیمات |
 | YAD-044 | جلوگیری از زوم ناخواسته و mobile UI | 042 | focus/keyboard و لمس در iOS/Android بدون auto-zoom، responsive و accessibility |
 | YAD-045 | release metadata و SemVer در UI/API | 001,004 | نسخه/build واقعی و minimum، no-store، 1.10 > 1.9، per-role channel |
-| YAD-046 | Changelog و build release pipeline | 045 | تولید از tag/commits دو repo، نقش‌ها و متن فارسی؛ بدون PII، release پس از smoke |
+| YAD-046 | Changelog و build release pipeline | 045 | تولید فارسی از SHAهای pin شده دو repo و trailerهای بازبینی‌شده؛ CLI و integration mock آماده، API/history/PUBLISH واقعی باقی؛ بدون PII، release پس از smoke |
 | YAD-047 | پیام update و تایید کاربر | 042,045,046 | مدیر/ادمین/معلم update یا بعداً؛ safe point، تازه‌سازی یک بار و بررسی build |
 | YAD-048 | سایت عمومی معرفی و Trial | 036,041 | responsive RTL، امکانات واقعی، CTA و اعداد Trial از پلن |
 | YAD-049 | فرم درخواست مدرسه و پنل ادمین | 048,038 | validation/rate limit، review، تبدیل idempotent به tenant+Trial، دعوت امن |
