@@ -20,7 +20,7 @@
 
 ## ۲. فولدر و مرز App
 ```
-yadolia-frontend/
+frontend/
   apps/
     admin/
     manager/

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Poll both repositories, build an immutable generation, then activate it.
+# Poll the monorepo, build an immutable generation, then activate it.
 set -Eeuo pipefail
 umask 027
 export GIT_TERMINAL_PROMPT=0
@@ -15,7 +15,7 @@ die() { log "ERROR: $*" >&2; exit 1; }
 # Trusted operator-owned shell configuration; never source from a repository checkout.
 # shellcheck source=/dev/null
 source "$CONFIG"
-: "${DEPLOY_ROOT:?Set DEPLOY_ROOT}" "${BACKEND_REPO:?Set BACKEND_REPO}" "${FRONTEND_REPO:?Set FRONTEND_REPO}" "${BASE_DOMAIN:?Set BASE_DOMAIN}"
+: "${DEPLOY_ROOT:?Set DEPLOY_ROOT}" "${PROJECT_REPO:?Set PROJECT_REPO}" "${BASE_DOMAIN:?Set BASE_DOMAIN}"
 BRANCH="${BRANCH:-main}"
 BUILD_HOOK="${BUILD_HOOK:-$SCRIPT_DIR/build-release.sh}"
 : "${PREPARE_HOOK:?Set PREPARE_HOOK}" "${RELOAD_HOOK:?Set RELOAD_HOOK}" "${SMOKE_HOOK:?Set SMOKE_HOOK}" "${PUBLISH_HOOK:?Set PUBLISH_HOOK}" "${ROLLBACK_HOOK:?Set ROLLBACK_HOOK}"
@@ -58,17 +58,19 @@ fetch_head() {
   timeout "$FETCH_TIMEOUT" git -C "$dir" fetch --quiet --tags origin "refs/heads/$BRANCH" >&2 || return
   git -C "$dir" rev-parse --verify 'FETCH_HEAD^{commit}'
 }
-export BACKEND_GIT_DIR="$DEPLOY_ROOT/git/backend.git"
-export FRONTEND_GIT_DIR="$DEPLOY_ROOT/git/frontend.git"
-BACKEND_SHA="$(fetch_head "$BACKEND_REPO" "$BACKEND_GIT_DIR")" || die 'Backend fetch failed'
-FRONTEND_SHA="$(fetch_head "$FRONTEND_REPO" "$FRONTEND_GIT_DIR")" || die 'Frontend fetch failed'
-export BACKEND_SHA FRONTEND_SHA
-pair="$BACKEND_SHA $FRONTEND_SHA"
-if (( ! force )) && [[ -f "$current/.deployed" && "$(cat "$current/.deployed")" == "$pair" ]]; then exit 0; fi
+export PROJECT_GIT_DIR="$DEPLOY_ROOT/git/project.git"
+PROJECT_SHA="$(fetch_head "$PROJECT_REPO" "$PROJECT_GIT_DIR")" || die 'Project fetch failed'
+export PROJECT_SHA
+if [[ -f "$current/.deployed" ]]; then
+  old_sha="$(cat "$current/.deployed")"
+  [[ "$old_sha" =~ ^[0-9a-f]{40,64}$ ]] || die 'Invalid previous monorepo SHA state'
+  git -C "$PROJECT_GIT_DIR" merge-base --is-ancestor "$old_sha" "$PROJECT_SHA" || die 'New main is not descended from deployed SHA'
+  if (( ! force )) && [[ "$old_sha" == "$PROJECT_SHA" ]]; then exit 0; fi
+fi
 previous=""
 [[ ! -L "$current" ]] || previous="$(readlink -f "$current")"
 export PREVIOUS_RELEASE="$previous"
-release="$(mktemp -d "$DEPLOY_ROOT/releases/$(date -u +%Y%m%dT%H%M%SZ)-${BACKEND_SHA:0:8}-${FRONTEND_SHA:0:8}-XXXXXX")"
+release="$(mktemp -d "$DEPLOY_ROOT/releases/$(date -u +%Y%m%dT%H%M%SZ)-${PROJECT_SHA:0:12}-XXXXXX")"
 chmod 0750 "$release"
 export RELEASE_DIR="$release"
 export RELEASE_ID="${release##*/}"
@@ -105,22 +107,21 @@ finish() {
 trap finish EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
-log "Building $RELEASE_ID ($BACKEND_SHA / $FRONTEND_SHA)"
-mkdir -p "$release/backend" "$release/frontend"
-git -C "$BACKEND_GIT_DIR" archive "$BACKEND_SHA" | tar -x -C "$release/backend"
-git -C "$FRONTEND_GIT_DIR" archive "$FRONTEND_SHA" | tar -x -C "$release/frontend"
-# Resolve the product version from the pinned Backend source, not a mutable host default.
+log "Building $RELEASE_ID ($PROJECT_SHA)"
+# Export both application trees from exactly the same Git commit.
+git -C "$PROJECT_GIT_DIR" archive "$PROJECT_SHA" backend frontend | tar -x -C "$release"
 [[ -f "$release/backend/VERSION" ]] || die 'Missing Backend VERSION'
 VERSION="$(cat "$release/backend/VERSION")"
 export VERSION
 notes_args=(--version "$VERSION" --build-id "$RELEASE_ID"
-  --backend-repo "$BACKEND_GIT_DIR" --backend-to "$BACKEND_SHA"
-  --frontend-repo "$FRONTEND_GIT_DIR" --frontend-to "$FRONTEND_SHA"
-  --output "$release/release-notes")
+  --repo "$PROJECT_GIT_DIR" --to "$PROJECT_SHA" --output "$release/release-notes")
 if [[ -n "$previous" ]]; then
-  read -r previous_backend previous_frontend < "$previous/.deployed"
-  [[ -n "$previous_backend" && -n "$previous_frontend" ]] || die 'Invalid previous release SHA state'
-  notes_args+=(--backend-from "$previous_backend" --frontend-from "$previous_frontend")
+  notes_args+=(--from "$(cat "$previous/.deployed")")
+else
+  # First deployment skips only the documented pre-implementation history.
+  baseline="$(git -C "$PROJECT_GIT_DIR" show "$PROJECT_SHA:release/CHANGELOG_BASE")" || die 'Missing first-release changelog baseline'
+  [[ "$baseline" =~ ^[0-9a-f]{40,64}$ ]] || die 'Invalid first-release changelog baseline'
+  notes_args+=(--from "$baseline")
 fi
 python3 "$SCRIPT_DIR/../release/generate-changelog.py" "${notes_args[@]}"
 "$BUILD_HOOK" "$release"
@@ -136,7 +137,7 @@ set_current "$release"
 "$SMOKE_HOOK" "$release"
 # Publish only after all apps pass smoke; must be atomic/idempotent in the hook.
 "$PUBLISH_HOOK" "$release"
-printf '%s\n' "$pair" > "$release/.deployed"
+printf '%s\n' "$PROJECT_SHA" > "$release/.deployed"
 rm -f -- "$pending"
 journal=0
 log "Deployed $RELEASE_ID successfully"

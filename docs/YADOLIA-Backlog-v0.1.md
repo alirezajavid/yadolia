@@ -4,7 +4,7 @@
 ## فاز ۱ — زیرساخت و vertical slice
 | ID | کار | وابستگی | پذیرش |
 |---|---|---|---|
-| YAD-001 | repo Backend تک API و Frontend workspace شامل ۵ app مستقل + public، lint و CI | — | ساختار استاندارد Laravel/Quasar، ابزارها، lockfile، build/test مستقل، env نمونه بدون secret |
+| YAD-001 | Monorepo با backend/ تک API و frontend/ workspace شامل ۵ app مستقل + public، lint و CI | — | ساختار استاندارد Laravel/Quasar، ابزارها، lockfile، build/test مستقل، env نمونه بدون secret |
 | YAD-002 | migrations هویت و مدارس | 001,056 | عضویت چند مدرسه با role مستقل؛ FK tenant mismatch رد |
 | YAD-003 | login/logout/session/me چهار نقش با username/password | 002 | student password login فقط طبق policy مدرسه (058)، role-bound session، hash، invalid 401، rate limit، revoke |
 | YAD-004 | TenantContext و policy | 003 | درخواست با school header جعلی، id مدرسه دیگر یا job اشتباه رد |
@@ -49,7 +49,7 @@
 | YAD-043 | اولین login و پیشنهاد نصب | 042 | native prompt یا راهنمای دستی؛ نصب قبلی/رد بدون مزاحمت و مسیر نصب در تنظیمات |
 | YAD-044 | جلوگیری از زوم ناخواسته و mobile UI | 042 | focus/keyboard و لمس در iOS/Android بدون auto-zoom، responsive و accessibility |
 | YAD-045 | release metadata و SemVer در UI/API | 001,004 | نسخه/build واقعی و minimum، no-store، 1.10 > 1.9، per-role channel |
-| YAD-046 | Changelog و build release pipeline | 045 | تولید فارسی از SHAهای pin شده دو repo و trailerهای بازبینی‌شده؛ CLI و integration mock آماده، API/history/PUBLISH واقعی باقی؛ بدون PII، release پس از smoke |
+| YAD-046 | Changelog و build release pipeline | 045 | تولید فارسی از بازه SHAهای pin شده یک repo و trailerهای بازبینی‌شده؛ CLI و integration mock آماده، API/history/PUBLISH واقعی باقی؛ بدون PII، release پس از smoke |
 | YAD-047 | پیام update و تایید کاربر | 042,045,046 | مدیر/ادمین/معلم update یا بعداً؛ safe point، تازه‌سازی یک بار و بررسی build |
 | YAD-048 | سایت عمومی معرفی و Trial | 036,041 | responsive RTL، امکانات واقعی، CTA و اعداد Trial از پلن |
 | YAD-049 | فرم درخواست مدرسه و پنل ادمین | 048,038 | validation/rate limit، review، تبدیل idempotent به tenant+Trial، دعوت امن |
@@ -63,7 +63,7 @@
 | YAD-057 | Quasar workspace patterns و ابزارهای Frontend | 001,055 | Vue TS strict/Pinia/Axios/i18n/Ajv، structure یکسان، lint/vitest/playwright، API types و no cross-app import |
 | YAD-058 | تنظیم روش ورود دانش‌آموز توسط مدیر مدرسه و راه‌اندازی رمز | 003,008,051 | link_only پیش‌فرض؛ password_only/both، دعوت/reset امن، آمادگی حساب‌ها، رد روش غیرفعال در API، ابطال session/لینک، audit و عدم اثر روی مدارس دیگر |
 | YAD-059 | تنظیم مستقل دامنه و تمرین مهاجرت A→B | 052,057 | runtime config، Laravel URL builder، origin validation، یک artifact روی دو دامنه، PWA/session/QR migration، rollback و حفظ داده؛ بدون hardcode |
-| YAD-060 | استقرار خودکار cron هر ۳۰ ثانیه روی دامنه اولیه | 034,052,056,057,059 | fetch هر دو main، SHA compare، build همه appها، flock، migration سازگار، smoke، publish و rollback؛ تست mock آماده، تکمیل host hooks و staging واقعی باقی |
+| YAD-060 | استقرار خودکار cron هر ۳۰ ثانیه روی دامنه اولیه | 034,052,056,057,059 | fetch شاخه main مخزن واحد، SHA compare، build همه appها، flock، migration سازگار، smoke، publish و rollback؛ تست mock آماده، تکمیل host hooks و staging واقعی باقی |
 
 **Gate فاز ۱:** ۶۰ کار و مسیر واقعی آزمایشی MCQ؛ هیچ leakage، grading کلاینتی یا duplicate unlock. فاز ۱ شامل پیش‌نیاز یک موتور نمونه است، نه عرضه کامل همه موتورها.
 
@@ -128,4 +128,4 @@
 - Gate هر فاز: staging demo، گزارش آزمون، accessibility spot-check، امنیت isolation، sign-off محصول. موارد ابهام در ADR/PRD ثبت شوند.
 
 ## وضعیت kickoff
-- اسکلت محلی Frontend (YAD-001/055/057): شش app، سه PWA، RTL، Pinia، وزیرمتن، runtime-config و CI starter؛ lint/typecheck، ۳ تست config و ۶ build موفق. کامیت محلی `9e66fe5`، Push به مخزن مستقل هنوز به ایجاد/دسترسی repo وابسته است. Backend و API هنوز تکمیل نشده‌اند؛ تسک‌ها بسته نشده‌اند.
+- اسکلت محلی Frontend (YAD-001/055/057): شش app، سه PWA، RTL، Pinia، وزیرمتن، runtime-config و CI starter؛ lint/typecheck، ۳ تست config و ۶ build موفق. اسکلت در پوشه `frontend/` مخزن واحد قرار گرفته است؛ اجرای CI ریموت هنوز نیاز به تایید دارد. Backend و API هنوز تکمیل نشده‌اند؛ تسک‌ها بسته نشده‌اند.

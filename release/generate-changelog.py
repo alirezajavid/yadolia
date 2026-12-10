@@ -92,7 +92,7 @@ def collect(repo: Path, previous: str | None, target: str) -> tuple[str, str | N
             raise ValueError(f"{repo}: previous SHA is not an ancestor of target")
     rev = f"{base}..{head}" if base else head
     # Merge commits are included: squash commits can carry approved trailers;
-    # equivalent notes are deduplicated across both repositories.
+    # equivalent notes are deduplicated across commits.
     shas = git(repo, "rev-list", "--reverse", "--topo-order", rev).splitlines()
     notes = []
     for sha in shas:
@@ -106,20 +106,15 @@ def generate(args: argparse.Namespace) -> dict:
     match = SEMVER.fullmatch(args.version)
     if not match or (match.group(4) and any(x.isdigit() and len(x) > 1 and x.startswith("0") for x in match.group(4).split("."))):
         raise ValueError("version must be valid SemVer (e.g. 0.1.0)")
-    sources = {}
+    head, prior, items = collect(args.repo, args.from_ref, args.to)
+    sources = {"project": {"from": prior, "to": head}}
     notes: list[dict] = []
     seen = set()
-    for name in ("backend", "frontend"):
-        repo = getattr(args, name + "_repo")
-        base = getattr(args, name + "_from")
-        target = getattr(args, name + "_to")
-        head, prior, items = collect(repo, base, target)
-        sources[name] = {"from": prior, "to": head}
-        for item in items:
-            key = (item["type"], tuple(item["audience"]), item["title"], item["description"])
-            if key not in seen:
-                notes.append(item)
-                seen.add(key)
+    for item in items:
+        key = (item["type"], tuple(item["audience"]), item["title"], item["description"])
+        if key not in seen:
+            notes.append(item)
+            seen.add(key)
     if not re.fullmatch(r"[a-zA-Z0-9._-]{1,128}", args.build_id):
         raise ValueError("invalid build ID")
     return {"schemaVersion": 1, "productVersion": args.version, "buildId": args.build_id, "sources": sources,
@@ -145,10 +140,9 @@ def main() -> int:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--version", required=True)
     p.add_argument("--build-id", required=True)
-    for name in ("backend", "frontend"):
-        p.add_argument(f"--{name}-repo", required=True, type=Path)
-        p.add_argument(f"--{name}-from", help="previous deployed SHA; omit only on first release")
-        p.add_argument(f"--{name}-to", required=True, help="exact target SHA or ref")
+    p.add_argument("--repo", required=True, type=Path)
+    p.add_argument("--from", dest="from_ref", help="previous deployed SHA or first release baseline")
+    p.add_argument("--to", required=True, help="exact target SHA or ref")
     p.add_argument("--output", required=True, type=Path, help="new candidate output directory (not live)")
     args = p.parse_args()
     try:

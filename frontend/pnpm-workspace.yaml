@@ -1,0 +1,11 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+  - 'apps/*/src-pwa'
+allowBuilds:
+  '@parcel/watcher': true
+  core-js: true
+  esbuild: true
+  lightningcss: true
+  rolldown: true
+  unrs-resolver: true

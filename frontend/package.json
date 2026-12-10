@@ -1,0 +1,12 @@
+{
+  "name": "yadolia-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "build": "pnpm -r --filter \"./apps/*\" run build",
+    "lint": "pnpm -r --filter \"./apps/*\" run lint",
+    "typecheck": "pnpm -r --filter \"./apps/*\" run typecheck",
+    "test": "node --experimental-strip-types --test packages/runtime-config/tests/*.test.ts"
+  }
+}

@@ -14,7 +14,7 @@
 | Public website | yadolia.example | بدون ورود؛ فرم درخواست مدرسه |
 | Central API | api.yadolia.example | REST /api/v1؛ احراز هویت و مجوز متمرکز |
 
-هر Frontend برنامه، router، layout، build artifacts، entry point، تنظیمات و DNS/TLS مستقل دارد؛ نه صرفاً مسیرهای متفاوت در یک SPA و نه پنج Backend. پیشنهاد سازماندهی: یک repo مستقل Backend و یک repo Frontend از نوع workspace/monorepo با apps/admin, manager, teacher, student, parent, public و packages مشترک مثل API client، design tokens، auth helpers، RTL/i18n. هر app مستقل build/test/deploy شود؛ در آینده تفکیک repoها ممکن است. نام دامنه و شیوه نهایی repo توسط سیاست پروژه قابل تعیین است. هیچ کد نقش دیگر لزوماً در bundle app قرار نگیرد. تمام ارتباطات HTTP/HTTPS به API مرکزی؛ Frontend هرگز DB مستقیم ندارد.
+هر Frontend برنامه، router، layout، build artifacts، entry point، تنظیمات و DNS/TLS مستقل دارد؛ نه صرفاً مسیرهای متفاوت در یک SPA و نه پنج Backend. سازماندهی مصوب: یک مخزن Monorepo با `backend/` و `frontend/` از نوع pnpm workspace با apps/admin, manager, teacher, student, parent, public و packages مشترک مثل API client، design tokens، auth helpers، RTL/i18n. هر app مستقل build/test/deploy شود؛ در آینده تفکیک repoها ممکن است. نام دامنه مستقل از ساختار مخزن و قابل تنظیم در runtime است. هیچ کد نقش دیگر لزوماً در bundle app قرار نگیرد. تمام ارتباطات HTTP/HTTPS به API مرکزی؛ Frontend هرگز DB مستقیم ندارد.
 
 ## ۲. ورود چهار نقش با نام کاربری/رمز
 - Super Admin، School Manager، Teacher و Parent همگی از username + password در Frontend خود استفاده می‌کنند. ایمیل اختیاری برای تماس/بازیابی تاییدشده است و الزام به عنوان نام کاربری ندارد. Student نیز از این مسیر فقط در نقش Student و مدرسه‌ای که ورود با رمز را مجاز کرده پذیرفته شود؛ عضویت مستقل دیگر مطابق policy همان نقش بررسی شود.

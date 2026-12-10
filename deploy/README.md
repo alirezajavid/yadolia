@@ -1,12 +1,12 @@
 # استقرار خودکار یادولیا (Ubuntu / Nginx)
 
 ## وضعیت
-اسکریپت هماهنگ‌کننده و build adapter واقعی آماده و با Git محلی/هوک‌های آزمایشی تست شده‌اند. هنوز سورس Laravel و Quasar، URL مخازن اجرایی، مسیر PHP-FPM، runtime configuration، سرویس worker و endpointهای health/release وجود ندارند؛ در نتیجه این اسکریپت هنوز برای فعال‌سازی روی سرور production آماده نیست. پس از ساخت برنامه‌ها و تکمیل هوک‌های اجباری، تست staging و تایید عملیاتی لازم است.
+اسکریپت هماهنگ‌کننده و build adapter واقعی آماده و با Git محلی/هوک‌های آزمایشی تست شده‌اند. اسکلت Quasar در مخزن موجود است، اما هنوز سورس Laravel، تنظیمات عملیاتی PHP-FPM، runtime configuration سرور، سرویس worker و endpointهای health/release تکمیل نشده‌اند؛ در نتیجه این اسکریپت هنوز برای فعال‌سازی روی سرور production آماده نیست. پس از ساخت برنامه‌ها و تکمیل هوک‌های اجباری، تست staging و تایید عملیاتی لازم است.
 
 دامنه اولیه تاییدشده: `javid-tajrishi.ir`. در فایل محیطی روی سرور مقدار `BASE_DOMAIN=javid-tajrishi.ir` تنظیم شود، نه در سورس/manifest. سپس public روی دامنه اصلی و API، admin، manager، teacher، student و parent روی زیردامنه‌های همنام قرار می‌گیرند. تغییر بعدی دامنه از طریق config/هوک آماده‌سازی/DNS/TLS و طبق سند مهاجرت انجام می‌شود.
 
 ## فایل‌ها
-- `deploy.sh`: polling هر دو repo، fetch شاخه main، مقایسه SHA هر دو با آخرین انتشار موفق، ساخت generation تازه، تولید Changelog فارسی از VERSION و کامیت‌های pin شده، اجرای هوک‌ها، فعال‌سازی یکپارچه با symlink، rollback و journal.
+- `deploy.sh`: polling مخزن واحد، fetch شاخه main، مقایسه SHA پروژه با آخرین انتشار موفق، ساخت generation تازه، تولید Changelog فارسی از VERSION و کامیت‌های pin شده مخزن واحد، اجرای هوک‌ها، فعال‌سازی یکپارچه با symlink، rollback و journal.
 - `build-release.sh`: نصب dependencyهای قفل‌شده Composer/pnpm، build مستقل شش app (PWA برای manager/teacher/student، SPA برای admin/parent/public) در candidate، نه پوشه live.
 - `deploy.conf.example`: نمونه config قابل تنظیم خارج repo.
 - `cron.example`: دو زمان‌بندی در دقیقه (در ثانیه ۰ و ۳۰؛ اگر اجرای قبلی فعال باشد skip).
@@ -14,17 +14,17 @@
 
 ## نصب بعد از تکمیل زیرساخت
 1. کاربر اختصاصی deploy، کلید GitHub read-only و known_hosts معتبر، PATH شامل git/python3/php/composer/node/pnpm، فایل‌های runtime و دسترسی گروهی مناسب PHP-FPM/Nginx ایجاد شوند. اسکریپت و config/هوک‌ها تحت مالکیت و کنترل اپراتور؛ نه root یا www-data. فقط دسترسی محدود به reload سرویس‌های مجاز؛ secret خارج repo و log.
-2. پوشه deploy را در `/opt/yadolia/deploy` و پوشه release را در `/opt/yadolia/release` نصب کنید، `/opt/yadolia/log` بسازید، config نمونه را به `/etc/yadolia/deploy.conf` منتقل و دو URL مخازن واقعی، BASE_DOMAIN و هوک‌ها را تعیین کنید. Branch پیش‌فرض main، قابل تنظیم.
+2. پوشه deploy را در `/opt/yadolia/deploy` و پوشه release را در `/opt/yadolia/release` نصب کنید، `/opt/yadolia/log` بسازید، config نمونه را به `/etc/yadolia/deploy.conf` منتقل و PROJECT_REPO (مخزن واحد)، BASE_DOMAIN و هوک‌ها را تعیین کنید. Branch پیش‌فرض main، قابل تنظیم.
 3. Nginx و PHP-FPM از /opt/yadolia/current/backend/public و /opt/yadolia/current/frontend/apps/ROLE/dist/MODE سرو کنند. انتقال config، storage مشترک Laravel، PHP-FPM opcache و worker restart، access modes، TLS، trusted origins و runtime config در هوک‌ها هماهنگ شوند؛ نگهداری و سرو assetهای hash شده نسل قبلی تا پایان پنجره پشتیبانی الزامی است. release generation و symlink باید در یک filesystem باشند.
 4. هوک‌های زیر را تکمیل و با محیط staging و DB مجزا تست کنید؛ قبل از فعال کردن cron، protected main و CI موفق برای پذیرش الزامی است. deploy به commitهای تاییدشده محدود شود؛ اعتبارسنجی/جلوگیری از انتشار commit بدون CI در هوک build یا prepare اعمال شود.
 5. یک بار دستی اجرا و سلامت همه مسیرها/roles بررسی شود. سپس دو خط cron را در crontab کاربر deploy قرار دهید. log rotation و مانیتورینگ خطای deployment و مصرف دیسک تنظیم شود؛ پاک‌سازی generationهای قدیمی فقط با سیاست نگهداری و پس از اطمینان از عدم وابستگی clientها.
 
 ## قرارداد هوک‌های اجباری
-همه executable و مسیر مطلق در فایل config (trusted shell config)؛ exit 0 فقط در موفقیت. fail closed؛ timeout متناسب برای عملیات طولانی در خود هوک، secret چاپ نشود. متغیرهای محیطی RELEASE_DIR، RELEASE_ID، BACKEND_SHA، FRONTEND_SHA، BACKEND_GIT_DIR، FRONTEND_GIT_DIR، PREVIOUS_RELEASE، DEPLOY_ROOT، BRANCH، BASE_DOMAIN و URLهای نقش‌ها قابل استفاده‌اند.
+همه executable و مسیر مطلق در فایل config (trusted shell config)؛ exit 0 فقط در موفقیت. fail closed؛ timeout متناسب برای عملیات طولانی در خود هوک، secret چاپ نشود. متغیرهای محیطی RELEASE_DIR، RELEASE_ID، PROJECT_SHA، PROJECT_GIT_DIR، PREVIOUS_RELEASE، DEPLOY_ROOT، BRANCH، BASE_DOMAIN و URLهای نقش‌ها قابل استفاده‌اند.
 
 | هوک | وظیفه |
 |---|---|
-| BUILD_HOOK (پیش‌فرض آماده) | ساخت از SHAهای pin شده و بررسی خروجی؛ اجرای quality gates مورد تایید در CI/staging؛ composer scripts موردنیاز بعد از آماده بودن runtime در prepare، بدون دسترسی build به DB عملیاتی |
+| BUILD_HOOK (پیش‌فرض آماده) | ساخت از SHA واحد pin شده و بررسی خروجی؛ اجرای quality gates مورد تایید در CI/staging؛ composer scripts موردنیاز بعد از آماده بودن runtime در prepare، بدون دسترسی build به DB عملیاتی |
 | PREPARE_HOOK | اعتبارسنجی config، ایجاد runtime config هر app، تنظیم .env/shared storage Laravel، package discovery/cache، backup/بررسی و اجرای migration سازگار عقب‌رو؛ بدون جابه‌جایی current یا انتشار metadata |
 | RELOAD_HOOK | بعد از جابه‌جایی current، reload PHP-FPM/queue و سرویس‌های مرتبط؛ بدون انتشار نسخه |
 | SMOKE_HOOK | سلامت API، صفحه هر شش app، build ID و config/manifest صحیح، دسترسی TLS و عدم leakage؛ خروج غیرصفر در هر خطا |
@@ -40,9 +40,9 @@
 ```
 ```bash
 /opt/yadolia/deploy/deploy.sh
-/opt/yadolia/deploy/deploy.sh --force   # حتی با SHAهای یکسان؛ همان lock و گیت‌ها
+/opt/yadolia/deploy/deploy.sh --force   # حتی با SHA یکسان؛ همان lock و گیت‌ها
 ```
-هر poll هر دو مخزن را fetch می‌کند؛ اگر هر دو SHA همان نسخه موفق باشند، بدون build خارج می‌شود. تغییر هر کدام موجب build و به‌روزرسانی یکپارچه کل مجموعه می‌شود. خطای شبکه نسخه فعال را تغییر نمی‌دهد. اجرای concurrent با flock رد می‌شود. تکرار شکست در log قابل مشاهده است؛ برای شکست مداوم cron را متوقف/رفع عیب کنید. پیشنهاد update کاربر پس از انتشار موفق و طبق safe point PWA است.
+هر poll مخزن واحد را fetch می‌کند؛ اگر SHA همان نسخه موفق باشد، بدون build خارج می‌شود. تغییر SHA موجب build و به‌روزرسانی یکپارچه کل مجموعه می‌شود. خطای شبکه نسخه فعال را تغییر نمی‌دهد. اجرای concurrent با flock رد می‌شود. تکرار شکست در log قابل مشاهده است؛ برای شکست مداوم cron را متوقف/رفع عیب کنید. پیشنهاد update کاربر پس از انتشار موفق و طبق safe point PWA است.
 
 ## تست
 ```bash
@@ -50,8 +50,8 @@ bash -n deploy/deploy.sh
 bash -n deploy/build-release.sh
 bash deploy/tests/test-deploy.sh
 ```
-تست پوشش initial deploy، no-op، تغییر SHA، build/smoke/publish failure، rollback، retry، اجرای دستی، flock و crash guard. تست عملی روی دو repo واقعی، CI، Laravel/Quasar، سرویس‌های Ubuntu و دامنه اولیه هنوز باقی است.
+تست پوشش initial deploy، no-op، تغییر SHA، build/smoke/publish failure، rollback، retry، اجرای دستی، flock و crash guard. تست عملی روی مخزن واقعی، CI، Laravel/Quasar، سرویس‌های Ubuntu و دامنه اولیه هنوز باقی است.
 
-تولید Changelog پیش از Build اجباری است؛ [قرارداد و راهنما](../release/README.md). Backend باید فایل VERSION معتبر داشته باشد. بدون اطلاعات فارسی بازبینی‌شده برای commit کاربرمحور، استقرار متوقف می‌شود.
+تولید Changelog پیش از Build اجباری است؛ [قرارداد و راهنما](../release/README.md). فایل backend/VERSION باید معتبر باشد؛ در اولین انتشار از مرز release/CHANGELOG_BASE استفاده می‌شود. بدون اطلاعات فارسی بازبینی‌شده برای commit کاربرمحور، استقرار متوقف می‌شود.
 
 Quasar CLI Vite v3 برای سه app PWA lockfile جدا در src-pwa دارد؛ build adapter علاوه بر lockfile workspace، هر lockfile حالت PWA را با --frozen-lockfile نصب می‌کند.

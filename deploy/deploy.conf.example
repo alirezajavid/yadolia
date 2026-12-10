@@ -1,8 +1,7 @@
 # Copy to /etc/yadolia/deploy.conf on the server. Operator-owned, not world writable.
 DEPLOY_ROOT=/opt/yadolia
-# Set these to the two actual source repository URLs at kickoff.
-BACKEND_REPO=
-FRONTEND_REPO=
+# Single repository, with backend/ and frontend/ as independent build trees.
+PROJECT_REPO=git@github.com:alirezajavid/yadolia.git
 BRANCH=main
 BASE_DOMAIN=temporary.example
 # Optional explicit role URLs; otherwise derived from BASE_DOMAIN.

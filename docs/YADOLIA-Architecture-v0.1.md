@@ -29,9 +29,9 @@ Modular Monolith در Laravel؛ ارتباط از طریق Application Services 
   Client → REST → Authentication → Tenant + Scope policy → Application Command → Domain + DB
   DB transaction → Outbox → queue worker → Analytics/Reward projections
 
-## ۲. مخازن و اجزا
+## ۲. مخزن واحد و اجزا
 ```
-yadolia-backend/
+backend/
   app/Modules/{Identity,School,Subscription,Curriculum,QuestionBank,Game,Theme,Builder,
     Assignment,Assessment,Progression,Adaptive,Review,Placement,Analytics,Reward,Worksheet}/
     Domain/ Application/ Infrastructure/ Http/
@@ -40,7 +40,7 @@ yadolia-backend/
   database/migrations/
   tests/{Unit,Feature,Integration}/
   docs/contracts/
-yadolia-frontend/ (workspace; مستقل از repo backend)
+frontend/ (pnpm workspace در همان مخزن)
   apps/{admin,manager,teacher,student,parent,public}/
     src/{boot,router,layouts,pages,components,features,stores}/
     quasar.config.* ; tests/{unit,e2e}/
@@ -104,7 +104,7 @@ Public website فقط محتوای معرفی و ثبت درخواست روی د
 APIهای mutation از schema تعیین کنند چه فیلدهایی قابل ویرایش یا override هستند. کلاینت stage unlock و grade اعلام نکند؛ سرور نتیجه را با filtering طبق visibility برگرداند. خروجی گزارش زمان آخرین projection را نشان دهد؛ unlock در Backend قبل از پاسخ یا با status pending.
 
 ## ۵. استقرار و آزمون
-دو repo مستقل (Backend تک API و Frontend workspace شامل ۵ app نقش + public)، main محافظت‌شده، PR + CI، lint و unit/integration/e2e، artifact نسخه‌دار. Nginx روی Ubuntu: HTTPS و server block مجزا برای هر زیردامنه Frontend، SPA fallback همان app؛ server block api به Laravel PHP-FPM؛ CORS allowlist و CSRF؛ worker تحت systemd؛ scheduler cron؛ DB backup و health check. انتشار staging → migrations سازگار عقب‌رو → release → smoke test → rollback code در صورت خطا؛ migration destructive نیازمند برنامه جداگانه. Secret در ENV خارج repo. نسخه دقیق PHP/Laravel/MySQL/Node/Quasar در kickoff و با آزمون سازگاری تثبیت شود. لاگ ساختاریافته با request/session correlation بدون متن حساس، health endpoint محدود، queue backlog، error rate، latency و backup restore tests.
+یک repo از نوع Monorepo (backend/ تک API و frontend/ workspace شامل ۵ app نقش + public)، main محافظت‌شده، PR + CI، lint و unit/integration/e2e، artifact نسخه‌دار. Nginx روی Ubuntu: HTTPS و server block مجزا برای هر زیردامنه Frontend، SPA fallback همان app؛ server block api به Laravel PHP-FPM؛ CORS allowlist و CSRF؛ worker تحت systemd؛ scheduler cron؛ DB backup و health check. انتشار staging → migrations سازگار عقب‌رو → release → smoke test → rollback code در صورت خطا؛ migration destructive نیازمند برنامه جداگانه. Secret در ENV خارج repo. نسخه دقیق PHP/Laravel/MySQL/Node/Quasar در kickoff و با آزمون سازگاری تثبیت شود. لاگ ساختاریافته با request/session correlation بدون متن حساس، health endpoint محدود، queue backlog، error rate، latency و backup restore tests.
 
 ## ۶. ADR اولیه (پیشنهادی)
 ADR-01: Modular Monolith به جای Microservices برای تراکنش ساده و هزینه کم؛ قرارداد ماژول امکان جداسازی بعدی.
@@ -125,6 +125,8 @@ ADR-15: استانداردهای پیاده‌سازی Laravel-native Modular Mo
 
 ADR-16: Domain-agnostic deployment — دامنه‌ها/URLهای عمومی، API و originهای نقش از تنظیمات محیطی واحد؛ frontend runtime config و manifest relative؛ URL builder backend؛ تغییر دامنه بدون تغییر سورس یا rebuild artifacts و با مهاجرت کنترل‌شده PWA/session/QR. [قرارداد کامل](operations/YADOLIA-Domain-Configuration-and-Migration-v0.1.md).
 
-ADR-17: استقرار خودکار coordinated generation با cron هر ۳۰ ثانیه و flock، fetch هر دو repo از main، build کل مجموعه با SHAهای pin شده، activation واحد، smoke و سپس release metadata؛ در خطا حفظ/rollback نسخه قبلی. دامنه شروع javid-tajrishi.ir به‌صورت config محیطی. [اسکریپت و راهنما](../deploy/README.md).
+ADR-17: استقرار خودکار coordinated generation با cron هر ۳۰ ثانیه و flock، fetch یک repo از main، build کل مجموعه با SHA واحد pin شده، activation واحد، smoke و سپس release metadata؛ در خطا حفظ/rollback نسخه قبلی. دامنه شروع javid-tajrishi.ir به‌صورت config محیطی. [اسکریپت و راهنما](../deploy/README.md).
 
 ADR-18: Quasar CLI Vite v3 ساختار رسمی src-pwa با lockfile mode-specific؛ یک workspace مرکزی و سه lockfile PWA مطابق رفتار CLI، نصب frozen همه lockfileها در CI و Deploy. مستقل بودن appها و سایر استانداردها بدون تغییر.
+
+ADR-19: طبق تایید مالک محصول، تصمیم اولیه دو مخزن مستقل با Monorepo جایگزین شد. Backend و Frontend در پوشه‌های مستقل همان مخزن هستند. `main`، تاریخچه Git و SHA انتشار واحد است؛ build، تست، artifact، زیردامنه و مرزهای هر برنامه مستقل می‌ماند. نسخه محصول `backend/VERSION` و Changelog فارسی از تاریخچه همین مخزن تولید می‌شوند.

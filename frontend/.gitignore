@@ -1,0 +1,8 @@
+node_modules/
+.quasar/
+dist/
+.env*
+!.env.example
+runtime-config.json
+*.log
+.DS_Store

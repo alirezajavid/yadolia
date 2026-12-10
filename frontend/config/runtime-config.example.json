@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "role": "teacher",
+  "appOrigin": "https://teacher.example.test",
+  "apiBaseUrl": "https://api.example.test/api/v1"
+}

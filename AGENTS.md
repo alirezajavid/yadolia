@@ -1,6 +1,6 @@
 # Yadolia engineering rules
 
-This repository holds the canonical product documentation and architecture contracts for Yadolia. All implementations must follow:
+This single monorepo holds Yadolia source, canonical product documentation and architecture contracts. Keep Laravel in backend/ and the six Quasar apps in frontend/; use independent build outputs. All implementations must follow:
 - [Shared engineering standards](docs/engineering/YADOLIA-Engineering-Standards-v0.1.md)
 - [Laravel backend standards](docs/engineering/YADOLIA-Backend-Standards-v0.1.md)
 - [Vue/Quasar frontend standards](docs/engineering/YADOLIA-Frontend-Standards-v0.1.md)
@@ -16,6 +16,6 @@ This repository holds the canonical product documentation and architecture contr
 - Add/maintain relevant tests, lint, typecheck, documentation, and acceptance criteria. Report any checks not run. Do not claim a deployed feature unless verified.
 - Keep release/version/build contracts and user-facing changelog synchronized. Conventional Commits. Do not change architectural decisions without an ADR.
 
-- Production auto-deploy polls main in both application repositories every 30 seconds; changes in either trigger coordinated build of backend and all six frontend apps. Use deploy/deploy.sh and its mandatory activation, smoke, and rollback gates; never publish release metadata before smoke.
+- Production auto-deploy polls main in this repository every 30 seconds; a new commit triggers coordinated build of backend and all six frontend apps. Use deploy/deploy.sh and its mandatory activation, smoke, and rollback gates; never publish release metadata before smoke.
 
-- For user-facing feat/fix/perf/security commits, use reviewed Persian Changelog-fa and Changelog-audience trailers (or explicitly internal); maintain product VERSION in Backend. Generate the Persian release notes from exact SHAs before activation; see release/README.md.
+- For user-facing feat/fix/perf/security commits, use reviewed Persian Changelog-fa and Changelog-audience trailers (or explicitly internal); maintain product backend/VERSION. Generate the Persian release notes from the exact project SHA range before activation; see release/README.md.

@@ -1,0 +1,12 @@
+@import '@fontsource-variable/vazirmatn';
+:root {
+  font-family: 'Vazirmatn Variable', sans-serif;
+  --q-primary: #4d45ba;
+}
+body { font-family: 'Vazirmatn Variable', sans-serif; line-height: 1.7; background: #f7f7fc; }
+input, textarea, select { font-size: 16px; }
+.q-btn { min-height: 44px; }
+.foundation-card { width: min(100%, 34rem); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
