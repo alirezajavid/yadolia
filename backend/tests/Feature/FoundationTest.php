@@ -133,7 +133,7 @@ it('rotates and revokes links and enforces three student login modes', function 
     $token = api($this, 'manager', 'POST', $linkPath, [], $manager)->assertCreated()->json('token');
     expect(DB::table('student_access_grants')->value('token_hash'))->toBe(hash('sha256', $token));
     $grant = api($this, 'manager', 'POST', $linkPath, [], $manager)->assertCreated()->json();
-    expect($grant['url'])->toBe(config('yadolia.origins.student').'/#token='.$grant['token']);
+    expect($grant['url'])->toBe(config('yadolia.origins.student').'/#/login?token='.$grant['token']);
     $token = $grant['token'];
     $client = [];
     api($this, 'student', 'GET', 'csrf', [], $client)->assertOk();
@@ -448,4 +448,35 @@ it('runs a versioned assigned game securely through multiple assessments and rep
     $practice(false);
     expect((bool) DB::table('skill_review_schedules')->where('student_id', $student)->value('needs_review_practice'))->toBeTrue();
     $this->travelBack();
+});
+
+it('changes only the authenticated admin password and invalidates previous admin sessions', function (): void {
+    $first = login($this, 'admin', 'root-test');
+    $second = login($this, 'admin', 'root-test');
+    $data = ['current_password' => 'incorrect', 'password' => 'NewPassword123456', 'password_confirmation' => 'NewPassword123456'];
+    api($this, 'admin', 'PATCH', 'account/password', $data, $first)->assertUnprocessable();
+    $data['current_password'] = 'Testing123456';
+    api($this, 'admin', 'PATCH', 'account/password', $data, $first)->assertOk();
+    api($this, 'admin', 'GET', 'me', [], $first)->assertUnauthorized();
+    api($this, 'admin', 'GET', 'me', [], $second)->assertUnauthorized();
+    $fresh = [];
+    api($this, 'admin', 'GET', 'csrf', [], $fresh)->assertOk();
+    api($this, 'admin', 'POST', 'login', ['username' => 'root-test', 'password' => 'Testing123456'], $fresh)->assertUnauthorized();
+    api($this, 'admin', 'POST', 'login', ['username' => 'root-test', 'password' => 'NewPassword123456'], $fresh)->assertOk();
+});
+
+it('allows admin CRUD for unused plans and denies school managers', function (): void {
+    $admin = login($this, 'admin', 'root-test');
+    [$school, $manager] = createSchool($this, $admin, 'crud');
+    $plan = ['key' => 'crud-plan', 'title' => 'Plan', 'max_classrooms' => 10, 'max_students_per_classroom' => 20];
+    $id = api($this, 'admin', 'POST', 'plans', $plan, $admin)->assertCreated()->json('id');
+    $plan['title'] = 'Updated';
+    api($this, 'manager', 'PATCH', 'plans/'.$id, $plan, $manager)->assertForbidden();
+    api($this, 'manager', 'PATCH', 'account/password', [], $manager)->assertForbidden();
+    api($this, 'admin', 'PATCH', 'plans/'.$id, $plan, $admin)->assertOk();
+    api($this, 'admin', 'DELETE', 'plans/'.$id, [], $admin)->assertOk();
+    api($this, 'admin', 'PATCH', 'schools/'.$school, ['name' => 'New name', 'active' => true], $admin)->assertOk();
+    api($this, 'admin', 'DELETE', 'schools/'.$school, [], $admin)->assertOk();
+    api($this, 'manager', 'GET', 'me', [], $manager)->assertUnauthorized();
+    expect(DB::table('schools')->where('id', $school)->exists())->toBeTrue();
 });

@@ -18,6 +18,10 @@ import routes from './routes';
  */
 
 export default defineRouter((/* { store, ssrContext } */) => {
+  // Legacy student links keep their token in the fragment, never in the request URL.
+  if (!import.meta.env.QUASAR_SERVER && /^#token=[a-f0-9]{64}$/.test(location.hash)) {
+    history.replaceState(history.state, '', location.pathname + location.search + '#/login?' + location.hash.slice(1));
+  }
   const createHistory = import.meta.env.QUASAR_SERVER
     ? createMemoryHistory
     : import.meta.env.QUASAR_VUE_ROUTER_MODE === 'history'

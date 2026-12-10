@@ -23,7 +23,7 @@ final class IdentityService
             return null;
         }
         if ($role === Role::Admin) {
-            return $user->super_admin ? new IdentityContext($user->id, $role, null, null) : null;
+            return $user->super_admin && is_string($session['credential'] ?? null) && hash_equals(hash('sha256', (string) $user->password), $session['credential']) ? new IdentityContext($user->id, $role, null, null) : null;
         }
         $membership = DB::table('memberships as m')->join('membership_roles as r', function ($join) {
             $join->on('r.school_id', '=', 'm.school_id')->on('r.membership_id', '=', 'm.id');
@@ -74,6 +74,9 @@ final class IdentityService
             $school = $schools->first();
         }
         $session = ['user_id' => $user->id, 'role' => $role->value, 'school_id' => $role === Role::Admin ? null : $school, 'method' => 'password'];
+        if ($role === Role::Admin) {
+            $session['credential'] = hash('sha256', $user->password);
+        }
         if ($role === Role::Student) {
             $session['epoch'] = (int) DB::table('schools')->where('id', $school)->value('student_auth_epoch');
         }

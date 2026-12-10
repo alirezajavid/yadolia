@@ -79,4 +79,90 @@ final class CatalogController
 
         return response()->json(['message' => 'نسخه منتشر شد.']);
     }
+
+    public function updateSystem(Request $r): JsonResponse
+    {
+        $this->admin($r);
+        $data = $r->validate(['title' => 'required|string|max:120', 'locale' => 'required|regex:/^[a-z]{2}(-[A-Z]{2})?$/']);
+        $q = DB::table('education_systems')->where('id', $r->route('system'));
+        abort_unless($q->exists(), 404);
+        $q->update($data);
+
+        return response()->json(['message' => 'نظام آموزشی ذخیره شد.']);
+    }
+
+    public function deleteSystem(Request $r): JsonResponse
+    {
+        $this->admin($r);
+        $id = $r->route('system');
+        DB::transaction(function () use ($id): void {
+            $q = DB::table('education_systems')->where('id', $id);
+            abort_unless($q->lockForUpdate()->first(), 404);
+            abort_if(DB::table('curriculum_versions')->where('system_id', $id)->exists() || DB::table('skills')->where('system_id', $id)->exists(), 409, 'نظام آموزشی دارای سابقه است.');
+            $q->delete();
+        });
+
+        return response()->json(['message' => 'نظام آموزشی حذف شد.']);
+    }
+
+    public function updateVersion(Request $r): JsonResponse
+    {
+        $this->admin($r);
+        $data = $r->validate(['title' => 'required|string|max:120']);
+        DB::transaction(function () use ($r, $data): void {
+            $q = DB::table('curriculum_versions')->where('id', $r->route('version'))->where('system_id', $r->route('system'));
+            $row = $q->lockForUpdate()->first();
+            abort_unless($row, 404);
+            abort_if($row->published_at, 409);
+            $q->update($data);
+        });
+
+        return response()->json(['message' => 'نسخه ذخیره شد.']);
+    }
+
+    public function deleteVersion(Request $r): JsonResponse
+    {
+        $this->admin($r);
+        DB::transaction(function () use ($r): void {
+            $q = DB::table('curriculum_versions')->where('id', $r->route('version'))->where('system_id', $r->route('system'));
+            $row = $q->lockForUpdate()->first();
+            abort_unless($row, 404);
+            abort_if($row->published_at || DB::table('curriculum_nodes')->where('version_id', $row->id)->exists(), 409, 'فقط پیش‌نویس خالی را می‌توان حذف کرد.');
+            $q->delete();
+        });
+
+        return response()->json(['message' => 'نسخه حذف شد.']);
+    }
+
+    public function updateNode(Request $r): JsonResponse
+    {
+        $this->admin($r);
+        $data = $r->validate(['title' => 'required|string|max:120']);
+        DB::transaction(function () use ($r, $data): void {
+            $v = DB::table('curriculum_versions')->where('id', $r->route('version'))->lockForUpdate()->first();
+            abort_unless($v, 404);
+            abort_if($v->published_at, 409);
+            $q = DB::table('curriculum_nodes')->where('version_id', $v->id)->where('id', $r->route('node'));
+            abort_unless($q->exists(), 404);
+            $q->update($data);
+        });
+
+        return response()->json(['message' => 'گره ذخیره شد.']);
+    }
+
+    public function deleteNode(Request $r): JsonResponse
+    {
+        $this->admin($r);
+        DB::transaction(function () use ($r): void {
+            $v = DB::table('curriculum_versions')->where('id', $r->route('version'))->lockForUpdate()->first();
+            abort_unless($v, 404);
+            abort_if($v->published_at, 409);
+            $q = DB::table('curriculum_nodes')->where('version_id', $v->id)->where('id', $r->route('node'));
+            abort_unless($q->exists(), 404);
+            abort_if(DB::table('curriculum_nodes')->where('version_id', $v->id)->where('parent_id', $r->route('node'))->exists(), 409, 'ابتدا زیرمجموعه‌ها حذف شوند.');
+            $q->delete();
+        });
+
+        return response()->json(['message' => 'گره حذف شد.']);
+    }
 }

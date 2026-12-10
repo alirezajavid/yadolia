@@ -77,4 +77,11 @@ final class QuestionController
     {
         return response()->json($this->questions->version($this->actor($r), $r->route('question'), $r->route('questionVersion')));
     }
+
+    public function deleteDraft(Request $r): JsonResponse
+    {
+        $this->questions->deleteDraft(IdentityContext::from($r), $r->route('question'), $r->route('questionVersion'));
+
+        return response()->json(['message' => 'پیش‌نویس حذف شد.']);
+    }
 }

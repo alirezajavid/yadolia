@@ -103,4 +103,11 @@ final class GameController
     {
         return response()->json($this->games->details(IdentityContext::from($r), $r->route('version')));
     }
+
+    public function deleteDraft(Request $r): JsonResponse
+    {
+        $this->games->deleteDraft(IdentityContext::from($r), $r->route('game'), $r->route('version'));
+
+        return response()->json(['message' => 'پیش‌نویس حذف شد.']);
+    }
 }

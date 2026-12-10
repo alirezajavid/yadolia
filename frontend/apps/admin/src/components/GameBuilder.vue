@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import { ApiError, collectPages } from '@yadolia/runtime-config';
 import { api, useSessionStore } from '@/stores/session';
 type Title={id:string;title:string};
@@ -11,6 +12,22 @@ type Question={id:string;title:string;version:number;scope:string;published_at:s
 type Stage={source:string;title:string;question_version_ids:string[];question_count:number;min_accuracy:number;min_educational_score:number|null;successes_required:number;min_gap_seconds:number;require_all_mastered:boolean;teacher_approval:boolean;generator:{operation:string;a_min:number;a_max:number;b_min:number;b_max:number;remainder:string;allow_negative:boolean;difficulty:number;expected_time_ms:number|null;skill_version_id:string}};
 const props=defineProps<{global?:boolean}>();
 const session=useSessionStore();
+const route=useRoute(), router=useRouter();
+const form=computed(()=>route.path.endsWith('/new')||route.path.endsWith('/edit'));
+const columns=[{name:'title',label:'عنوان بازی',field:'title',align:'right' as const},{name:'version',label:'نسخه',field:'version',align:'right' as const},{name:'published_at',label:'زمان انتشار',field:'published_at',align:'right' as const},{name:'actions',label:'عملیات',field:'id',align:'right' as const}];
+function remove(g:Game){if(window.confirm('پیش‌نویس حذف شود؟'))void run(async()=>{await api('games/'+g.id+'/versions/'+g.version_id,'DELETE');await loadGames();});}
+async function fill(){
+  const g=games.value.find(g=>g.version_id===route.params.id && g.id===route.params.gameId);
+  reviseGame.value='';created.value=null;title.value='';description.value='';subject.value='';classroom.value='';system.value='';curriculum.value='';stages.value=[newStage()];
+  if (!g) return;
+  useAsRevision(g);
+  const d=await api<{description:string|null;subject_id:string;definition:{theme:string;assessment:{mode:string;speed_weight:number;adaptive?:{enabled:boolean}};reward?:{enabled:boolean};stages:(Omit<Stage,'source'|'generator'> & {generator:Stage['generator']|null})[]}}>('game-versions/'+g.version_id);
+  description.value=d.description||''; theme.value=d.definition.theme; mode.value=d.definition.assessment.mode; speed.value=d.definition.assessment.speed_weight;adaptive.value=d.definition.assessment.adaptive?.enabled??true;reward.value=d.definition.reward?.enabled??true;
+  for (const grade of grades.value) {const rows=await api<Title[]>('grades/'+grade.id+'/subjects');if(rows.some(r=>r.id===d.subject_id)){classroom.value=grade.id;subjects.value=rows;subject.value=d.subject_id;break;}}
+  stages.value=d.definition.stages.map(s=>({...newStage(),...s,source:s.generator?'generator':'bank',generator:s.generator?{...newStage().generator,...s.generator}:newStage().generator}));
+}
+watch(()=>route.fullPath,()=>{void run(fill);});
+
 const grades=ref<Title[]>([]);
 const classes=ref<ClassRow[]>([]), subjects=ref<Title[]>([]), systems=ref<Title[]>([]), versions=ref<Version[]>([]), nodes=ref<Node[]>([]), games=ref<Game[]>([]);
 const classroom=ref(''), subject=ref(''), system=ref(''), curriculum=ref(''), title=ref(''), description=ref(''), scope=ref(props.global?'global':'private'), theme=ref('simple'), mode=ref('explicit'), speed=ref(0), adaptive=ref(true), reward=ref(true), error=ref(''), message=ref(''), reviseGame=ref(''), created=ref<{id:string;version_id:string}|null>(null);
@@ -23,7 +40,7 @@ const skills=computed(()=>nodes.value.filter(n=>n.skill_version_id).map(n=>({id:
 function path(n:Node):string{const p=nodes.value.find(x=>x.id===n.parent_id);return p?path(p)+' / '+n.title:n.title;}
 async function run(action:()=>Promise<void>){if(session.busy)return;session.busy=true;error.value='';message.value='';try{await action();}catch(e){error.value=e instanceof ApiError?e.message:'ارتباط با سامانه برقرار نشد.';}finally{session.busy=false;}}
 async function loadGames(){games.value=await collectPages<Game>(api,'games');}
-async function load(){systems.value=await collectPages<Title>(api,'education-systems');if(props.global){grades.value=await api('grades');}else{classes.value=(await collectPages<ClassRow>(api,'classrooms')).filter(c=>c.state==='active');}await loadGames();bank.value=await collectPages<Question>(api,'question-versions');}
+async function load(){systems.value=await collectPages<Title>(api,'education-systems');if(props.global){grades.value=await api('grades');}else{classes.value=(await collectPages<ClassRow>(api,'classrooms')).filter(c=>c.state==='active');}await loadGames();bank.value=await collectPages<Question>(api,'question-versions');await fill();}
 let initialized=false;
 watch(()=>session.busy,busy=>{if(!busy&&!session.busy&&!initialized){initialized=true;void run(load);}}, {immediate:true});
 function chooseClass(id:string){classroom.value=id;subject.value='';subjects.value=[];if(id)void run(async()=>{subjects.value=await api(props.global?'grades/'+id+'/subjects':'classrooms/'+id+'/subjects');});}
@@ -47,7 +64,8 @@ function publishDraft(g:Game){if(!window.confirm('نسخه '+g.version+' منت�
   <p>با انتخاب سؤال از بانک یا تنظیم مولد ریاضی، بازی اختصاصی بسازید. مراحل تابع قوانین یادگیری هستند و پاسخ‌ صحیح در سرور محاسبه می‌شود.</p>
   <q-banner v-if="error" class="bg-orange-1" role="alert">{{ error }}</q-banner><q-banner v-if="message" class="bg-green-1" role="status">{{ message }}</q-banner>
   <q-btn flat color="primary" label="تازه‌سازی فهرست‌ها" :disable="session.busy" @click="run(load)" />
-  <q-form class="q-gutter-md" @submit="save">
+  <q-btn v-if="!form" color="primary" label="افزودن بازی" to="/games/new" /><q-btn v-else flat label="بازگشت" to="/games" />
+  <q-form v-if="form" class="q-gutter-md" @submit="save">
     <q-input v-model="title" outlined label="عنوان بازی" maxlength="120" required /><q-input v-model="description" outlined type="textarea" label="توضیحات" maxlength="3000" />
     <q-select v-if="global" :model-value="classroom" outlined :options="grades" option-label="title" option-value="id" emit-value map-options label="پایه برای انتخاب درس" :disable="session.busy" @update:model-value="chooseClass" />
     <q-select v-else :model-value="classroom" outlined :options="classes" option-label="name" option-value="id" emit-value map-options label="کلاس برای انتخاب درس" :disable="session.busy" @update:model-value="chooseClass" />
@@ -84,9 +102,11 @@ function publishDraft(g:Game){if(!window.confirm('نسخه '+g.version+' منت�
     </q-card>
     <q-btn outline color="primary" label="افزودن مرحله" :disable="session.busy || stages.length>=30 || mode==='free_play'" @click="stages.push(newStage())" />
     <q-btn type="submit" color="primary" :label="reviseGame?'ذخیره نسخه جدید':'ذخیره پیش‌نویس'" :disable="session.busy || !!created || !subject" />
-    <q-btn v-if="reviseGame" flat label="لغو ساخت نسخه جدید" :disable="session.busy" @click="reviseGame=''" />
+    <q-btn v-if="reviseGame" flat label="لغو ساخت نسخه جدید" :disable="session.busy" @click="router.push('/games')" />
   </q-form>
   <q-banner v-if="created" class="bg-blue-1 q-mt-md">پیش‌نویس ذخیره شد.<q-btn color="primary" label="انتشار" :disable="session.busy" @click="publish" /><q-btn flat label="بعداً منتشر می‌کنم" @click="created=null" /></q-banner>
-  <q-list separator class="q-mt-lg"><q-item v-for="g in games" :key="g.version_id" class="q-px-none"><q-item-section><q-item-label>{{ g.title }} — نسخه {{ g.version }}</q-item-label><q-item-label caption>{{ g.published_at?'منتشرشده':'پیش‌نویس' }} — {{ g.scope }}</q-item-label><div class="q-gutter-sm"><q-btn v-if="!g.published_at" flat color="primary" label="انتشار" :disable="session.busy" @click="publishDraft(g)" /><q-btn v-if="global || Number(g.can_edit)===1" flat color="primary" label="ساخت نسخه جدید با تنظیمات جدید" :disable="session.busy || !!created" @click="useAsRevision(g)" /></div></q-item-section></q-item></q-list>
+  <q-table v-if="!form" flat :rows="games" :columns="columns" row-key="version_id">
+    <template #body-cell-actions="p"><q-td :props="p"><q-btn flat color="primary" label="ویرایش (نسخه جدید)" :to="'/games/'+p.row.id+'/versions/'+p.row.version_id+'/edit'" /><q-btn flat color="negative" label="حذف" :disable="!!p.row.published_at || session.busy" @click="remove(p.row)" /><q-btn v-if="!p.row.published_at" flat color="primary" label="انتشار" :disable="session.busy" @click="publishDraft(p.row)" /></q-td></template>
+  </q-table>
  </q-card>
 </template>

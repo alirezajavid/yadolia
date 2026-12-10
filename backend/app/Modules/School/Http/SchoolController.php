@@ -41,6 +41,54 @@ final class SchoolController
         return response()->json($this->schools->createSchool($this->actor($r), $data), 201);
     }
 
+    public function update(Request $r): JsonResponse
+    {
+        $actor = $this->actor($r);
+        $actor->allow(Role::Admin);
+        $id = $r->route('school');
+        $data = $r->validate(['name' => 'required|string|max:120', 'active' => 'required|boolean']);
+        abort_unless(DB::table('schools')->where('id', $id)->exists(), 404);
+        DB::table('schools')->where('id', $id)->update([...$data, 'updated_at' => now()]);
+
+        return response()->json(['message' => 'مدرسه ذخیره شد.']);
+    }
+
+    public function disable(Request $r): JsonResponse
+    {
+        $this->actor($r)->allow(Role::Admin);
+        abort_unless(DB::table('schools')->where('id', $r->route('school'))->exists(), 404);
+        DB::table('schools')->where('id', $r->route('school'))->update(['active' => false, 'updated_at' => now()]);
+
+        return response()->json(['message' => 'مدرسه غیرفعال شد.']);
+    }
+
+    public function planUpdate(Request $r): JsonResponse
+    {
+        $this->actor($r)->allow(Role::Admin);
+        $id = $r->route('plan');
+        $data = $r->validate(['title' => 'required|string|max:120', 'max_classrooms' => 'present|nullable|integer|min:1|max:100000', 'max_students_per_classroom' => 'present|nullable|integer|min:1|max:100000']);
+        DB::transaction(function () use ($id, $data): void {
+            abort_unless(DB::table('subscription_plans')->where('id', $id)->where('kind', 'paid')->lockForUpdate()->first(), 404);
+            abort_if(DB::table('school_subscriptions')->where('plan_id', $id)->exists(), 409, 'پلن استفاده‌شده تغییر نمی‌کند؛ پلن جدید تعریف کنید.');
+            DB::table('subscription_plans')->where('id', $id)->update([...$data, 'updated_at' => now()]);
+        });
+
+        return response()->json(['message' => 'پلن ذخیره شد.']);
+    }
+
+    public function planDelete(Request $r): JsonResponse
+    {
+        $this->actor($r)->allow(Role::Admin);
+        $id = $r->route('plan');
+        DB::transaction(function () use ($id): void {
+            abort_unless(DB::table('subscription_plans')->where('id', $id)->where('kind', 'paid')->lockForUpdate()->first(), 404);
+            abort_if(DB::table('school_subscriptions')->where('plan_id', $id)->exists(), 409, 'پلن استفاده‌شده قابل حذف نیست.');
+            DB::table('subscription_plans')->where('id', $id)->delete();
+        });
+
+        return response()->json(['message' => 'پلن حذف شد.']);
+    }
+
     public function planIndex(Request $r): JsonResponse
     {
         $this->actor($r)->allow(Role::Admin);
@@ -180,7 +228,7 @@ final class SchoolController
         $grant = $this->schools->studentLink($this->actor($r), $r->route('classroom'), $r->route('student'), true);
         $origin = config('yadolia.origins.student');
         if (is_string($origin) && $origin !== '') {
-            $grant['url'] = rtrim($origin, '/').'/#token='.$grant['token'];
+            $grant['url'] = rtrim($origin, '/').'/#/login?token='.$grant['token'];
         }
 
         return response()->json($grant, 201);
@@ -219,6 +267,16 @@ final class SchoolController
         $this->actor($r)->allow(Role::Admin);
 
         return response()->json(DB::table('school_access_requests')->orderByDesc('created_at')->paginate(50));
+    }
+
+    public function closeRequest(Request $r): JsonResponse
+    {
+        $this->actor($r)->allow(Role::Admin);
+        $q = DB::table('school_access_requests')->where('id', $r->route('schoolRequest'));
+        abort_unless($q->exists(), 404);
+        $q->update(['state' => 'closed', 'updated_at' => now()]);
+
+        return response()->json(['message' => 'درخواست بسته شد.']);
     }
 
     public function archiveClass(Request $r): JsonResponse

@@ -10,6 +10,8 @@ use App\Shared\Auth\Role;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 final class AuthController
 {
@@ -65,6 +67,22 @@ final class AuthController
 
         return response()->json(['id' => $context->userId, 'role' => $context->role->value, 'school_id' => $context->schoolId, 'membership_id' => $context->membershipId,
             'name' => DB::table('users')->where('id', $context->userId)->value('name')]);
+    }
+
+    public function changePassword(Request $request): JsonResponse
+    {
+        $context = IdentityContext::from($request);
+        $context->allow(Role::Admin);
+        $data = $request->validate(['current_password' => 'required|string|max:72', 'password' => 'required|string|min:12|max:72|confirmed|different:current_password']);
+        abort_if(strlen($data['password']) > 72 || strlen($data['current_password']) > 72, 422, 'رمز عبور بیش از حد طولانی است.');
+        DB::transaction(function () use ($context, $data): void {
+            $user = DB::table('users')->where('id', $context->userId)->where('super_admin', true)->where('active', true)->lockForUpdate()->first();
+            abort_unless($user && Hash::check($data['current_password'], $user->password), 422, 'رمز فعلی معتبر نیست.');
+            DB::table('users')->where('id', $context->userId)->update(['password' => Hash::make($data['password']), 'updated_at' => now()]);
+            DB::table('audit_logs')->insert(['id' => (string) Str::ulid(), 'actor_id' => $context->userId, 'entity_id' => $context->userId, 'action' => 'admin.password.changed', 'created_at' => now()]);
+        });
+
+        return $this->logout($request);
     }
 
     public function logout(Request $request): JsonResponse

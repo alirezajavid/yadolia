@@ -168,4 +168,22 @@ final class GameCatalog
 
         return ['id' => $v->id, 'game_id' => $v->game_id, 'version' => $v->version, 'title' => $v->title, 'description' => $v->description, 'scope' => $v->scope, 'subject_id' => $v->subject_id, 'published_at' => $v->published_at, 'definition' => json_decode($v->definition_json, true)];
     }
+
+    public function deleteDraft(IdentityContext $actor, string $game, string $version): void
+    {
+        $actor->allow(Role::Admin);
+        DB::transaction(function () use ($actor, $game, $version): void {
+            $this->own($actor, $game);
+            $row = DB::table('game_versions')->where('game_id', $game)->where('id', $version)->lockForUpdate()->first();
+            abort_unless($row, 404);
+            abort_if($row->published_at, 409, 'نسخه منتشرشده قابل حذف نیست.');
+            $stages = DB::table('game_stages')->where('game_version_id', $version)->pluck('id');
+            DB::table('game_stage_questions')->whereIn('stage_id', $stages)->delete();
+            DB::table('game_stages')->where('game_version_id', $version)->delete();
+            DB::table('game_versions')->where('id', $version)->delete();
+            if (! DB::table('game_versions')->where('game_id', $game)->exists()) {
+                DB::table('games')->where('id', $game)->delete();
+            }
+        });
+    }
 }

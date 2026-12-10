@@ -180,4 +180,20 @@ final class QuestionService
 
         return ['id' => $v->id, 'question_id' => $question, 'kind' => $q->kind, 'version' => $v->version, 'prompt' => json_decode($v->prompt_json, true), 'answer_spec' => json_decode($v->answer_spec_json, true), 'explanation' => $v->explanation, 'difficulty' => $v->difficulty, 'expected_time_ms' => $v->expected_time_ms, 'concept_key' => $v->concept_key, 'published_at' => $v->published_at, 'skills' => DB::table('question_version_skills')->where('question_version_id', $version)->get(['skill_version_id', 'weight_bp'])->all()];
     }
+
+    public function deleteDraft(IdentityContext $actor, string $question, string $version): void
+    {
+        $actor->allow(Role::Admin);
+        DB::transaction(function () use ($actor, $question, $version): void {
+            $this->own($actor, $question);
+            $row = DB::table('question_versions')->where('question_id', $question)->where('id', $version)->lockForUpdate()->first();
+            abort_unless($row, 404);
+            abort_if($row->published_at, 409, 'نسخه منتشرشده قابل حذف نیست.');
+            DB::table('question_version_skills')->where('question_version_id', $version)->delete();
+            DB::table('question_versions')->where('id', $version)->delete();
+            if (! DB::table('question_versions')->where('question_id', $question)->exists()) {
+                DB::table('questions')->where('id', $question)->delete();
+            }
+        });
+    }
 }

@@ -39,7 +39,7 @@
 ### ۳.۱. ورود مستقیم دانش‌آموز
 اگر policy مدرسه لینک را مجاز کند، معلم/مدیر مجاز برای هر دانش‌آموز لینک شخصی قابل ابطال ایجاد می‌کند؛ لینک می‌تواند روی QR نیز چاپ شود. دانش‌آموز با باز کردن آن مستقیماً وارد پنل خودش و مدرسه مجاز می‌شود بدون فرم username/password.
 
-نمونه ساختاری: https://student.yadolia.example/access#token=OPAQUE_RANDOM_TOKEN
+نمونه ساختاری: https://student.yadolia.example/#/login?token=OPAQUE_RANDOM_TOKEN
 
 - token تصادفی رمزنگارانه با حداقل ۲۵۶ بیت entropy، مستقل از ID و نام دانش‌آموز، فقط برای role=student و school/student مشخص؛ در DB فقط hash ذخیره شود. لینک نمایان فقط هنگام صدور؛ در صورت نیاز صدور مجدد و ابطال لینک قبلی.
 - URL fragment برای جلوگیری از ارسال توکن در URL HTTP معمول؛ صفحه access بدون third-party script/analytics و با Referrer-Policy: no-referrer، client توکن را با POST به API مرکزی exchange کند و پس از موفقیت یا خطای امن fragment پاک شود. هیچ توکن در log/APM/error/changelog/cache/PWA manifest ذخیره نشود.
@@ -72,3 +72,5 @@ Parent نقش مستقل و تاییدشده محصول است؛ یک والد �
 
 ## ۷. Origin و تغییر دامنه
 Origin allowlist و mapping نقش، trusted hosts و callback URLها از config معتبر محیط بارگذاری شوند؛ هیچ دامنه واقعی یا موقت هاردکد نشود. لینک‌ساز از canonical URL همان نقش استفاده کند. در تغییر دامنه cookie/session به origin جدید منتقل نشود؛ ورود مجدد و مدیریت امن لینک‌های قبلی طبق [سند مهاجرت دامنه](../operations/YADOLIA-Domain-Configuration-and-Migration-v0.1.md).
+
+- از نسخه ۰.۱۵ رمز ادمین با رمز فعلی و تکرار رمز جدید تغییر می‌کند؛ تغییر موفق تمام نشست‌های قبلی ادمین را بی‌اعتبار می‌کند. مسیرهای رابط از Hash Router استفاده می‌کنند و لینک‌های قدیمی دانش‌آموز نیز پذیرفته می‌شوند.

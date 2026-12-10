@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import { onMounted, onUnmounted, ref, computed, watch } from 'vue';
 import { api } from '@/stores/session';
 import { ApiError } from '@yadolia/runtime-config';
 import { useRuntimeConfigStore } from '@/stores/runtime-config';
@@ -14,7 +15,9 @@ const config = useRuntimeConfigStore();
 const session = useSessionStore();
 const username = ref('');
 const password = ref('');
-const activating = ref(false);
+const route = useRoute();
+const router = useRouter();
+const activating = computed(() => route.path === '/activate');
 const inviteToken = ref('');
 const confirmPassword = ref('');
 const activationMessage = ref('');
@@ -27,11 +30,11 @@ async function activateAccount() {
   session.busy = true; activationMessage.value = '';
   try {
     await api('redeem-invitation','POST',{token:inviteToken.value.trim(),username:username.value.trim(),password:password.value,password_confirmation:confirmPassword.value});
-    inviteToken.value = ''; activating.value = false; activationMessage.value = 'حساب فعال شد. اکنون با نام کاربری و رمز عبور وارد شوید.';
+    inviteToken.value = ''; void router.replace('/login'); activationMessage.value = 'حساب فعال شد. اکنون با نام کاربری و رمز عبور وارد شوید.';
   } catch(e) { activationMessage.value = e instanceof ApiError && e.status === 401 ? 'کد دعوت معتبر نیست یا منقضی شده است.' : e instanceof ApiError ? e.message : 'ارتباط با سامانه برقرار نشد.'; }
   finally { password.value = ''; confirmPassword.value = ''; session.busy = false; }
 }
-function toggleActivation() { activating.value = !activating.value; password.value = ''; confirmPassword.value = ''; inviteToken.value = ''; activationMessage.value = ''; }
+function toggleActivation() { void router.push(activating.value ? '/login' : '/activate'); password.value = ''; confirmPassword.value = ''; inviteToken.value = ''; activationMessage.value = ''; }
 
 const schoolId = ref('');
 const build = import.meta.env.QCLI_RELEASE_BUILD || '';
@@ -57,6 +60,11 @@ async function installApp() { if (install.value) { await install.value.prompt();
 function login() { const secret = password.value; password.value = ''; void session.login(username.value.trim(), secret, schoolId.value.trim()); }
 onMounted(() => { window.addEventListener('beforeinstallprompt', handleInstall); if (config.config) void session.init(); void checkUpdate(); updateTimer = setInterval(() => void checkUpdate(), 60000); });
 onUnmounted(() => { window.removeEventListener('beforeinstallprompt', handleInstall); if (updateTimer) clearInterval(updateTimer); });
+watch(() => [session.ready, session.me, route.path], () => {
+  if (!session.ready) return;
+  if (!session.me && !['/login','/activate'].includes(route.path)) void router.replace('/login');
+  else if (session.me && ['/', '/login','/activate'].includes(route.path)) void router.replace('/classrooms');
+}, { immediate: true });
 </script>
 <template>
   <q-page class="q-pa-md">
@@ -91,19 +99,20 @@ onUnmounted(() => { window.removeEventListener('beforeinstallprompt', handleInst
         <q-btn flat color="primary" class="full-width q-mt-md" :label="activating ? 'بازگشت به ورود' : 'کد دعوت دارم'" :disable="session.busy" @click="toggleActivation" />
       </q-card>
       <template v-if="session.me">
+<nav class="row q-gutter-sm q-mb-md" aria-label="منوی پنل"><q-btn outline color="primary" label="کلاس‌ها" to="/classrooms" :disable="session.busy" /><q-btn outline color="primary" label="دانش‌آموزان" to="/students" :disable="session.busy" /><q-btn outline color="primary" label="بانک سؤال" to="/questions" :disable="session.busy" /><q-btn outline color="primary" label="بازی‌ساز" to="/games" :disable="session.busy" /><q-btn outline color="primary" label="تخصیص بازی" to="/assignments" :disable="session.busy" /><q-btn outline color="primary" label="گزارش‌ها" to="/reports" :disable="session.busy" /></nav>
         <div class="row justify-between items-center q-mb-md"><h1 class="text-h5 q-ma-none">سلام {{ session.me.name }}</h1><q-btn flat label="خروج" :disable="session.busy" @click="session.logout" /></div>
         <h2 v-if="session.school" class="text-h6">{{ session.school.branding?.display_name || session.school.name }}</h2>
         <q-btn v-if="install" outline color="primary" label="نصب برنامه" class="full-width q-mb-md" @click="installApp" />
-        <q-card flat bordered class="q-pa-md">
+        <q-card v-if="route.path === '/classrooms'" flat bordered class="q-pa-md">
           <h2 class="text-h6 q-mt-none">بازی‌های تخصیص‌یافته</h2>
           <p v-if="!session.rows.length && !session.busy">هنوز موردی ثبت نشده است.</p>
           <q-list separator><q-item v-for="row in session.rows" :key="row.id"><q-item-section>{{ row.title }}</q-item-section></q-item></q-list>
         </q-card>
-        <StudentRoster />
-        <QuestionBank />
-        <GameBuilder />
-        <GameAssignment />
-        <ClassReport />
+        <StudentRoster v-if="route.path === '/students'" />
+        <QuestionBank v-if="route.path === '/questions'" />
+        <GameBuilder v-if="route.path === '/games'" />
+        <GameAssignment v-if="route.path === '/assignments'" />
+        <ClassReport v-if="route.path === '/reports'" />
       </template>
     </main>
   </q-page>

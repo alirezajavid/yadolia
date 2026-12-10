@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { api } from '@/services/api';
 import { ApiError } from '@yadolia/runtime-config';
 import { useRuntimeConfigStore } from '@/stores/runtime-config';
@@ -8,7 +9,8 @@ const config = useRuntimeConfigStore();
 const student = useStudentStore();
 const username = ref('');
 const password = ref('');
-const activating = ref(false);
+const route = useRoute(), router = useRouter();
+const activating = computed(() => route.path === '/activate');
 const inviteToken = ref('');
 const confirmPassword = ref('');
 const activationMessage = ref('');
@@ -21,11 +23,11 @@ async function activateAccount() {
   student.busy = true; activationMessage.value = '';
   try {
     await api('redeem-invitation','POST',{token:inviteToken.value.trim(),username:username.value.trim(),password:password.value,password_confirmation:confirmPassword.value});
-    inviteToken.value = ''; activating.value = false; activationMessage.value = 'حساب فعال شد. اکنون با نام کاربری و رمز عبور وارد شوید.';
+    inviteToken.value = ''; void router.replace('/login'); activationMessage.value = 'حساب فعال شد. اکنون با نام کاربری و رمز عبور وارد شوید.';
   } catch(e) { activationMessage.value = e instanceof ApiError && e.status === 401 ? 'کد دعوت معتبر نیست یا منقضی شده است.' : e instanceof ApiError ? e.message : 'ارتباط با سامانه برقرار نشد.'; }
   finally { password.value = ''; confirmPassword.value = ''; student.busy = false; }
 }
-function toggleActivation() { activating.value = !activating.value; password.value = ''; confirmPassword.value = ''; inviteToken.value = ''; activationMessage.value = ''; }
+function toggleActivation() { void router.push(activating.value?'/login':'/activate'); password.value = ''; confirmPassword.value = ''; inviteToken.value = ''; activationMessage.value = ''; }
 
 const school = ref('');
 const options = ref<string[]>([]);
@@ -46,15 +48,32 @@ onMounted(() => {
   document.addEventListener('visibilitychange', visibility);
   if (!config.config) return;
   const url = new URL(location.href);
-  const hash = new URLSearchParams(url.hash.slice(1));
-  const token = hash.get('token') || url.searchParams.get('token');
-  if (token) history.replaceState(null, '', url.pathname);
+  const token = typeof route.query.token === 'string' ? route.query.token : url.searchParams.get('token');
+  if (token) { history.replaceState(history.state, '', url.pathname + '#/login'); void router.replace('/login'); }
   void student.init(token);
 });
 onUnmounted(() => {
   document.removeEventListener('visibilitychange', visibility);
   window.removeEventListener('beforeinstallprompt', handleInstall);
 });
+let starting = false;
+async function syncRoute() {
+  if (starting || !student.ready || student.busy) return;
+  if (!student.me) { if (!['/login','/activate'].includes(route.path)) await router.replace('/login'); return; }
+  if (['/','/login','/activate'].includes(route.path)) { await router.replace('/assignments'); return; }
+  if (route.path === '/assignments') { if (student.assignment) await student.home(); return; }
+  if (typeof route.params.id === 'string') {
+    const item = student.assignments.find(a=>a.id===route.params.id);
+    if (!item) { await router.replace('/assignments'); return; }
+    if (student.assignment?.id !== item.id || (!route.params.sessionId && student.sessionId)) await student.select(item);
+    if (route.params.sessionId && route.params.sessionId !== student.sessionId) await router.replace('/assignments/'+item.id);
+  }
+}
+watch(()=>[student.ready,student.me,student.busy,route.path],()=>void syncRoute(),{immediate:true});
+async function startStage(stage: Parameters<typeof student.start>[0]) {
+  starting = true;
+  try { await student.start(stage); if (student.assignment && student.sessionId) await router.push('/assignments/'+student.assignment.id+'/sessions/'+student.sessionId); } finally { starting = false; }
+}
 </script>
 
 <template>
@@ -99,18 +118,18 @@ onUnmounted(() => {
           <q-card v-for="a in student.assignments" :key="a.id" flat bordered class="q-mb-sm q-pa-md">
             <q-badge v-if="student.recommended.some((r) => r.id === a.id)" color="orange-9">پیشنهاد مرور</q-badge>
             <h3 class="text-h6 q-mt-sm">{{ a.title }}</h3>
-            <q-btn color="primary" label="بزن بریم!" :disable="student.busy" class="full-width" @click="student.select(a)" />
+            <q-btn color="primary" label="بزن بریم!" :disable="student.busy" class="full-width" :to="'/assignments/'+a.id" />
           </q-card>
         </template>
         <template v-else>
-          <q-btn flat label="بازگشت به بازی‌ها" :disable="student.busy" @click="student.home" />
+          <q-btn flat label="بازگشت به بازی‌ها" :disable="student.busy" to="/assignments" />
           <h2 class="text-h5">{{ student.assignment.title }}</h2>
           <q-card v-if="student.result" flat bordered class="q-pa-lg text-center">
             <h3 class="text-h5">آفرین! بازی تمام شد 🎉</h3>
             <p>امتیاز بازی: {{ student.result.game_score }}</p>
             <p v-if="student.result.reward">⭐ {{ student.result.reward.stars }} ستاره و {{ student.result.reward.coins }} سکه برای تلاش تو!</p>
             <p v-if="student.result.accuracy_bp != null">درصد پاسخ صحیح: {{ student.result.accuracy_bp / 100 }}٪</p>
-            <q-btn label="بازگشت به مراحل" color="primary" :disable="student.busy" @click="student.select(student.assignment!)" />
+            <q-btn label="بازگشت به مراحل" color="primary" :disable="student.busy" :to="'/assignments/'+student.assignment.id" />
           </q-card>
           <q-card v-else-if="student.item" flat bordered class="q-pa-lg">
             <q-linear-progress :value="(student.item.position - 1) / Math.max(1, student.total)" />
@@ -151,7 +170,7 @@ onUnmounted(() => {
           </q-card>
           <q-card v-for="s in student.sessionId ? [] : student.stages" :key="s.id" flat bordered class="q-pa-md q-mb-sm">
             <h3 class="text-h6 q-mt-none">{{ s.title }} {{ s.passed_at ? '⭐' : '' }}</h3>
-            <q-btn color="primary" :label="s.unlocked_at ? 'شروع' : 'هنوز باز نشده'" :disable="student.busy || !s.unlocked_at" class="full-width" @click="student.start(s)" />
+            <q-btn color="primary" :label="s.unlocked_at ? 'شروع' : 'هنوز باز نشده'" :disable="student.busy || !s.unlocked_at" class="full-width" @click="startStage(s)" />
           </q-card>
         </template>
       </template>

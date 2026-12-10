@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
+import { useRoute } from 'vue-router';
+const route = useRoute();
 import { useRuntimeConfigStore } from '@/stores/runtime-config';
 const state = useRuntimeConfigStore();
 const schoolName = ref('');
@@ -38,12 +40,12 @@ const features = [
 <template>
   <q-page class="q-pa-md">
     <main class="site-shell q-mx-auto">
-      <section class="hero q-pa-xl q-mb-lg">
+      <template v-if="route.path === '/'"><section class="hero q-pa-xl q-mb-lg">
         <p class="text-subtitle1">یادولیا</p>
         <h1 class="text-h3 q-mt-none">بازی کن، کشف کن، شکوفا شو.</h1>
         <p class="text-h6">آموزش مبتنی بر بازی برای مدرسه، معلم و دانش‌آموز.</p>
         <p>با یادولیا مسیر یادگیری هر دانش‌آموز را بهتر بشناسید و تمرین مناسب او را انتخاب کنید.</p>
-        <q-btn unelevated color="white" text-color="primary" label="درخواست دسترسی مدرسه" href="#school-request" />
+        <q-btn unelevated color="white" text-color="primary" label="درخواست دسترسی مدرسه" to="/school-requests/new" />
       </section>
       <h2 class="text-h5">یادولیا برای چه ساخته شده است؟</h2>
       <p>قابلیت‌های محصول مرحله‌به‌مرحله توسعه می‌یابند.</p>
@@ -52,8 +54,9 @@ const features = [
           <q-card flat bordered class="q-pa-md full-height"><h3 class="text-h6 q-mt-none">{{ f.title }}</h3><p>{{ f.description }}</p></q-card>
         </div>
       </div>
-      <q-card id="school-request" flat bordered class="q-pa-lg">
-        <h2 class="text-h5 q-mt-none">درخواست دسترسی آزمایشی</h2>
+      </template>
+      <q-card v-else id="school-request" flat bordered class="q-pa-lg">
+        <q-btn flat to="/" label="بازگشت" /><h2 class="text-h5 q-mt-none">درخواست دسترسی آزمایشی</h2>
         <p>مدارس می‌توانند با ظرفیت اولیه حداکثر ۵ کلاس و ۱۰ دانش‌آموز در هر کلاس درخواست دسترسی کنند.</p>
         <q-banner v-if="state.failed" class="bg-orange-1">سامانه ثبت درخواست در دسترس نیست.</q-banner>
         <q-banner v-else-if="reference" class="bg-green-1" role="status">درخواست شما ثبت شد. کد پیگیری: <span dir="ltr">{{ reference }}</span></q-banner>

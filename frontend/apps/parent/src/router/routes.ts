@@ -6,6 +6,10 @@ const routes: RouteRecordRaw[] = [
     component: () => import('@/layouts/MainLayout.vue'),
     children: [
       { path: '', component: () => import('@/pages/IndexPage.vue') },
+      { path: 'login', component: () => import('@/pages/IndexPage.vue') },
+      { path: 'activate', component: () => import('@/pages/IndexPage.vue') },
+      { path: 'children', component: () => import('@/pages/IndexPage.vue') },
+      { path: 'reports', component: () => import('@/pages/IndexPage.vue') },
     ],
   },
 

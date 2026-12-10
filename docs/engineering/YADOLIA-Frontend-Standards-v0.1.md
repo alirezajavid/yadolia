@@ -109,3 +109,7 @@ Vitest/VTU برای component, composable و Pinia (mock API، role/tenant reset
 
 ## Runtime configuration
 پیش از bootstrap، config عمومی versioned و validated از مسیر same-origin با no-store و خارج SW cache بارگذاری شود. API base URL و cross-app links فقط از آن، بدون دامنه ثابت یا fallback production. manifest/SW/internal route relative. همان artifact روی دو دامنه آزمایش شود. [سند مهاجرت دامنه](../operations/YADOLIA-Domain-Configuration-and-Migration-v0.1.md).
+
+### مسیرهای رابط کاربری (از نسخه ۰.۱۵)
+
+هر شش برنامه از Hash Router استفاده می‌کنند. مسیرهای مجموعه و اعضای آن نام جمع دارند؛ برای نمونه `/#/schools`، `/#/schools/new` و `/#/schools/:id/edit`. نسخه‌های سؤال و بازی در مسیر تودرتوی `/questions/:questionId/versions/:id/edit` و `/games/:gameId/versions/:id/edit` هستند. صفحات مدیریتی جدول و عملیات مجاز دارند؛ حذف سوابق منتشرشده یا دارای وابستگی ممنوع است. درخواست مدرسه توسط متقاضی ثبت می‌شود و ادمین آن را بررسی، بسته یا به فرم ایجاد مدرسه منتقل می‌کند.
