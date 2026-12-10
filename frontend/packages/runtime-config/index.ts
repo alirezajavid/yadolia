@@ -86,3 +86,61 @@ export function ulid(): string {
   const bytes = crypto.getRandomValues(new Uint8Array(16));
   return prefix + Array.from(bytes, (b) => alphabet[b & 31]).join('');
 }
+
+export type ReleaseNotice = { version: string; buildId: string; notes: {title:string;description:string}[] };
+export function parseReleaseNotice(raw: unknown, role: AppRole): ReleaseNotice {
+  if (!raw || typeof raw !== 'object') throw new Error('Invalid release');
+  const data = raw as Record<string, unknown>;
+  if (data.schemaVersion !== 1 || data.role !== role || typeof data.version !== 'string'
+      || !/^\d+\.\d+\.\d+(?:[-+][A-Za-z0-9.+-]+)?$/.test(data.version)
+      || typeof data.buildId !== 'string' || !/^[A-Za-z0-9._-]{1,128}$/.test(data.buildId)
+      || !Array.isArray(data.notes) || data.notes.length > 2000) throw new Error('Invalid release');
+  const notes = data.notes.map((note: unknown) => {
+    if (!note || typeof note !== 'object') throw new Error('Invalid note');
+    const n = note as Record<string,unknown>;
+    if (typeof n.title !== 'string' || typeof n.description !== 'string') throw new Error('Invalid note');
+    return {title:n.title,description:n.description};
+  });
+  return {version:data.version,buildId:data.buildId,notes};
+}
+
+export async function fetchReleaseNotice(role: AppRole, currentBuild: string): Promise<ReleaseNotice | null> {
+  if (!currentBuild) return null;
+  const response = await fetch('/release.json', {cache:'no-store',credentials:'omit',redirect:'error'});
+  if (!response.ok) return null;
+  const release = parseReleaseNotice(await response.json(), role);
+  return release.buildId !== currentBuild ? release : null;
+}
+
+export async function activateRelease(pwa: boolean): Promise<void> {
+  if (!pwa || !('serviceWorker' in navigator) || !navigator.serviceWorker.controller) {
+    location.reload();
+    return;
+  }
+  const registration = await navigator.serviceWorker.getRegistration();
+  if (!registration) throw new Error('No service worker');
+  await registration.update();
+  // Workbox generates a waiting worker; do not activate until the user consents.
+  const worker = registration.waiting || registration.installing;
+  if (!worker) throw new Error('Update not ready');
+  if (worker.state !== 'installed') {
+    await new Promise<void>((resolve, reject) => {
+      const cleanup = () => {clearTimeout(timer); worker.removeEventListener('statechange', changed);};
+      const changed = () => {
+        if (worker.state === 'installed') { cleanup(); resolve(); }
+        if (worker.state === 'redundant') {cleanup(); reject(new Error('Update failed'));}
+      };
+      const timer = setTimeout(() => {cleanup(); reject(new Error('Update timed out'));}, 15000);
+      worker.addEventListener('statechange', changed); changed();
+    });
+  }
+  const waiting = registration.waiting;
+  if (!waiting) throw new Error('Update not ready');
+  await new Promise<void>((resolve,reject) => {
+    const changed = () => {clearTimeout(timer); navigator.serviceWorker.removeEventListener('controllerchange',changed); resolve();};
+    const timer = setTimeout(() => {navigator.serviceWorker.removeEventListener('controllerchange',changed); reject(new Error('Activation timed out'));},15000);
+    navigator.serviceWorker.addEventListener('controllerchange',changed);
+    waiting.postMessage({type:'SKIP_WAITING'});
+  });
+  location.reload();
+}

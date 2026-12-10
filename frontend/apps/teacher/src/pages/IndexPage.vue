@@ -2,21 +2,46 @@
 import { onMounted, onUnmounted, ref } from 'vue';
 import { useRuntimeConfigStore } from '@/stores/runtime-config';
 import { useSessionStore } from '@/stores/session';
+import { activateRelease, fetchReleaseNotice, type ReleaseNotice } from '@yadolia/runtime-config';
 const config = useRuntimeConfigStore();
 const session = useSessionStore();
 const username = ref('');
 const password = ref('');
 const schoolId = ref('');
+const build = import.meta.env.QCLI_RELEASE_BUILD || '';
+const version = import.meta.env.QCLI_RELEASE_VERSION || '';
+const available = ref<ReleaseNotice|null>(null);
+const upgradeBusy = ref(false);
+const upgradeError = ref('');
+let updateTimer: ReturnType<typeof setInterval> | undefined;
+async function checkUpdate() {
+  try { available.value = await fetchReleaseNotice('teacher', build); } catch { /* Offline or invalid metadata: leave current build active. */ }
+}
+async function upgrade() {
+  if (upgradeBusy.value || session.busy) return;
+  upgradeBusy.value = true; upgradeError.value = '';
+  try { await activateRelease(true); }
+  catch { upgradeError.value = 'بروزرسانی هنوز آماده نیست. کمی بعد دوباره تلاش کنید.'; }
+  finally { upgradeBusy.value = false; }
+}
+
 const install = ref<Event & {prompt: () => Promise<unknown>} | null>(null);
 function handleInstall(e: Event) { e.preventDefault(); install.value = e as typeof install.value; }
 async function installApp() { if (install.value) { await install.value.prompt(); install.value = null; } }
 function login() { const secret = password.value; password.value = ''; void session.login(username.value.trim(), secret, schoolId.value.trim()); }
-onMounted(() => { window.addEventListener('beforeinstallprompt', handleInstall); if (config.config) void session.init(); });
-onUnmounted(() => window.removeEventListener('beforeinstallprompt', handleInstall));
+onMounted(() => { window.addEventListener('beforeinstallprompt', handleInstall); if (config.config) void session.init(); void checkUpdate(); updateTimer = setInterval(() => void checkUpdate(), 60000); });
+onUnmounted(() => { window.removeEventListener('beforeinstallprompt', handleInstall); if (updateTimer) clearInterval(updateTimer); });
 </script>
 <template>
   <q-page class="q-pa-md">
     <main class="portal-shell q-mx-auto">
+      <p v-if="version" class="text-caption">نسخه {{ version }}</p>
+      <q-card v-if="available" flat bordered class="q-pa-md q-mb-md">
+        <h2 class="text-h6 q-mt-none">نسخه {{ available.version }} آماده بروزرسانی است</h2>
+        <ul v-if="available.notes.length"><li v-for="(n,i) in available.notes" :key="i">{{ n.title }} — {{ n.description }}</li></ul>
+        <q-banner v-if="upgradeError" class="bg-orange-1" role="alert">{{ upgradeError }}</q-banner>
+        <q-btn color="primary" label="بروزرسانی با تأیید من" :loading="upgradeBusy" :disable="session.busy" @click="upgrade" />
+      </q-card>
       <q-banner v-if="config.failed" class="bg-orange-1">تنظیمات سامانه در دسترس نیست.</q-banner>
       <q-banner v-else-if="session.error" class="bg-orange-1 q-mb-md" role="alert">{{ session.error }}</q-banner>
       <q-linear-progress v-if="session.busy" indeterminate class="q-mb-md" />

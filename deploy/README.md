@@ -1,7 +1,7 @@
 # استقرار خودکار یادولیا (Ubuntu / Nginx)
 
 ## وضعیت
-اسکریپت هماهنگ‌کننده و build adapter واقعی آماده و با Git محلی/هوک‌های آزمایشی تست شده‌اند. اسکلت Quasar و Backend Laravel 13 نسخه 0.9.0 با composer.lock و endpoint /api/v1/health در مخزن موجودند؛ آزمون CI نسخه 0.8.0 با SQLite و MySQL موفق شده است و آزمون نسخه جدید باید تایید شود، اما تنظیمات عملیاتی PHP-FPM، runtime configuration سرور، سرویس worker، endpoint metadata انتشار و هوک‌های host تکمیل نشده‌اند؛ در نتیجه این اسکریپت هنوز برای فعال‌سازی روی سرور production آماده نیست. پس از ساخت برنامه‌ها و تکمیل هوک‌های اجباری، تست staging و تایید عملیاتی لازم است.
+اسکریپت هماهنگ‌کننده و build adapter واقعی آماده و با Git محلی/هوک‌های آزمایشی تست شده‌اند. اسکلت Quasar و Backend Laravel 13 نسخه 0.10.0 با composer.lock و endpoint /api/v1/health در مخزن موجودند؛ آزمون CI نسخه 0.9.0 با SQLite و MySQL موفق شده است و آزمون نسخه جدید باید تایید شود، اما تنظیمات عملیاتی PHP-FPM، runtime configuration سرور، سرویس worker، endpoint metadata انتشار و هوک‌های host تکمیل نشده‌اند؛ در نتیجه این اسکریپت هنوز برای فعال‌سازی روی سرور production آماده نیست. پس از ساخت برنامه‌ها و تکمیل هوک‌های اجباری، تست staging و تایید عملیاتی لازم است.
 
 دامنه اولیه تاییدشده: `javid-tajrishi.ir`. در فایل محیطی روی سرور مقدار `BASE_DOMAIN=javid-tajrishi.ir` تنظیم شود، نه در سورس/manifest. سپس public روی دامنه اصلی و API، admin، manager، teacher، student و parent روی زیردامنه‌های همنام قرار می‌گیرند. تغییر بعدی دامنه از طریق config/هوک آماده‌سازی/DNS/TLS و طبق سند مهاجرت انجام می‌شود.
 
@@ -55,3 +55,6 @@ bash deploy/tests/test-deploy.sh
 تولید Changelog پیش از Build اجباری است؛ [قرارداد و راهنما](../release/README.md). فایل backend/VERSION باید معتبر باشد؛ در اولین انتشار از مرز release/CHANGELOG_BASE استفاده می‌شود. بدون اطلاعات فارسی بازبینی‌شده برای commit کاربرمحور، استقرار متوقف می‌شود.
 
 Quasar CLI Vite v3 برای سه app PWA lockfile جدا در src-pwa دارد؛ build adapter علاوه بر lockfile workspace، هر lockfile حالت PWA را با --frozen-lockfile نصب می‌کند.
+
+### بروزرسانی برنامه (0.10.0)
+Build adapter شناسه نسخه و Build را در کد فرانت pin و فایل `release.json` حاوی یادداشت فارسی مجاز همان نقش را بعد از Build تولید می‌کند. در Nginx برای `release.json`، `runtime-config.json`، `sw.js` و `index.html` Cache-Control: no-store/no-cache تنظیم شود؛ assetهای hash شده immutable. عدم حذف فوری assetهای نسل قبلی لازمه ادامه نشست‌های باز است و در تنظیم host باید تامین شود. metadata با candidate و symlink همزمان جابه‌جا می‌شود. در حال حاضر کاربران نسخه‌های خیلی قدیمی صرفاً تغییرات آخرین release را می‌بینند؛ تاریخچه چند نسخه و policy سازگاری هنوز کامل نیست. آزمون روی مرورگر و موبایل واقعی staging و هوک‌های host باقی‌اند.

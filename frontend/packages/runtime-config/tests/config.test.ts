@@ -39,3 +39,13 @@ test('role client rejects unauthorized server response', async (t) => {
   const client = createRoleClient(() => parseRuntimeConfig(config,'teacher',config.appOrigin));
   await assert.rejects(() => client.api('me'), (e: unknown) => e instanceof ApiError && e.status === 401);
 });
+
+import { parseReleaseNotice, fetchReleaseNotice } from '../index.ts';
+test('release notice must match app role; same build does not trigger a prompt', async (t) => {
+  const update = {schemaVersion:1,role:'teacher',version:'0.10.0',buildId:'new-build',notes:[{title:'تغییر',description:'توضیح'}]};
+  assert.equal(parseReleaseNotice(update,'teacher').version, '0.10.0');
+  assert.throws(() => parseReleaseNotice(update,'manager'));
+  t.mock.method(globalThis,'fetch',async () => new Response(JSON.stringify(update),{status:200}));
+  assert.equal(await fetchReleaseNotice('teacher','new-build'),null);
+  assert.equal((await fetchReleaseNotice('teacher','old-build'))?.buildId,'new-build');
+});
