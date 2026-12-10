@@ -9,7 +9,7 @@ This repository holds the canonical product documentation and architecture contr
 
 ## Mandatory project rules
 - One Laravel REST API and MySQL, tenant-scoped Modular Monolith. Five independent role frontends and one public website, separately built/deployed. PHP and TypeScript strict; use standard Laravel and Quasar patterns, Pinia for shared domain/app state.
-- Keep scope small; do not introduce unnecessary abstractions or dependencies. Follow documented module ownership and API schemas. Never bypass server grading, RBAC, school/subject authorization, subscription quotas, student link security, or parent-child relation checks.
+- Keep scope small; do not introduce unnecessary abstractions or dependencies. Follow documented module ownership and API schemas. Never bypass server grading, RBAC, school/subject authorization, subscription quotas, student authentication policy (password/link/both), student link security, or parent-child relation checks.
 - Never store credentials, tokens, private student data or production dumps in git, logs, or persistent browser state. Test tenant isolation and invalid roles.
 - Make Persian RTL, mobile, accessibility and shared design tokens first-class. Use Vazirmatn as the approved common font centrally; self-host it and follow the documented typography and accessibility requirements.
 - Add/maintain relevant tests, lint, typecheck, documentation, and acceptance criteria. Report any checks not run. Do not claim a deployed feature unless verified.

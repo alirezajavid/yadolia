@@ -15,7 +15,7 @@
 | [YADOLIA-Engineering-Standards-v0.1.md](docs/engineering/YADOLIA-Engineering-Standards-v0.1.md) | قواعد مشترک پیاده‌سازی، API، تست، Git و CI/CD |
 | [YADOLIA-Backend-Standards-v0.1.md](docs/engineering/YADOLIA-Backend-Standards-v0.1.md) | الگوی Laravel، لایه‌ها، فولدرها و ابزارهای کیفیت |
 | [YADOLIA-Frontend-Standards-v0.1.md](docs/engineering/YADOLIA-Frontend-Standards-v0.1.md) | Quasar/Vue/TypeScript، Pinia، فولدرها، کتابخانه‌ها و فونت |
-| [YADOLIA-Identity-and-Role-Apps-v0.1.md](docs/security/YADOLIA-Identity-and-Role-Apps-v0.1.md) | ورود با نام کاربری/رمز برای چهار نقش، لینک مستقیم دانش‌آموز و یک API مرکزی روی زیردامنه مستقل |
+| [YADOLIA-Identity-and-Role-Apps-v0.1.md](docs/security/YADOLIA-Identity-and-Role-Apps-v0.1.md) | ورود با نام کاربری/رمز برای چهار نقش، ورود دانش‌آموز با رمز یا لینک طبق تنظیمات مدرسه و یک API مرکزی روی زیردامنه مستقل |
 | [YADOLIA-Branding-and-PWA-v0.1.md](docs/frontend/YADOLIA-Branding-and-PWA-v0.1.md) | برند اختصاصی مدارس، سه PWA و نصب هنگام ورود |
 | [YADOLIA-Public-Website-v0.1.md](docs/frontend/YADOLIA-Public-Website-v0.1.md) | وب‌سایت معرفی، فرم درخواست مدرسه و تایید ادمین |
 | [YADOLIA-Release-and-Update-v0.1.md](docs/operations/YADOLIA-Release-and-Update-v0.1.md) | مدیریت نسخه، تایید به‌روزرسانی، Changelog از کامیت‌ها |

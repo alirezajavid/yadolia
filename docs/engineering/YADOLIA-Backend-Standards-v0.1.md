@@ -50,7 +50,7 @@ Route با middleware authentication, role, tenant, rate limit → FormRequest v
 - Constructor DI و Container؛ use static facade در سطح infrastructure یا framework-native مجاز، ruleهای خالص تست‌پذیر. Controller بدون SQL یا محاسبه امتیاز؛ Model بدون workflow عظیم؛ Resource فقط serialize و safe fields.
 - Eloquent query scoped + eager loading، select fields لازم، paginate؛ SQL raw فقط parameter binding. DB unique/FK/index/constraint لازم، soft delete فقط با semantics دامنه؛ عدم cascade destructive history. migration پس از انتشار تغییر داده نشود؛ forward migration, backfill, rollback plan؛ عملیات bulk اتمیک.
 - Transactions برای ثبت پاسخ/امتیاز، quota و state transition؛ ترتیب lock مشخص، retry کنترل‌شده برای deadlock، idempotency key/payload hash. Outbox برای side-effect پس از commit، Job retry-safe با backoff، timeout و tenant context؛ dispatch before commit ممنوع مگر رفتار ارادی مستند.
-- Laravel validation rule/form requests و policies؛ auth session role-specific با username/password یا student link؛ لاگ token/password/PII ممنوع. Password hashing استاندارد framework، CORS allowlist و CSRF، private assets signed scoped، rate limiting و audit.
+- Laravel validation rule/form requests و policies؛ auth session role-specific با username/password یا student link؛ روش Student در هر tenant طبق student_auth_mode در Backend enforce شود و تغییر policy باعث revoke sessionهای روش غیرفعال شود؛ لاگ token/password/PII ممنوع. Password hashing استاندارد framework، CORS allowlist و CSRF، private assets signed scoped، rate limiting و audit.
 
 ## ۴. Dependency استاندارد
 | ابزار | تصمیم |

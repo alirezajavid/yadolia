@@ -6,7 +6,7 @@
 |---|---|---|---|
 | YAD-001 | repo Backend تک API و Frontend workspace شامل ۵ app مستقل + public، lint و CI | — | ساختار استاندارد Laravel/Quasar، ابزارها، lockfile، build/test مستقل، env نمونه بدون secret |
 | YAD-002 | migrations هویت و مدارس | 001,056 | عضویت چند مدرسه با role مستقل؛ FK tenant mismatch رد |
-| YAD-003 | login/logout/session/me چهار نقش با username/password | 002 | student password login رد، role-bound session، hash، invalid 401، rate limit، revoke |
+| YAD-003 | login/logout/session/me چهار نقش با username/password | 002 | student password login فقط طبق policy مدرسه (058)، role-bound session، hash، invalid 401، rate limit، revoke |
 | YAD-004 | TenantContext و policy | 003 | درخواست با school header جعلی، id مدرسه دیگر یا job اشتباه رد |
 | YAD-005 | UI مدیریت مدارس و مدیران | 004 | فقط super admin ایجاد/ویرایش، audit |
 | YAD-006 | سال/ترم/پایه/کلاس | 004,036,037 | manager مدرسه خود، سال معتبر و کلاس‌های متعدد |
@@ -24,7 +24,7 @@
 | YAD-018 | publish/revision private & school | 017 | نسخه یخ زده، تغییر نسخه جدید؛ permission isolation |
 | YAD-019 | تخصیص کلاس/گروه/فرد | 018,008 | deadline/attempt limit/mandatory و override whitelist؛ source immutable |
 | YAD-020 | تخصیص مدرسه/پایه/چند مدرسه | 019 | فقط مدیر مجاز؛ ایجاد assignment جداگانه و بدون PII بین tenant |
-| YAD-021 | student portal + start/resume | 019,051,052 | فقط assigned و stage unlocked؛ reload session درست؛ دو start همزمان کنترل |
+| YAD-021 | student portal + start/resume | 019,051,052,058 | فقط assigned و stage unlocked؛ reload session درست؛ دو start همزمان کنترل |
 | YAD-022 | item instance و generator contract | 021 | snapshot/seed private، retry همان item؛ concept/variant پایدار |
 | YAD-023 | event ingestion و idempotency | 022 | duplicate یک نتیجه، mismatch 409، concurrent no duplicate، forged actor رد |
 | YAD-024 | grade/attempt canonical | 023 | دستکاری score و answer flags بی‌اثر؛ hint/retry ثبت |
@@ -54,15 +54,16 @@
 | YAD-048 | سایت عمومی معرفی و Trial | 036,041 | responsive RTL، امکانات واقعی، CTA و اعداد Trial از پلن |
 | YAD-049 | فرم درخواست مدرسه و پنل ادمین | 048,038 | validation/rate limit، review، تبدیل idempotent به tenant+Trial، دعوت امن |
 | YAD-050 | آزمون branding/PWA/update/onboarding | 043,044,047,049 | device matrix، offline/multi-tab/rollback، no data loss، lead isolation و تبدیل |
-| YAD-051 | لینک امن مستقیم Student و exchange/revoke | 002,004,008 | بدون رمز، opaque hash، expiry/rotate، session revoke، scope، URL clear/no log؛ QR مجزا |
+| YAD-051 | لینک امن مستقیم Student و exchange/revoke | 002,004,008 | بدون رمز فقط در mode مجاز، opaque hash، expiry/rotate، session revoke، scope، URL clear/no log؛ QR مجزا |
 | YAD-052 | ۵ زیردامنه نقش و public، API مرکزی | 001,003 | جداگانه build/deploy؛ Nginx/TLS/CORS/CSRF، session role isolation |
 | YAD-053 | نقش Parent و رابطه تاییدشده والد/فرزند | 003,004,008 | چند فرزند و چند والد، دعوت با رمز، تایید/ابطال و عدم دسترسی به غیرمرتبط |
-| YAD-054 | E2E ورود مستقیم/چهار نقش و origin isolation | 051,052,053 | نقش غلط، token expired/revoked، scope مدرسه، چند نقش، CORS و PWA expiry |
+| YAD-054 | E2E هر سه حالت ورود Student/چهار نقش و origin isolation | 051,052,053,058 | نقش غلط، token expired/revoked، scope مدرسه، چند نقش، تغییر policy، CORS و PWA expiry |
 | YAD-055 | design system و فونت اصلی مشترک | 001 | پیاده‌سازی فونت رسمی تاییدشده وزیرمتن، self-host WOFF2، RTL/typography tokens، school font ثابت، خوانایی موبایل/PDF |
 | YAD-056 | Laravel module scaffold و کیفیت | 001 | controller/request/policy/action/resource، Pint/Pest/Larastan، OpenAPI و tenant tests |
 | YAD-057 | Quasar workspace patterns و ابزارهای Frontend | 001,055 | Vue TS strict/Pinia/Axios/i18n/Ajv، structure یکسان، lint/vitest/playwright، API types و no cross-app import |
+| YAD-058 | تنظیم روش ورود دانش‌آموز توسط مدیر مدرسه و راه‌اندازی رمز | 003,008,051 | link_only پیش‌فرض؛ password_only/both، دعوت/reset امن، آمادگی حساب‌ها، رد روش غیرفعال در API، ابطال session/لینک، audit و عدم اثر روی مدارس دیگر |
 
-**Gate فاز ۱:** ۵۷ کار و مسیر واقعی آزمایشی MCQ؛ هیچ leakage، grading کلاینتی یا duplicate unlock. فاز ۱ شامل پیش‌نیاز یک موتور نمونه است، نه عرضه کامل همه موتورها.
+**Gate فاز ۱:** ۵۸ کار و مسیر واقعی آزمایشی MCQ؛ هیچ leakage، grading کلاینتی یا duplicate unlock. فاز ۱ شامل پیش‌نیاز یک موتور نمونه است، نه عرضه کامل همه موتورها.
 
 ## فاز ۲ — موتورهای قابل استفاده مجدد
 | ID | کار | وابستگی | پذیرش |

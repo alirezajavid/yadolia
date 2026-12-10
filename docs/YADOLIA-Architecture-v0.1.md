@@ -60,15 +60,17 @@ No frontend DB assumptions. TypeScript strict الزامی؛ Pinia، Vue Composi
 Subscription & Entitlement مالک پلن‌ها و وضعیت مدرسه است. School Management برای ظرفیت کلاس و enrollment، و سایر ماژول‌ها برای feature flags از EntitlementService استفاده می‌کنند. تصمیم مجوز = authentication + tenant/role/class/subject policy + subscription entitlement. سهمیه در server transaction به همراه lock مشترک مدرسه و کلاس، پیش از mutation و در bulk/import/reactivation کنترل شود؛ cache نمایشی جایگزین بررسی معتبر نیست. PlanVersion منتشرشده تغییرناپذیر است؛ ارتقای اشتراک تراکنشی و دارای audit. جزئیات [مدل اشتراک](business/YADOLIA-Subscriptions-v0.1.md).
 
 ### پوسته برنامه و انتشار
-Public website فقط محتوای معرفی و ثبت درخواست روی دامنه اصلی؛ پنج Frontend مستقل admin/manager/teacher/student/parent هر کدام روی زیردامنه خود؛ فقط یک API مرکزی روی api. سه PWA student/teacher/manager با manifest و SW در origin خود. admin و parent نسخه وب مستقل‌اند. ورود چهار نقش با username/password؛ دانش‌آموز لینک مستقیم امن. جزئیات [هویت و زیردامنه‌ها](security/YADOLIA-Identity-and-Role-Apps-v0.1.md). Tenant brand با مجوز و reset هنگام logout/switch؛ private API و داده ارزیابی خارج cache SW؛ default public branding. نسخه product و build و compatibility از CI/CD؛ release metadata تنها بعد از smoke معتبر و update با user confirmation/safe point. اسناد: [برند و PWA](frontend/YADOLIA-Branding-and-PWA-v0.1.md)، [وب‌سایت](frontend/YADOLIA-Public-Website-v0.1.md)، [انتشار](operations/YADOLIA-Release-and-Update-v0.1.md).
+Public website فقط محتوای معرفی و ثبت درخواست روی دامنه اصلی؛ پنج Frontend مستقل admin/manager/teacher/student/parent هر کدام روی زیردامنه خود؛ فقط یک API مرکزی روی api. سه PWA student/teacher/manager با manifest و SW در origin خود. admin و parent نسخه وب مستقل‌اند. ورود چهار نقش با username/password؛ دانش‌آموز با username/password یا لینک مستقیم امن مطابق policy مدرسه (`link_only` پیش‌فرض، `password_only`، `both`). جزئیات [هویت و زیردامنه‌ها](security/YADOLIA-Identity-and-Role-Apps-v0.1.md). Tenant brand با مجوز و reset هنگام logout/switch؛ private API و داده ارزیابی خارج cache SW؛ default public branding. نسخه product و build و compatibility از CI/CD؛ release metadata تنها بعد از smoke معتبر و update با user confirmation/safe point. اسناد: [برند و PWA](frontend/YADOLIA-Branding-and-PWA-v0.1.md)، [وب‌سایت](frontend/YADOLIA-Public-Website-v0.1.md)، [انتشار](operations/YADOLIA-Release-and-Update-v0.1.md).
 
 ## ۴. REST API
 تمام مسیرها زیر /api/v1؛ tenant انتخاب‌شده از context احراز شده؛ JSON با UTF-8، شناسه ULID رشته‌ای، timestamp UTC ISO 8601، pagination cursor، error:{code,message,fields,request_id}. برای create/start/submit/publish/override کلید idempotency با payload hash و پاسخ ذخیره‌شده؛ اختلاف payload با کلید یکسان → 409. 401 unauthenticated؛ 403 مجوز دامنه؛ 404 برای عدم افشای موجودیت خارج tenant؛ 422 اعتبارسنجی.
 
 | Method/Path | کاربرد |
 |---|---|
-| POST /auth/login ; POST /auth/logout ; GET /me | username/password برای admin/manager/teacher/parent؛ session role-bound |
-| POST /auth/student-access/redeem | ورود مستقیم دانش‌آموز با توکن opaque، بدون رمز |
+| POST /auth/login ; POST /auth/logout ; GET /me | username/password برای admin/manager/teacher/parent و Student فقط در مدرسه‌ای که رمز را مجاز کرده؛ tenant و session role-bound |
+| POST /auth/student-access/redeem | ورود مستقیم با توکن opaque فقط اگر policy مدرسه لینک را مجاز کند |
+| GET /schools/{schoolId}/student-auth-policy ; PATCH /schools/{schoolId}/student-auth-policy | مشاهده/تغییر روش ورود توسط مدیر مجاز؛ validation، audit و revoke sessionهای روش غیرفعال |
+| POST /students/{id}/credentials/invite ; POST /students/{id}/credentials/reset | راه‌اندازی/بازنشانی امن رمز دانش‌آموز توسط مدیر یا مسئول دارای مجوز، بدون افشای رمز موجود |
 | POST /students/{id}/access-links ; POST /students/{id}/access-links/{grantId}/revoke | صدور/ابطال لینک در scope مجاز و invalidate session |
 | GET /parent/children ; GET /parent/children/{id}/progress | فقط فرزندان تاییدشده؛ گزارش مجاز |
 | GET/POST /parent-links ; POST /parent-links/{id}/revoke | مدیر مجاز؛ رابطه والد/فرزند و رضایت |
@@ -118,5 +120,5 @@ ADR-10: برند tenant مستقل از theme بازی؛ سه PWA در origin م
 ADR-11: Semantic Version + build ID، release metadata و changelog تولیدشده در CI، آپدیت تاییدشده با safe point.
 ADR-12: وب‌سایت عمومی و Lead pre-tenant؛ تبدیل درخواست به مدرسه و Trial فقط با تایید ادمین و idempotency.
 ADR-13: یک API مرکزی و پنج برنامه Frontend مستقل روی زیردامنه‌های نقش، به علاوه public مستقل؛ workspace مشترک پیشنهادی، build/deploy مستقل.
-ADR-14: ورود username/password برای چهار نقش، لینک مستقیم opaque برای دانش‌آموز، session role-bound، کنترل رابطه والد/فرزند و tenant در API.
+ADR-14 (به‌روزشده): username/password برای چهار نقش؛ روش ورود Student بر اساس policy مدرسه (رمز، لینک opaque یا هر دو)؛ session role-bound و tenant-bound با ثبت auth_method و ابطال روش غیرفعال؛ کنترل رابطه والد/فرزند و tenant در API.
 ADR-15: استانداردهای پیاده‌سازی Laravel-native Modular Monolith و Quasar/Vue Composition API+TypeScript strict+Pinia؛ یک design system و فونت رسمی مشترک Vazirmatn با تایید محصول (۱۰ دسامبر ۲۰۲۶).

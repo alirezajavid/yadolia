@@ -7,10 +7,10 @@ id = ULID؛ زمان UTC با دقت میلی‌ثانیه؛ درصدها decima
 ## ۱. هویت و مدارس
 | جدول | فیلدهای کلیدی |
 |---|---|
-| users | id, username? unique normalized, password_hash?, status, locale; username/password اجباری برای نقش‌های غیر Student، برای Student بدون credentials مستقل nullable |
-| auth_sessions | id, user_id, school_id?, role_key, session_hash, student_access_grant_id?, issued_at, expires_at, revoked_at?; tenant لازم غیر global admin |
+| users | id, username? unique normalized, password_hash?, status, locale; username/password اجباری برای نقش‌های غیر Student؛ برای Student در حالت link_only nullable، برای password_only لازم و در both برای استفاده از روش رمز لازم |
+| auth_sessions | id, user_id, school_id?, role_key, auth_method enum(password,student_link), session_hash, student_access_grant_id?, issued_at, expires_at, revoked_at?; tenant لازم غیر global admin |
 | student_access_grants | school_id, student_id, token_hash unique, issued_by_membership_id, issued_at, expires_at, revoked_at?, last_redeemed_at?; FK tenant scoped |
-| schools | id, name, slug unique, timezone, status |
+| schools | id, name, slug unique, timezone, status, student_auth_mode enum(link_only,password_only,both) default link_only |
 | memberships | school_id, user_id, status; unique(school_id,user_id) |
 | membership_roles | school_id, membership_id, role_key; unique(membership_id,role_key) |
 | global_roles | user_id, role_key |
@@ -42,7 +42,7 @@ erDiagram
 ```
 
 ### قیود هویت
-Username برای چهار نقش غیر Student الزامی و canonical unique؛ هویت دانش‌آموز بدون password با school/student access grant تایید شود. hash توکن و session فقط در سرور؛ link revoke موجب revoke sessionهای مرتبط شود. role و tenant session در هر درخواست به membership معتبر و policy متصل باشد. روابط والد/فرزند چندبه‌چند با وضعیت تایید و تاریخ اعتبار؛ parent session به رابطه‌ای که لغو شده دسترسی ندارد. جزئیات [قرارداد هویت](security/YADOLIA-Identity-and-Role-Apps-v0.1.md).
+Username برای چهار نقش غیر Student و دانش‌آموزان دارای ورود با رمز الزامی و canonical unique؛ هویت دانش‌آموز در هر مدرسه با روش مجاز همان tenant (credentials یا school/student access grant) تایید شود. تغییر student_auth_mode تراکنشی و audit شود؛ sessionهای روش غیرفعال revoke شوند و در زمان هر request کنترل policy ادامه داشته باشد. فعال‌کردن password_only بدون آماده بودن credentials دانش‌آموزان فعال رد شود؛ link grants غیرفعال‌شده با تغییر مجدد policy خودکار احیا نشوند و در صورت نیاز دوباره صادر شوند. hash توکن و session فقط در سرور؛ link revoke موجب revoke sessionهای مرتبط شود. role و tenant session در هر درخواست به membership معتبر و policy متصل باشد. روابط والد/فرزند چندبه‌چند با وضعیت تایید و تاریخ اعتبار؛ parent session به رابطه‌ای که لغو شده دسترسی ندارد. جزئیات [قرارداد هویت](security/YADOLIA-Identity-and-Role-Apps-v0.1.md).
 
 ### قیود تخصیص تدریس
 کلاس به سال تحصیلی و پایه/رشته وابسته است. classroom_subjects دروس معتبر همان برنامه درسی را برای کلاس ثبت می‌کند. teacher_assignments رابطه چندبه‌چند عضویت معلم با درسِ ارائه‌شده در کلاس است؛ هیچ teacher_id منفردی در classroom وجود ندارد. یک معلم در چند کلاس/درس و یک کلاس با چند معلم مجاز است. تعداد ۱ تا ۳ معلم دبستان نمونه معمول است و حداکثر ثابت نیست. تخصیص تکراری با بازه هم‌پوشان برای همان معلم و همان درسِ کلاس در تراکنش با قفل ردیف classroom_subject رد شود؛ معلم مشترک متفاوت مجاز است. فقط عضویت فعال دارای نقش teacher در همان مدرسه و تاریخ معتبر در سال کلاس مجاز است. پایان تخصیص با ends_at، بدون حذف تاریخی؛ سیاست دسترسی جاری از تخصیص فعال و معتبر حاصل می‌شود.
