@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Yadolia runtime game creation v1",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "enum": [
+        "global",
+        "private",
+        "school"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 3000
+    },
+    "subject_id": {
+      "type": "string",
+      "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "theme": {
+      "enum": [
+        "simple",
+        "space",
+        "forest"
+      ]
+    },
+    "assessment": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "free_play",
+            "explicit",
+            "embedded"
+          ]
+        },
+        "accuracy_weight": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "speed_weight": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 99
+        }
+      },
+      "required": [
+        "mode",
+        "accuracy_weight",
+        "speed_weight"
+      ],
+      "additionalProperties": false
+    },
+    "stages": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "question_version_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$"
+            },
+            "minItems": 1,
+            "maxItems": 200,
+            "uniqueItems": true
+          },
+          "question_count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "min_accuracy": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "min_educational_score": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "successes_required": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "min_gap_seconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2592000
+          }
+        },
+        "required": [
+          "title",
+          "question_version_ids",
+          "question_count",
+          "min_accuracy",
+          "min_educational_score",
+          "successes_required",
+          "min_gap_seconds"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "scope",
+    "title",
+    "subject_id",
+    "theme",
+    "assessment",
+    "stages"
+  ],
+  "additionalProperties": false
+}

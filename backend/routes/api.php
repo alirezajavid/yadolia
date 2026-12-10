@@ -2,8 +2,12 @@
 
 declare(strict_types=1);
 
+use App\Modules\Analytics\Http\ReportController;
+use App\Modules\Assignment\Http\AssignmentController;
 use App\Modules\Curriculum\Http\CatalogController;
 use App\Modules\Curriculum\Http\CurriculumController;
+use App\Modules\Game\Http\GameController;
+use App\Modules\Game\Http\RuntimeController;
 use App\Modules\Identity\Http\AuthController;
 use App\Modules\QuestionBank\Http\QuestionController;
 use App\Modules\School\Http\SchoolController;
@@ -74,6 +78,20 @@ Route::prefix('v1')->group(function (): void {
                 Route::post('questions/{question}/versions', [QuestionController::class, 'revise'])->whereUlid('question');
                 Route::get('questions/{question}/versions/{questionVersion}', [QuestionController::class, 'version'])->whereUlid(['question', 'questionVersion']);
                 Route::post('questions/{question}/versions/{questionVersion}/publish', [QuestionController::class, 'publish'])->whereUlid(['question', 'questionVersion']);
+                Route::get('game-contract', [GameController::class, 'contract']);
+                Route::get('games', [GameController::class, 'index']);
+                Route::post('games', [GameController::class, 'create']);
+                Route::post('games/{game}/versions', [GameController::class, 'revise'])->whereUlid('game');
+                Route::get('game-versions/{version}', [GameController::class, 'details'])->whereUlid('version');
+                Route::post('games/{game}/versions/{version}/publish', [GameController::class, 'publish'])->whereUlid(['game', 'version']);
+                Route::get('assignments', [AssignmentController::class, 'index']);
+                Route::post('assignments', [AssignmentController::class, 'create']);
+                Route::get('assignments/{assignment}/stages', [AssignmentController::class, 'stages'])->whereUlid('assignment');
+                Route::post('assignments/{assignment}/sessions', [RuntimeController::class, 'start'])->whereUlid('assignment');
+                Route::post('sessions/{session}/next', [RuntimeController::class, 'next'])->whereUlid('session');
+                Route::post('sessions/{session}/events', [RuntimeController::class, 'event'])->whereUlid('session');
+                Route::get('assignments/{assignment}/report', [ReportController::class, 'report'])->whereUlid('assignment');
+                Route::get('assignments/{assignment}/skills', [ReportController::class, 'skills'])->whereUlid('assignment');
                 Route::get('grades', [CurriculumController::class, 'grades']);
                 Route::get('grades/{grade}/subjects', [CurriculumController::class, 'subjects'])->whereUlid('grade');
                 Route::post('grades/{grade}/subjects', [CurriculumController::class, 'createSubject'])->whereUlid('grade');

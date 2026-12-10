@@ -232,3 +232,93 @@ it('publishes curriculum and immutable question versions with school and role is
     api($this, 'teacher', 'GET', 'questions/'.$question['id'].'/versions', [], $same)->assertOk()->assertJsonPath('total', 1);
     api($this, 'teacher', 'POST', 'questions/'.$question['id'].'/versions', $revision, $same)->assertNotFound();
 });
+
+it('runs a versioned assigned game securely through multiple assessments and reports', function (): void {
+    $admin = login($this, 'admin', 'root-test');
+    [$school,$manager,$year,$grade] = createSchool($this, $admin, 'runtime');
+    [$other,$foreignManager] = createSchool($this, $admin, 'runtime-other');
+    $class = api($this, 'manager', 'POST', 'classrooms', ['name' => 'A', 'academic_year_id' => $year, 'grade_id' => $grade], $manager)->assertCreated()->json('id');
+    $subject = api($this, 'admin', 'POST', 'grades/'.$grade.'/subjects', ['title' => 'Math'], $admin)->assertCreated()->json('id');
+    $otherSubject = api($this, 'admin', 'POST', 'grades/'.$grade.'/subjects', ['title' => 'Science'], $admin)->assertCreated()->json('id');
+    $staff = api($this, 'manager', 'POST', 'staff', ['name' => 'Teacher', 'role' => 'teacher'], $manager)->assertCreated()->json();
+    activateAccount($this, 'teacher', $staff['invitation_token'], 'runtime-teacher');
+    $teacher = login($this, 'teacher', 'runtime-teacher', $school);
+    api($this, 'manager', 'POST', 'classrooms/'.$class.'/teacher-assignments', ['teacher_membership_id' => $staff['id'], 'subject_id' => $subject], $manager)->assertCreated();
+    $student = api($this, 'manager', 'POST', 'classrooms/'.$class.'/students', ['display_name' => 'Student'], $manager)->assertCreated()->json('id');
+    $student2 = api($this, 'manager', 'POST', 'classrooms/'.$class.'/students', ['display_name' => 'Another student'], $manager)->assertCreated()->json('id');
+    $clients = [];
+    foreach ([$student, $student2] as $i => $studentId) {
+        $token = api($this, 'manager', 'POST', 'classrooms/'.$class.'/students/'.$studentId.'/access-link', [], $manager)->assertCreated()->json('token');
+        $clients[$i] = [];
+        api($this, 'student', 'GET', 'csrf', [], $clients[$i])->assertOk();
+        api($this, 'student', 'POST', 'exchange', ['token' => $token], $clients[$i])->assertOk();
+    }
+    $system = api($this, 'admin', 'POST', 'education-systems', ['code' => 'ir-runtime', 'title' => 'Iran', 'locale' => 'fa'], $admin)->assertCreated()->json('id');
+    $curriculum = api($this, 'admin', 'POST', 'education-systems/'.$system.'/versions', ['title' => '1405'], $admin)->assertCreated()->json('id');
+    $skill = api($this, 'admin', 'POST', 'education-systems/'.$system.'/skills', ['stable_code' => 'math.7.8', 'title' => 'Multiplication'], $admin)->assertCreated()->json('id');
+    $parent = null;
+    foreach (['grade', 'subject', 'chapter', 'topic', 'skill'] as $kind) {
+        $data = ['kind' => $kind, 'title' => $kind, 'parent_id' => $parent];
+        if ($kind === 'skill') {
+            $data['skill_version_id'] = $skill;
+        }
+        $parent = api($this, 'admin', 'POST', 'curriculum-versions/'.$curriculum.'/nodes', $data, $admin)->assertCreated()->json('id');
+    }
+    api($this, 'admin', 'POST', 'curriculum-versions/'.$curriculum.'/publish', [], $admin)->assertOk();
+    $data = ['scope' => 'school', 'kind' => 'multiple_choice', 'prompt' => ['text' => '7 × 8?', 'options' => [['id' => 'a', 'text' => '56'], ['id' => 'b', 'text' => '54']]], 'answer_spec' => ['optionIds' => ['a']], 'difficulty' => 3, 'expected_time_ms' => 10000, 'skills' => [['skill_version_id' => $skill, 'weight_bp' => 10000]]];
+    $q = api($this, 'teacher', 'POST', 'questions', $data, $teacher)->assertCreated()->json();
+    api($this, 'teacher', 'POST', 'questions/'.$q['id'].'/versions/'.$q['version_id'].'/publish', [], $teacher)->assertOk();
+    $stage = ['title' => 'Stage 1', 'question_version_ids' => [$q['version_id']], 'question_count' => 1, 'min_accuracy' => 90, 'min_educational_score' => 80, 'successes_required' => 2, 'min_gap_seconds' => 3];
+    $game = ['scope' => 'school', 'title' => 'Math Game', 'subject_id' => $subject, 'theme' => 'space', 'assessment' => ['mode' => 'embedded', 'accuracy_weight' => 60, 'speed_weight' => 40], 'stages' => [$stage, [...$stage, 'title' => 'Stage 2', 'successes_required' => 1]]];
+    $wrongGame = $game;
+    $wrongGame['subject_id'] = $otherSubject;
+    $wrong = api($this, 'teacher', 'POST', 'games', $wrongGame, $teacher)->assertCreated()->json();
+    api($this, 'teacher', 'POST', 'games/'.$wrong['id'].'/versions/'.$wrong['version_id'].'/publish', [], $teacher)->assertOk();
+    api($this, 'teacher', 'POST', 'assignments', ['game_version_id' => $wrong['version_id'], 'classroom_id' => $class], $teacher)->assertNotFound();
+    $g = api($this, 'teacher', 'POST', 'games', $game, $teacher)->assertCreated()->json();
+    api($this, 'teacher', 'POST', 'assignments', ['game_version_id' => $g['version_id'], 'classroom_id' => $class], $teacher)->assertNotFound();
+    api($this, 'teacher', 'POST', 'games/'.$g['id'].'/versions/'.$g['version_id'].'/publish', [], $teacher)->assertOk();
+    $assignment = api($this, 'teacher', 'POST', 'assignments', ['game_version_id' => $g['version_id'], 'classroom_id' => $class, 'student_ids' => [$student], 'attempt_limit' => 3], $teacher)->assertCreated()->json('id');
+    api($this, 'manager', 'GET', 'assignments/'.$assignment.'/report', [], $foreignManager)->assertNotFound();
+    api($this, 'student', 'GET', 'assignments', [], $clients[1])->assertOk()->assertJsonPath('total', 0);
+    $stages = api($this, 'student', 'GET', 'assignments/'.$assignment.'/stages', [], $clients[0])->assertOk()->json();
+    expect($stages[0]['unlocked_at'])->not->toBeNull()->and($stages[1]['unlocked_at'])->toBeNull();
+    api($this, 'student', 'POST', 'assignments/'.$assignment.'/sessions', ['stage_id' => $stages[1]['id'], 'request_id' => (string) Str::ulid()], $clients[0])->assertStatus(409);
+    $run = function (bool $correct, bool $replay = false) use (&$clients, $assignment, $stages): void {
+        $key = (string) Str::ulid();
+        $session = api($this, 'student', 'POST', 'assignments/'.$assignment.'/sessions', ['stage_id' => $stages[0]['id'], 'request_id' => $key], $clients[0])->assertCreated()->json('id');
+        api($this, 'student', 'POST', 'assignments/'.$assignment.'/sessions', ['stage_id' => $stages[0]['id'], 'request_id' => $key], $clients[0])->assertCreated()->assertJsonPath('id', $session);
+        api($this, 'student', 'POST', 'sessions/'.$session.'/next', [], $clients[1])->assertNotFound();
+        $item = api($this, 'student', 'POST', 'sessions/'.$session.'/next', [], $clients[0])->assertOk()->json('item');
+        expect($item)->not->toHaveKey('answer_spec')->not->toHaveKey('correct')->not->toHaveKey('question_version_id');
+        $complete = ['schemaVersion' => 1, 'eventId' => (string) Str::ulid(), 'sessionId' => $session, 'type' => 'session.complete_requested', 'payload' => []];
+        api($this, 'student', 'POST', 'sessions/'.$session.'/events', $complete, $clients[0])->assertStatus(409);
+        $event = ['schemaVersion' => 1, 'eventId' => (string) Str::ulid(), 'sessionId' => $session, 'itemId' => $item['id'], 'type' => 'answer.submitted', 'payload' => ['answer' => ['optionIds' => [$correct ? 'a' : 'b']]]];
+        $this->travel(1)->seconds();
+        $response = api($this, 'student', 'POST', 'sessions/'.$session.'/events', $event, $clients[0])->assertOk()->json();
+        expect($response['display'])->not->toHaveKey('correct');
+        if ($replay) {
+            api($this, 'student', 'POST', 'sessions/'.$session.'/events', $event, $clients[0])->assertOk()->assertExactJson($response);
+            $changed = $event;
+            $changed['payload']['answer'] = ['optionIds' => [$correct ? 'b' : 'a']];
+            api($this, 'student', 'POST', 'sessions/'.$session.'/events', $changed, $clients[0])->assertStatus(409);
+        }
+        api($this, 'student', 'POST', 'sessions/'.$session.'/next', [], $clients[0])->assertOk()->assertJsonPath('state', 'ready_to_complete');
+        $done = api($this, 'student', 'POST', 'sessions/'.$session.'/events', $complete, $clients[0])->assertOk()->json();
+        expect($done)->toBe(['state' => 'completed', 'game_score' => 1]);
+        api($this, 'student', 'POST', 'sessions/'.$session.'/events', $complete, $clients[0])->assertOk()->assertExactJson($done);
+    };
+    $run(false, true);
+    $run(true);
+    api($this, 'student', 'GET', 'assignments/'.$assignment.'/stages', [], $clients[0])->assertOk()->assertJsonPath('1.unlocked_at', null);
+    $this->travel(5)->seconds();
+    $run(true);
+    expect(api($this, 'student', 'GET', 'assignments/'.$assignment.'/stages', [], $clients[0])->assertOk()->json('1.unlocked_at'))->not->toBeNull();
+    api($this, 'student', 'POST', 'assignments/'.$assignment.'/sessions', ['stage_id' => $stages[0]['id'], 'request_id' => (string) Str::ulid()], $clients[0])->assertStatus(409);
+    $report = api($this, 'teacher', 'GET', 'assignments/'.$assignment.'/report', [], $teacher)->assertOk()->assertJsonPath('total', 3)->json('data');
+    expect(collect($report)->pluck('accuracy_bp')->sort()->values()->all())->toBe([0, 10000, 10000]);
+    expect(collect($report)->pluck('game_score')->all())->toBe([1, 1, 1]);
+    expect(DB::table('skill_evidence')->where('student_id', $student)->count())->toBe(3);
+    api($this, 'teacher', 'GET', 'assignments/'.$assignment.'/skills', [], $teacher)->assertOk()->assertJsonPath('data.0.evidence_count', 3);
+    $this->travelBack();
+});
