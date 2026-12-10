@@ -163,13 +163,16 @@ it('protects parent links, public requests and historical classroom records', fu
     activateAccount($this, 'parent', $parent['invitation_token'], 'parent-one');
     $parentClient = login($this, 'parent', 'parent-one', $school);
     api($this, 'parent', 'GET', 'children', [], $parentClient)->assertOk()->assertJsonPath('total', 0);
+    api($this, 'parent', 'GET', 'children/'.$student.'/skill-report', [], $parentClient)->assertNotFound();
     $link = 'parents/'.$parent['id'].'/children/'.$student;
     api($this, 'manager', 'POST', $link, ['consent_verified' => true], $otherManager)->assertNotFound();
     api($this, 'manager', 'POST', $link, ['consent_verified' => false], $manager)->assertUnprocessable();
     api($this, 'manager', 'POST', $link, ['consent_verified' => true], $manager)->assertCreated();
     api($this, 'parent', 'GET', 'children', [], $parentClient)->assertOk()->assertJsonPath('data.0.id', $student);
+    api($this, 'parent', 'GET', 'children/'.$student.'/skill-report', [], $parentClient)->assertOk()->assertJsonPath('skills', []);
     api($this, 'manager', 'DELETE', $link, [], $manager)->assertOk();
     api($this, 'parent', 'GET', 'children', [], $parentClient)->assertOk()->assertJsonPath('total', 0);
+    api($this, 'parent', 'GET', 'children/'.$student.'/skill-report', [], $parentClient)->assertNotFound();
     api($this, 'manager', 'POST', 'classrooms/'.$class.'/archive', [], $manager)->assertOk();
     api($this, 'manager', 'POST', 'classrooms/'.$class.'/students', ['display_name' => 'Other'], $manager)->assertStatus(409);
     expect(DB::table('enrollments')->where('student_id', $student)->exists())->toBeTrue();
@@ -325,6 +328,11 @@ it('runs a versioned assigned game securely through multiple assessments and rep
     expect(DB::table('skill_evidence')->where('student_id', $student)->count())->toBe(3);
     api($this, 'teacher', 'GET', 'assignments/'.$assignment.'/skills', [], $teacher)->assertOk()->assertJsonPath('data.0.evidence_count', 3);
 
+    api($this, 'teacher', 'GET', 'classrooms/'.$class.'/subjects', [], $teacher)->assertOk()->assertJsonCount(1)->assertJsonPath('0.id', $subject);
+    api($this, 'teacher', 'GET', 'classrooms/'.$class.'/skill-report?subject_id='.$subject, [], $teacher)->assertOk()->assertJsonPath('cells.0.observations', 3)->assertJsonPath('cells.0.state', 'insufficient_data')->assertJsonCount(2, 'roster');
+    api($this, 'teacher', 'GET', 'classrooms/'.$class.'/skill-report?subject_id='.$otherSubject, [], $teacher)->assertNotFound();
+    api($this, 'manager', 'GET', 'classrooms/'.$class.'/skill-report?subject_id='.$subject, [], $foreignManager)->assertNotFound();
+    api($this, 'student', 'GET', 'classrooms/'.$class.'/skill-report?subject_id='.$subject, [], $clients[0])->assertForbidden();
     api($this, 'teacher', 'GET', 'assignments/'.$assignment.'/students/'.$student.'/mastery', [], $teacher)->assertOk()->assertJsonPath('skills.0.state', 'insufficient_data');
     api($this, 'teacher', 'GET', 'assignments/'.$assignment.'/students/'.$student2.'/mastery', [], $teacher)->assertNotFound();
     api($this, 'teacher', 'POST', 'assignments/'.$assignment.'/stage-overrides', ['student_id' => $student2, 'stage_id' => $stages[0]['id'], 'action' => 'approve', 'reason' => 'test'], $teacher)->assertNotFound();

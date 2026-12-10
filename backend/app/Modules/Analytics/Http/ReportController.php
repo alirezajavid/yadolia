@@ -4,17 +4,49 @@ declare(strict_types=1);
 
 namespace App\Modules\Analytics\Http;
 
+use App\Modules\Analytics\Application\SkillReports;
 use App\Modules\Assessment\Application\Mastery;
 use App\Modules\Assignment\Application\AssignmentService;
 use App\Modules\Game\Domain\Arithmetic;
 use App\Shared\Auth\IdentityContext;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
 final class ReportController
 {
-    public function __construct(private AssignmentService $assignments, private Mastery $mastery) {}
+    public function __construct(private AssignmentService $assignments, private Mastery $mastery, private SkillReports $skillReports) {}
+
+    private function period(Request $r): array
+    {
+        $validated = $r->validate(['from' => 'nullable|date_format:Y-m-d', 'to' => 'nullable|date_format:Y-m-d']);
+        $from = Carbon::parse($validated['from'] ?? now()->subDays(30)->toDateString())->startOfDay();
+        $until = Carbon::parse($validated['to'] ?? now()->toDateString())->startOfDay()->addDay();
+        abort_if($from >= $until || $from->diffInDays($until) > 366 || $until > now()->startOfDay()->addDay(), 422);
+
+        return [$from->toDateTimeString(), $until->toDateTimeString()];
+    }
+
+    public function subjects(Request $r): JsonResponse
+    {
+        return response()->json($this->skillReports->subjects(IdentityContext::from($r), $r->route('classroom')));
+    }
+
+    public function classroom(Request $r): JsonResponse
+    {
+        $validated = $r->validate(['subject_id' => 'required|ulid']);
+        [$from, $until] = $this->period($r);
+
+        return response()->json($this->skillReports->classroom(IdentityContext::from($r), $r->route('classroom'), $validated['subject_id'], $from, $until));
+    }
+
+    public function child(Request $r): JsonResponse
+    {
+        [$from, $until] = $this->period($r);
+
+        return response()->json($this->skillReports->child(IdentityContext::from($r), $r->route('student'), $from, $until));
+    }
 
     public function report(Request $r): JsonResponse
     {

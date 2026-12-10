@@ -2,6 +2,7 @@
 import { onMounted, onUnmounted, ref } from 'vue';
 import { useRuntimeConfigStore } from '@/stores/runtime-config';
 import { useSessionStore } from '@/stores/session';
+import ClassReport from '@/components/ClassReport.vue';
 import { activateRelease, fetchReleaseNotice, type ReleaseNotice } from '@yadolia/runtime-config';
 const config = useRuntimeConfigStore();
 const session = useSessionStore();
@@ -63,6 +64,7 @@ onUnmounted(() => { window.removeEventListener('beforeinstallprompt', handleInst
           <p v-if="!session.rows.length && !session.busy">هنوز موردی ثبت نشده است.</p>
           <q-list separator><q-item v-for="row in session.rows" :key="row.id"><q-item-section>{{ row.title }}</q-item-section></q-item></q-list>
         </q-card>
+        <ClassReport />
       </template>
     </main>
   </q-page>

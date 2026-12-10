@@ -2,6 +2,7 @@
 import { onMounted, onUnmounted, ref } from 'vue';
 import { useRuntimeConfigStore } from '@/stores/runtime-config';
 import { useSessionStore } from '@/stores/session';
+import ChildReport from '@/components/ChildReport.vue';
 const config = useRuntimeConfigStore();
 const session = useSessionStore();
 const username = ref('');
@@ -38,6 +39,7 @@ onUnmounted(() => window.removeEventListener('beforeinstallprompt', handleInstal
           <p v-if="!session.rows.length && !session.busy">هنوز موردی ثبت نشده است.</p>
           <q-list separator><q-item v-for="row in session.rows" :key="row.id"><q-item-section>{{ row.display_name }}</q-item-section></q-item></q-list>
         </q-card>
+        <ChildReport :children="session.rows" />
       </template>
     </main>
   </q-page>

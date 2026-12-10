@@ -91,6 +91,9 @@ Route::prefix('v1')->group(function (): void {
                 Route::post('assignments/{assignment}/sessions', [RuntimeController::class, 'start'])->whereUlid('assignment');
                 Route::post('sessions/{session}/next', [RuntimeController::class, 'next'])->whereUlid('session');
                 Route::post('sessions/{session}/events', [RuntimeController::class, 'event'])->whereUlid('session');
+                Route::get('classrooms/{classroom}/subjects', [ReportController::class, 'subjects'])->whereUlid('classroom');
+                Route::get('classrooms/{classroom}/skill-report', [ReportController::class, 'classroom'])->whereUlid('classroom');
+                Route::get('children/{student}/skill-report', [ReportController::class, 'child'])->whereUlid('student');
                 Route::get('assignments/{assignment}/report', [ReportController::class, 'report'])->whereUlid('assignment');
                 Route::get('assignments/{assignment}/skills', [ReportController::class, 'skills'])->whereUlid('assignment');
                 Route::post('assignments/{assignment}/stage-overrides', [AssignmentController::class, 'overrideStage'])->whereUlid('assignment');
