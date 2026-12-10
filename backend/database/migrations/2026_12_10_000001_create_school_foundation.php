@@ -109,7 +109,7 @@ return new class extends Migration
             $t->timestamp('ends_at')->nullable();
             $t->foreign(['school_id', 'teacher_membership_id'])->references(['school_id', 'id'])->on('memberships');
             $t->foreign(['school_id', 'classroom_subject_id'])->references(['school_id', 'id'])->on('classroom_subjects');
-            $t->index(['school_id', 'teacher_membership_id', 'ends_at']);
+            $t->index(['school_id', 'teacher_membership_id', 'ends_at'], 'teacher_assignments_scope_idx');
         });
         Schema::create('student_profiles', function (Blueprint $t): void {
             $t->ulid('id')->primary();
