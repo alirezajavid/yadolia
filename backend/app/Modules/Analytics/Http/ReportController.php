@@ -6,6 +6,7 @@ namespace App\Modules\Analytics\Http;
 
 use App\Modules\Assessment\Application\Mastery;
 use App\Modules\Assignment\Application\AssignmentService;
+use App\Modules\Game\Domain\Arithmetic;
 use App\Shared\Auth\IdentityContext;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -43,6 +44,13 @@ final class ReportController
         $student = $r->route('student');
         abort_unless(DB::table('game_recipients')->where('school_id', $actor->school())->where('assignment_id', $a->id)->where('student_id', $student)->exists(), 404);
         $ids = DB::table('game_stages as gs')->join('game_stage_questions as q', 'q.stage_id', '=', 'gs.id')->join('question_version_skills as s', 's.question_version_id', '=', 'q.question_version_id')->where('gs.game_version_id', $a->game_version_id)->distinct()->pluck('s.skill_version_id')->all();
+        foreach (DB::table('game_stages')->where('game_version_id', $a->game_version_id)->pluck('rules_json') as $json) {
+            $rules = json_decode($json, true);
+            if (isset($rules['generator'])) {
+                $ids = array_merge($ids, array_column((new Arithmetic)->candidates($rules['generator']), 'skill_version_id'));
+            }
+        }
+        $ids = array_values(array_unique($ids));
         $states = array_values($this->mastery->summarize($actor->school(), $student, $ids));
 
         return response()->json(['policy_version' => 1, 'skills' => $states]);

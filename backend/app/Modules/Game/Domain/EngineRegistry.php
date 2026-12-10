@@ -13,7 +13,7 @@ final class EngineRegistry
 
     public function __construct()
     {
-        foreach ([new MultipleChoice, new TrueFalse] as $engine) {
+        foreach ([new MultipleChoice, new TrueFalse, new Arithmetic] as $engine) {
             $this->engines[$engine->key()] = $engine;
         }
     }

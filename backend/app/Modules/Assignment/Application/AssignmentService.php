@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Assignment\Application;
 
 use App\Modules\Game\Application\GameCatalog;
+use App\Modules\Game\Domain\Arithmetic;
 use App\Modules\Subscription\Application\Entitlements;
 use App\Shared\Auth\IdentityContext;
 use App\Shared\Auth\Role;
@@ -154,10 +155,34 @@ final class AssignmentService
         $student = $this->studentId($actor);
         $school = $actor->school();
 
-        return $this->studentQuery($actor, $student)->where('a.starts_at', '<=', now())->where(fn ($q) => $q->whereNull('a.due_at')->orWhere('a.due_at', '>', now()))
-            ->whereExists(function ($q) use ($school, $student) {
-                $q->selectRaw('1')->from('game_stages as gs')->join('game_stage_questions as gq', 'gq.stage_id', '=', 'gs.id')->join('question_version_skills as qs', 'qs.question_version_id', '=', 'gq.question_version_id')
-                    ->join('skill_review_schedules as rs', 'rs.skill_version_id', '=', 'qs.skill_version_id')->whereColumn('gs.game_version_id', 'a.game_version_id')->where('rs.school_id', $school)->where('rs.student_id', $student)->where('rs.due_at', '<=', now());
-            })->select('a.id', 'v.title')->orderBy('a.due_at')->limit(20)->get()->all();
+        $due = DB::table('skill_review_schedules')->where('school_id', $school)->where('student_id', $student)->where('due_at', '<=', now())->pluck('skill_version_id')->all();
+        if (! $due) {
+            return [];
+        }
+        $available = $this->studentQuery($actor, $student)->where('a.starts_at', '<=', now())->where(fn ($q) => $q->whereNull('a.due_at')->orWhere('a.due_at', '>', now()));
+        $bank = (clone $available)->whereExists(function ($q) use ($school, $student) {
+            $q->selectRaw('1')->from('game_stages as gs')->join('game_stage_questions as gq', 'gq.stage_id', '=', 'gs.id')->join('question_version_skills as qs', 'qs.question_version_id', '=', 'gq.question_version_id')
+                ->join('skill_review_schedules as rs', 'rs.skill_version_id', '=', 'qs.skill_version_id')->whereColumn('gs.game_version_id', 'a.game_version_id')->where('rs.school_id', $school)->where('rs.student_id', $student)->where('rs.due_at', '<=', now());
+        })->select('a.id', 'v.title')->orderBy('a.due_at')->limit(20)->get()->keyBy('id')->all();
+        if (count($bank) >= 20) {
+            return array_values($bank);
+        }
+        foreach ($available->select('a.id', 'a.game_version_id', 'v.title')->orderBy('a.due_at')->limit(100)->get() as $assignment) {
+            if (isset($bank[$assignment->id])) {
+                continue;
+            }
+            foreach (DB::table('game_stages')->where('game_version_id', $assignment->game_version_id)->pluck('rules_json') as $json) {
+                $rules = json_decode($json, true);
+                if (isset($rules['generator']) && array_intersect($due, array_column((new Arithmetic)->candidates($rules['generator']), 'skill_version_id'))) {
+                    $bank[$assignment->id] = ['id' => $assignment->id, 'title' => $assignment->title];
+                    break;
+                }
+            }
+            if (count($bank) >= 20) {
+                break;
+            }
+        }
+
+        return array_values($bank);
     }
 }

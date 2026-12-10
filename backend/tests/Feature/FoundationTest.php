@@ -327,6 +327,26 @@ it('runs a versioned assigned game securely through multiple assessments and rep
     api($this, 'teacher', 'POST', 'assignments/'.$assignment.'/stage-overrides', ['student_id' => $student, 'stage_id' => $stages[1]['id'], 'action' => 'approve', 'reason' => 'manual approved'], $teacher)->assertOk();
     expect(DB::table('stage_overrides')->where('assignment_id', $assignment)->count())->toBe(1);
 
+    $arithmetic = [...$game, 'title' => 'Generated multiplication', 'assessment' => ['mode' => 'explicit', 'accuracy_weight' => 100, 'speed_weight' => 0], 'stages' => [[...$stage, 'question_version_ids' => [], 'question_count' => 2, 'successes_required' => 1, 'min_gap_seconds' => 0, 'generator' => ['operation' => 'multiply', 'a_min' => 7, 'a_max' => 8, 'b_min' => 7, 'b_max' => 8, 'difficulty' => 3, 'skill_version_id' => $skill, 'concept_skills' => ['arithmetic/multiply/7/8' => $skill]]]]];
+    $invalid = $arithmetic;
+    $invalid['stages'][0]['question_count'] = 5;
+    api($this, 'teacher', 'POST', 'games', $invalid, $teacher)->assertUnprocessable();
+    $ag = api($this, 'teacher', 'POST', 'games', $arithmetic, $teacher)->assertCreated()->json();
+    api($this, 'teacher', 'POST', 'games/'.$ag['id'].'/versions/'.$ag['version_id'].'/publish', [], $teacher)->assertOk();
+    $aa = api($this, 'teacher', 'POST', 'assignments', ['game_version_id' => $ag['version_id'], 'classroom_id' => $class, 'student_ids' => [$student2]], $teacher)->assertCreated()->json('id');
+    $as = api($this, 'student', 'GET', 'assignments/'.$aa.'/stages', [], $clients[1])->assertOk()->json('0.id');
+    $aid = api($this, 'student', 'POST', 'assignments/'.$aa.'/sessions', ['stage_id' => $as, 'request_id' => (string) Str::ulid()], $clients[1])->assertCreated()->json('id');
+    for ($i = 0; $i < 2; $i++) {
+        $item = api($this, 'student', 'POST', 'sessions/'.$aid.'/next', [], $clients[1])->assertOk()->json('item');
+        expect($item['kind'])->toBe('arithmetic');
+        expect($item)->not->toHaveKey('answer_spec');
+        api($this, 'student', 'POST', 'sessions/'.$aid.'/events', ['schemaVersion' => 1, 'eventId' => (string) Str::ulid(), 'sessionId' => $aid, 'itemId' => $item['id'], 'type' => 'answer.submitted', 'payload' => ['answer' => ['value' => $item['prompt']['a'] * $item['prompt']['b']]]], $clients[1])->assertOk()->assertJsonPath('display.correct', true);
+    }
+    api($this, 'student', 'POST', 'sessions/'.$aid.'/events', ['schemaVersion' => 1, 'eventId' => (string) Str::ulid(), 'sessionId' => $aid, 'type' => 'session.complete_requested', 'payload' => []], $clients[1])->assertOk();
+    expect(DB::table('game_session_items')->where('session_id', $aid)->whereNull('question_version_id')->count())->toBe(2);
+    expect(DB::table('game_session_items')->where('session_id', $aid)->distinct()->count('variant_key'))->toBe(2);
+    expect(DB::table('game_sessions')->where('id', $aid)->value('accuracy_bp'))->toBe(10000);
+
     // Repeated spaced sessions of four items build enough evidence for mastery.
     $pool = [$q['version_id']];
     for ($i = 0; $i < 3; $i++) {

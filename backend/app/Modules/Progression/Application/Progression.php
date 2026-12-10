@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Progression\Application;
 
 use App\Modules\Assessment\Application\Mastery;
+use App\Modules\Game\Domain\Arithmetic;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -35,6 +36,9 @@ final class Progression
         }
         if ($rules['require_all_mastered'] ?? false) {
             $ids = DB::table('game_stage_questions as q')->join('question_version_skills as s', 's.question_version_id', '=', 'q.question_version_id')->where('q.stage_id', $stage->id)->distinct()->pluck('s.skill_version_id')->all();
+            if (isset($rules['generator'])) {
+                $ids = array_values(array_unique(array_column((new Arithmetic)->candidates($rules['generator']), 'skill_version_id')));
+            }
             $states = ($this->mastery ?? new Mastery)->summarize($session->school_id, $session->student_id, $ids);
             if (! $states || array_filter($states, fn ($s) => $s['state'] !== 'mastered')) {
                 return false;

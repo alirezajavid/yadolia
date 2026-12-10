@@ -7,6 +7,7 @@ namespace App\Modules\Game\Application;
 use App\Modules\Adaptive\Application\AdaptiveSelection;
 use App\Modules\Assessment\Application\Assessment;
 use App\Modules\Assignment\Application\AssignmentService;
+use App\Modules\Game\Domain\Arithmetic;
 use App\Modules\Game\Domain\EngineRegistry;
 use App\Modules\Progression\Application\Progression;
 use App\Modules\Review\Application\ReviewScheduler;
@@ -69,6 +70,35 @@ final class GameRuntime
             $questions = DB::table('game_stage_questions as g')->join('question_versions as v', 'v.id', '=', 'g.question_version_id')->join('questions as q', 'q.id', '=', 'v.question_id')->where('g.stage_id', $stageId)->select('v.*', 'q.kind')->get()->all();
             $profile = json_decode($a->definition_json, true)['assessment'];
             $questions = $this->adaptive->choose($school, $student, $questions, $rules['question_count'], $profile['adaptive'] ?? null);
+            $generated = [];
+            if (isset($rules['generator'])) {
+                $generator = $rules['generator'];
+                $pool = (new Arithmetic)->candidates($generator);
+                shuffle($pool);
+                if ($profile['adaptive']['enabled'] ?? false) {
+                    $history = DB::table('game_session_items as i')->join('game_sessions as s', 's.id', '=', 'i.session_id')
+                        ->where('i.school_id', $school)->where('s.school_id', $school)->where('s.student_id', $student)->where('s.state', 'completed')->whereNotNull('s.accuracy_bp')->whereNotNull('i.concept_key')
+                        ->where('i.answered_at', '>=', now()->subDays(30))->groupBy('i.concept_key')->select('i.concept_key')->selectRaw('SUM(CASE WHEN i.correct THEN 0 ELSE 1 END) AS errors, COUNT(*) AS attempts')->get()->keyBy('concept_key');
+                    $weak = [];
+                    $other = [];
+                    foreach ($pool as $candidate) {
+                        $h = $history->get($candidate['concept_key']);
+                        if ($h && $h->errors > 0 && $h->errors * 100 / $h->attempts >= 20) {
+                            $weak[] = $candidate;
+                        } else {
+                            $other[] = $candidate;
+                        }
+                    }
+                    $n = (int) ceil($rules['question_count'] * ($profile['adaptive']['weak'] ?? 60) / 100);
+                    $generated = array_splice($weak, 0, $n);
+                    $generated = array_merge($generated, array_splice($other, 0, max(0, $rules['question_count'] - count($generated))));
+                    $generated = array_merge($generated, array_splice($weak, 0, max(0, $rules['question_count'] - count($generated))));
+                    shuffle($generated);
+                } else {
+                    $generated = array_slice($pool, 0, $rules['question_count']);
+                }
+            }
+
             DB::table('game_sessions')->insert(['id' => $id, 'school_id' => $school, 'assignment_id' => $assignment, 'student_id' => $student, 'stage_id' => $stageId, 'attempt' => $attempt, 'start_key' => $key, 'started_at' => $this->nowMs()]);
             DB::table('game_start_requests')->insert(['school_id' => $school, 'assignment_id' => $assignment, 'student_id' => $student, 'request_id' => $key, 'session_id' => $id]);
             foreach ($questions as $i => $q) {
@@ -78,6 +108,10 @@ final class GameRuntime
                 }
                 $skills = DB::table('question_version_skills')->where('question_version_id', $q->id)->get(['skill_version_id', 'weight_bp'])->all();
                 DB::table('game_session_items')->insert(['id' => (string) Str::ulid(), 'school_id' => $school, 'session_id' => $id, 'question_version_id' => $q->id, 'position' => $i + 1, 'prompt_json' => json_encode($prompt, JSON_THROW_ON_ERROR), 'answer_spec_json' => $q->answer_spec_json, 'kind' => $q->kind, 'expected_time_ms' => $q->expected_time_ms, 'difficulty' => $q->difficulty, 'concept_key' => $q->concept_key, 'skills_json' => json_encode($skills, JSON_THROW_ON_ERROR)]);
+            }
+
+            foreach ($generated as $i => $q) {
+                DB::table('game_session_items')->insert(['id' => (string) Str::ulid(), 'school_id' => $school, 'session_id' => $id, 'question_version_id' => null, 'position' => $i + 1, 'prompt_json' => json_encode($q['prompt'], JSON_THROW_ON_ERROR), 'answer_spec_json' => json_encode($q['answer_spec'], JSON_THROW_ON_ERROR), 'kind' => 'arithmetic', 'expected_time_ms' => $rules['generator']['expected_time_ms'] ?? null, 'difficulty' => $rules['generator']['difficulty'], 'concept_key' => $q['concept_key'], 'variant_key' => $q['variant_key'], 'skills_json' => json_encode([['skill_version_id' => $q['skill_version_id'], 'weight_bp' => 10000]], JSON_THROW_ON_ERROR)]);
             }
 
             return ['id' => $id, 'state' => 'active'];

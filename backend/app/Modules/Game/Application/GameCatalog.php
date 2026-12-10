@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Modules\Game\Application;
 
+use App\Modules\Curriculum\Application\CatalogService;
+use App\Modules\Game\Domain\Arithmetic;
 use App\Modules\Subscription\Application\Entitlements;
 use App\Shared\Auth\IdentityContext;
 use App\Shared\Auth\Role;
@@ -12,7 +14,7 @@ use Illuminate\Support\Str;
 
 final class GameCatalog
 {
-    public function __construct(private Entitlements $entitlements) {}
+    public function __construct(private Entitlements $entitlements, private CatalogService $curriculum) {}
 
     private function author(IdentityContext $actor): void
     {
@@ -81,7 +83,22 @@ final class GameCatalog
         DB::table('game_versions')->insert(['id' => $id, 'game_id' => $game->id, 'version' => (int) DB::table('game_versions')->where('game_id', $game->id)->max('version') + 1, 'title' => $data['title'], 'description' => $data['description'] ?? null, 'subject_id' => $data['subject_id'], 'definition_json' => json_encode($definition, JSON_THROW_ON_ERROR), 'content_hash' => hash('sha256', json_encode($definition, JSON_THROW_ON_ERROR)), 'created_at' => now(), 'updated_at' => now()]);
         foreach ($data['stages'] as $position => $stage) {
             abort_if(count(array_unique($stage['question_version_ids'])) !== count($stage['question_version_ids']), 422, 'سوال تکراری در مرحله.');
-            abort_if($stage['question_count'] > count($stage['question_version_ids']), 422);
+            $generator = $stage['generator'] ?? null;
+            $candidateCount = 0;
+            if ($generator) {
+                abort_unless($this->curriculum->publishedSkill($generator['skill_version_id']), 422, 'مهارت مولد معتبر نیست.');
+                $candidates = (new Arithmetic)->candidates($generator);
+                $candidateCount = count($candidates);
+                abort_unless($candidateCount > 0, 422, 'محدوده مولد فاقد سوال معتبر است.');
+                $keys = array_column($candidates, 'concept_key');
+                foreach ($generator['concept_skills'] ?? [] as $concept => $skill) {
+                    abort_unless(in_array($concept, $keys, true) && $this->curriculum->publishedSkill($skill), 422, 'نگاشت مفهوم نامعتبر است.');
+                }
+                abort_if($data['assessment']['speed_weight'] > 0 && ! ($generator['expected_time_ms'] ?? null), 422);
+            }
+            // In v1 a stage chooses either a bank or a generator; mixed mechanics can be across stages.
+            abort_if($generator && $stage['question_version_ids'], 422, 'مرحله باید بانک یا مولد داشته باشد.');
+            abort_if($stage['question_count'] > count($stage['question_version_ids']) + $candidateCount, 422);
             $stageId = (string) Str::ulid();
             $rules = $stage;
             unset($rules['title'],$rules['question_version_ids']);

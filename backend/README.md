@@ -121,3 +121,7 @@ composer audit --locked
 - `GET /student/recommended-assignments`: پیشنهاد بازی تخصیص‌یافته دارای مهارت موعد مرور، بدون افشای جزئیات تخصصی Embedded.
 
 قواعد فوق مبنای نسخه اول شفاف هستند؛ placement خودکار، پوشش مفهوم/زیرمهارت پیشرفته، الگوریتم adaptive دقیق روی concept، DSL شاخه‌ای و تولید خودکار تمرین در نسخه‌های بعدی. هشدارهای Composer برای دو advisory دارای بازه malformed با بررسی دقیق نسخه قفل‌شده و GHSA رسمی کنترل می‌شوند؛ هیچ هشدار دیگر یا نسخه آسیب‌پذیر پذیرفته نمی‌شود. `python3 scripts/check-audit.py`.
+
+### مولد حساب صحیح (0.6.0)
+
+مرحله با `question_version_ids: []` و `generator` تعریف می‌شود (قرارداد arithmetic-v1). عملگرها add/subtract/multiply/divide، دو بازه هر یک حداکثر ۱۰۰ مقدار، سیاست remainder و skill_version_id؛ نگاشت اختیاری concept_skills برای زیرمهارت. پاسخ صحیح در سرور ذخیره می‌شود؛ پاسخ JSON عدد صحیح value یا quotient/remainder. کسر، اعشار و معادله در این نسخه پیاده نشده‌اند.

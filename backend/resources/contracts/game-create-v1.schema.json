@@ -128,7 +128,7 @@
               "type": "string",
               "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$"
             },
-            "minItems": 1,
+            "minItems": 0,
             "maxItems": 200,
             "uniqueItems": true
           },
@@ -169,6 +169,81 @@
           },
           "teacher_approval": {
             "type": "boolean"
+          },
+          "generator": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "operation",
+              "a_min",
+              "a_max",
+              "b_min",
+              "b_max",
+              "difficulty",
+              "skill_version_id"
+            ],
+            "properties": {
+              "operation": {
+                "enum": [
+                  "add",
+                  "subtract",
+                  "multiply",
+                  "divide"
+                ]
+              },
+              "a_min": {
+                "type": "integer",
+                "minimum": -9999,
+                "maximum": 9999
+              },
+              "a_max": {
+                "type": "integer",
+                "minimum": -9999,
+                "maximum": 9999
+              },
+              "b_min": {
+                "type": "integer",
+                "minimum": -9999,
+                "maximum": 9999
+              },
+              "b_max": {
+                "type": "integer",
+                "minimum": -9999,
+                "maximum": 9999
+              },
+              "remainder": {
+                "enum": [
+                  "any",
+                  "zero",
+                  "nonzero"
+                ]
+              },
+              "allow_negative": {
+                "type": "boolean"
+              },
+              "difficulty": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "expected_time_ms": {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 3600000
+              },
+              "skill_version_id": {
+                "type": "string",
+                "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$"
+              },
+              "concept_skills": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string",
+                  "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$"
+                },
+                "maxProperties": 100
+              }
+            }
           }
         },
         "required": [
