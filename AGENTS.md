@@ -19,3 +19,7 @@ This single monorepo holds Yadolia source, canonical product documentation and a
 - Production auto-deploy polls main in this repository every 30 seconds; a new commit triggers coordinated build of backend and all six frontend apps. Use deploy/deploy.sh and its mandatory activation, smoke, and rollback gates; never publish release metadata before smoke.
 
 - For user-facing feat/fix/perf/security commits, use reviewed Persian Changelog-fa and Changelog-audience trailers (or explicitly internal); maintain product backend/VERSION. Generate the Persian release notes from the exact project SHA range before activation; see release/README.md.
+
+- Put all release trailers in one contiguous block at the end of the commit message. Leave one blank line before the block and no blank lines between trailers.
+- Before pushing a release commit, verify that `git interpret-trailers --parse` recognizes `Changelog-fa`, `Changelog-audience`, and `Changelog-description-fa` when present. Run the release changelog generator against the exact range from the deployed SHA to the proposed release SHA.
+- For production deployment, follow `deploy/README.md` and verify the live SHA and version on the public site, all five panels, and the API.
