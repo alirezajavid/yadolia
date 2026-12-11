@@ -513,7 +513,7 @@ it('allows admin CRUD for unused plans and denies school managers', function ():
     $id = api($this, 'admin', 'POST', 'plans', $plan, $admin)->assertCreated()->json('id');
     $plan['title'] = 'Updated';
     api($this, 'manager', 'PATCH', 'plans/'.$id, $plan, $manager)->assertForbidden();
-    api($this, 'manager', 'PATCH', 'account/password', [], $manager)->assertForbidden();
+    api($this, 'manager', 'PATCH', 'account/password', [], $manager)->assertUnprocessable();
     api($this, 'admin', 'PATCH', 'plans/'.$id, $plan, $admin)->assertOk();
     api($this, 'admin', 'DELETE', 'plans/'.$id, [], $admin)->assertOk();
     api($this, 'admin', 'PATCH', 'schools/'.$school, ['name' => 'New name', 'active' => true], $admin)->assertOk();

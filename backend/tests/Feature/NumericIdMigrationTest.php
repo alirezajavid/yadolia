@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabaseState;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
@@ -46,7 +47,7 @@ it('copies legacy records and their references before switching to auto incremen
         expect($next)->toBe(2);
 
         expect(fn () => DB::table('subjects')->insert(['grade_id' => '999999', 'title' => 'Orphan']))
-            ->toThrow(Illuminate\Database\QueryException::class);
+            ->toThrow(QueryException::class);
 
         require_once database_path('migrations/support/NumericSchema.php');
         foreach (NumericSchema::TABLES as $table) {
