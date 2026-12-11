@@ -196,7 +196,7 @@ final class NumericSchema
             $t->timestamp('expires_at');
             $t->timestamp('revoked_at')->nullable();
             $t->foreign(['school_id', 'student_id'])->references(['school_id', 'id'])->on('n_student_profiles');
-            $t->foreign(['school_id', 'issued_by_membership_id'])->references(['school_id', 'id'])->on('n_memberships');
+            $t->foreign(['school_id', 'issued_by_membership_id'], 'n_student_grant_issuer_fk')->references(['school_id', 'id'])->on('n_memberships');
         });
         Schema::create('n_account_invitations', function (Blueprint $t): void {
             $t->id();
