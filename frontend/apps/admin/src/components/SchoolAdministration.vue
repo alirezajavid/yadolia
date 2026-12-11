@@ -3,7 +3,7 @@ import { computed, watch, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { ApiError, collectPages } from '@yadolia/runtime-config';
 import { api, useSessionStore } from '@/stores/session';
-type School = {id:string;active:boolean|number;name:string;slug:string;plan_title:string|null;plan_kind:string|null;subscription_state:string|null};
+type School = {id:string;active:boolean|number;name:string;slug:string;manager_id:string|null;manager_name:string|null;plan_title:string|null;plan_kind:string|null;subscription_state:string|null};
 type Plan = {id:string;key:string;title:string;kind:string;max_classrooms:number|null;max_students_per_classroom:number|null};
 type RequestRow = {id:string;state:string;school_name:string;contact_name:string;contact_phone:string|null;contact_email:string|null;message:string|null};
 type Title = {id:string;title:string};
@@ -14,7 +14,7 @@ const editing = computed(() => typeof route.params.id === 'string' ? route.param
 const form = computed(() => route.path.endsWith('/new') || route.path.endsWith('/edit'));
 const active = ref(true);
 const fields = (pairs: [string,string][]) => pairs.map(([name,label]) => ({name,label,field:name,align:'right' as const})).concat([{name:'actions',label:'عملیات',field:'id',align:'right' as const}]);
-const schoolColumns = fields([['name','نام مدرسه'],['slug','شناسه'],['plan_title','پلن'],['active','فعال']]);
+const schoolColumns = fields([['name','نام مدرسه'],['slug','شناسه'],['manager_name','مدیر مدرسه'],['manager_id','شناسه مدیر'],['plan_title','پلن'],['active','فعال']]);
 const planColumns = fields([['title','عنوان'],['kind','نوع'],['max_classrooms','سقف کلاس'],['max_students_per_classroom','سقف دانش‌آموز']]);
 const requestColumns = fields([['school_name','مدرسه'],['contact_name','مسئول'],['contact_phone','تلفن'],['contact_email','ایمیل'],['message','پیام'],['state','وضعیت']]);
 const subjectColumns = fields([['title','درس']]);
@@ -24,7 +24,7 @@ function fill() {
   const sc=schools.value.find(r=>r.id===editing.value);
   const pl=plans.value.find(r=>r.id===editing.value);
   const su=subjects.value.find(r=>r.id===editing.value);
-  name.value=sc?.name||''; slug.value=sc?.slug||''; active.value=sc?!!Number(sc.active):true;
+  name.value=sc?.name||''; slug.value=sc?.slug||''; active.value=sc?!!Number(sc.active):true; manager.value=sc?.manager_name||''; managerId.value=sc?.manager_id||'';
   planTitle.value=pl?.title||''; planKey.value=pl?.key||''; maxClasses.value=pl?.max_classrooms??null; maxStudents.value=pl?.max_students_per_classroom??null;
   subject.value=su?.title||'';
 }
@@ -35,7 +35,7 @@ async function remove(id:string) {
 
 const schools=ref<School[]>([]), plans=ref<Plan[]>([]), requests=ref<RequestRow[]>([]);
 const grades=ref<Title[]>([]), subjects=ref<Title[]>([]);
-const name=ref(''), slug=ref(''), manager=ref(''), invite=ref('');
+const name=ref(''), slug=ref(''), manager=ref(''), managerId=ref(''), invite=ref('');
 const planTitle=ref(''), planKey=ref(''), maxClasses=ref<number|null>(null), maxStudents=ref<number|null>(null);
 const schoolId=ref(''), planId=ref(''), gradeId=ref(''), subject=ref('');
 const error=ref(''), message=ref('');
@@ -54,9 +54,9 @@ async function load() {
 let initialized = false;
 watch(()=>session.busy, busy=>{if(!busy && !session.busy && !initialized) {initialized=true; void run(load);}}, {immediate:true});
 function createSchool() { void run(async()=>{
-  if (editing.value) { await api("schools/"+editing.value,"PATCH",{name:name.value,active:active.value}); await load(); await router.push("/schools"); return; }
-  const result=await api<{invitation_token:string}>('schools','POST',{name:name.value,slug:slug.value,manager_name:manager.value});
-  invite.value=result.invitation_token; name.value=''; slug.value=''; manager.value=''; message.value='مدرسه با پلن آزمایشی ساخته شد.';
+  if (editing.value) { await api("schools/"+editing.value,"PATCH",{name:name.value,active:active.value,...(managerId.value?{manager_id:managerId.value,manager_name:manager.value}:{})}); await load(); await router.push("/schools"); return; }
+  const result=await api<{invitation_token:string;manager_id:string}>('schools','POST',{name:name.value,slug:slug.value,manager_name:manager.value});
+  managerId.value=result.manager_id; invite.value=result.invitation_token; name.value=''; slug.value=''; manager.value=''; message.value='مدرسه با پلن آزمایشی ساخته شد.';
   schools.value=await collectPages<School>(api,'schools');
 }); }
 function createPlan() { void run(async()=>{
@@ -97,12 +97,13 @@ watch(()=>route.fullPath,()=>{fill();});
       <q-form v-else class="q-gutter-md" @submit="createSchool">
         <q-input v-model="name" outlined label="نام مدرسه" required maxlength="120" />
         <q-input v-model="slug" outlined label="شناسه لاتین مدرسه" dir="ltr" :readonly="!!editing" required maxlength="80" />
-        <q-input v-if="!editing" v-model="manager" outlined label="نام مدیر مدرسه" required maxlength="120" />
-        <q-toggle v-else v-model="active" label="مدرسه فعال" />
+        <q-input v-model="manager" :readonly="!!editing && !managerId" outlined label="نام مدیر مدرسه" required maxlength="120" />
+        <q-input v-if="editing" :model-value="managerId" readonly outlined label="شناسه مدیر مدرسه" dir="ltr" />
+        <q-toggle v-if="editing" v-model="active" label="مدرسه فعال" />
         <q-btn color="primary" label="ذخیره مدرسه" type="submit" :disable="session.busy || !!invite" />
       </q-form>
       <q-banner v-if="invite" class="bg-blue-1 q-mt-md">
-        کد دعوت یک‌بارمصرف مدیر؛ فقط به خود مدیر تحویل دهید. کد بعد از ۲۴ ساعت منقضی می‌شود.
+        شناسه مدیر: {{ managerId }}. کد دعوت یک‌بارمصرف مدیر؛ فقط به خود مدیر تحویل دهید. کد بعد از ۲۴ ساعت منقضی می‌شود.
         <q-input :model-value="invite" readonly outlined dir="ltr" />
         <q-btn flat label="کپی کد" @click="copyInvite" />
         <q-btn flat label="کد را تحویل گرفتم" @click="invite=''; router.push('/schools')" />
