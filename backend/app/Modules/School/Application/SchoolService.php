@@ -39,7 +39,7 @@ final class SchoolService
             $token = $this->identity->invite($school, $membership, Role::Manager);
             $this->audit($actor, $school, 'school.created', $school);
 
-            return ['id' => $school, 'manager_membership_id' => $membership, 'invitation_token' => $token];
+            return ['id' => $school, 'manager_id' => DB::table('memberships')->where('id', $membership)->value('user_id'), 'manager_membership_id' => $membership, 'invitation_token' => $token];
         });
     }
 

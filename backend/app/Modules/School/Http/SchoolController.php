@@ -25,11 +25,16 @@ final class SchoolController
     {
         $this->actor($r)->allow(Role::Admin);
 
+        $managers = DB::table('memberships as m')->join('membership_roles as r', 'r.membership_id', '=', 'm.id')
+            ->join('users as u', 'u.id', '=', 'm.user_id')->whereColumn('m.school_id', 'sc.id')
+            ->where('r.role', 'manager')->where('m.active', true)->orderBy('m.id')->limit(1);
+
         return response()->json(DB::table('schools as sc')
             ->leftJoin('school_subscriptions as sub', function ($join) {
                 $join->on('sub.school_id', '=', 'sc.id')->whereNull('sub.ended_at');
             })->leftJoin('subscription_plans as p', 'p.id', '=', 'sub.plan_id')
             ->select('sc.*', 'sub.state as subscription_state', 'p.title as plan_title', 'p.kind as plan_kind')
+            ->addSelect(['manager_id' => (clone $managers)->select('u.id'), 'manager_name' => (clone $managers)->select('u.name')])
             ->orderBy('sc.name')->paginate(50));
     }
 
@@ -46,9 +51,16 @@ final class SchoolController
         $actor = $this->actor($r);
         $actor->allow(Role::Admin);
         $id = $r->route('school');
-        $data = $r->validate(['name' => 'required|string|max:120', 'active' => 'required|boolean']);
-        abort_unless(DB::table('schools')->where('id', $id)->exists(), 404);
-        DB::table('schools')->where('id', $id)->update([...$data, 'updated_at' => now()]);
+        $data = $r->validate(['name' => 'required|string|max:120', 'active' => 'required|boolean', 'manager_id' => 'required_with:manager_name|ulid', 'manager_name' => 'required_with:manager_id|string|max:120']);
+        DB::transaction(function () use ($id, $data): void {
+            abort_unless(DB::table('schools')->where('id', $id)->lockForUpdate()->first(), 404);
+            if (isset($data['manager_id'], $data['manager_name'])) {
+                abort_unless(DB::table('memberships as m')->join('membership_roles as r', 'r.membership_id', '=', 'm.id')
+                    ->where('m.school_id', $id)->where('m.user_id', $data['manager_id'])->where('m.active', true)->where('r.role', 'manager')->exists(), 422, 'شناسه مدیر متعلق به این مدرسه نیست.');
+                DB::table('users')->where('id', $data['manager_id'])->update(['name' => $data['manager_name'], 'updated_at' => now()]);
+            }
+            DB::table('schools')->where('id', $id)->update(['name' => $data['name'], 'active' => $data['active'], 'updated_at' => now()]);
+        });
 
         return response()->json(['message' => 'مدرسه ذخیره شد.']);
     }

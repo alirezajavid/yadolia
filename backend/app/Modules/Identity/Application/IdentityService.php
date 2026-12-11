@@ -22,6 +22,9 @@ final class IdentityService
         if (! $user) {
             return null;
         }
+        if ($role === Role::Manager && (! is_string($session['credential'] ?? null) || ! hash_equals(hash('sha256', (string) $user->password), $session['credential']))) {
+            return null;
+        }
         if ($role === Role::Admin) {
             return $user->super_admin && is_string($session['credential'] ?? null) && hash_equals(hash('sha256', (string) $user->password), $session['credential']) ? new IdentityContext($user->id, $role, null, null) : null;
         }
@@ -60,7 +63,15 @@ final class IdentityService
 
     public function passwordSession(Role $role, string $username, string $password, ?string $school): array
     {
-        abort_if($role === Role::Admin && (strlen($password) > 72 || str_contains($password, "\0")), 401, 'نام کاربری یا رمز عبور معتبر نیست.');
+        abort_if(strlen($password) > 72 || str_contains($password, "\0"), 401, 'نام کاربری یا رمز عبور معتبر نیست.');
+        if ($role === Role::Manager && $school !== null) {
+            $selected = DB::table('schools')->where('slug', $school)->orWhere('id', $school)->first();
+            abort_unless($selected, 401, 'نام کاربری یا رمز عبور معتبر نیست.');
+            $school = $selected->id;
+            if ($username === '123') {
+                $username = '123-'.$selected->slug;
+            }
+        }
         $user = DB::table('users')->where('username', Str::lower($username))->first();
         $hash = $user?->password ?? '$2y$12$4T5.d84nQM8hZfN3k2R3kOe7HbHnFbOkeuPH/pmj0zpd9kZEIUS4C';
         $valid = Hash::check($password, $hash);
@@ -75,7 +86,7 @@ final class IdentityService
             $school = $schools->first();
         }
         $session = ['user_id' => $user->id, 'role' => $role->value, 'school_id' => $role === Role::Admin ? null : $school, 'method' => 'password'];
-        if ($role === Role::Admin) {
+        if (in_array($role, [Role::Admin, Role::Manager], true)) {
             $session['credential'] = hash('sha256', $user->password);
         }
         if ($role === Role::Student) {

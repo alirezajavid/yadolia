@@ -35,6 +35,13 @@ async function activateAccount() {
 function toggleActivation() { void router.push(activating.value ? '/login' : '/activate'); password.value = ''; confirmPassword.value = ''; inviteToken.value = ''; activationMessage.value = ''; }
 
 const schoolId = ref('');
+const currentPassword = ref('');
+const newPassword = ref('');
+const newConfirmation = ref('');
+async function changePassword() {
+  await session.changePassword(currentPassword.value, newPassword.value, newConfirmation.value);
+  currentPassword.value = ''; newPassword.value = ''; newConfirmation.value = '';
+}
 const build = import.meta.env.QCLI_RELEASE_BUILD || '';
 const version = import.meta.env.QCLI_RELEASE_VERSION || '';
 const available = ref<ReleaseNotice|null>(null);
@@ -61,7 +68,8 @@ onUnmounted(() => { window.removeEventListener('beforeinstallprompt', handleInst
 watch(() => [session.ready, session.me, route.path], () => {
   if (!session.ready) return;
   if (!session.me && !['/login','/activate'].includes(route.path)) void router.replace('/login');
-  else if (session.me && ['/', '/login','/activate'].includes(route.path)) void router.replace('/school');
+  else if (session.me?.must_change_password && route.path !== '/account/password') void router.replace('/account/password');
+  else if (session.me && !session.me.must_change_password && ['/', '/login','/activate','/account/password'].includes(route.path)) void router.replace('/school');
 }, { immediate: true });
 </script>
 <template>
@@ -89,14 +97,25 @@ watch(() => [session.ready, session.me, route.path], () => {
           <q-btn type="submit" color="primary" label="فعال‌سازی حساب" class="full-width" :disable="session.busy" />
         </q-form>
         <q-form v-else class="q-gutter-md" @submit="login">
-          <q-input v-model="schoolId" outlined label="شناسه مدرسه (فقط در صورت عضویت در چند مدرسه)" dir="ltr" />
+          <q-input v-model="schoolId" outlined label="شناسه مدرسه (برای نام کاربری 123 الزامی است)" dir="ltr" />
           <q-input v-model="username" outlined label="نام کاربری" dir="ltr" autocomplete="username" required />
           <q-input v-model="password" outlined label="رمز عبور" dir="ltr" type="password" autocomplete="current-password" required />
           <q-btn color="primary" label="ورود" type="submit" class="full-width" :disable="session.busy" />
         </q-form>
         <q-btn flat color="primary" class="full-width q-mt-md" :label="activating ? 'بازگشت به ورود' : 'کد دعوت دارم'" :disable="session.busy" @click="toggleActivation" />
       </q-card>
-      <template v-if="session.me">
+      <q-card v-if="session.me?.must_change_password" flat bordered class="q-pa-lg">
+        <h1 class="text-h5">تغییر رمز اولیه</h1>
+        <p>برای دسترسی به پنل، ابتدا رمز عبور جدید با حداقل ۱۲ نویسه تعیین کنید.</p>
+        <q-form class="q-gutter-md" @submit="changePassword">
+          <q-input v-model="currentPassword" outlined label="رمز فعلی" type="password" dir="ltr" autocomplete="current-password" required />
+          <q-input v-model="newPassword" outlined label="رمز جدید" type="password" dir="ltr" autocomplete="new-password" required />
+          <q-input v-model="newConfirmation" outlined label="تکرار رمز جدید" type="password" dir="ltr" autocomplete="new-password" required />
+          <q-btn type="submit" color="primary" label="تغییر رمز و ورود مجدد" :disable="session.busy" />
+          <q-btn flat label="خروج" :disable="session.busy" @click="session.logout" />
+        </q-form>
+      </q-card>
+      <template v-else-if="session.me">
 <nav class="row q-gutter-sm q-mb-md" aria-label="منوی پنل"><q-btn outline color="primary" label="مدیریت مدرسه" to="/school" :disable="session.busy" /><q-btn outline color="primary" label="تخصیص بازی" to="/assignments" :disable="session.busy" /><q-btn outline color="primary" label="گزارش‌ها" to="/reports" :disable="session.busy" /></nav>
         <div class="row justify-between items-center q-mb-md"><h1 class="text-h5 q-ma-none">سلام {{ session.me.name }}</h1><q-btn flat label="خروج" :disable="session.busy" @click="session.logout" /></div>
         <h2 v-if="session.school" class="text-h6">{{ session.school.branding?.display_name || session.school.name }}</h2>

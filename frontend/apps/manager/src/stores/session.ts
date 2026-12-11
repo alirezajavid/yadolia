@@ -6,7 +6,7 @@ import { useRuntimeConfigStore } from '@/stores/runtime-config';
 export const {api, resetCsrf} = createRoleClient(() => useRuntimeConfigStore().config);
 type School = {name: string; branding: {display_name: string; primary: string; secondary: string} | null};
 export const useSessionStore = defineStore('session', () => {
-  const me = ref<{name:string} | null>(null);
+  const me = ref<{name:string; must_change_password:boolean} | null>(null);
   const rows = ref<{id:string; name:string}[]>([]);
   const school = ref<School | null>(null);
   const busy = ref(false);
@@ -22,6 +22,7 @@ export const useSessionStore = defineStore('session', () => {
   }
   async function load() {
     me.value = await api('me');
+    if (me.value?.must_change_password) return;
     school.value = await api<School>('school');
     if (school.value.branding) {
       const {primary, secondary} = school.value.branding;
@@ -36,6 +37,9 @@ export const useSessionStore = defineStore('session', () => {
   async function login(username: string, password: string, school_id: string) {
     await run(async () => { await api('login','POST',{username,password,school_id:school_id || null}); await load(); });
   }
+  async function changePassword(current_password:string, password:string, password_confirmation:string) {
+    await run(async () => { await api('account/password','PATCH',{current_password,password,password_confirmation}); reset(); resetCsrf(); });
+  }
   async function logout() { await run(async () => { await api('logout','POST',[]); reset(); }); }
-  return {me, rows, school, busy, ready, error, init, login, logout};
+  return {me, rows, school, busy, ready, error, init, login, changePassword, logout};
 });

@@ -11,5 +11,6 @@ return [
         'parent' => env('YADOLIA_PARENT_ORIGIN'),
         'public' => env('YADOLIA_PUBLIC_ORIGIN'),
     ],
+    'initial_manager_password' => env('YADOLIA_INITIAL_MANAGER_PASSWORD'),
     'student_link_days' => (int) env('YADOLIA_STUDENT_LINK_DAYS', 30),
 ];

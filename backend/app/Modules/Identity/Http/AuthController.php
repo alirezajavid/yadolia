@@ -38,7 +38,7 @@ final class AuthController
 
     public function login(Request $request): JsonResponse
     {
-        $data = $request->validate(['username' => ['required', 'string', 'max:80'], 'password' => ['required', 'string', 'max:128'], 'school_id' => ['nullable', 'ulid']]);
+        $data = $request->validate(['username' => ['required', 'string', 'max:80'], 'password' => ['required', 'string', 'max:128'], 'school_id' => $this->role($request) === Role::Manager ? ['nullable', 'string', 'max:80'] : ['nullable', 'ulid']]);
 
         return $this->start($request, $this->identity->passwordSession($this->role($request), $data['username'], $data['password'], $data['school_id'] ?? null));
     }
@@ -66,23 +66,24 @@ final class AuthController
         $context = IdentityContext::from($request);
 
         return response()->json(['id' => $context->userId, 'role' => $context->role->value, 'school_id' => $context->schoolId, 'membership_id' => $context->membershipId,
-            'name' => DB::table('users')->where('id', $context->userId)->value('name')]);
+            'name' => DB::table('users')->where('id', $context->userId)->value('name'),
+            'must_change_password' => (bool) DB::table('users')->where('id', $context->userId)->value('must_change_password')]);
     }
 
     public function changePassword(Request $request): JsonResponse
     {
         $context = IdentityContext::from($request);
-        $context->allow(Role::Admin);
+        $context->allow(Role::Admin, Role::Manager);
         $data = $request->validate(['current_password' => 'required|string|max:72', 'password' => 'required|string|min:12|max:72|confirmed|different:current_password']);
         abort_if(strlen($data['password']) > 72 || strlen($data['current_password']) > 72, 422, 'رمز عبور بیش از حد طولانی است.');
         abort_if(str_contains($data['password'], "\0") || str_contains($data['current_password'], "\0"), 422, 'رمز عبور معتبر نیست.');
         $credential = $request->session()->get('identity.credential');
         DB::transaction(function () use ($context, $data, $credential): void {
-            $user = DB::table('users')->where('id', $context->userId)->where('super_admin', true)->where('active', true)->lockForUpdate()->first();
+            $user = DB::table('users')->where('id', $context->userId)->where('active', true)->lockForUpdate()->first();
             abort_unless($user && is_string($credential) && hash_equals(hash('sha256', (string) $user->password), $credential), 401);
             abort_unless($user->password && Hash::check($data['current_password'], $user->password), 422, 'رمز فعلی معتبر نیست.');
-            DB::table('users')->where('id', $context->userId)->update(['password' => Hash::make($data['password']), 'updated_at' => now()]);
-            DB::table('audit_logs')->insert(['id' => (string) Str::ulid(), 'actor_id' => $context->userId, 'entity_id' => $context->userId, 'action' => 'admin.password.changed', 'created_at' => now()]);
+            DB::table('users')->where('id', $context->userId)->update(['password' => Hash::make($data['password']), 'must_change_password' => false, 'updated_at' => now()]);
+            DB::table('audit_logs')->insert(['id' => (string) Str::ulid(), 'actor_id' => $context->userId, 'entity_id' => $context->userId, 'action' => $context->role->value.'.password.changed', 'created_at' => now()]);
         });
 
         return $this->logout($request);
