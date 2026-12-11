@@ -68,9 +68,6 @@ final class IdentityService
             $selected = DB::table('schools')->where('slug', $school)->orWhere('id', $school)->first();
             abort_unless($selected, 401, 'نام کاربری یا رمز عبور معتبر نیست.');
             $school = $selected->id;
-            if ($username === '123') {
-                $username = '123-'.$selected->slug;
-            }
         }
         $user = DB::table('users')->where('username', Str::lower($username))->first();
         $hash = $user?->password ?? '$2y$12$4T5.d84nQM8hZfN3k2R3kOe7HbHnFbOkeuPH/pmj0zpd9kZEIUS4C';
