@@ -6,7 +6,6 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 
 class IranSchoolCatalogSeeder extends Seeder
 {
@@ -102,8 +101,7 @@ class IranSchoolCatalogSeeder extends Seeder
                 $grade = DB::table('grades')->where('level', $level)->first();
 
                 if ($grade === null) {
-                    $gradeId = (string) Str::ulid();
-                    DB::table('grades')->insert(['id' => $gradeId, 'level' => $level, 'title' => $title]);
+                    $gradeId = (string) DB::table('grades')->insertGetId(['level' => $level, 'title' => $title]);
                 } else {
                     $gradeId = $grade->id;
                     if ($grade->title === 'پایه '.$level) {
@@ -114,7 +112,6 @@ class IranSchoolCatalogSeeder extends Seeder
                 foreach (self::SUBJECTS[$level] as $subject) {
                     if (! DB::table('subjects')->where('grade_id', $gradeId)->where('title', $subject)->exists()) {
                         DB::table('subjects')->insert([
-                            'id' => (string) Str::ulid(),
                             'grade_id' => $gradeId,
                             'title' => $subject,
                         ]);

@@ -11,7 +11,6 @@ use App\Shared\Auth\IdentityContext;
 use App\Shared\Auth\Role;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 
 final class AssignmentService
 {
@@ -47,8 +46,7 @@ final class AssignmentService
             $starts = isset($data['starts_at']) ? Carbon::parse($data['starts_at'])->utc() : now();
             $due = isset($data['due_at']) ? Carbon::parse($data['due_at'])->utc() : null;
             abort_if($due && ($due <= $starts || $due <= now()), 422, 'مهلت معتبر نیست.');
-            $id = (string) Str::ulid();
-            DB::table('game_assignments')->insert(['id' => $id, 'school_id' => $school, 'game_version_id' => $game->id, 'classroom_id' => $class->id, 'actor_membership_id' => $actor->membershipId, 'starts_at' => $starts, 'due_at' => $due, 'attempt_limit' => $data['attempt_limit'] ?? null, 'mandatory' => $data['mandatory'] ?? false, 'created_at' => now(), 'updated_at' => now()]);
+            $id = (string) DB::table('game_assignments')->insertGetId(['school_id' => $school, 'game_version_id' => $game->id, 'classroom_id' => $class->id, 'actor_membership_id' => $actor->membershipId, 'starts_at' => $starts, 'due_at' => $due, 'attempt_limit' => $data['attempt_limit'] ?? null, 'mandatory' => $data['mandatory'] ?? false, 'created_at' => now(), 'updated_at' => now()]);
             $stage = DB::table('game_stages')->where('game_version_id', $game->id)->orderBy('position')->first();
             foreach ($ids as $student) {
                 DB::table('game_recipients')->insert(['school_id' => $school, 'assignment_id' => $id, 'student_id' => $student]);
@@ -146,7 +144,7 @@ final class AssignmentService
             } else {
                 DB::table('game_stage_progress')->insertOrIgnore([...$key, 'unlocked_at' => now()]);
             }
-            DB::table('stage_overrides')->insert(['id' => (string) Str::ulid(), ...$key, 'actor_membership_id' => $actor->membershipId, 'action' => $data['action'], 'reason' => $data['reason'], 'created_at' => now()]);
+            DB::table('stage_overrides')->insert([...$key, 'actor_membership_id' => $actor->membershipId, 'action' => $data['action'], 'reason' => $data['reason'], 'created_at' => now()]);
         });
     }
 

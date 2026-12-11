@@ -65,7 +65,7 @@ final class IdentityService
     {
         abort_if(strlen($password) > 72 || str_contains($password, "\0"), 401, 'نام کاربری یا رمز عبور معتبر نیست.');
         if ($role === Role::Manager && $school !== null) {
-            $selected = DB::table('schools')->where('slug', $school)->orWhere('id', $school)->first();
+            $selected = DB::table('schools')->where(ctype_digit($school) ? 'id' : 'slug', $school)->first();
             abort_unless($selected, 401, 'نام کاربری یا رمز عبور معتبر نیست.');
             $school = $selected->id;
         }
@@ -110,10 +110,8 @@ final class IdentityService
 
     public function createMembership(string $school, string $name, Role $role): string
     {
-        $user = (string) Str::ulid();
-        $membership = (string) Str::ulid();
-        DB::table('users')->insert(['id' => $user, 'name' => $name, 'created_at' => now(), 'updated_at' => now()]);
-        DB::table('memberships')->insert(['id' => $membership, 'school_id' => $school, 'user_id' => $user, 'created_at' => now(), 'updated_at' => now()]);
+        $user = (string) DB::table('users')->insertGetId(['name' => $name, 'created_at' => now(), 'updated_at' => now()]);
+        $membership = (string) DB::table('memberships')->insertGetId(['school_id' => $school, 'user_id' => $user, 'created_at' => now(), 'updated_at' => now()]);
         DB::table('membership_roles')->insert(['school_id' => $school, 'membership_id' => $membership, 'role' => $role->value]);
 
         return $membership;
@@ -123,7 +121,7 @@ final class IdentityService
     {
         $token = bin2hex(random_bytes(32));
         DB::table('account_invitations')->where('school_id', $school)->where('membership_id', $membership)->whereNull('redeemed_at')->update(['redeemed_at' => now()]);
-        DB::table('account_invitations')->insert(['id' => (string) Str::ulid(), 'school_id' => $school, 'membership_id' => $membership, 'role' => $role->value, 'token_hash' => hash('sha256', $token), 'expires_at' => now()->addDay()]);
+        DB::table('account_invitations')->insert(['school_id' => $school, 'membership_id' => $membership, 'role' => $role->value, 'token_hash' => hash('sha256', $token), 'expires_at' => now()->addDay()]);
 
         return $token;
     }

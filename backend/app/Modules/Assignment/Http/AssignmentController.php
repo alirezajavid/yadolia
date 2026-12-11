@@ -25,7 +25,7 @@ final class AssignmentController
     {
         $actor = IdentityContext::from($r);
         $actor->allow(Role::Teacher, Role::Manager);
-        $data = $r->validate(['game_version_id' => 'required|ulid', 'classroom_id' => 'required|ulid', 'student_ids' => 'nullable|array|min:1|max:500', 'student_ids.*' => 'required|ulid|distinct', 'starts_at' => 'nullable|date', 'due_at' => 'nullable|date', 'attempt_limit' => 'nullable|integer|min:1|max:100', 'mandatory' => 'nullable|boolean']);
+        $data = $r->validate(['game_version_id' => 'required|string|regex:/^[1-9][0-9]{0,18}$/', 'classroom_id' => 'required|string|regex:/^[1-9][0-9]{0,18}$/', 'student_ids' => 'nullable|array|min:1|max:500', 'student_ids.*' => 'required|string|regex:/^[1-9][0-9]{0,18}$/|distinct', 'starts_at' => 'nullable|date', 'due_at' => 'nullable|date', 'attempt_limit' => 'nullable|integer|min:1|max:100', 'mandatory' => 'nullable|boolean']);
 
         return response()->json(['id' => $this->assignments->create($actor, $data)], 201);
     }
@@ -39,7 +39,7 @@ final class AssignmentController
     {
         $actor = IdentityContext::from($r);
         $actor->allow(Role::Teacher, Role::Manager);
-        $data = $r->validate(['student_id' => 'required|ulid', 'stage_id' => 'required|ulid', 'action' => 'required|in:unlock,approve', 'reason' => 'required|string|min:3|max:1000']);
+        $data = $r->validate(['student_id' => 'required|string|regex:/^[1-9][0-9]{0,18}$/', 'stage_id' => 'required|string|regex:/^[1-9][0-9]{0,18}$/', 'action' => 'required|in:unlock,approve', 'reason' => 'required|string|min:3|max:1000']);
         $this->assignments->overrideStage($actor, $r->route('assignment'), $data);
 
         return response()->json(['message' => 'تصمیم معلم ثبت شد.']);

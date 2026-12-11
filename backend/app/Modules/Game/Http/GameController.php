@@ -16,11 +16,11 @@ final class GameController
 
     private function data(Request $r, bool $create): array
     {
-        $rules = ['title' => 'required|string|max:120', 'description' => 'nullable|string|max:3000', 'subject_id' => 'required|ulid', 'theme' => 'required|in:simple,space,forest',
+        $rules = ['title' => 'required|string|max:120', 'description' => 'nullable|string|max:3000', 'subject_id' => 'required|string|regex:/^[1-9][0-9]{0,18}$/', 'theme' => 'required|in:simple,space,forest',
             'assessment' => 'required|array:mode,accuracy_weight,speed_weight,purpose,adaptive,review_intervals', 'assessment.mode' => 'required|in:free_play,explicit,embedded',
             'assessment.accuracy_weight' => 'required|integer|min:1|max:100', 'assessment.speed_weight' => 'required|integer|min:0|max:99',
             'stages' => 'required|array|min:1|max:30', 'stages.*' => 'required|array:title,question_version_ids,question_count,min_accuracy,min_educational_score,successes_required,min_gap_seconds,require_all_mastered,teacher_approval,generator',
-            'stages.*.title' => 'required|string|max:120', 'stages.*.question_version_ids' => 'present|array|max:200', 'stages.*.question_version_ids.*' => 'required|ulid',
+            'stages.*.title' => 'required|string|max:120', 'stages.*.question_version_ids' => 'present|array|max:200', 'stages.*.question_version_ids.*' => 'required|string|regex:/^[1-9][0-9]{0,18}$/',
             'stages.*.question_count' => 'required|integer|min:1|max:100', 'stages.*.min_accuracy' => 'required|integer|min:1|max:100',
             'stages.*.min_educational_score' => 'present|nullable|integer|min:1|max:100', 'stages.*.successes_required' => 'required|integer|min:1|max:20', 'stages.*.min_gap_seconds' => 'required|integer|min:0|max:2592000'];
         $rules += ['assessment.purpose' => 'nullable|in:practice,diagnostic,placement,review', 'assessment.adaptive' => 'nullable|array:enabled,weak,consolidating,review',
@@ -33,8 +33,8 @@ final class GameController
             'stages.*.generator.a_min' => 'required_with:stages.*.generator|integer|min:-9999|max:9999', 'stages.*.generator.a_max' => 'required_with:stages.*.generator|integer|min:-9999|max:9999',
             'stages.*.generator.b_min' => 'required_with:stages.*.generator|integer|min:-9999|max:9999', 'stages.*.generator.b_max' => 'required_with:stages.*.generator|integer|min:-9999|max:9999',
             'stages.*.generator.remainder' => 'nullable|in:any,zero,nonzero', 'stages.*.generator.allow_negative' => 'nullable|boolean', 'stages.*.generator.difficulty' => 'required_with:stages.*.generator|integer|min:1|max:5',
-            'stages.*.generator.expected_time_ms' => 'nullable|integer|min:100|max:3600000', 'stages.*.generator.skill_version_id' => 'required_with:stages.*.generator|ulid',
-            'stages.*.generator.concept_skills' => 'nullable|array|max:100', 'stages.*.generator.concept_skills.*' => 'ulid'];
+            'stages.*.generator.expected_time_ms' => 'nullable|integer|min:100|max:3600000', 'stages.*.generator.skill_version_id' => 'required_with:stages.*.generator|string|regex:/^[1-9][0-9]{0,18}$/',
+            'stages.*.generator.concept_skills' => 'nullable|array|max:100', 'stages.*.generator.concept_skills.*' => 'string|regex:/^[1-9][0-9]{0,18}$/'];
         $rules += ['reward' => 'nullable|array:enabled,stars,coins', 'reward.enabled' => 'required_with:reward|boolean',
             'reward.stars' => 'required_with:reward|integer|min:0|max:3', 'reward.coins' => 'required_with:reward|integer|min:0|max:100'];
         if ($create) {

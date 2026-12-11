@@ -11,7 +11,6 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
 
 final class AuthController
 {
@@ -38,7 +37,7 @@ final class AuthController
 
     public function login(Request $request): JsonResponse
     {
-        $data = $request->validate(['username' => ['required', 'string', 'max:80'], 'password' => ['required', 'string', 'max:128'], 'school_id' => $this->role($request) === Role::Manager ? ['nullable', 'string', 'max:80'] : ['nullable', 'ulid']]);
+        $data = $request->validate(['username' => ['required', 'string', 'max:80'], 'password' => ['required', 'string', 'max:128'], 'school_id' => $this->role($request) === Role::Manager ? ['nullable', 'string', 'max:80'] : ['nullable', 'string', 'regex:/^[1-9][0-9]{0,18}$/']]);
 
         return $this->start($request, $this->identity->passwordSession($this->role($request), $data['username'], $data['password'], $data['school_id'] ?? null));
     }
@@ -83,7 +82,7 @@ final class AuthController
             abort_unless($user && is_string($credential) && hash_equals(hash('sha256', (string) $user->password), $credential), 401);
             abort_unless($user->password && Hash::check($data['current_password'], $user->password), 422, 'رمز فعلی معتبر نیست.');
             DB::table('users')->where('id', $context->userId)->update(['password' => Hash::make($data['password']), 'must_change_password' => false, 'updated_at' => now()]);
-            DB::table('audit_logs')->insert(['id' => (string) Str::ulid(), 'actor_id' => $context->userId, 'entity_id' => $context->userId, 'action' => $context->role->value.'.password.changed', 'created_at' => now()]);
+            DB::table('audit_logs')->insert(['actor_id' => $context->userId, 'entity_id' => $context->userId, 'action' => $context->role->value.'.password.changed', 'created_at' => now()]);
         });
 
         return $this->logout($request);

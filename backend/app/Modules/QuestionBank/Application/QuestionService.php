@@ -10,7 +10,6 @@ use App\Modules\Subscription\Application\Entitlements;
 use App\Shared\Auth\IdentityContext;
 use App\Shared\Auth\Role;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 
 final class QuestionService
 {
@@ -93,9 +92,8 @@ final class QuestionService
         foreach ($ids as $id) {
             abort_unless($this->catalog->publishedSkill($id), 422, 'مهارت منتشر نشده یا نامعتبر است.');
         }
-        $id = (string) Str::ulid();
-        DB::table('question_versions')->insert([
-            'id' => $id, 'question_id' => $question->id, 'version' => (int) DB::table('question_versions')->where('question_id', $question->id)->max('version') + 1,
+        $id = (string) DB::table('question_versions')->insertGetId([
+            'question_id' => $question->id, 'version' => (int) DB::table('question_versions')->where('question_id', $question->id)->max('version') + 1,
             'prompt_json' => json_encode($data['prompt'], JSON_THROW_ON_ERROR), 'answer_spec_json' => json_encode($data['answer_spec'], JSON_THROW_ON_ERROR),
             'explanation' => $data['explanation'] ?? null, 'difficulty' => $data['difficulty'], 'expected_time_ms' => $data['expected_time_ms'] ?? null,
             'concept_key' => $data['concept_key'] ?? null, 'created_at' => now(), 'updated_at' => now(),
@@ -116,9 +114,9 @@ final class QuestionService
             if ($actor->role === Role::Teacher) {
                 $this->entitlements->lock($actor->school());
             }
-            $id = (string) Str::ulid();
-            $question = ['id' => $id, 'scope' => $data['scope'], 'kind' => $data['kind'], 'owner_school_id' => $actor->schoolId, 'owner_user_id' => $actor->userId, 'created_at' => now(), 'updated_at' => now()];
-            DB::table('questions')->insert($question);
+            $question = ['scope' => $data['scope'], 'kind' => $data['kind'], 'owner_school_id' => $actor->schoolId, 'owner_user_id' => $actor->userId, 'created_at' => now(), 'updated_at' => now()];
+            $id = (string) DB::table('questions')->insertGetId($question);
+            $question['id'] = $id;
 
             return ['id' => $id, 'version_id' => $this->append((object) $question, $data)];
         });

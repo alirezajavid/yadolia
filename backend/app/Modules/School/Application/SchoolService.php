@@ -9,20 +9,14 @@ use App\Modules\Subscription\Application\Entitlements;
 use App\Shared\Auth\IdentityContext;
 use App\Shared\Auth\Role;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 
 final class SchoolService
 {
     public function __construct(private IdentityService $identity, private Entitlements $entitlements) {}
 
-    private function id(): string
-    {
-        return (string) Str::ulid();
-    }
-
     private function audit(IdentityContext $actor, string $school, string $action, string $entity, ?array $diff = null): void
     {
-        DB::table('audit_logs')->insert(['id' => $this->id(), 'school_id' => $school, 'actor_id' => $actor->userId, 'action' => $action, 'redacted_diff' => $diff ? json_encode($diff, JSON_THROW_ON_ERROR) : null, 'entity_id' => $entity, 'created_at' => now()]);
+        DB::table('audit_logs')->insert(['school_id' => $school, 'actor_id' => $actor->userId, 'action' => $action, 'redacted_diff' => $diff ? json_encode($diff, JSON_THROW_ON_ERROR) : null, 'entity_id' => $entity, 'created_at' => now()]);
     }
 
     public function createSchool(IdentityContext $actor, array $data): array
@@ -30,11 +24,10 @@ final class SchoolService
         $actor->allow(Role::Admin);
 
         return DB::transaction(function () use ($actor, $data) {
-            $school = $this->id();
             $plan = DB::table('subscription_plans')->where('key', 'trial-v1')->first();
             abort_unless($plan, 503, 'پلن آزمایشی تعریف نشده است.');
-            DB::table('schools')->insert(['id' => $school, 'name' => $data['name'], 'slug' => $data['slug'], 'created_at' => now(), 'updated_at' => now()]);
-            DB::table('school_subscriptions')->insert(['id' => $this->id(), 'school_id' => $school, 'plan_id' => $plan->id, 'state' => 'trialing', 'starts_at' => now(), 'activated_by' => $actor->userId, 'created_at' => now(), 'updated_at' => now()]);
+            $school = (string) DB::table('schools')->insertGetId(['name' => $data['name'], 'slug' => $data['slug'], 'created_at' => now(), 'updated_at' => now()]);
+            DB::table('school_subscriptions')->insert(['school_id' => $school, 'plan_id' => $plan->id, 'state' => 'trialing', 'starts_at' => now(), 'activated_by' => $actor->userId, 'created_at' => now(), 'updated_at' => now()]);
             $membership = $this->identity->createMembership($school, $data['manager_name'], Role::Manager);
             $token = $this->identity->invite($school, $membership, Role::Manager);
             $this->audit($actor, $school, 'school.created', $school);
@@ -51,7 +44,7 @@ final class SchoolService
             $plan = DB::table('subscription_plans')->where('id', $planId)->where('kind', 'paid')->first();
             abort_unless($plan, 422);
             DB::table('school_subscriptions')->where('school_id', $school)->whereNull('ended_at')->update(['ended_at' => now(), 'updated_at' => now()]);
-            DB::table('school_subscriptions')->insert(['id' => $this->id(), 'school_id' => $school, 'plan_id' => $planId, 'state' => 'active', 'starts_at' => now(), 'activated_by' => $actor->userId, 'created_at' => now(), 'updated_at' => now()]);
+            DB::table('school_subscriptions')->insert(['school_id' => $school, 'plan_id' => $planId, 'state' => 'active', 'starts_at' => now(), 'activated_by' => $actor->userId, 'created_at' => now(), 'updated_at' => now()]);
             $this->audit($actor, $school, 'subscription.activated', $planId);
         });
     }
@@ -109,8 +102,7 @@ final class SchoolService
             $school = $actor->school();
             $this->entitlements->lock($school);
             abort_if(DB::table('academic_years')->where('school_id', $school)->where('title', $data['title'])->exists(), 409);
-            $id = $this->id();
-            DB::table('academic_years')->insert(['id' => $id, 'school_id' => $school, ...$data, 'created_at' => now(), 'updated_at' => now()]);
+            $id = (string) DB::table('academic_years')->insertGetId(['school_id' => $school, ...$data, 'created_at' => now(), 'updated_at' => now()]);
 
             return $id;
         });
@@ -127,8 +119,7 @@ final class SchoolService
             abort_unless(DB::table('academic_years')->where('school_id', $school)->where('id', $data['academic_year_id'])->exists(), 404);
             abort_unless(DB::table('grades')->where('id', $data['grade_id'])->exists(), 422);
             abort_if(DB::table('classrooms')->where('school_id', $school)->where('academic_year_id', $data['academic_year_id'])->where('name', $data['name'])->exists(), 409);
-            $id = $this->id();
-            DB::table('classrooms')->insert(['id' => $id, 'school_id' => $school, ...$data, 'created_at' => now(), 'updated_at' => now()]);
+            $id = (string) DB::table('classrooms')->insertGetId(['school_id' => $school, ...$data, 'created_at' => now(), 'updated_at' => now()]);
 
             return $id;
         });
@@ -165,13 +156,12 @@ final class SchoolService
             abort_unless(DB::table('memberships as m')->join('membership_roles as r', 'r.membership_id', '=', 'm.id')->where('m.school_id', $school)->where('m.id', $data['teacher_membership_id'])
                 ->where('m.active', true)->where('r.role', 'teacher')->exists(), 404);
             $subject = DB::table('classroom_subjects')->where('school_id', $school)->where('classroom_id', $classroom)->where('subject_id', $data['subject_id'])->first();
-            $cs = $subject?->id ?? $this->id();
+            $cs = $subject?->id;
             if (! $subject) {
-                DB::table('classroom_subjects')->insert(['id' => $cs, 'school_id' => $school, 'classroom_id' => $classroom, 'subject_id' => $data['subject_id']]);
+                $cs = (string) DB::table('classroom_subjects')->insertGetId(['school_id' => $school, 'classroom_id' => $classroom, 'subject_id' => $data['subject_id']]);
             }
             abort_if(DB::table('teacher_assignments')->where('school_id', $school)->where('classroom_subject_id', $cs)->where('teacher_membership_id', $data['teacher_membership_id'])->whereNull('ends_at')->exists(), 409);
-            $id = $this->id();
-            DB::table('teacher_assignments')->insert(['id' => $id, 'school_id' => $school, 'classroom_subject_id' => $cs, 'teacher_membership_id' => $data['teacher_membership_id'], 'starts_at' => now()]);
+            $id = (string) DB::table('teacher_assignments')->insertGetId(['school_id' => $school, 'classroom_subject_id' => $cs, 'teacher_membership_id' => $data['teacher_membership_id'], 'starts_at' => now()]);
 
             return $id;
         });
@@ -194,9 +184,8 @@ final class SchoolService
             abort_unless($class->state === 'active', 409);
             $this->entitlements->student($school, $classroom, $plan);
             $membership = $this->identity->createMembership($school, $name, Role::Student);
-            $id = $this->id();
-            DB::table('student_profiles')->insert(['id' => $id, 'school_id' => $school, 'membership_id' => $membership, 'display_name' => $name]);
-            DB::table('enrollments')->insert(['id' => $this->id(), 'school_id' => $school, 'student_id' => $id, 'classroom_id' => $classroom, 'joined_at' => now()]);
+            $id = (string) DB::table('student_profiles')->insertGetId(['school_id' => $school, 'membership_id' => $membership, 'display_name' => $name]);
+            DB::table('enrollments')->insert(['school_id' => $school, 'student_id' => $id, 'classroom_id' => $classroom, 'joined_at' => now()]);
             $this->audit($actor, $school, 'student.created', $id);
 
             return ['id' => $id, 'invitation_token' => $this->identity->invite($school, $membership, Role::Student)];
@@ -226,7 +215,7 @@ final class SchoolService
             }
             $token = bin2hex(random_bytes(32));
             $expiry = now()->addDays(max(1, min(365, (int) config('yadolia.student_link_days'))));
-            DB::table('student_access_grants')->insert(['id' => $this->id(), 'school_id' => $school, 'student_id' => $student, 'issued_by_membership_id' => $actor->membershipId, 'token_hash' => hash('sha256', $token), 'expires_at' => $expiry]);
+            DB::table('student_access_grants')->insert(['school_id' => $school, 'student_id' => $student, 'issued_by_membership_id' => $actor->membershipId, 'token_hash' => hash('sha256', $token), 'expires_at' => $expiry]);
 
             return ['token' => $token, 'expires_at' => $expiry->toISOString()];
         });
@@ -301,7 +290,7 @@ final class SchoolService
             $q = DB::table('parent_links')->where('school_id', $school)->where('parent_membership_id', $parent)->where('student_id', $student)->whereNull('revoked_at');
             if ($issue) {
                 abort_if($q->exists(), 409);
-                DB::table('parent_links')->insert(['id' => $this->id(), 'school_id' => $school, 'parent_membership_id' => $parent, 'student_id' => $student, 'verified_by_user_id' => $actor->userId, 'verified_at' => now()]);
+                DB::table('parent_links')->insert(['school_id' => $school, 'parent_membership_id' => $parent, 'student_id' => $student, 'verified_by_user_id' => $actor->userId, 'verified_at' => now()]);
             } else {
                 abort_unless($q->update(['revoked_at' => now()]), 404);
             }

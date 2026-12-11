@@ -2,7 +2,7 @@
 نسخه پیشنهادی 0.1؛ طرح منطقی، نه migration اجراشده.
 
 ## قرارداد عمومی
-id = ULID؛ زمان UTC با دقت میلی‌ثانیه؛ درصدها decimal یا integer basis points؛ زمان فعال ms؛ nullable فقط در موارد معنی‌دار. جدول‌های tenant با school_id NOT NULL و UNIQUE(school_id,id)، و FK ترکیبی برای هر رابطه tenant داخلی؛ PK(id). FK به catalog جهانی مجاز است. catalog محلی با owner_school_id و visibility در جدول جدا یا scope صریح (global vs school)؛ هیچ NULL tenant در جدول عملیاتی. نسخه‌های immutable پس از publish؛ حذف رکورد تاریخی با سیاست retention، بدون cascade ناخواسته. فیلدهای created_at/updated_at، در نسخه‌های immutable published_at، و status در صورت نیاز. داده واقعی دانش‌آموز تنها در tenant. شاخص‌ها روی tenant و queryهای گزارش از آغاز.
+id = BIGINT UNSIGNED AUTO_INCREMENT برای جداول دامنه؛ زمان UTC با دقت میلی‌ثانیه؛ درصدها decimal یا integer basis points؛ زمان فعال ms؛ nullable فقط در موارد معنی‌دار. جدول‌های tenant با school_id NOT NULL و UNIQUE(school_id,id)، و FK ترکیبی برای هر رابطه tenant داخلی؛ PK(id). FK به catalog جهانی مجاز است. catalog محلی با owner_school_id و visibility در جدول جدا یا scope صریح (global vs school)؛ هیچ NULL tenant در جدول عملیاتی. نسخه‌های immutable پس از publish؛ حذف رکورد تاریخی با سیاست retention، بدون cascade ناخواسته. فیلدهای created_at/updated_at، در نسخه‌های immutable published_at، و status در صورت نیاز. داده واقعی دانش‌آموز تنها در tenant. شاخص‌ها روی tenant و queryهای گزارش از آغاز.
 
 ## ۱. هویت و مدارس
 | جدول | فیلدهای کلیدی |

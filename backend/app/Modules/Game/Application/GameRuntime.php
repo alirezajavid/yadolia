@@ -16,7 +16,6 @@ use App\Modules\Subscription\Application\Entitlements;
 use App\Shared\Auth\IdentityContext;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 
 final class GameRuntime
 {
@@ -66,7 +65,6 @@ final class GameRuntime
             }
             $attempt = (int) $q->max('attempt') + 1;
             abort_if($attempt > 65535 || ($a->attempt_limit !== null && $attempt > $a->attempt_limit), 409, 'تعداد تلاش مجاز پایان یافته است.');
-            $id = (string) Str::ulid();
             $rules = json_decode($stage->rules_json, true);
             $questions = DB::table('game_stage_questions as g')->join('question_versions as v', 'v.id', '=', 'g.question_version_id')->join('questions as q', 'q.id', '=', 'v.question_id')->where('g.stage_id', $stageId)->select('v.*', 'q.kind')->get()->all();
             $profile = json_decode($a->definition_json, true)['assessment'];
@@ -100,7 +98,7 @@ final class GameRuntime
                 }
             }
 
-            DB::table('game_sessions')->insert(['id' => $id, 'school_id' => $school, 'assignment_id' => $assignment, 'student_id' => $student, 'stage_id' => $stageId, 'attempt' => $attempt, 'start_key' => $key, 'started_at' => $this->nowMs()]);
+            $id = (string) DB::table('game_sessions')->insertGetId(['school_id' => $school, 'assignment_id' => $assignment, 'student_id' => $student, 'stage_id' => $stageId, 'attempt' => $attempt, 'start_key' => $key, 'started_at' => $this->nowMs()]);
             DB::table('game_start_requests')->insert(['school_id' => $school, 'assignment_id' => $assignment, 'student_id' => $student, 'request_id' => $key, 'session_id' => $id]);
             foreach ($questions as $i => $q) {
                 $prompt = json_decode($q->prompt_json, true);
@@ -111,11 +109,11 @@ final class GameRuntime
                     shuffle($prompt['items']);
                 }
                 $skills = DB::table('question_version_skills')->where('question_version_id', $q->id)->get(['skill_version_id', 'weight_bp'])->all();
-                DB::table('game_session_items')->insert(['id' => (string) Str::ulid(), 'school_id' => $school, 'session_id' => $id, 'question_version_id' => $q->id, 'position' => $i + 1, 'prompt_json' => json_encode($prompt, JSON_THROW_ON_ERROR), 'answer_spec_json' => $q->answer_spec_json, 'kind' => $q->kind, 'expected_time_ms' => $q->expected_time_ms, 'difficulty' => $q->difficulty, 'concept_key' => $q->concept_key, 'skills_json' => json_encode($skills, JSON_THROW_ON_ERROR)]);
+                DB::table('game_session_items')->insert(['school_id' => $school, 'session_id' => $id, 'question_version_id' => $q->id, 'position' => $i + 1, 'prompt_json' => json_encode($prompt, JSON_THROW_ON_ERROR), 'answer_spec_json' => $q->answer_spec_json, 'kind' => $q->kind, 'expected_time_ms' => $q->expected_time_ms, 'difficulty' => $q->difficulty, 'concept_key' => $q->concept_key, 'skills_json' => json_encode($skills, JSON_THROW_ON_ERROR)]);
             }
 
             foreach ($generated as $i => $q) {
-                DB::table('game_session_items')->insert(['id' => (string) Str::ulid(), 'school_id' => $school, 'session_id' => $id, 'question_version_id' => null, 'position' => $i + 1, 'prompt_json' => json_encode($q['prompt'], JSON_THROW_ON_ERROR), 'answer_spec_json' => json_encode($q['answer_spec'], JSON_THROW_ON_ERROR), 'kind' => 'arithmetic', 'expected_time_ms' => $rules['generator']['expected_time_ms'] ?? null, 'difficulty' => $rules['generator']['difficulty'], 'concept_key' => $q['concept_key'], 'variant_key' => $q['variant_key'], 'skills_json' => json_encode([['skill_version_id' => $q['skill_version_id'], 'weight_bp' => 10000]], JSON_THROW_ON_ERROR)]);
+                DB::table('game_session_items')->insert(['school_id' => $school, 'session_id' => $id, 'question_version_id' => null, 'position' => $i + 1, 'prompt_json' => json_encode($q['prompt'], JSON_THROW_ON_ERROR), 'answer_spec_json' => json_encode($q['answer_spec'], JSON_THROW_ON_ERROR), 'kind' => 'arithmetic', 'expected_time_ms' => $rules['generator']['expected_time_ms'] ?? null, 'difficulty' => $rules['generator']['difficulty'], 'concept_key' => $q['concept_key'], 'variant_key' => $q['variant_key'], 'skills_json' => json_encode([['skill_version_id' => $q['skill_version_id'], 'weight_bp' => 10000]], JSON_THROW_ON_ERROR)]);
             }
 
             return ['id' => $id, 'state' => 'active'];
@@ -165,7 +163,7 @@ final class GameRuntime
             $s = $this->session($actor, $id);
             $a = $this->assignments->studentAssignment($actor, $s->assignment_id);
             $hash = hash('sha256', json_encode($this->canonical($event), JSON_THROW_ON_ERROR));
-            $prior = DB::table('game_performance_events')->where('id', $event['eventId'])->where('school_id', $school)->first();
+            $prior = DB::table('game_performance_events')->where('event_key', $event['eventId'])->where('school_id', $school)->first();
             if ($prior) {
                 abort_unless($prior->session_id === $id && hash_equals($prior->payload_hash, $hash), 409, 'شناسه رویداد قبلاً استفاده شده است.');
 
@@ -203,7 +201,7 @@ final class GameRuntime
                     $response = ['accepted' => true, 'sessionStatus' => 'active'];
                 }
             }
-            abort_unless(DB::table('game_performance_events')->insertOrIgnore(['id' => $event['eventId'], 'school_id' => $school, 'session_id' => $id, 'item_id' => $item?->id, 'type' => $event['type'] === 'answer.submitted' ? 'answer.graded' : $event['type'], 'payload_hash' => $hash, 'response_json' => json_encode($response, JSON_THROW_ON_ERROR), 'occurred_at' => $this->nowMs()]) === 1, 409, 'شناسه رویداد قبلاً استفاده شده است.');
+            abort_unless(DB::table('game_performance_events')->insertOrIgnore(['event_key' => $event['eventId'], 'school_id' => $school, 'session_id' => $id, 'item_id' => $item?->id, 'type' => $event['type'] === 'answer.submitted' ? 'answer.graded' : $event['type'], 'payload_hash' => $hash, 'response_json' => json_encode($response, JSON_THROW_ON_ERROR), 'occurred_at' => $this->nowMs()]) === 1, 409, 'شناسه رویداد قبلاً استفاده شده است.');
 
             return $response;
         });
@@ -224,7 +222,7 @@ final class GameRuntime
         if ($profile['mode'] !== 'free_play') {
             foreach ($items as $item) {
                 foreach (json_decode($item->skills_json, true) as $skill) {
-                    DB::table('skill_evidence')->insert(['id' => (string) Str::ulid(), 'school_id' => $s->school_id, 'student_id' => $s->student_id, 'session_id' => $s->id, 'item_id' => $item->id, 'skill_version_id' => $skill['skill_version_id'], 'weight_bp' => $skill['weight_bp'], 'correct' => $item->correct, 'active_ms' => $item->active_ms, 'observed_at' => $item->answered_at]);
+                    DB::table('skill_evidence')->insert(['school_id' => $s->school_id, 'student_id' => $s->student_id, 'session_id' => $s->id, 'item_id' => $item->id, 'skill_version_id' => $skill['skill_version_id'], 'weight_bp' => $skill['weight_bp'], 'correct' => $item->correct, 'active_ms' => $item->active_ms, 'observed_at' => $item->answered_at]);
                 }
             }
             $this->reviews->onCompletion($s, $items, $profile['review_intervals'] ?? ReviewScheduler::INTERVALS);

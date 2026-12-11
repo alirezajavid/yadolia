@@ -7,7 +7,6 @@ namespace App\Modules\Curriculum\Application;
 use App\Shared\Auth\IdentityContext;
 use App\Shared\Auth\Role;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 
 final class CatalogService
 {
@@ -16,8 +15,7 @@ final class CatalogService
     public function createSystem(IdentityContext $actor, array $data): string
     {
         $actor->allow(Role::Admin);
-        $id = (string) Str::ulid();
-        DB::table('education_systems')->insert(['id' => $id, ...$data]);
+        $id = (string) DB::table('education_systems')->insertGetId([...$data]);
 
         return $id;
     }
@@ -28,9 +26,8 @@ final class CatalogService
 
         return DB::transaction(function () use ($system, $title) {
             abort_unless(DB::table('education_systems')->where('id', $system)->lockForUpdate()->first(), 404);
-            $id = (string) Str::ulid();
             $version = (int) DB::table('curriculum_versions')->where('system_id', $system)->max('version') + 1;
-            DB::table('curriculum_versions')->insert(['id' => $id, 'system_id' => $system, 'version' => $version, 'title' => $title]);
+            $id = (string) DB::table('curriculum_versions')->insertGetId(['system_id' => $system, 'version' => $version, 'title' => $title]);
 
             return $id;
         });
@@ -43,13 +40,12 @@ final class CatalogService
         return DB::transaction(function () use ($system, $data) {
             abort_unless(DB::table('education_systems')->where('id', $system)->lockForUpdate()->first(), 404);
             $skill = DB::table('skills')->where('system_id', $system)->where('stable_code', $data['stable_code'])->first();
-            $skillId = $skill?->id ?? (string) Str::ulid();
+            $skillId = $skill?->id;
             if (! $skill) {
-                DB::table('skills')->insert(['id' => $skillId, 'system_id' => $system, 'stable_code' => $data['stable_code']]);
+                $skillId = (string) DB::table('skills')->insertGetId(['system_id' => $system, 'stable_code' => $data['stable_code']]);
             }
             unset($data['stable_code']);
-            $id = (string) Str::ulid();
-            DB::table('skill_versions')->insert(['id' => $id, 'skill_id' => $skillId, 'version' => (int) DB::table('skill_versions')->where('skill_id', $skillId)->max('version') + 1, ...$data]);
+            $id = (string) DB::table('skill_versions')->insertGetId(['skill_id' => $skillId, 'version' => (int) DB::table('skill_versions')->where('skill_id', $skillId)->max('version') + 1, ...$data]);
 
             return $id;
         });
@@ -71,8 +67,7 @@ final class CatalogService
             } else {
                 abort_if(isset($data['skill_version_id']), 422);
             }
-            $id = (string) Str::ulid();
-            DB::table('curriculum_nodes')->insert(['id' => $id, 'version_id' => $version, ...$data]);
+            $id = (string) DB::table('curriculum_nodes')->insertGetId(['version_id' => $version, ...$data]);
 
             return $id;
         });
