@@ -1,0 +1,59 @@
+<?php
+
+declare(strict_types=1);
+
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+
+uses(RefreshDatabase::class);
+
+it('seeds all Iranian school grades and grade-specific subjects', function (): void {
+    $this->seed();
+
+    expect(DB::table('grades')->orderBy('level')->pluck('level')->all())->toEqual(range(1, 12));
+    $subjects = fn (int $level) => DB::table('subjects')
+        ->join('grades', 'grades.id', '=', 'subjects.grade_id')
+        ->where('grades.level', $level)->pluck('subjects.title')->all();
+
+    expect($subjects(1))->toContain('ریاضی', 'فارسی', 'هنر', 'تربیت بدنی')->not->toContain('مطالعات اجتماعی');
+    expect($subjects(4))->toContain('هدیه‌های آسمان', 'نگارش فارسی', 'مطالعات اجتماعی');
+    expect($subjects(6))->toContain('تفکر و پژوهش', 'کار و فناوری');
+    expect($subjects(7))->toContain('زبان انگلیسی', 'تفکر و سبک زندگی')->not->toContain('آمادگی دفاعی');
+    expect($subjects(9))->toContain('آمادگی دفاعی')->not->toContain('تفکر و سبک زندگی');
+    expect($subjects(10))->toContain('هندسه ۱', 'زیست‌شناسی ۱', 'منطق', 'علوم و معارف قرآنی ۱', 'الزامات محیط کار');
+    expect($subjects(11))->toContain('حسابان ۱', 'روان‌شناسی', 'زمین‌شناسی', 'کاربرد فناوری‌های نوین');
+    expect($subjects(12))->toContain('ریاضیات گسسته', 'زیست‌شناسی ۳', 'فلسفه ۲', 'اخلاق حرفه‌ای');
+
+    foreach (range(1, 12) as $level) {
+        expect($subjects($level))->not->toBeEmpty();
+    }
+});
+
+it('preserves existing identifiers and custom catalog data on repeated deployments', function (): void {
+    $legacyGrade = (string) Str::ulid();
+    $customGrade = (string) Str::ulid();
+    $existingSubject = (string) Str::ulid();
+    $customSubject = (string) Str::ulid();
+
+    DB::table('grades')->insert([
+        ['id' => $legacyGrade, 'level' => 4, 'title' => 'پایه 4'],
+        ['id' => $customGrade, 'level' => 5, 'title' => 'عنوان سفارشی پنجم'],
+    ]);
+    DB::table('subjects')->insert([
+        ['id' => $existingSubject, 'grade_id' => $legacyGrade, 'title' => 'ریاضی'],
+        ['id' => $customSubject, 'grade_id' => $legacyGrade, 'title' => 'درس سفارشی'],
+    ]);
+
+    $this->seed();
+    $grades = DB::table('grades')->orderBy('id')->get()->toArray();
+    $subjects = DB::table('subjects')->orderBy('id')->get()->toArray();
+    $this->seed();
+
+    expect(DB::table('grades')->orderBy('id')->get()->toArray())->toEqual($grades);
+    expect(DB::table('subjects')->orderBy('id')->get()->toArray())->toEqual($subjects);
+    $this->assertDatabaseHas('grades', ['id' => $legacyGrade, 'title' => 'پایه چهارم ابتدایی']);
+    $this->assertDatabaseHas('grades', ['id' => $customGrade, 'title' => 'عنوان سفارشی پنجم']);
+    $this->assertDatabaseHas('subjects', ['id' => $existingSubject, 'grade_id' => $legacyGrade, 'title' => 'ریاضی']);
+    $this->assertDatabaseHas('subjects', ['id' => $customSubject, 'grade_id' => $legacyGrade, 'title' => 'درس سفارشی']);
+});
