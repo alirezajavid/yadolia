@@ -16,7 +16,7 @@ beforeEach(function (): void {
     foreach (['admin', 'manager', 'teacher', 'student', 'parent', 'public'] as $role) {
         config(['yadolia.origins.'.$role => 'https://'.$role.'.example.test']);
     }
-    DB::table('users')->insert(['id' => (string) Str::ulid(), 'username' => 'root-test', 'name' => 'Admin Test', 'password' => Hash::make('Testing123456'), 'super_admin' => true, 'created_at' => now(), 'updated_at' => now()]);
+    DB::table('users')->insert(['username' => 'root-test', 'name' => 'Admin Test', 'password' => Hash::make('Testing123456'), 'super_admin' => true, 'created_at' => now(), 'updated_at' => now()]);
 });
 
 // Exercise real encrypted role cookies and CSRF tokens, not actingAs shortcuts.

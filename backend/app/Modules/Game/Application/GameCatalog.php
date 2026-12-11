@@ -11,7 +11,6 @@ use App\Modules\Subscription\Application\Entitlements;
 use App\Shared\Auth\IdentityContext;
 use App\Shared\Auth\Role;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 
 final class GameCatalog
 {
@@ -81,9 +80,8 @@ final class GameCatalog
         abort_unless(DB::table('subjects')->where('id', $data['subject_id'])->exists(), 422);
         abort_unless($data['assessment']['accuracy_weight'] + $data['assessment']['speed_weight'] === 100, 422, 'مجموع وزن ارزیابی باید ۱۰۰ باشد.');
         abort_if($data['assessment']['mode'] === 'free_play' && count($data['stages']) > 1, 422, 'تمرین آزاد فقط یک مرحله دارد.');
-        $id = (string) Str::ulid();
         $definition = ['schema_version' => 1, 'assessment' => $data['assessment'], 'reward' => $data['reward'] ?? Rewards::DEFAULT_PROFILE, 'theme' => $data['theme'], 'stages' => $data['stages']];
-        DB::table('game_versions')->insert(['id' => $id, 'game_id' => $game->id, 'version' => (int) DB::table('game_versions')->where('game_id', $game->id)->max('version') + 1, 'title' => $data['title'], 'description' => $data['description'] ?? null, 'subject_id' => $data['subject_id'], 'definition_json' => json_encode($definition, JSON_THROW_ON_ERROR), 'content_hash' => hash('sha256', json_encode($definition, JSON_THROW_ON_ERROR)), 'created_at' => now(), 'updated_at' => now()]);
+        $id = (string) DB::table('game_versions')->insertGetId(['game_id' => $game->id, 'version' => (int) DB::table('game_versions')->where('game_id', $game->id)->max('version') + 1, 'title' => $data['title'], 'description' => $data['description'] ?? null, 'subject_id' => $data['subject_id'], 'definition_json' => json_encode($definition, JSON_THROW_ON_ERROR), 'content_hash' => hash('sha256', json_encode($definition, JSON_THROW_ON_ERROR)), 'created_at' => now(), 'updated_at' => now()]);
         foreach ($data['stages'] as $position => $stage) {
             abort_if(count(array_unique($stage['question_version_ids'])) !== count($stage['question_version_ids']), 422, 'سوال تکراری در مرحله.');
             $generator = $stage['generator'] ?? null;
@@ -102,10 +100,9 @@ final class GameCatalog
             // In v1 a stage chooses either a bank or a generator; mixed mechanics can be across stages.
             abort_if($generator && $stage['question_version_ids'], 422, 'مرحله باید بانک یا مولد داشته باشد.');
             abort_if($stage['question_count'] > count($stage['question_version_ids']) + $candidateCount, 422);
-            $stageId = (string) Str::ulid();
             $rules = $stage;
             unset($rules['title'],$rules['question_version_ids']);
-            DB::table('game_stages')->insert(['id' => $stageId, 'game_version_id' => $id, 'position' => $position + 1, 'title' => $stage['title'], 'rules_json' => json_encode($rules, JSON_THROW_ON_ERROR)]);
+            $stageId = (string) DB::table('game_stages')->insertGetId(['game_version_id' => $id, 'position' => $position + 1, 'title' => $stage['title'], 'rules_json' => json_encode($rules, JSON_THROW_ON_ERROR)]);
             foreach ($stage['question_version_ids'] as $qid) {
                 $q = DB::table('question_versions as v')->join('questions as q', 'q.id', '=', 'v.question_id')->where('v.id', $qid)->whereNotNull('v.published_at')->select('v.expected_time_ms', 'q.scope', 'q.owner_school_id', 'q.owner_user_id')->first();
                 abort_unless($q, 422, 'سوال منتشر شده معتبر نیست.');
@@ -128,8 +125,8 @@ final class GameCatalog
             if ($actor->role === Role::Teacher) {
                 $this->entitlements->lock($actor->school());
             }
-            $g = ['id' => (string) Str::ulid(), 'owner_school_id' => $actor->schoolId, 'owner_user_id' => $actor->userId, 'scope' => $data['scope'], 'created_at' => now(), 'updated_at' => now()];
-            DB::table('games')->insert($g);
+            $g = ['owner_school_id' => $actor->schoolId, 'owner_user_id' => $actor->userId, 'scope' => $data['scope'], 'created_at' => now(), 'updated_at' => now()];
+            $g['id'] = (string) DB::table('games')->insertGetId($g);
 
             return ['id' => $g['id'], 'version_id' => $this->append((object) $g, $data)];
         });

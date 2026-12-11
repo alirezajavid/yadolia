@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 
 uses(RefreshDatabase::class);
 
@@ -31,19 +30,10 @@ it('seeds all Iranian school grades and grade-specific subjects', function (): v
 });
 
 it('preserves existing identifiers and custom catalog data on repeated deployments', function (): void {
-    $legacyGrade = (string) Str::ulid();
-    $customGrade = (string) Str::ulid();
-    $existingSubject = (string) Str::ulid();
-    $customSubject = (string) Str::ulid();
-
-    DB::table('grades')->insert([
-        ['id' => $legacyGrade, 'level' => 4, 'title' => 'پایه 4'],
-        ['id' => $customGrade, 'level' => 5, 'title' => 'عنوان سفارشی پنجم'],
-    ]);
-    DB::table('subjects')->insert([
-        ['id' => $existingSubject, 'grade_id' => $legacyGrade, 'title' => 'ریاضی'],
-        ['id' => $customSubject, 'grade_id' => $legacyGrade, 'title' => 'درس سفارشی'],
-    ]);
+    $legacyGrade = (string) DB::table('grades')->insertGetId(['level' => 4, 'title' => 'پایه 4']);
+    $customGrade = (string) DB::table('grades')->insertGetId(['level' => 5, 'title' => 'عنوان سفارشی پنجم']);
+    $existingSubject = (string) DB::table('subjects')->insertGetId(['grade_id' => $legacyGrade, 'title' => 'ریاضی']);
+    $customSubject = (string) DB::table('subjects')->insertGetId(['grade_id' => $legacyGrade, 'title' => 'درس سفارشی']);
 
     $this->seed();
     $grades = DB::table('grades')->orderBy('id')->get()->toArray();

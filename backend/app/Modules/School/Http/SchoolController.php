@@ -10,7 +10,6 @@ use App\Shared\Auth\Role;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 
 final class SchoolController
 {
@@ -51,7 +50,7 @@ final class SchoolController
         $actor = $this->actor($r);
         $actor->allow(Role::Admin);
         $id = $r->route('school');
-        $data = $r->validate(['name' => 'required|string|max:120', 'active' => 'required|boolean', 'manager_id' => 'required_with:manager_name|ulid', 'manager_name' => 'required_with:manager_id|string|max:120']);
+        $data = $r->validate(['name' => 'required|string|max:120', 'active' => 'required|boolean', 'manager_id' => 'required_with:manager_name|string|regex:/^[1-9][0-9]{0,18}$/', 'manager_name' => 'required_with:manager_id|string|max:120']);
         DB::transaction(function () use ($id, $data): void {
             abort_unless(DB::table('schools')->where('id', $id)->lockForUpdate()->first(), 404);
             if (isset($data['manager_id'], $data['manager_name'])) {
@@ -113,8 +112,7 @@ final class SchoolController
         $this->actor($r)->allow(Role::Admin);
         $data = $r->validate(['key' => 'required|string|max:80|regex:/^[a-z0-9-]+$/|unique:subscription_plans,key', 'title' => 'required|string|max:120',
             'max_classrooms' => 'present|nullable|integer|min:1|max:100000', 'max_students_per_classroom' => 'present|nullable|integer|min:1|max:100000']);
-        $id = (string) Str::ulid();
-        DB::table('subscription_plans')->insert(['id' => $id, ...$data, 'kind' => 'paid', 'created_at' => now(), 'updated_at' => now()]);
+        $id = (string) DB::table('subscription_plans')->insertGetId([...$data, 'kind' => 'paid', 'created_at' => now(), 'updated_at' => now()]);
 
         return response()->json(['id' => $id], 201);
     }
@@ -122,7 +120,7 @@ final class SchoolController
     public function activate(Request $r): JsonResponse
     {
         $this->actor($r)->allow(Role::Admin);
-        $data = $r->validate(['plan_id' => 'required|ulid']);
+        $data = $r->validate(['plan_id' => 'required|string|regex:/^[1-9][0-9]{0,18}$/']);
         $this->schools->activatePlan($this->actor($r), $r->route('school'), $data['plan_id']);
 
         return response()->json(['message' => 'پلن فعال شد.']);
@@ -146,7 +144,7 @@ final class SchoolController
         $data = $r->validate(['display_name' => 'required|string|max:120', 'primary' => 'required|regex:/^#[0-9A-Fa-f]{6}$/', 'secondary' => 'required|regex:/^#[0-9A-Fa-f]{6}$/']);
         DB::transaction(function () use ($actor, $data) {
             DB::table('schools')->where('id', $actor->school())->update(['branding' => json_encode($data, JSON_THROW_ON_ERROR), 'updated_at' => now()]);
-            DB::table('audit_logs')->insert(['id' => (string) Str::ulid(), 'school_id' => $actor->school(), 'actor_id' => $actor->userId, 'action' => 'school.branding.changed', 'entity_id' => $actor->school(), 'created_at' => now()]);
+            DB::table('audit_logs')->insert(['school_id' => $actor->school(), 'actor_id' => $actor->userId, 'action' => 'school.branding.changed', 'entity_id' => $actor->school(), 'created_at' => now()]);
         });
 
         return response()->json($data);
@@ -204,7 +202,7 @@ final class SchoolController
     public function createClass(Request $r): JsonResponse
     {
         $this->actor($r)->allow(Role::Manager);
-        $data = $r->validate(['name' => 'required|string|max:100', 'academic_year_id' => 'required|ulid', 'grade_id' => 'required|ulid']);
+        $data = $r->validate(['name' => 'required|string|max:100', 'academic_year_id' => 'required|string|regex:/^[1-9][0-9]{0,18}$/', 'grade_id' => 'required|string|regex:/^[1-9][0-9]{0,18}$/']);
 
         return response()->json(['id' => $this->schools->createClass($this->actor($r), $data)], 201);
     }
@@ -217,7 +215,7 @@ final class SchoolController
     public function assign(Request $r): JsonResponse
     {
         $this->actor($r)->allow(Role::Manager);
-        $data = $r->validate(['teacher_membership_id' => 'required|ulid', 'subject_id' => 'required|ulid']);
+        $data = $r->validate(['teacher_membership_id' => 'required|string|regex:/^[1-9][0-9]{0,18}$/', 'subject_id' => 'required|string|regex:/^[1-9][0-9]{0,18}$/']);
 
         return response()->json(['id' => $this->schools->assign($this->actor($r), $r->route('classroom'), $data)], 201);
     }
@@ -268,8 +266,7 @@ final class SchoolController
         abort_unless(is_string($origin) && $origin !== '' && $r->header('Origin') === $origin, 403);
         $data = $r->validate(['school_name' => 'required|string|max:120', 'contact_name' => 'required|string|max:120', 'contact_email' => 'nullable|required_without:contact_phone|email|max:254', 'contact_phone' => 'nullable|required_without:contact_email|string|max:40', 'message' => 'nullable|string|max:2000', 'consent' => 'required|accepted', 'consent_version' => 'required|string|max:30']);
         unset($data['consent']);
-        $id = (string) Str::ulid();
-        DB::table('school_access_requests')->insert(['id' => $id, ...$data, 'consent_at' => now(), 'created_at' => now(), 'updated_at' => now()]);
+        $id = (string) DB::table('school_access_requests')->insertGetId([...$data, 'consent_at' => now(), 'created_at' => now(), 'updated_at' => now()]);
 
         return response()->json(['reference' => $id, 'message' => 'درخواست ثبت شد.'], 201);
     }

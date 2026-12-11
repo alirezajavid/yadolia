@@ -9,7 +9,6 @@ use App\Shared\Auth\Role;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
 
 class InitialSchoolsSeeder extends Seeder
 {
@@ -40,8 +39,7 @@ class InitialSchoolsSeeder extends Seeder
                     continue;
                 }
 
-                $school = (string) Str::ulid();
-                DB::table('schools')->insert(['id' => $school, 'slug' => $slug, 'name' => $name, 'created_at' => now(), 'updated_at' => now()]);
+                $school = (string) DB::table('schools')->insertGetId(['slug' => $slug, 'name' => $name, 'created_at' => now(), 'updated_at' => now()]);
                 $membership = app(IdentityService::class)->createMembership($school, $manager, Role::Manager);
                 $user = DB::table('memberships')->where('id', $membership)->value('user_id');
                 DB::table('users')->where('id', $user)->update([
@@ -51,7 +49,7 @@ class InitialSchoolsSeeder extends Seeder
                     'updated_at' => now(),
                 ]);
                 DB::table('school_subscriptions')->insert([
-                    'id' => (string) Str::ulid(), 'school_id' => $school, 'plan_id' => $plan,
+                    'school_id' => $school, 'plan_id' => $plan,
                     'state' => 'trialing', 'starts_at' => now(), 'activated_by' => $user,
                     'created_at' => now(), 'updated_at' => now(),
                 ]);

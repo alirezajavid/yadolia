@@ -27,7 +27,7 @@ Artisan::command('yadolia:create-admin {username} {name}', function (): int {
 
         return 1;
     }
-    DB::table('users')->insert(['id' => (string) Str::ulid(), 'username' => $username, 'name' => $name, 'password' => Hash::make($password), 'super_admin' => true, 'active' => true, 'created_at' => now(), 'updated_at' => now()]);
+    DB::table('users')->insert(['username' => $username, 'name' => $name, 'password' => Hash::make($password), 'super_admin' => true, 'active' => true, 'created_at' => now(), 'updated_at' => now()]);
     $this->info('Administrator created.');
 
     return 0;
@@ -50,7 +50,7 @@ Artisan::command('yadolia:reset-admin-password {username}', function (): int {
         }
 
         DB::table('users')->where('id', $admin->id)->update(['password' => Hash::make($password), 'updated_at' => now()]);
-        DB::table('audit_logs')->insert(['id' => (string) Str::ulid(), 'entity_id' => $admin->id, 'action' => 'admin.password.reset', 'created_at' => now()]);
+        DB::table('audit_logs')->insert(['entity_id' => $admin->id, 'action' => 'admin.password.reset', 'created_at' => now()]);
 
         return true;
     });

@@ -10,11 +10,11 @@
     },
     "sessionId": {
       "type": "string",
-      "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$"
+      "pattern": "^[1-9][0-9]{0,18}$"
     },
     "itemId": {
       "type": "string",
-      "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$"
+      "pattern": "^[1-9][0-9]{0,18}$"
     },
     "type": {
       "enum": [

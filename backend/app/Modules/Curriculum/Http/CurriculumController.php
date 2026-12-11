@@ -9,7 +9,6 @@ use App\Shared\Auth\Role;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 
 final class CurriculumController
 {
@@ -34,8 +33,7 @@ final class CurriculumController
         abort_unless(DB::table('grades')->where('id', $grade)->exists(), 404);
         $data = $r->validate(['title' => 'required|string|max:100']);
         abort_if(DB::table('subjects')->where('grade_id', $grade)->where('title', $data['title'])->exists(), 409);
-        $id = (string) Str::ulid();
-        DB::table('subjects')->insert(['id' => $id, 'grade_id' => $grade, 'title' => $data['title']]);
+        $id = (string) DB::table('subjects')->insertGetId(['grade_id' => $grade, 'title' => $data['title']]);
 
         return response()->json(['id' => $id], 201);
     }

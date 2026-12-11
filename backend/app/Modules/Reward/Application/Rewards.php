@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Modules\Reward\Application;
 
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 
 final class Rewards
 {
@@ -17,7 +16,7 @@ final class Rewards
         if (! ($profile['enabled'] ?? true)) {
             return;
         }
-        DB::table('reward_grants')->insertOrIgnore(['id' => (string) Str::ulid(), 'school_id' => $session->school_id, 'student_id' => $session->student_id,
+        DB::table('reward_grants')->insertOrIgnore(['school_id' => $session->school_id, 'student_id' => $session->student_id,
             'assignment_id' => $session->assignment_id, 'stage_id' => $session->stage_id, 'session_id' => $session->id,
             'stars' => $profile['stars'] ?? 1, 'coins' => $profile['coins'] ?? 5, 'policy_version' => 1, 'created_at' => now()]);
     }

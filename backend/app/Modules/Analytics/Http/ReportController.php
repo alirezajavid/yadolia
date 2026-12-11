@@ -35,7 +35,7 @@ final class ReportController
 
     public function classroom(Request $r): JsonResponse
     {
-        $validated = $r->validate(['subject_id' => 'required|ulid']);
+        $validated = $r->validate(['subject_id' => 'required|string|regex:/^[1-9][0-9]{0,18}$/']);
         [$from, $until] = $this->period($r);
 
         return response()->json($this->skillReports->classroom(IdentityContext::from($r), $r->route('classroom'), $validated['subject_id'], $from, $until));

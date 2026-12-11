@@ -25,7 +25,7 @@ final class RuntimeController
     public function start(Request $r): JsonResponse
     {
         $actor = $this->student($r);
-        $d = $r->validate(['stage_id' => 'required|ulid', 'request_id' => 'required|ulid']);
+        $d = $r->validate(['stage_id' => 'required|string|regex:/^[1-9][0-9]{0,18}$/', 'request_id' => 'required|ulid']);
 
         return response()->json($this->runtime->start($actor, $r->route('assignment'), $d['stage_id'], $d['request_id']), 201);
     }
@@ -38,7 +38,7 @@ final class RuntimeController
     public function event(Request $r): JsonResponse
     {
         $actor = $this->student($r);
-        $d = $r->validate(['schemaVersion' => 'required|integer|in:1', 'eventId' => 'required|ulid', 'sessionId' => 'required|ulid', 'itemId' => 'nullable|ulid', 'type' => 'required|in:answer.submitted,item.presented,activity.paused,activity.resumed,session.complete_requested', 'clientSequence' => 'nullable|integer|min:0|max:2147483647', 'clientOccurredAt' => 'nullable|date', 'payload' => 'present|array']);
+        $d = $r->validate(['schemaVersion' => 'required|integer|in:1', 'eventId' => 'required|ulid', 'sessionId' => 'required|string|regex:/^[1-9][0-9]{0,18}$/', 'itemId' => 'nullable|string|regex:/^[1-9][0-9]{0,18}$/', 'type' => 'required|in:answer.submitted,item.presented,activity.paused,activity.resumed,session.complete_requested', 'clientSequence' => 'nullable|integer|min:0|max:2147483647', 'clientOccurredAt' => 'nullable|date', 'payload' => 'present|array']);
         abort_unless($d['sessionId'] === $r->route('session'), 422);
         abort_unless(count(array_diff(array_keys($r->all()), array_keys($d))) === 0, 422);
         if ($d['type'] === 'answer.submitted') {

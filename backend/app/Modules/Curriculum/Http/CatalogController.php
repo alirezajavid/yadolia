@@ -67,7 +67,7 @@ final class CatalogController
     public function createNode(Request $r): JsonResponse
     {
         $actor = $this->admin($r);
-        $data = $r->validate(['kind' => 'required|in:grade,track,subject,chapter,topic,skill,subskill', 'title' => 'required|string|max:120', 'parent_id' => 'nullable|ulid', 'skill_version_id' => 'nullable|ulid', 'position' => 'nullable|integer|min:0|max:100000']);
+        $data = $r->validate(['kind' => 'required|in:grade,track,subject,chapter,topic,skill,subskill', 'title' => 'required|string|max:120', 'parent_id' => 'nullable|string|regex:/^[1-9][0-9]{0,18}$/', 'skill_version_id' => 'nullable|string|regex:/^[1-9][0-9]{0,18}$/', 'position' => 'nullable|integer|min:0|max:100000']);
         $data['position'] ??= 0;
 
         return response()->json(['id' => $this->catalog->node($actor, $r->route('version'), $data)], 201);

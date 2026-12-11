@@ -46,7 +46,7 @@ Route با middleware authentication, role, tenant, rate limit → FormRequest v
 
 ## ۳. سبک و قرارداد PHP
 - PHP strict_types در کد خود پروژه، type declarations، return types، enum برای status و value object برای percentage/elapsed/ID در صورت ارزش؛ exceptions حوزه‌ای با mapping مرکزی HTTP. عدم suppress خطا، عدم die/echo در لایه کاربردی.
-- PSR-4 autoload، Laravel Pint (Laravel preset)، کلاس PascalCase، method/variable camelCase، table/column snake_case جمع/مفرد طبق Eloquent convention؛ ID ULID string، UTC timestamp.
+- PSR-4 autoload، Laravel Pint (Laravel preset)، کلاس PascalCase، method/variable camelCase، table/column snake_case جمع/مفرد طبق Eloquent convention؛ ID عددی BIGINT UNSIGNED AUTO_INCREMENT؛ نمایش رشته عددی در API، UTC timestamp.
 - Constructor DI و Container؛ use static facade در سطح infrastructure یا framework-native مجاز، ruleهای خالص تست‌پذیر. Controller بدون SQL یا محاسبه امتیاز؛ Model بدون workflow عظیم؛ Resource فقط serialize و safe fields.
 - Eloquent query scoped + eager loading، select fields لازم، paginate؛ SQL raw فقط parameter binding. DB unique/FK/index/constraint لازم، soft delete فقط با semantics دامنه؛ عدم cascade destructive history. migration پس از انتشار تغییر داده نشود؛ forward migration, backfill, rollback plan؛ عملیات bulk اتمیک.
 - Transactions برای ثبت پاسخ/امتیاز، quota و state transition؛ ترتیب lock مشخص، retry کنترل‌شده برای deadlock، idempotency key/payload hash. Outbox برای side-effect پس از commit، Job retry-safe با backoff، timeout و tenant context؛ dispatch before commit ممنوع مگر رفتار ارادی مستند.
