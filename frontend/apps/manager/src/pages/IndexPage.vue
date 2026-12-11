@@ -97,7 +97,7 @@ watch(() => [session.ready, session.me, route.path], () => {
           <q-btn type="submit" color="primary" label="فعال‌سازی حساب" class="full-width" :disable="session.busy" />
         </q-form>
         <q-form v-else class="q-gutter-md" @submit="login">
-          <q-input v-model="schoolId" outlined label="شناسه مدرسه (برای نام کاربری 123 الزامی است)" dir="ltr" />
+          <q-input v-model="schoolId" outlined label="شناسه مدرسه (فقط در صورت عضویت در چند مدرسه)" dir="ltr" />
           <q-input v-model="username" outlined label="نام کاربری" dir="ltr" autocomplete="username" required />
           <q-input v-model="password" outlined label="رمز عبور" dir="ltr" type="password" autocomplete="current-password" required />
           <q-btn color="primary" label="ورود" type="submit" class="full-width" :disable="session.busy" />

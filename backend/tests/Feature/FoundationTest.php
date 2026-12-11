@@ -528,28 +528,28 @@ it('seeds three school managers and requires changing the initial password befor
     $school = DB::table('schools')->where('slug', 'ofogh')->first();
     expect($school->name)->toBe('مدرسه افق');
     expect(DB::table('schools')->whereIn('slug', ['ofogh', 'mehr', 'emam'])->count())->toBe(3);
-    $user = DB::table('users')->where('username', '123-ofogh')->first();
+    $user = DB::table('users')->where('username', 'pirayesh')->first();
     expect($user->name)->toBe('خانم پیرایش');
 
     $client = [];
     api($this, 'manager', 'GET', 'csrf', [], $client)->assertOk();
-    api($this, 'manager', 'POST', 'login', ['username' => '123', 'password' => 'TemporaryTestPassword', 'school_id' => 'ofogh'], $client)->assertOk();
+    api($this, 'manager', 'POST', 'login', ['username' => 'pirayesh', 'password' => 'TemporaryTestPassword'], $client)->assertOk();
     api($this, 'manager', 'GET', 'me', [], $client)->assertOk()->assertJsonPath('must_change_password', true)->assertJsonPath('id', $user->id);
     api($this, 'manager', 'GET', 'classrooms', [], $client)->assertForbidden();
     api($this, 'manager', 'PATCH', 'account/password', ['current_password' => 'TemporaryTestPassword', 'password' => 'NewManagerPassword123', 'password_confirmation' => 'NewManagerPassword123'], $client)->assertOk();
     api($this, 'manager', 'GET', 'me', [], $client)->assertUnauthorized();
 
     $this->seed();
-    expect(DB::table('users')->where('username', '123-ofogh')->value('id'))->toBe($user->id);
+    expect(DB::table('users')->where('username', 'pirayesh')->value('id'))->toBe($user->id);
     api($this, 'manager', 'GET', 'csrf', [], $client)->assertOk();
-    api($this, 'manager', 'POST', 'login', ['username' => '123', 'password' => 'TemporaryTestPassword', 'school_id' => 'ofogh'], $client)->assertUnauthorized();
-    api($this, 'manager', 'POST', 'login', ['username' => '123', 'password' => 'NewManagerPassword123', 'school_id' => 'ofogh'], $client)->assertOk();
+    api($this, 'manager', 'POST', 'login', ['username' => 'pirayesh', 'password' => 'TemporaryTestPassword'], $client)->assertUnauthorized();
+    api($this, 'manager', 'POST', 'login', ['username' => 'pirayesh', 'password' => 'NewManagerPassword123'], $client)->assertOk();
     api($this, 'manager', 'GET', 'me', [], $client)->assertOk()->assertJsonPath('must_change_password', false);
     api($this, 'manager', 'GET', 'classrooms', [], $client)->assertOk();
 
     $admin = login($this, 'admin', 'root-test');
     api($this, 'admin', 'GET', 'schools', [], $admin)->assertOk()->assertJsonFragment(['manager_id' => $user->id, 'manager_name' => 'خانم پیرایش']);
-    $other = DB::table('users')->where('username', '123-mehr')->value('id');
+    $other = DB::table('users')->where('username', 'dindar')->value('id');
     api($this, 'admin', 'PATCH', 'schools/'.$school->id, ['name' => $school->name, 'active' => true, 'manager_id' => $other, 'manager_name' => 'نام نادرست'], $admin)->assertUnprocessable();
     api($this, 'admin', 'PATCH', 'schools/'.$school->id, ['name' => $school->name, 'active' => true, 'manager_id' => $user->id, 'manager_name' => 'خانم پیرایش'], $admin)->assertOk();
 });
