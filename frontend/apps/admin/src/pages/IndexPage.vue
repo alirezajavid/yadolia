@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { useRuntimeConfigStore } from '@/stores/runtime-config';
 import CurriculumEditor from '@/components/CurriculumEditor.vue';
 import SchoolAdministration from '@/components/SchoolAdministration.vue';
+import UserAdministration from '@/components/UserAdministration.vue';
 import GameBuilder from '@/components/GameBuilder.vue';
 import QuestionBank from '@/components/QuestionBank.vue';
 import { api, useSessionStore } from '@/stores/session';
@@ -83,7 +84,8 @@ onUnmounted(() => { window.removeEventListener('beforeinstallprompt', handleInst
         <div class="row justify-between items-center q-mb-md"><h1 class="text-h5 q-ma-none">سلام {{ session.me.name }}</h1><q-btn flat label="خروج" :disable="session.busy" @click="session.logout" /></div>
         <h2 v-if="session.school" class="text-h6">{{ session.school.branding?.display_name || session.school.name }}</h2>
         <q-btn v-if="install" outline color="primary" label="نصب برنامه" class="full-width q-mb-md" @click="installApp" />
-        <SchoolAdministration v-if="['schools','plans','school-requests','subjects'].includes(section)" :key="section" />
+        <UserAdministration v-if="section === 'users'" />
+        <SchoolAdministration v-else-if="['schools','plans','school-requests','subjects'].includes(section)" :key="section" />
         <CurriculumEditor v-if="section === 'education-systems'" />
         <QuestionBank v-if="section === 'questions'" global />
         <GameBuilder v-if="section === 'games'" global />

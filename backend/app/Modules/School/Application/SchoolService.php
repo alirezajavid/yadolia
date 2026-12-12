@@ -31,10 +31,28 @@ final class SchoolService
             if (isset($data['grade_ids'])) {
                 $this->setGrades($school, $data['grade_ids']);
             }
-            $membership = isset($data['manager_id'])
-                ? $this->setManager($school, (string) $data['manager_id'])
-                : $this->identity->createMembership($school, $data['manager_name'], Role::Manager);
-            $token = isset($data['manager_id']) ? null : $this->identity->invite($school, $membership, Role::Manager);
+            if (isset($data['manager'])) {
+                $managerId = (string) DB::table('users')->insertGetId([
+                    'first_name' => $data['manager']['first_name'],
+                    'last_name' => $data['manager']['last_name'],
+                    'national_id' => $data['manager']['national_id'],
+                    'mobile' => $data['manager']['mobile'],
+                    'username' => $data['manager']['username'],
+                    'password' => $data['manager']['password'],
+                    'name' => $data['manager']['name'],
+                    'manager_candidate' => true,
+                    'active' => true,
+                    'super_admin' => false,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+                $membership = $this->setManager($school, $managerId);
+            } elseif (isset($data['manager_id'])) {
+                $membership = $this->setManager($school, (string) $data['manager_id']);
+            } else {
+                $membership = $this->identity->createMembership($school, $data['manager_name'], Role::Manager);
+            }
+            $token = isset($data['manager']) || isset($data['manager_id']) ? null : $this->identity->invite($school, $membership, Role::Manager);
             $this->audit($actor, $school, 'school.created', $school);
 
             return ['id' => $school, 'manager_id' => DB::table('memberships')->where('id', $membership)->value('user_id'), 'manager_membership_id' => $membership, 'invitation_token' => $token];

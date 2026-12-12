@@ -10,6 +10,9 @@ use App\Shared\Auth\Role;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 final class SchoolController
 {
@@ -48,7 +51,50 @@ final class SchoolController
     public function create(Request $r): JsonResponse
     {
         $this->actor($r)->allow(Role::Admin);
-        $data = $r->validate(['name' => 'required|string|max:120', 'slug' => 'required|string|max:80|regex:/^[a-z0-9-]+$/|unique:schools,slug', 'manager_name' => 'required_without:manager_id|string|max:120', 'manager_id' => 'required_without:manager_name|integer|exists:users,id', 'address' => 'required_with:manager_id|string|max:500', 'grade_ids' => 'required_with:manager_id|array|min:1', 'grade_ids.*' => 'integer|distinct|exists:grades,id']);
+        $manager = $r->input('manager');
+        if (is_array($manager)) {
+            foreach (['national_id', 'mobile'] as $field) {
+                if (isset($manager[$field]) && is_string($manager[$field])) {
+                    $manager[$field] = strtr(trim($manager[$field]), ['۰' => '0', '۱' => '1', '۲' => '2', '۳' => '3', '۴' => '4', '۵' => '5', '۶' => '6', '۷' => '7', '۸' => '8', '۹' => '9', '٠' => '0', '١' => '1', '٢' => '2', '٣' => '3', '٤' => '4', '٥' => '5', '٦' => '6', '٧' => '7', '٨' => '8', '٩' => '9']);
+                }
+            }
+            if (isset($manager['username']) && is_string($manager['username'])) {
+                $manager['username'] = Str::lower(trim($manager['username']));
+            }
+            $r->merge(['manager' => $manager]);
+        }
+        $data = $r->validate([
+            'name' => 'required|string|max:120',
+            'slug' => 'required|string|max:80|regex:/^[a-z0-9-]+$/|unique:schools,slug',
+            'manager_name' => 'required_without_all:manager_id,manager|string|max:120',
+            'manager_id' => 'required_without_all:manager_name,manager|integer|exists:users,id',
+            'manager' => 'required_without_all:manager_id,manager_name|array',
+            'manager.first_name' => 'required_with:manager|string|max:60',
+            'manager.last_name' => 'required_with:manager|string|max:60',
+            'manager.national_id' => ['required_with:manager', 'string', 'regex:/^[0-9]{10}$/', Rule::unique('users', 'national_id')],
+            'manager.mobile' => 'required_with:manager|string|regex:/^09[0-9]{9}$/',
+            'manager.username' => ['required_with:manager', 'string', 'regex:/^[a-z0-9_.-]{3,80}$/', Rule::unique('users', 'username')],
+            'manager.password' => 'required_with:manager|string|min:12|max:72',
+            'address' => 'required_with:manager_id,manager|string|max:500',
+            'grade_ids' => 'required_with:manager_id,manager|array|min:1',
+            'grade_ids.*' => 'integer|distinct|exists:grades,id',
+        ]);
+        if (isset($data['manager'])) {
+            $digits = static fn (string $value): string => strtr(trim($value), ['۰' => '0', '۱' => '1', '۲' => '2', '۳' => '3', '۴' => '4', '۵' => '5', '۶' => '6', '۷' => '7', '۸' => '8', '۹' => '9', '٠' => '0', '١' => '1', '٢' => '2', '٣' => '3', '٤' => '4', '٥' => '5', '٦' => '6', '٧' => '7', '٨' => '8', '٩' => '9']);
+            $data['manager']['national_id'] = $digits($data['manager']['national_id']);
+            $data['manager']['mobile'] = $digits($data['manager']['mobile']);
+            $code = $data['manager']['national_id'];
+            $sum = 0;
+            for ($i = 0; $i < 9; $i++) {
+                $sum += (int) $code[$i] * (10 - $i);
+            }
+            $remainder = $sum % 11;
+            abort_if(count(array_unique(str_split($code))) === 1 || (int) $code[9] !== ($remainder < 2 ? $remainder : 11 - $remainder), 422, 'کد ملی معتبر نیست.');
+            abort_if(str_contains($data['manager']['password'], "\0"), 422, 'رمز عبور معتبر نیست.');
+            $data['manager']['username'] = Str::lower(trim($data['manager']['username']));
+            $data['manager']['name'] = trim($data['manager']['first_name'].' '.$data['manager']['last_name']);
+            $data['manager']['password'] = Hash::make($data['manager']['password']);
+        }
 
         return response()->json($this->schools->createSchool($this->actor($r), $data), 201);
     }
@@ -58,14 +104,14 @@ final class SchoolController
         $actor = $this->actor($r);
         $actor->allow(Role::Admin);
         $id = $r->route('school');
-        $data = $r->validate(['name' => 'required|string|max:120', 'active' => 'required|boolean', 'manager_id' => 'required_with:manager_name|integer|exists:users,id', 'manager_name' => 'sometimes|required|string|max:120', 'address' => 'sometimes|required|string|max:500', 'grade_ids' => 'sometimes|required|array|min:1', 'grade_ids.*' => 'integer|distinct|exists:grades,id']);
+        $data = $r->validate(['name' => 'required|string|max:120', 'active' => 'required|boolean', 'manager_id' => 'sometimes|nullable|integer|exists:users,id', 'manager_name' => 'sometimes|required|string|max:120', 'address' => 'sometimes|required|string|max:500', 'grade_ids' => 'sometimes|required|array|min:1', 'grade_ids.*' => 'integer|distinct|exists:grades,id']);
         DB::transaction(function () use ($id, $data, $actor): void {
             abort_unless(DB::table('schools')->where('id', $id)->lockForUpdate()->first(), 404);
             if (isset($data['manager_id'], $data['manager_name'])) {
                 abort_unless(DB::table('memberships as m')->join('membership_roles as r', 'r.membership_id', '=', 'm.id')
                     ->where('m.school_id', $id)->where('m.user_id', $data['manager_id'])->where('m.active', true)->where('r.role', 'manager')->exists(), 422, 'شناسه مدیر متعلق به این مدرسه نیست.');
                 DB::table('users')->where('id', $data['manager_id'])->update(['name' => $data['manager_name'], 'updated_at' => now()]);
-            } elseif (isset($data['manager_id'])) {
+            } elseif (array_key_exists('manager_id', $data) && $data['manager_id'] !== null) {
                 $this->schools->setManager((string) $id, (string) $data['manager_id']);
             }
             if (isset($data['grade_ids'])) {

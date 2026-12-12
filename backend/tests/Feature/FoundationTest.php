@@ -587,3 +587,43 @@ it('allows an admin to assign one manager to multiple schools and requires an au
     api($this, 'manager', 'POST', 'login', ['username' => 'multi-manager', 'password' => 'Testing123456', 'choose_school' => true], $manager)->assertOk();
     api($this, 'manager', 'POST', 'select-school', ['school_id' => $schoolIds[1]], $manager)->assertOk()->assertJsonPath('school_id', $schoolIds[1]);
 });
+
+it('protects the last active administrator and preserves disabled user history', function (): void {
+    $admin = login($this, 'admin', 'root-test');
+    $second = api($this, 'admin', 'POST', 'users', [
+        'first_name' => 'Second', 'last_name' => 'Admin', 'username' => 'second-admin', 'national_id' => '1234567891',
+        'mobile' => '09123456789', 'password' => 'Testing123456', 'active' => true, 'manager_candidate' => false, 'super_admin' => true,
+    ], $admin)->assertCreated()->json('id');
+    api($this, 'admin', 'DELETE', 'users/'.$second, [], $admin)->assertOk();
+    expect(DB::table('users')->where('id', $second)->value('active'))->toBe(0);
+    api($this, 'admin', 'DELETE', 'users/'.DB::table('users')->where('username', 'root-test')->value('id'), [], $admin)->assertConflict();
+    api($this, 'admin', 'PATCH', 'users/'.DB::table('users')->where('username', 'root-test')->value('id'), [
+        'first_name' => 'Root', 'last_name' => 'Admin', 'username' => 'root-test', 'national_id' => null, 'mobile' => null,
+        'password' => null, 'active' => false, 'manager_candidate' => false, 'super_admin' => false,
+    ], $admin)->assertConflict();
+    expect(DB::table('audit_logs')->where('entity_id', $second)->where('action', 'admin.user.disabled')->exists())->toBeTrue();
+});
+
+it('creates a fully credentialed manager inline and requires explicit school selection even for one school', function (): void {
+    $admin = login($this, 'admin', 'root-test');
+    $grade = DB::table('grades')->where('level', 4)->value('id');
+    $school = api($this, 'admin', 'POST', 'schools', [
+        'name' => 'Inline School', 'slug' => 'inline-school', 'address' => 'School address', 'grade_ids' => [$grade],
+        'manager' => [
+            'first_name' => 'Inline', 'last_name' => 'Manager', 'national_id' => '1234567891', 'mobile' => '09123456789',
+            'username' => 'inline-manager', 'password' => 'Testing123456',
+        ],
+    ], $admin)->assertCreated()->json();
+    expect($school['invitation_token'])->toBeNull();
+    $user = DB::table('users')->where('username', 'inline-manager')->first();
+    expect($user->name)->toBe('Inline Manager')->and(Hash::check('Testing123456', $user->password))->toBeTrue();
+    expect(DB::table('memberships')->where('school_id', $school['id'])->where('user_id', $user->id)->exists())->toBeTrue();
+
+    $manager = [];
+    api($this, 'manager', 'GET', 'csrf', [], $manager)->assertOk();
+    api($this, 'manager', 'POST', 'login', ['username' => 'inline-manager', 'password' => 'Testing123456', 'choose_school' => true], $manager)->assertOk()->assertJsonPath('school_id', null);
+    api($this, 'manager', 'GET', 'available-schools', [], $manager)->assertOk()->assertJsonCount(1);
+    api($this, 'manager', 'POST', 'select-school', ['school_id' => $school['id']], $manager)->assertOk()->assertJsonPath('school_id', $school['id']);
+    api($this, 'manager', 'GET', 'me', [], $manager)->assertOk()->assertJsonPath('school_id', $school['id']);
+    api($this, 'manager', 'GET', 'grades', [], $manager)->assertOk()->assertJsonCount(1)->assertJsonPath('0.id', $grade);
+});

@@ -7,6 +7,7 @@ const session = useSessionStore();
 const drawer = ref(false);
 const links = [
   { path: 'schools', label: 'مدارس', icon: 'school' },
+  { path: 'users', label: 'کاربران و نقش‌ها', icon: 'manage_accounts' },
   { path: 'school-requests', label: 'درخواست‌های مدارس', icon: 'pending_actions' },
   { path: 'plans', label: 'پلن‌های اشتراک', icon: 'workspace_premium' },
   { path: 'subjects', label: 'دروس', icon: 'menu_book' },
@@ -24,7 +25,7 @@ const links = [
         <q-toolbar-title>{{ $t('appName') }}</q-toolbar-title>
       </q-toolbar>
     </q-header>
-    <q-drawer v-if="session.me" v-model="drawer" side="left" show-if-above bordered :width="250">
+    <q-drawer v-if="session.me" v-model="drawer" class="admin-drawer" side="left" show-if-above bordered :width="250">
       <q-list padding>
         <q-item-label header>مدیریت سامانه</q-item-label>
         <q-item v-for="link in links" :key="link.path" clickable :to="'/'+link.path" :disable="session.busy">
@@ -38,3 +39,6 @@ const links = [
     <q-page-container><router-view /></q-page-container>
   </q-layout>
 </template>
+<style scoped>
+.admin-drawer { right: 0; left: auto; }
+</style>

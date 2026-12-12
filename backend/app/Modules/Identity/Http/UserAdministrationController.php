@@ -133,6 +133,17 @@ final class UserAdministrationController
         abort_unless($admins->contains($actor->userId), 403);
     }
 
+    private function protectLastAdministrator(object $user, array $data): void
+    {
+        $willRemainAdministrator = (bool) $user->active && (bool) $user->super_admin
+            && (bool) ($data['active'] ?? $user->active) && (bool) ($data['super_admin'] ?? $user->super_admin);
+        if ($willRemainAdministrator || ! $user->active || ! $user->super_admin) {
+            return;
+        }
+        abort_if(DB::table('users')->where('active', true)->where('super_admin', true)->where('id', '!=', $user->id)->count() === 0,
+            409, 'آخرین ادمین فعال سامانه را نمی‌توان غیرفعال کرد.');
+    }
+
     public function update(Request $request): JsonResponse
     {
         $actor = $this->admin($request);
@@ -142,6 +153,7 @@ final class UserAdministrationController
             $this->lockAdministrators($actor);
             $user = DB::table('users')->where('id', $id)->lockForUpdate()->first();
             abort_unless($user, 404);
+            $this->protectLastAdministrator($user, $data);
             abort_if($id === (string) $actor->userId && (! $data['active'] || ! $data['super_admin'] || isset($data['password'])), 409, 'برای تغییر رمز خود از صفحه حساب استفاده کنید؛ نقش و وضعیت حساب خود را نمی‌توانید تغییر دهید.');
             abort_if($user->username !== null && empty($data['username']), 422, 'نام کاربری حساب فعال نمی‌تواند خالی باشد.');
             abort_if($data['super_admin'] && (empty($data['username']) || (! $user->password && ! isset($data['password']))), 422, 'برای ادمین نام کاربری و رمز عبور لازم است.');
@@ -160,7 +172,9 @@ final class UserAdministrationController
         abort_if($id === (string) $actor->userId, 409, 'حساب خود را نمی‌توانید حذف کنید.');
         DB::transaction(function () use ($actor, $id): void {
             $this->lockAdministrators($actor);
-            abort_unless(DB::table('users')->where('id', $id)->lockForUpdate()->first(), 404);
+            $user = DB::table('users')->where('id', $id)->lockForUpdate()->first();
+            abort_unless($user, 404);
+            $this->protectLastAdministrator($user, ['active' => false]);
             abort_if($this->assignedManager($id), 409, 'ابتدا مدیر مدارس مرتبط را تغییر دهید.');
             DB::table('users')->where('id', $id)->update(['active' => false, 'updated_at' => now()]);
             $this->audit($actor, $id, 'admin.user.disabled');
