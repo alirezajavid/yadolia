@@ -6,6 +6,7 @@ use App\Modules\Library\Application\TextbookImporter;
 use App\Modules\Library\Http\LibraryController;
 use App\Shared\Auth\IdentityContext;
 use App\Shared\Auth\Role;
+use Database\Seeders\IranTextbookSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -56,12 +57,12 @@ it('imports the official source inventory as unpublished and preserves reviewed 
 
 it('seeds the manifest once and keeps administrator grade edits', function (): void {
     $this->seed();
-    $this->seed(\Database\Seeders\IranTextbookSeeder::class);
+    $this->seed(IranTextbookSeeder::class);
     expect(DB::table('textbooks')->count())->toBe(687);
     $book = DB::table('textbook_subjects as bs')->join('subjects as s', 's.id', '=', 'bs.subject_id')->select('bs.textbook_id', 's.grade_id')->first();
     $request = Request::create('/api/v1/admin/library', 'DELETE');
     $request->attributes->set(IdentityContext::class, new IdentityContext('1', Role::Admin, null, null));
     app(LibraryController::class)->removeGrade($request, $book->textbook_id, $book->grade_id);
-    $this->seed(\Database\Seeders\IranTextbookSeeder::class);
+    $this->seed(IranTextbookSeeder::class);
     expect(DB::table('textbook_subjects')->where('textbook_id', $book->textbook_id)->whereIn('subject_id', DB::table('subjects')->where('grade_id', $book->grade_id)->select('id'))->exists())->toBeFalse();
 });

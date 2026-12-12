@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Modules\Library\Application\TextbookImporter;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -104,12 +105,12 @@ Artisan::command('yadolia:import-textbooks {manifest} {--inventory}', function (
         if (! is_array($manifest) || ! array_is_list($manifest)) {
             throw new InvalidArgumentException('Expected a JSON array.');
         }
-        $importer = app(\App\Modules\Library\Application\TextbookImporter::class);
+        $importer = app(TextbookImporter::class);
         $count = $this->option('inventory') ? $importer->inventory($manifest) : $importer->import($manifest);
         $this->info("Imported {$count} textbook records.");
 
         return 0;
-    } catch (\Throwable $error) {
+    } catch (Throwable $error) {
         $this->error('Textbook import failed: '.$error->getMessage());
 
         return 1;

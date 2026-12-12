@@ -36,7 +36,7 @@ const visible = computed(() => {
   }
   return [...map.values()].filter(b => [b.title, b.edition, ...b.tracks].join(' ').includes(search.value || ''));
 });
-async function remove(book: Book) {
+function remove(book: Book) {
   const grade = activeGrade.value;
   if (!grade) return;
   $q.dialog({ title: 'حذف از پایه', message: 'کتاب «' + book.title + '» فقط از این پایه حذف شود؟', cancel: true, persistent: true }).onOk(() => {
