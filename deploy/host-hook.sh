@@ -15,6 +15,7 @@ export DEPLOY_PUBLIC="${DEPLOY_PUBLIC:-true}"
 action="${1:-}"
 candidate="${2:-}"
 shared="$DEPLOY_ROOT/shared"
+book_shared="$shared/book"
 fail() { echo "Host hook: $*" >&2; exit 1; }
 reload() { sudo -n /usr/bin/systemctl reload "$PHP_FPM_SERVICE"; }
 switch_published() {
@@ -45,6 +46,10 @@ case "$action" in
     [[ -d "$candidate/backend" && -f "$shared/backend.env" && ! -L "$shared/backend.env" ]] || fail 'Candidate or persistent .env missing'
     [[ -r "$shared/backend.env" && "$(stat -c '%a' "$shared/backend.env")" = 640 ]] || fail 'Persistent backend.env must be 640'
     python3 "$script_dir/prepare-runtime.py" "$candidate"
+    install -d -m 2770 "$book_shared"
+    install -d -m 2750 "$candidate/docs"
+    [[ ! -e "$candidate/docs/book" && ! -L "$candidate/docs/book" ]] || fail 'Candidate already contains docs/book; refusing to replace it'
+    ln -s "$book_shared" "$candidate/docs/book"
     for sub in app/private app/public framework/cache/data framework/cache/locks framework/sessions framework/views logs; do
       install -d -m 2770 "$shared/storage/$sub"
     done

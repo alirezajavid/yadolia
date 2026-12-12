@@ -127,6 +127,15 @@ return new class extends Migration
         } else {
             $migrate();
         }
+
+        Schema::disableForeignKeyConstraints();
+        try {
+            foreach (NumericSchema::TABLES as $table) {
+                Schema::dropIfExists('old_'.$table);
+            }
+        } finally {
+            Schema::enableForeignKeyConstraints();
+        }
     }
 
     private function translate(mixed $value, array $map): mixed

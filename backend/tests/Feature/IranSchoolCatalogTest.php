@@ -23,6 +23,11 @@ it('seeds all Iranian school grades and grade-specific subjects', function (): v
     expect($subjects(10))->toContain('هندسه ۱', 'زیست‌شناسی ۱', 'منطق', 'علوم و معارف قرآنی ۱', 'الزامات محیط کار');
     expect($subjects(11))->toContain('حسابان ۱', 'روان‌شناسی', 'زمین‌شناسی', 'کاربرد فناوری‌های نوین');
     expect($subjects(12))->toContain('ریاضیات گسسته', 'زیست‌شناسی ۳', 'فلسفه ۲', 'اخلاق حرفه‌ای');
+    $gradeTwo = $subjects(2);
+    sort($gradeTwo);
+    $expectedGradeTwo = ['آموزش قرآن', 'تربیت بدنی', 'ریاضی', 'علوم تجربی', 'فارسی', 'نگارش فارسی', 'هنر', 'هدیه‌های آسمان'];
+    sort($expectedGradeTwo);
+    expect($gradeTwo)->toBe($expectedGradeTwo);
 
     foreach (range(1, 12) as $level) {
         expect($subjects($level))->not->toBeEmpty();
