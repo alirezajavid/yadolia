@@ -7,7 +7,7 @@ import SchoolAdministration from '@/components/SchoolAdministration.vue';
 import UserAdministration from '@/components/UserAdministration.vue';
 import GameBuilder from '@/components/GameBuilder.vue';
 import QuestionBank from '@/components/QuestionBank.vue';
-import loginBackground from '@/assets/admin-login-iran.png';
+import loginBackground from '@/assets/admin-login-iran.webp';
 import { api, useSessionStore } from '@/stores/session';
 import { activateRelease, fetchReleaseNotice, type ReleaseNotice } from '@yadolia/runtime-config';
 const config = useRuntimeConfigStore();
