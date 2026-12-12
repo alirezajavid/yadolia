@@ -97,6 +97,11 @@ class IranSchoolCatalogSeeder extends Seeder
     public function run(): void
     {
         DB::transaction(function (): void {
+            DB::table('education_systems')->updateOrInsert(
+                ['code' => 'ir'],
+                ['title' => 'ایران', 'locale' => 'fa']
+            );
+
             foreach (self::GRADES as $level => $title) {
                 $grade = DB::table('grades')->where('level', $level)->first();
 
