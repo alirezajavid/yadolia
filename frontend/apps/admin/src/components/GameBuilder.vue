@@ -60,11 +60,9 @@ function publishDraft(g:Game){if(!window.confirm('نسخه '+g.version+' منت�
 </script>
 <template>
  <q-card flat bordered class="q-pa-md q-mt-md">
-  <h2 class="text-h6 q-mt-none">بازی‌ساز آموزشی</h2>
+  <div class="table-heading"><h2 class="text-h6 q-ma-none">بازی‌ساز آموزشی</h2><div class="table-actions"><q-btn v-if="!form" color="primary" icon="add" label="افزودن بازی" to="/games/new" /><q-btn flat round dense icon="refresh" aria-label="تازه‌سازی فهرست بازی‌ها" :disable="session.busy" @click="run(load)"><q-tooltip>تازه‌سازی</q-tooltip></q-btn><q-btn v-if="form" flat icon="arrow_back" label="بازگشت" to="/games" /></div></div>
   <p>با انتخاب سؤال از بانک یا تنظیم مولد ریاضی، بازی اختصاصی بسازید. مراحل تابع قوانین یادگیری هستند و پاسخ‌ صحیح در سرور محاسبه می‌شود.</p>
   <q-banner v-if="error" class="bg-orange-1" role="alert">{{ error }}</q-banner><q-banner v-if="message" class="bg-green-1" role="status">{{ message }}</q-banner>
-  <q-btn flat color="primary" label="تازه‌سازی فهرست‌ها" :disable="session.busy" @click="run(load)" />
-  <q-btn v-if="!form" color="primary" label="افزودن بازی" to="/games/new" /><q-btn v-else flat label="بازگشت" to="/games" />
   <q-form v-if="form" class="q-gutter-md" @submit="save">
     <q-input v-model="title" outlined label="عنوان بازی" maxlength="120" required /><q-input v-model="description" outlined type="textarea" label="توضیحات" maxlength="3000" />
     <q-select v-if="global" :model-value="classroom" outlined :options="grades" option-label="title" option-value="id" emit-value map-options label="پایه برای انتخاب درس" :disable="session.busy" @update:model-value="chooseClass" />
@@ -105,7 +103,7 @@ function publishDraft(g:Game){if(!window.confirm('نسخه '+g.version+' منت�
     <q-btn v-if="reviseGame" flat label="لغو ساخت نسخه جدید" :disable="session.busy" @click="router.push('/games')" />
   </q-form>
   <q-banner v-if="created" class="bg-blue-1 q-mt-md">پیش‌نویس ذخیره شد.<q-btn color="primary" label="انتشار" :disable="session.busy" @click="publish" /><q-btn flat label="بعداً منتشر می‌کنم" @click="created=null" /></q-banner>
-  <q-table v-if="!form" flat :rows="games" :columns="columns" row-key="version_id">
+  <q-table v-if="!form" flat dense separator="cell" :rows="games" :columns="columns" row-key="version_id">
     <template #body-cell-actions="p"><q-td :props="p"><q-btn flat color="primary" label="ویرایش (نسخه جدید)" :to="'/games/'+p.row.id+'/versions/'+p.row.version_id+'/edit'" /><q-btn flat color="negative" label="حذف" :disable="!!p.row.published_at || session.busy" @click="remove(p.row)" /><q-btn v-if="!p.row.published_at" flat color="primary" label="انتشار" :disable="session.busy" @click="publishDraft(p.row)" /></q-td></template>
   </q-table>
  </q-card>

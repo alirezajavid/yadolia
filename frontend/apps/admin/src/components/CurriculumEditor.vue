@@ -54,14 +54,13 @@ function publish() { if (!window.confirm('پس از انتشار این نسخه
 
 <template>
   <q-card flat bordered class="q-pa-md q-mt-md curriculum-editor">
-    <h2 class="text-h6 q-mt-none">برنامه درسی و مهارت‌ها</h2>
+    <div class="table-heading"><h2 class="text-h6 q-ma-none">برنامه درسی و مهارت‌ها</h2><div class="table-actions"><q-btn flat round dense icon="refresh" aria-label="تازه‌سازی برنامه درسی" :disable="session.busy" @click="run(load)"><q-tooltip>تازه‌سازی</q-tooltip></q-btn></div></div>
     <p>در نسخه فعلی، نظام آموزشی ایران ثابت است؛ نسخه‌های برنامه درسی و ساختار آن از پایه تا مهارت قابل مدیریت‌اند.</p>
     <q-banner v-if="error" class="bg-orange-1 q-mb-md" role="alert">{{ error }}</q-banner>
     <q-banner v-if="message" class="bg-green-1 q-mb-md" role="status">{{ message }}</q-banner>
-    <q-btn flat color="primary" label="تازه‌سازی" :disable="session.busy" @click="run(load)" />
     <template v-if="!system">
       <q-banner class="bg-blue-1 q-my-md">نظام آموزشی ایران با کد <span dir="ltr">ir</span> و زبان <span dir="ltr">fa</span> در سیستم فعال است. افزودن نظام دیگر در این نسخه لازم نیست.</q-banner>
-      <q-table flat :columns="columns" :rows="iranSystem ? [iranSystem] : []" row-key="id" no-data-label="نظام آموزشی ایران هنوز seed نشده است">
+      <q-table flat dense separator="cell" :columns="columns" :rows="iranSystem ? [iranSystem] : []" row-key="id" no-data-label="نظام آموزشی ایران هنوز seed نشده است">
         <template #body-cell-actions="props"><q-td :props="props"><q-btn flat color="primary" label="نسخه‌ها" :disable="session.busy" @click="selectSystem(props.row.id)" /></q-td></template>
       </q-table>
     </template>
@@ -71,7 +70,7 @@ function publish() { if (!window.confirm('پس از انتشار این نسخه
         <h3 class="text-h6">نسخه‌های برنامه درسی ایران</h3>
         <q-btn color="primary" label="افزودن نسخه" @click="versionForm = true; editVersion = ''; versionTitle = ''" />
         <q-form v-if="versionForm" class="form-grid q-my-md" @submit="createVersion"><q-input v-model="versionTitle" outlined label="عنوان نسخه" required /><div class="form-actions"><q-btn type="submit" color="primary" label="ذخیره" :disable="session.busy" /><q-btn flat label="لغو" @click="versionForm = false" /></div></q-form>
-        <q-table flat :rows="versions" row-key="id" :columns="[{ name: 'title', label: 'عنوان', field: 'title', align: 'right' }, { name: 'version', label: 'نسخه', field: 'version', align: 'right' }, { name: 'actions', label: 'عملیات', field: 'id', align: 'right' }]">
+        <q-table flat dense separator="cell" :rows="versions" row-key="id" :columns="[{ name: 'title', label: 'عنوان', field: 'title', align: 'right' }, { name: 'version', label: 'نسخه', field: 'version', align: 'right' }, { name: 'actions', label: 'عملیات', field: 'id', align: 'right' }]">
           <template #body-cell-actions="props"><q-td :props="props"><q-btn flat label="گره‌ها" @click="selectVersion(props.row.id)" /><q-btn flat color="primary" label="ویرایش" :disable="!!props.row.published_at" @click="versionForm = true; editVersion = props.row.id; versionTitle = props.row.title" /><q-btn flat color="negative" label="حذف" :disable="!!props.row.published_at" @click="deleteVersion(props.row.id)" /></q-td></template>
         </q-table>
       </template>
@@ -79,7 +78,7 @@ function publish() { if (!window.confirm('پس از انتشار این نسخه
         <q-btn flat label="بازگشت به نسخه‌ها" :to="`/education-systems/${system}/versions`" />
         <h3 class="text-h6">گره‌های آموزشی</h3>
         <q-btn color="primary" label="افزودن گره" :disable="!draft" @click="nodeForm = true; editNode = ''; nodeTitle = ''" />
-        <q-table flat :rows="nodes" :columns="[{ name: 'title', label: 'عنوان', field: 'title', align: 'right' }, { name: 'kind', label: 'نوع', field: 'kind', align: 'right' }, { name: 'actions', label: 'عملیات', field: 'id', align: 'right' }]" row-key="id">
+        <q-table flat dense separator="cell" :rows="nodes" :columns="[{ name: 'title', label: 'عنوان', field: 'title', align: 'right' }, { name: 'kind', label: 'نوع', field: 'kind', align: 'right' }, { name: 'actions', label: 'عملیات', field: 'id', align: 'right' }]" row-key="id">
           <template #body-cell-title="props"><q-td :props="props">{{ path(props.row) }}</q-td></template>
           <template #body-cell-actions="props"><q-td :props="props"><q-btn flat color="primary" label="ویرایش" :disable="!draft" @click="nodeForm = true; editNode = props.row.id; nodeTitle = props.row.title" /><q-btn flat color="negative" label="حذف" :disable="!draft" @click="deleteNode(props.row.id)" /></q-td></template>
         </q-table>

@@ -88,6 +88,7 @@ final class AuthController
 
         return response()->json(['id' => $context->userId, 'role' => $context->role->value, 'school_id' => $context->schoolId, 'membership_id' => $context->membershipId,
             'name' => DB::table('users')->where('id', $context->userId)->value('name'),
+            'username' => DB::table('users')->where('id', $context->userId)->value('username'),
             'must_change_password' => (bool) DB::table('users')->where('id', $context->userId)->value('must_change_password')]);
     }
 
