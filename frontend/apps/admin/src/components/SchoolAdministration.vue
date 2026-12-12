@@ -16,8 +16,9 @@ const router = useRouter();
 const section = computed(() => route.path.split('/')[1] || 'schools');
 const editing = computed(() => typeof route.params.id === 'string' ? route.params.id : '');
 const form = computed(() => route.path.endsWith('/new') || route.path.endsWith('/edit'));
-const leftAlignedFields = new Set(['kind', 'key', 'slug', 'max_classrooms', 'max_students_per_classroom', 'contact_phone', 'contact_email', 'code', 'locale']);
-const fields = (pairs: [string, string][]) => pairs.map(([name, label]) => ({ name, label, field: name, align: leftAlignedFields.has(name) ? 'left' as const : 'right' as const })).concat([{ name: 'actions', label: 'عملیات', field: 'id', align: 'right' as const }]);
+// In the RTL table theme, Quasar's alignment classes render these values on the opposite physical side.
+const physicalLeftFields = new Set(['kind', 'key', 'slug', 'max_classrooms', 'max_students_per_classroom', 'contact_phone', 'contact_email', 'code', 'locale']);
+const fields = (pairs: [string, string][]) => pairs.map(([name, label]) => ({ name, label, field: name, align: physicalLeftFields.has(name) ? 'right' as const : 'left' as const })).concat([{ name: 'actions', label: 'عملیات', field: 'id', align: 'left' as const }]);
 const schoolColumns = fields([['name', 'نام مدرسه'], ['address', 'آدرس'], ['manager_name', 'مدیر مدرسه'], ['plan_title', 'پلن'], ['active', 'فعال']]);
 const planColumns = fields([['title', 'عنوان'], ['kind', 'نوع'], ['max_classrooms', 'سقف کلاس'], ['max_students_per_classroom', 'سقف دانش‌آموز']]);
 const requestColumns = fields([['school_name', 'مدرسه'], ['contact_name', 'مسئول'], ['contact_phone', 'تلفن'], ['contact_email', 'ایمیل'], ['message', 'پیام'], ['state', 'وضعیت']]);

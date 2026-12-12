@@ -18,10 +18,10 @@ const error = ref(''), message = ref('');
 
 const iranSystem = computed(() => systems.value.find((item) => item.code === 'ir'));
 const columns = [
-  { name: 'title', label: 'نظام آموزشی', field: 'title', align: 'right' as const },
-  { name: 'code', label: 'کد', field: 'code', align: 'left' as const },
-  { name: 'locale', label: 'زبان', field: 'locale', align: 'left' as const },
-  { name: 'actions', label: 'عملیات', field: 'id', align: 'right' as const },
+  { name: 'title', label: 'نظام آموزشی', field: 'title', align: 'left' as const },
+  { name: 'code', label: 'کد', field: 'code', align: 'right' as const },
+  { name: 'locale', label: 'زبان', field: 'locale', align: 'right' as const },
+  { name: 'actions', label: 'عملیات', field: 'id', align: 'left' as const },
 ];
 const types = [{ label: 'پایه', value: 'grade' }, { label: 'رشته', value: 'track' }, { label: 'درس', value: 'subject' }, { label: 'فصل', value: 'chapter' }, { label: 'مبحث', value: 'topic' }, { label: 'مهارت', value: 'skill' }, { label: 'زیرمهارت', value: 'subskill' }];
 const allowed: Record<string, string[]> = { grade: [], track: ['grade'], subject: ['grade', 'track'], chapter: ['subject'], topic: ['chapter'], skill: ['topic'], subskill: ['skill'] };
@@ -70,7 +70,7 @@ function publish() { if (!window.confirm('پس از انتشار این نسخه
         <h3 class="text-h6">نسخه‌های برنامه درسی ایران</h3>
         <q-btn color="primary" label="افزودن نسخه" @click="versionForm = true; editVersion = ''; versionTitle = ''" />
         <q-form v-if="versionForm" class="form-grid q-my-md" @submit="createVersion"><q-input v-model="versionTitle" outlined label="عنوان نسخه" required /><div class="form-actions"><q-btn type="submit" color="primary" label="ذخیره" :disable="session.busy" /><q-btn flat label="لغو" @click="versionForm = false" /></div></q-form>
-        <q-table flat dense separator="cell" :rows="versions" row-key="id" :columns="[{ name: 'title', label: 'عنوان', field: 'title', align: 'right' }, { name: 'version', label: 'نسخه', field: 'version', align: 'right' }, { name: 'actions', label: 'عملیات', field: 'id', align: 'right' }]">
+        <q-table flat dense separator="cell" :rows="versions" row-key="id" :columns="[{ name: 'title', label: 'عنوان', field: 'title', align: 'left' }, { name: 'version', label: 'نسخه', field: 'version', align: 'right' }, { name: 'actions', label: 'عملیات', field: 'id', align: 'left' }]">
           <template #body-cell-actions="props"><q-td :props="props"><q-btn flat label="گره‌ها" @click="selectVersion(props.row.id)" /><q-btn flat color="primary" label="ویرایش" :disable="!!props.row.published_at" @click="versionForm = true; editVersion = props.row.id; versionTitle = props.row.title" /><q-btn flat color="negative" label="حذف" :disable="!!props.row.published_at" @click="deleteVersion(props.row.id)" /></q-td></template>
         </q-table>
       </template>
@@ -78,7 +78,7 @@ function publish() { if (!window.confirm('پس از انتشار این نسخه
         <q-btn flat label="بازگشت به نسخه‌ها" :to="`/education-systems/${system}/versions`" />
         <h3 class="text-h6">گره‌های آموزشی</h3>
         <q-btn color="primary" label="افزودن گره" :disable="!draft" @click="nodeForm = true; editNode = ''; nodeTitle = ''" />
-        <q-table flat dense separator="cell" :rows="nodes" :columns="[{ name: 'title', label: 'عنوان', field: 'title', align: 'right' }, { name: 'kind', label: 'نوع', field: 'kind', align: 'right' }, { name: 'actions', label: 'عملیات', field: 'id', align: 'right' }]" row-key="id">
+        <q-table flat dense separator="cell" :rows="nodes" :columns="[{ name: 'title', label: 'عنوان', field: 'title', align: 'left' }, { name: 'kind', label: 'نوع', field: 'kind', align: 'right' }, { name: 'actions', label: 'عملیات', field: 'id', align: 'left' }]" row-key="id">
           <template #body-cell-title="props"><q-td :props="props">{{ path(props.row) }}</q-td></template>
           <template #body-cell-actions="props"><q-td :props="props"><q-btn flat color="primary" label="ویرایش" :disable="!draft" @click="nodeForm = true; editNode = props.row.id; nodeTitle = props.row.title" /><q-btn flat color="negative" label="حذف" :disable="!draft" @click="deleteNode(props.row.id)" /></q-td></template>
         </q-table>
