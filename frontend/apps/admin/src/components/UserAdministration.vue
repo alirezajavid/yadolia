@@ -14,12 +14,12 @@ const roleFilter = ref('all');
 const firstName = ref(''), lastName = ref(''), username = ref(''), nationalId = ref(''), mobile = ref(''), password = ref('');
 const active = ref(true), managerCandidate = ref(false), roleSchool = ref(''), roleName = ref('teacher');
 const columns = [
-  { name: 'name', label: 'نام', field: 'name', align: 'right' as const },
-  { name: 'username', label: 'نام کاربری', field: 'username', align: 'left' as const },
-  { name: 'mobile', label: 'موبایل', field: 'mobile', align: 'left' as const },
-  { name: 'roles', label: 'نقش‌ها و مدارس', field: 'roles', align: 'right' as const },
-  { name: 'status', label: 'وضعیت', field: 'active', align: 'right' as const },
-  { name: 'actions', label: 'عملیات', field: 'id', align: 'right' as const },
+  { name: 'name', label: 'نام', field: 'name', align: 'left' as const },
+  { name: 'username', label: 'نام کاربری', field: 'username', align: 'right' as const },
+  { name: 'mobile', label: 'موبایل', field: 'mobile', align: 'right' as const },
+  { name: 'roles', label: 'نقش‌ها و مدارس', field: 'roles', align: 'left' as const },
+  { name: 'status', label: 'وضعیت', field: 'active', align: 'left' as const },
+  { name: 'actions', label: 'عملیات', field: 'id', align: 'left' as const },
 ];
 const roleLabels: Record<string, string> = { admin: 'ادمین سامانه', manager: 'مدیر مدرسه', teacher: 'معلم', parent: 'والد', student: 'دانش‌آموز', manager_candidate: 'قابل انتصاب به‌عنوان مدیر مدرسه' };
 const roleOrder: Record<string, number> = { admin: 0, manager: 1, teacher: 2, parent: 3, student: 4 };
