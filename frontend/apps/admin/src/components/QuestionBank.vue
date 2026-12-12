@@ -78,7 +78,7 @@ function publish(id:string,versionId:string){if(!window.confirm('نسخه سؤا
       <q-btn type="submit" color="primary" label="ذخیره پیش‌نویس سؤال" :disable="session.busy||!!pending||!skill" />
     </q-form>
     <q-banner v-if="pending" class="bg-blue-1 q-mt-md">پیش‌نویس ذخیره شد.<q-btn color="primary" label="انتشار" :disable="session.busy" @click="publish(pending.id,pending.version_id)" /><q-btn flat label="بعداً" @click="pending=null" /></q-banner>
-    <q-table v-if="!form" flat dense separator="cell" :rows="questions" :columns="columns" row-key="id">
+    <q-table v-if="!form" flat dense separator="cell" :rows="questions" :columns="columns" :pagination="{ rowsPerPage: 15 }" :rows-per-page-options="[15, 30, 50]" row-key="id">
       <template #body-cell-actions="p"><q-td :props="p"><q-btn flat color="primary" label="ویرایش (نسخه جدید)" :to="'/questions/'+p.row.question_id+'/versions/'+p.row.id+'/edit'" /><q-btn flat color="negative" label="حذف" :disable="!!p.row.published_at || session.busy" @click="remove(p.row)" /><q-btn v-if="!p.row.published_at" flat label="انتشار" color="primary" :disable="session.busy" @click="publish(p.row.question_id,p.row.id)" /></q-td></template>
     </q-table>
   </q-card>
