@@ -130,6 +130,11 @@ Route::prefix('v1')->group(function (): void {
                 Route::get('school/grade-tracks', [LibraryController::class, 'schoolTracks']);
                 Route::post('school/grade-tracks', [LibraryController::class, 'offerTrack']);
                 Route::get('library', [LibraryController::class, 'index']);
+                Route::post('library', [LibraryController::class, 'create']);
+                Route::get('library/{book}/read', [LibraryController::class, 'read'])->whereNumber('book');
+                Route::get('library/{book}', [LibraryController::class, 'show'])->whereNumber('book');
+                Route::patch('library/{book}', [LibraryController::class, 'update'])->whereNumber('book');
+                Route::delete('library/{book}', [LibraryController::class, 'destroy'])->whereNumber('book');
                 Route::patch('library/{book}/grades/{grade}', [LibraryController::class, 'moveGrade'])->whereNumber(['book', 'grade']);
                 Route::delete('library/{book}/grades/{grade}', [LibraryController::class, 'removeGrade'])->whereNumber(['book', 'grade']);
                 Route::get('grades', [CurriculumController::class, 'grades']);

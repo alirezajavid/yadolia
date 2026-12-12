@@ -6,15 +6,18 @@ use App\Modules\Library\Application\TextbookImporter;
 use App\Modules\Library\Http\LibraryController;
 use App\Shared\Auth\IdentityContext;
 use App\Shared\Auth\Role;
+use Database\Seeders\IranEducationStructureSeeder;
+use Database\Seeders\IranSchoolCatalogSeeder;
 use Database\Seeders\IranTextbookSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 
 uses(RefreshDatabase::class);
 
 it('seeds the education hierarchy and imports shared textbook editions without duplicates', function (): void {
-    $this->seed();
+    $this->seed([IranSchoolCatalogSeeder::class, IranEducationStructureSeeder::class]);
     expect(DB::table('education_stages')->count())->toBe(3);
     expect(DB::table('education_branches')->count())->toBe(3);
     expect(DB::table('education_tracks')->count())->toBe(4);
@@ -35,7 +38,7 @@ it('seeds the education hierarchy and imports shared textbook editions without d
 });
 
 it('imports the official source inventory as unpublished and preserves reviewed publication', function (): void {
-    $this->seed();
+    $this->seed([IranSchoolCatalogSeeder::class, IranEducationStructureSeeder::class]);
     $record = ['id' => '123', 'title' => 'کتاب آزمایشی', 'year' => 'سال تحصیلی: 1405-1406', 'grades' => ['01', '10'], 'files' => [
         ['source_url' => 'http://www.chap.sch.ir/book.pdf', 'local_path' => 'docs/book/grade-01/book.pdf', 'downloaded' => false],
     ]];
@@ -65,4 +68,62 @@ it('seeds the manifest once and keeps administrator grade edits', function (): v
     app(LibraryController::class)->removeGrade($request, (int) $book->textbook_id, (int) $book->grade_id);
     $this->seed(IranTextbookSeeder::class);
     expect(DB::table('textbook_subjects')->where('textbook_id', $book->textbook_id)->whereIn('subject_id', DB::table('subjects')->where('grade_id', $book->grade_id)->select('id'))->exists())->toBeFalse();
+});
+
+it('supports full administrator textbook CRUD with multiple books per subject', function (): void {
+    $this->seed([IranSchoolCatalogSeeder::class, IranEducationStructureSeeder::class]);
+    $grade = DB::table('grades')->where('level', 1)->first();
+    $subject = DB::table('subjects')->where('grade_id', $grade->id)->first();
+    $admin = new IdentityContext('1', Role::Admin, null, null);
+    $controller = app(LibraryController::class);
+    $payload = [
+        'title' => 'کتاب آزمایشی اول',
+        'official_code' => 'fixture-1',
+        'edition' => '1405-1406',
+        'source_url' => 'https://example.test/fixture-1.pdf',
+        'storage_path' => null,
+        'published' => false,
+        'placements' => [['subject_id' => $subject->id, 'track_id' => null]],
+    ];
+    $request = Request::create('/api/v1/admin/library', 'POST', $payload);
+    $request->attributes->set(IdentityContext::class, $admin);
+    $created = $controller->create($request);
+    $bookId = (int) $created->getData()->id;
+
+    $secondRequest = Request::create('/api/v1/admin/library', 'POST', [...$payload, 'title' => 'کتاب آزمایشی دوم', 'official_code' => 'fixture-2']);
+    $secondRequest->attributes->set(IdentityContext::class, $admin);
+    $controller->create($secondRequest);
+    expect(DB::table('textbook_subjects')->where('subject_id', $subject->id)->count())->toBe(2);
+
+    $updateRequest = Request::create('/api/v1/admin/library/'.$bookId, 'PATCH', [...$payload, 'title' => 'کتاب ویرایش‌شده', 'published' => true]);
+    $updateRequest->attributes->set(IdentityContext::class, $admin);
+    $controller->update($updateRequest, $bookId);
+    expect(DB::table('textbooks')->where('id', $bookId)->value('title'))->toBe('کتاب ویرایش‌شده')
+        ->and((bool) DB::table('textbooks')->where('id', $bookId)->value('published'))->toBeTrue();
+
+    $showRequest = Request::create('/api/v1/admin/library/'.$bookId);
+    $showRequest->attributes->set(IdentityContext::class, $admin);
+    expect($controller->show($showRequest, $bookId)->getData()->placements)->toHaveCount(1);
+
+    $deleteRequest = Request::create('/api/v1/admin/library/'.$bookId, 'DELETE');
+    $deleteRequest->attributes->set(IdentityContext::class, $admin);
+    $controller->destroy($deleteRequest, $bookId);
+    expect(DB::table('textbooks')->where('id', $bookId)->exists())->toBeFalse()
+        ->and(DB::table('textbook_subjects')->where('textbook_id', $bookId)->exists())->toBeFalse();
+});
+
+it('does not allow non-administrators to mutate textbook metadata', function (): void {
+    $this->seed([IranSchoolCatalogSeeder::class, IranEducationStructureSeeder::class]);
+    $grade = DB::table('grades')->where('level', 1)->first();
+    $subject = DB::table('subjects')->where('grade_id', $grade->id)->first();
+    $request = Request::create('/api/v1/manager/library', 'POST', [
+        'title' => 'غیرمجاز',
+        'official_code' => 'forbidden',
+        'edition' => '1405-1406',
+        'source_url' => 'https://example.test/forbidden.pdf',
+        'placements' => [['subject_id' => $subject->id, 'track_id' => null]],
+    ]);
+    $request->attributes->set(IdentityContext::class, new IdentityContext('1', Role::Manager, '1', '1'));
+
+    expect(fn () => app(LibraryController::class)->create($request))->toThrow(HttpException::class);
 });
