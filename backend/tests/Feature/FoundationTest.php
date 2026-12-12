@@ -194,7 +194,7 @@ it('publishes curriculum and immutable question versions with school and role is
     $admin = login($this, 'admin', 'root-test');
     [$school,$manager] = createSchool($this, $admin, 'catalog');
     [$other,$otherManager] = createSchool($this, $admin, 'catalog-other');
-    $system = api($this, 'admin', 'POST', 'education-systems', ['code' => 'ir', 'title' => 'Iran', 'locale' => 'fa'], $admin)->assertCreated()->json('id');
+    $system = api($this, 'admin', 'POST', 'education-systems', ['code' => 'ir-test', 'title' => 'Iran test', 'locale' => 'fa'], $admin)->assertCreated()->json('id');
     $version = api($this, 'admin', 'POST', 'education-systems/'.$system.'/versions', ['title' => '1405'], $admin)->assertCreated()->json('id');
     $skill = api($this, 'admin', 'POST', 'education-systems/'.$system.'/skills', ['stable_code' => 'math.mul.7.8', 'title' => 'Multiplication'], $admin)->assertCreated()->json('id');
     $path = 'curriculum-versions/'.$version.'/nodes';
