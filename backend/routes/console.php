@@ -98,14 +98,15 @@ Artisan::command('yadolia:check-production {database}', function (): int {
     return 0;
 })->purpose('Verify production security settings and database identity before migration');
 
-Artisan::command('yadolia:import-textbooks {manifest}', function (): int {
+Artisan::command('yadolia:import-textbooks {manifest} {--inventory}', function (): int {
     try {
         $manifest = json_decode((string) file_get_contents((string) $this->argument('manifest')), true, 512, JSON_THROW_ON_ERROR);
         if (! is_array($manifest) || ! array_is_list($manifest)) {
             throw new InvalidArgumentException('Expected a JSON array.');
         }
-        $count = app(\App\Modules\Library\Application\TextbookImporter::class)->import($manifest);
-        $this->info("Imported {$count} reviewed textbook records.");
+        $importer = app(\App\Modules\Library\Application\TextbookImporter::class);
+        $count = $this->option('inventory') ? $importer->inventory($manifest) : $importer->import($manifest);
+        $this->info("Imported {$count} textbook records.");
 
         return 0;
     } catch (\Throwable $error) {

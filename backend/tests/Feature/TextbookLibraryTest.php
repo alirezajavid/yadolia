@@ -32,3 +32,24 @@ it('seeds the education hierarchy and imports shared textbook editions without d
     $request->attributes->set(IdentityContext::class, new IdentityContext('1', Role::Student, '999999', '999999'));
     expect(app(LibraryController::class)->index($request)->getData()->total)->toBe(0);
 });
+
+it('imports the official source inventory as unpublished and preserves reviewed publication', function (): void {
+    $this->seed();
+    $record = ['id' => '123', 'title' => 'کتاب آزمایشی', 'year' => 'سال تحصیلی: 1405-1406', 'grades' => ['01', '10'], 'files' => [
+        ['source_url' => 'http://www.chap.sch.ir/book.pdf', 'local_path' => 'docs/book/grade-01/book.pdf', 'downloaded' => false],
+    ]];
+    $importer = app(TextbookImporter::class);
+    $importer->inventory([$record]);
+    $importer->inventory([$record]);
+    expect(DB::table('textbooks')->count())->toBe(1);
+    expect(DB::table('textbook_subjects')->count())->toBe(0);
+    $request = Request::create('/api/v1/admin/library');
+    $request->attributes->set(IdentityContext::class, new IdentityContext('1', Role::Admin, null, null));
+    expect(app(LibraryController::class)->index($request)->getData()->total)->toBe(1);
+    $request->attributes->set(IdentityContext::class, new IdentityContext('1', Role::Student, '999999', '999999'));
+    expect(app(LibraryController::class)->index($request)->getData()->total)->toBe(0);
+    $importer->import([['official_code' => '123', 'edition' => '1405-1406', 'title' => 'کتاب آزمایشی', 'source_url' => 'https://example.test/book.pdf', 'published' => true, 'placements' => [['grade' => 1, 'subject' => 'فارسی']]]]);
+    $importer->inventory([$record]);
+    expect(DB::table('textbooks')->count())->toBe(1);
+    expect((bool) DB::table('textbooks')->value('published'))->toBeTrue();
+});

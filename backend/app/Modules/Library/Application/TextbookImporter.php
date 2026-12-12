@@ -10,6 +10,38 @@ use InvalidArgumentException;
 
 final class TextbookImporter
 {
+    /** Preserve upstream inventory without inferring subject or track membership. */
+    public function inventory(array $records): int
+    {
+        return DB::transaction(function () use ($records): int {
+            $system = DB::table('education_systems')->where('code', 'ir')->value('id');
+            foreach ($records as $record) {
+                $data = Validator::make($record, [
+                    'id' => 'required|string|max:80',
+                    'title' => 'required|string|max:200',
+                    'year' => 'required|string|max:60',
+                    'grades' => 'required|array|min:1',
+                    'grades.*' => ['required', 'regex:/^(0?[1-9]|1[0-2])$/D'],
+                    'files' => 'required|array|min:1',
+                    'files.*.source_url' => 'required|url:http,https|max:2048',
+                    'files.*.local_path' => 'required|string|max:255',
+                    'files.*.downloaded' => 'required|boolean',
+                ])->validate();
+                if (! preg_match('/([0-9]{4}-[0-9]{4})$/D', $data['year'], $year)) {
+                    throw new InvalidArgumentException('Invalid academic year.');
+                }
+                $key = ['system_id' => $system, 'official_code' => $data['id'], 'edition' => $year[1]];
+                DB::table('textbooks')->insertOrIgnore([...$key, 'title' => $data['title'],
+                    'source_url' => $data['files'][0]['source_url'], 'published' => false]);
+                DB::table('textbooks')->where($key)->update([
+                    'source_metadata' => json_encode($record, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE),
+                ]);
+            }
+
+            return count($records);
+        });
+    }
+
     /** Import reviewed metadata only; no automatic download or publication. */
     public function import(array $records): int
     {
