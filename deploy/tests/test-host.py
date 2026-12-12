@@ -37,6 +37,11 @@ class HostTests(unittest.TestCase):
             self.assertEqual((root/"shared/assets/teacher/entry-123.js").read_text(),"first")
             self.assertEqual((root/"shared/workbox/teacher/workbox-abcdef.js").read_text(),"workbox")
             runtime.prepare(candidate,root,urls)
+            invalid = candidate / "frontend/apps/admin/dist/spa/assets/broken.png"
+            invalid.write_bytes(b"not-a-png")
+            with self.assertRaisesRegex(ValueError, "Invalid PNG asset"):
+                runtime.prepare(candidate,root,urls)
+            invalid.unlink()
             (candidate/"frontend/apps/teacher/dist/pwa/assets/entry-123.js").write_text("changed")
             with self.assertRaises(ValueError):
                 runtime.prepare(candidate,root,urls)

@@ -37,13 +37,16 @@ def prepare(candidate, deploy_root, origins, deploy_public=True):
 def preserve_file(src, out):
     if src.is_symlink() or out.is_symlink():
         raise ValueError("Unexpected symlink in assets")
+    data = src.read_bytes()
+    if src.suffix.lower() == ".png" and not data.startswith(b"\x89PNG\r\n\x1a\n"):
+        raise ValueError(f"Invalid PNG asset: {src.name}")
     if out.exists():
-        if out.read_bytes() != src.read_bytes():
+        if out.read_bytes() != data:
             raise ValueError(f"Asset name collision: {src.name}")
         return
     out.parent.mkdir(parents=True, exist_ok=True)
     temporary = out.with_name(out.name + ".tmp")
-    shutil.copyfile(src, temporary)
+    temporary.write_bytes(data)
     os.chmod(temporary, 0o640)
     os.replace(temporary, out)
 
