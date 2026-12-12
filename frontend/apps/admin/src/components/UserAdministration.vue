@@ -10,6 +10,7 @@ type User = { id: string; name: string; first_name: string | null; last_name: st
 const session = useSessionStore();
 const rows = ref<User[]>([]), schools = ref<School[]>([]);
 const form = ref(false), editing = ref<User | null>(null), search = ref(''), error = ref(''), message = ref('');
+const roleFilter = ref('all');
 const firstName = ref(''), lastName = ref(''), username = ref(''), nationalId = ref(''), mobile = ref(''), password = ref('');
 const active = ref(true), superAdmin = ref(false), managerCandidate = ref(false), roleSchool = ref(''), roleName = ref('teacher');
 const columns = [
@@ -20,7 +21,28 @@ const columns = [
   { name: 'status', label: 'وضعیت', field: 'active', align: 'right' as const },
   { name: 'actions', label: 'عملیات', field: 'id', align: 'right' as const },
 ];
-const filteredRows = computed(() => { const query = search.value.trim().toLocaleLowerCase(); return query ? rows.value.filter((row) => `${row.name} ${row.username || ''} ${row.mobile || ''}`.toLocaleLowerCase().includes(query)) : rows.value; });
+const roleLabels: Record<string, string> = { admin: 'ادمین سامانه', manager: 'مدیر مدرسه', teacher: 'معلم', parent: 'والد', student: 'دانش‌آموز', manager_candidate: 'قابل انتصاب به‌عنوان مدیر مدرسه' };
+const roleOrder: Record<string, number> = { admin: 0, manager: 1, teacher: 2, parent: 3, student: 4 };
+const roleFilterOptions = [
+  { label: 'همه نقش‌ها', value: 'all' },
+  { label: 'ادمین سامانه', value: 'admin' },
+  { label: 'مدیر مدرسه', value: 'manager' },
+  { label: 'معلم', value: 'teacher' },
+  { label: 'والد', value: 'parent' },
+  { label: 'دانش‌آموز', value: 'student' },
+  { label: 'قابل انتصاب به‌عنوان مدیر مدرسه', value: 'manager_candidate' },
+];
+function displayRoleName(role: string) { return roleLabels[role] || role; }
+function rowRoles(row: User) { return [...(row.roles || [])].sort((a, b) => (roleOrder[a.role] ?? 99) - (roleOrder[b.role] ?? 99) || a.school_name.localeCompare(b.school_name, 'fa')); }
+function roleKeys(row: User) { return [...(row.roles || []).map((role) => role.role), ...(Number(row.super_admin) ? ['admin'] : []), ...(Number(row.manager_candidate) ? ['manager_candidate'] : [])]; }
+const filteredRows = computed(() => {
+  const query = search.value.trim().toLocaleLowerCase();
+  return rows.value.filter((row) => {
+    const matchesQuery = !query || `${row.name} ${row.username || ''} ${row.mobile || ''}`.toLocaleLowerCase().includes(query);
+    const matchesRole = roleFilter.value === 'all' || roleKeys(row).includes(roleFilter.value);
+    return matchesQuery && matchesRole;
+  });
+});
 const schoolOptions = computed(() => schools.value.map((school) => ({ label: school.name, value: school.id })));
 const roleOptions = [{ label: 'معلم', value: 'teacher' }, { label: 'والد', value: 'parent' }, { label: 'دانش‌آموز', value: 'student' }];
 
@@ -42,9 +64,9 @@ onMounted(() => { void load(); });
     <q-banner v-if="error" class="bg-orange-1 q-mb-md" role="alert">{{ error }}</q-banner>
     <q-banner v-if="message" class="bg-green-1 q-mb-md" role="status">{{ message }}</q-banner>
     <template v-if="!form">
-      <div class="row items-center q-col-gutter-md q-mb-md"><div class="col-12 col-sm"><h1 class="text-h6 q-ma-none">مدیریت کاربران و نقش‌ها</h1></div><div class="col-12 col-sm-4"><q-input v-model="search" dense outlined clearable label="جستجوی نام، نام کاربری یا موبایل" /></div><div class="col-auto"><q-btn color="primary" icon="person_add" label="کاربر جدید" :disable="session.busy" @click="resetForm" /></div><div class="col-auto"><q-btn flat icon="refresh" aria-label="تازه‌سازی" :disable="session.busy" @click="load" /></div></div>
-      <q-table flat :rows="filteredRows" :columns="columns" row-key="id" no-data-label="کاربری پیدا نشد">
-        <template #body-cell-roles="props"><q-td :props="props"><div v-if="props.row.super_admin">ادمین سامانه</div><div v-if="props.row.manager_candidate">نامزد مدیر مدرسه</div><div v-for="role in props.row.roles" :key="`${role.school_id}-${role.role}`" class="row items-center no-wrap q-gutter-xs"><span>{{ role.role }} — {{ role.school_name }}</span><q-btn v-if="['teacher', 'parent', 'student'].includes(role.role)" flat round dense color="negative" icon="remove_circle" :aria-label="`حذف نقش ${role.role} از ${role.school_name}`" @click="removeRole(props.row, role)" /></div></q-td></template>
+      <div class="row items-center q-col-gutter-md q-mb-md"><div class="col-12 col-sm"><h1 class="text-h6 q-ma-none">مدیریت کاربران و نقش‌ها</h1></div><div class="col-12 col-md-4"><q-input v-model="search" dense outlined clearable label="جستجوی نام، نام کاربری یا موبایل" /></div><div class="col-12 col-md-3"><q-select v-model="roleFilter" dense outlined emit-value map-options :options="roleFilterOptions" label="فیلتر بر اساس نقش" /></div><div class="col-auto"><q-btn color="primary" icon="person_add" label="کاربر جدید" :disable="session.busy" @click="resetForm" /></div><div class="col-auto"><q-btn flat round dense icon="refresh" aria-label="تازه‌سازی" :disable="session.busy" @click="load"><q-tooltip>تازه‌سازی فهرست کاربران</q-tooltip></q-btn></div></div>
+      <q-table flat dense separator="cell" :rows="filteredRows" :columns="columns" row-key="id" no-data-label="کاربری پیدا نشد">
+        <template #body-cell-roles="props"><q-td :props="props"><div v-if="Number(props.row.super_admin)"><q-chip dense color="deep-purple-1" text-color="deep-purple-10">ادمین سامانه</q-chip></div><div v-if="Number(props.row.manager_candidate)"><q-chip dense color="blue-grey-1" text-color="blue-grey-10">قابل انتصاب به‌عنوان مدیر مدرسه</q-chip></div><div v-for="role in rowRoles(props.row)" :key="`${role.school_id}-${role.role}`" class="row items-center no-wrap q-gutter-xs"><q-chip dense color="grey-2" text-color="grey-10">{{ displayRoleName(role.role) }} · {{ role.school_name }}</q-chip><q-btn v-if="['teacher', 'parent', 'student'].includes(role.role)" flat round dense color="negative" icon="remove_circle" :aria-label="`حذف نقش ${displayRoleName(role.role)} از ${role.school_name}`" @click="removeRole(props.row, role)" /></div></q-td></template>
         <template #body-cell-status="props"><q-td :props="props">{{ Number(props.row.active) ? 'فعال' : 'غیرفعال' }}</q-td></template>
         <template #body-cell-actions="props"><q-td :props="props"><q-btn flat round color="primary" icon="edit" :aria-label="`ویرایش ${props.row.name}`" @click="editRow(props.row)" /><q-tooltip>ویرایش کاربر</q-tooltip><q-btn flat round color="negative" icon="person_off" :aria-label="`غیرفعال‌سازی ${props.row.name}`" :disable="session.busy || !Number(props.row.active)" @click="disable(props.row)" /><q-tooltip>غیرفعال‌سازی</q-tooltip></q-td></template>
       </q-table>

@@ -1,1 +1,7 @@
 @import '@yadolia/design-system/base.css';
+
+.admin-page .q-table--dense th,
+.admin-page .q-table--dense td { padding: 6px 8px; }
+.admin-page .table-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.admin-page .table-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.admin-page .q-btn { border-radius: 10px; }

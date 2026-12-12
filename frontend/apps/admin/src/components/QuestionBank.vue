@@ -57,11 +57,9 @@ function publish(id:string,versionId:string){if(!window.confirm('نسخه سؤا
 </script>
 <template>
   <q-card flat bordered class="q-pa-md q-mt-md">
-    <h2 class="text-h6 q-mt-none">بانک سؤال</h2>
+    <div class="table-heading"><h2 class="text-h6 q-ma-none">بانک سؤال</h2><div class="table-actions"><q-btn v-if="!form" color="primary" icon="add" label="افزودن سؤال" to="/questions/new" /><q-btn flat round dense icon="refresh" aria-label="تازه‌سازی فهرست سؤال‌ها" :disable="session.busy" @click="run(load)"><q-tooltip>تازه‌سازی</q-tooltip></q-btn><q-btn v-if="form" flat icon="arrow_back" label="بازگشت" to="/questions" /></div></div>
     <p>سؤال آموزشی مستقل از بازی ذخیره و با نسخه منتشرشده قابل استفاده مجدد است.</p>
     <q-banner v-if="error" class="bg-orange-1" role="alert">{{ error }}</q-banner><q-banner v-if="message" class="bg-green-1" role="status">{{ message }}</q-banner>
-    <q-btn flat color="primary" label="تازه‌سازی" :disable="session.busy" @click="run(load)" />
-    <q-btn v-if="!form" color="primary" label="افزودن سؤال" to="/questions/new" /><q-btn v-else flat label="بازگشت" to="/questions" />
     <q-form v-if="form" class="q-gutter-md" @submit="save">
       <q-select v-model="kind" outlined :options="kinds" emit-value map-options label="نوع سؤال" :disable="!!revise" />
       <q-select v-if="!global" v-model="scope" outlined :options="[{label:'خصوصی',value:'private'},{label:'مدرسه‌ای',value:'school'}]" emit-value map-options label="محدوده انتشار" />
@@ -80,7 +78,7 @@ function publish(id:string,versionId:string){if(!window.confirm('نسخه سؤا
       <q-btn type="submit" color="primary" label="ذخیره پیش‌نویس سؤال" :disable="session.busy||!!pending||!skill" />
     </q-form>
     <q-banner v-if="pending" class="bg-blue-1 q-mt-md">پیش‌نویس ذخیره شد.<q-btn color="primary" label="انتشار" :disable="session.busy" @click="publish(pending.id,pending.version_id)" /><q-btn flat label="بعداً" @click="pending=null" /></q-banner>
-    <q-table v-if="!form" flat :rows="questions" :columns="columns" row-key="id">
+    <q-table v-if="!form" flat dense separator="cell" :rows="questions" :columns="columns" row-key="id">
       <template #body-cell-actions="p"><q-td :props="p"><q-btn flat color="primary" label="ویرایش (نسخه جدید)" :to="'/questions/'+p.row.question_id+'/versions/'+p.row.id+'/edit'" /><q-btn flat color="negative" label="حذف" :disable="!!p.row.published_at || session.busy" @click="remove(p.row)" /><q-btn v-if="!p.row.published_at" flat label="انتشار" color="primary" :disable="session.busy" @click="publish(p.row.question_id,p.row.id)" /></q-td></template>
     </q-table>
   </q-card>

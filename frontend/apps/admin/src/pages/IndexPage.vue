@@ -7,6 +7,7 @@ import SchoolAdministration from '@/components/SchoolAdministration.vue';
 import UserAdministration from '@/components/UserAdministration.vue';
 import GameBuilder from '@/components/GameBuilder.vue';
 import QuestionBank from '@/components/QuestionBank.vue';
+import loginBackground from '@/assets/admin-login-iran.png';
 import { api, useSessionStore } from '@/stores/session';
 import { activateRelease, fetchReleaseNotice, type ReleaseNotice } from '@yadolia/runtime-config';
 const config = useRuntimeConfigStore();
@@ -14,6 +15,7 @@ const session = useSessionStore();
 const route = useRoute();
 const router = useRouter();
 const section = computed(() => route.path.split('/')[1] || 'schools');
+const accountPage = computed(() => route.path.split('/')[2] || 'profile');
 const currentPassword = ref(''), newPassword = ref(''), confirmation = ref(''), passwordError = ref('');
 watch(()=>route.path,()=>{currentPassword.value=''; newPassword.value=''; confirmation.value=''; passwordError.value='';});
 async function changePassword() {
@@ -35,7 +37,7 @@ const username = ref('');
 const password = ref('');
 const schoolId = ref('');
 const build = import.meta.env.QCLI_RELEASE_BUILD || '';
-const version = import.meta.env.QCLI_RELEASE_VERSION || '';
+const loginPageStyle = computed(() => ({ '--admin-login-background': `url(${loginBackground})` }));
 const available = ref<ReleaseNotice|null>(null);
 const upgradeBusy = ref(false);
 const upgradeError = ref('');
@@ -59,9 +61,8 @@ onMounted(() => { window.addEventListener('beforeinstallprompt', handleInstall);
 onUnmounted(() => { window.removeEventListener('beforeinstallprompt', handleInstall); if (updateTimer) clearInterval(updateTimer); });
 </script>
 <template>
-  <q-page class="q-pa-md">
+  <q-page class="q-pa-md admin-page" :class="{ 'login-page': session.ready && !session.me }" :style="session.ready && !session.me ? loginPageStyle : undefined">
     <main class="portal-shell q-mx-auto">
-      <p v-if="version" class="text-caption">نسخه {{ version }}</p>
       <q-card v-if="available" flat bordered class="q-pa-md q-mb-md">
         <h2 class="text-h6 q-mt-none">نسخه {{ available.version }} آماده بروزرسانی است</h2>
         <ul v-if="available.notes.length"><li v-for="(n,i) in available.notes" :key="i">{{ n.title }} — {{ n.description }}</li></ul>
@@ -71,17 +72,19 @@ onUnmounted(() => { window.removeEventListener('beforeinstallprompt', handleInst
       <q-banner v-if="config.failed" class="bg-orange-1">تنظیمات سامانه در دسترس نیست.</q-banner>
       <q-banner v-else-if="session.error" class="bg-orange-1 q-mb-md" role="alert">{{ session.error }}</q-banner>
       <q-linear-progress v-if="session.busy" indeterminate class="q-mb-md" />
-      <q-card v-if="session.ready && !session.me" flat bordered class="foundation-card q-pa-lg q-mx-auto">
-        <h1 class="text-h5 q-mt-none">ورود ادمین سامانه</h1>
-        <q-form class="q-gutter-md" @submit="login">
-          
+      <div v-if="session.ready && !session.me" class="login-stage">
+        <q-card flat bordered class="admin-login-card q-pa-lg">
+          <q-icon name="school" size="42px" color="primary" aria-hidden="true" />
+          <h1 class="text-h4 q-mt-md q-mb-sm">ورود به مدیریت یادولیا</h1>
+          <p class="text-body2 text-grey-7 q-mt-none">مدیریت کاربران، مدارس و محتوای آموزشی</p>
+          <q-form class="q-gutter-md" @submit="login">
           <q-input v-model="username" outlined label="نام کاربری" dir="ltr" autocomplete="username" required />
           <q-input v-model="password" outlined label="رمز عبور" dir="ltr" type="password" autocomplete="current-password" required />
-          <q-btn color="primary" label="ورود" type="submit" class="full-width" :disable="session.busy" />
-        </q-form>
-      </q-card>
+            <q-btn color="primary" icon="login" label="ورود به سامانه" type="submit" class="full-width" :disable="session.busy" />
+          </q-form>
+        </q-card>
+      </div>
       <template v-if="session.me">
-        <div class="row justify-between items-center q-mb-md"><h1 class="text-h5 q-ma-none">سلام {{ session.me.name }}</h1><q-btn flat label="خروج" :disable="session.busy" @click="session.logout" /></div>
         <h2 v-if="session.school" class="text-h6">{{ session.school.branding?.display_name || session.school.name }}</h2>
         <q-btn v-if="install" outline color="primary" label="نصب برنامه" class="full-width q-mb-md" @click="installApp" />
         <UserAdministration v-if="section === 'users'" />
@@ -89,7 +92,15 @@ onUnmounted(() => { window.removeEventListener('beforeinstallprompt', handleInst
         <CurriculumEditor v-if="section === 'education-systems'" />
         <QuestionBank v-if="section === 'questions'" global />
         <GameBuilder v-if="section === 'games'" global />
-        <q-card v-if="section === 'account'" flat bordered class="q-pa-md">
+        <q-card v-if="section === 'account' && accountPage === 'profile'" flat bordered class="q-pa-md">
+          <h2 class="text-h6 q-mt-none">پروفایل کاربری</h2>
+          <dl class="profile-grid">
+            <div><dt>نام</dt><dd>{{ session.me.name }}</dd></div>
+            <div><dt>نام کاربری</dt><dd dir="ltr">{{ session.me.username || '—' }}</dd></div>
+            <div><dt>نقش</dt><dd>{{ session.me.role === 'admin' ? 'ادمین سامانه' : session.me.role }}</dd></div>
+          </dl>
+        </q-card>
+        <q-card v-if="section === 'account' && accountPage === 'password'" flat bordered class="q-pa-md">
           <h2 class="text-h6">تغییر رمز عبور ادمین</h2>
           <p>پس از تغییر رمز، برای امنیت بیشتر دوباره وارد شوید.</p>
           <q-banner v-if="passwordError" class="bg-orange-1" role="alert">{{ passwordError }}</q-banner>
@@ -106,4 +117,11 @@ onUnmounted(() => { window.removeEventListener('beforeinstallprompt', handleInst
 </template>
 <style scoped>
 .portal-shell { max-width: 90rem; }
+.login-page { display: flex; min-height: calc(100vh - 50px); align-items: center; justify-content: center; background: linear-gradient(90deg, rgba(7, 28, 48, .82), rgba(7, 28, 48, .45)), var(--admin-login-background) center/cover; }
+.login-stage { width: min(100%, 480px); }
+.admin-login-card { border: 0; border-radius: 24px; box-shadow: 0 24px 70px rgba(2, 20, 36, .28); }
+.profile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 0; }
+.profile-grid div { padding: 14px; border-radius: 12px; background: var(--q-grey-2); }
+.profile-grid dt { color: var(--q-grey-7); font-size: .85rem; }
+.profile-grid dd { margin: 4px 0 0; font-weight: 600; }
 </style>

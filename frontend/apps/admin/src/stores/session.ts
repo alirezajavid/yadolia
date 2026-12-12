@@ -5,8 +5,9 @@ import { ApiError, createRoleClient } from '@yadolia/runtime-config';
 import { useRuntimeConfigStore } from '@/stores/runtime-config';
 export const {api, resetCsrf} = createRoleClient(() => useRuntimeConfigStore().config);
 type School = {name: string; branding: {display_name: string; primary: string; secondary: string} | null};
+type Me = {id: string; name: string; username: string | null; role: string};
 export const useSessionStore = defineStore('session', () => {
-  const me = ref<{name:string} | null>(null);
+  const me = ref<Me | null>(null);
   const rows = ref<{id:string; name:string}[]>([]);
   const school = ref<School | null>(null);
   const busy = ref(false);

@@ -15,6 +15,7 @@ const routes: RouteRecordRaw[] = [
       { path: 'education-systems', component: () => import('@/pages/IndexPage.vue') },
       { path: 'questions', component: () => import('@/pages/IndexPage.vue') },
       { path: 'games', component: () => import('@/pages/IndexPage.vue') },
+      { path: 'account/profile', component: () => import('@/pages/IndexPage.vue') },
       { path: 'account/password', component: () => import('@/pages/IndexPage.vue') },
       { path: 'schools/new', component: () => import('@/pages/IndexPage.vue') },
       { path: 'schools/:id/edit', component: () => import('@/pages/IndexPage.vue') },
