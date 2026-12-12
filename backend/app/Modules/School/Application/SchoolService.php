@@ -26,14 +26,69 @@ final class SchoolService
         return DB::transaction(function () use ($actor, $data) {
             $plan = DB::table('subscription_plans')->where('key', 'trial-v1')->first();
             abort_unless($plan, 503, 'پلن آزمایشی تعریف نشده است.');
-            $school = (string) DB::table('schools')->insertGetId(['name' => $data['name'], 'slug' => $data['slug'], 'created_at' => now(), 'updated_at' => now()]);
+            $school = (string) DB::table('schools')->insertGetId(['name' => $data['name'], 'slug' => $data['slug'], 'address' => $data['address'] ?? null, 'created_at' => now(), 'updated_at' => now()]);
             DB::table('school_subscriptions')->insert(['school_id' => $school, 'plan_id' => $plan->id, 'state' => 'trialing', 'starts_at' => now(), 'activated_by' => $actor->userId, 'created_at' => now(), 'updated_at' => now()]);
-            $membership = $this->identity->createMembership($school, $data['manager_name'], Role::Manager);
-            $token = $this->identity->invite($school, $membership, Role::Manager);
+            if (isset($data['grade_ids'])) {
+                $this->setGrades($school, $data['grade_ids']);
+            }
+            if (isset($data['manager'])) {
+                $managerId = (string) DB::table('users')->insertGetId([
+                    'first_name' => $data['manager']['first_name'],
+                    'last_name' => $data['manager']['last_name'],
+                    'national_id' => $data['manager']['national_id'],
+                    'mobile' => $data['manager']['mobile'],
+                    'username' => $data['manager']['username'],
+                    'password' => $data['manager']['password'],
+                    'name' => $data['manager']['name'],
+                    'manager_candidate' => true,
+                    'active' => true,
+                    'super_admin' => false,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+                $membership = $this->setManager($school, $managerId);
+            } elseif (isset($data['manager_id'])) {
+                $membership = $this->setManager($school, (string) $data['manager_id']);
+            } else {
+                $membership = $this->identity->createMembership($school, $data['manager_name'], Role::Manager);
+            }
+            $token = isset($data['manager']) || isset($data['manager_id']) ? null : $this->identity->invite($school, $membership, Role::Manager);
             $this->audit($actor, $school, 'school.created', $school);
 
             return ['id' => $school, 'manager_id' => DB::table('memberships')->where('id', $membership)->value('user_id'), 'manager_membership_id' => $membership, 'invitation_token' => $token];
         });
+    }
+
+    public function setGrades(string $school, array $grades): void
+    {
+        abort_if(DB::table('classrooms')->where('school_id', $school)->where('state', 'active')->whereNotIn('grade_id', $grades)->exists(), 409, 'پایه دارای کلاس فعال را نمی‌توان حذف کرد.');
+        DB::table('school_grades')->where('school_id', $school)->delete();
+        foreach ($grades as $grade) {
+            DB::table('school_grades')->insert(['school_id' => $school, 'grade_id' => $grade]);
+        }
+    }
+
+    public function setManager(string $school, string $userId): string
+    {
+        $user = DB::table('users')->where('id', $userId)->where('active', true)->lockForUpdate()->first();
+        abort_unless($user, 422, 'مدیر انتخاب‌شده فعال نیست.');
+        $eligible = $user->manager_candidate || DB::table('memberships as m')->join('membership_roles as r', 'r.membership_id', '=', 'm.id')
+            ->where('m.user_id', $userId)->where('m.active', true)->where('r.role', 'manager')->exists();
+        abort_unless($eligible, 422, 'کاربر انتخاب‌شده مدیر مدرسه نیست.');
+        $membership = DB::table('memberships')->where('school_id', $school)->where('user_id', $userId)->first();
+        abort_if($membership && ! $membership->active, 409, 'عضویت مدیر در این مدرسه غیرفعال است.');
+        $membershipId = (string) ($membership?->id ?? DB::table('memberships')->insertGetId(['school_id' => $school, 'user_id' => $userId, 'created_at' => now(), 'updated_at' => now()]));
+        $key = ['school_id' => $school, 'membership_id' => $membershipId, 'role' => 'manager'];
+        if (! DB::table('membership_roles')->where($key)->exists()) {
+            DB::table('membership_roles')->insert($key);
+        }
+        $old = DB::table('membership_roles as r')->join('memberships as m', 'm.id', '=', 'r.membership_id')
+            ->where('r.school_id', $school)->where('r.role', 'manager')->where('r.membership_id', '!=', $membershipId)->pluck('m.user_id');
+        DB::table('users')->whereIn('id', $old)->update(['manager_candidate' => true]);
+        DB::table('membership_roles')->where('school_id', $school)->where('role', 'manager')->where('membership_id', '!=', $membershipId)->delete();
+        DB::table('users')->where('id', $userId)->update(['manager_candidate' => true]);
+
+        return $membershipId;
     }
 
     public function activatePlan(IdentityContext $actor, string $school, string $planId): void
@@ -118,6 +173,8 @@ final class SchoolService
             $this->entitlements->classroom($school, $plan);
             abort_unless(DB::table('academic_years')->where('school_id', $school)->where('id', $data['academic_year_id'])->exists(), 404);
             abort_unless(DB::table('grades')->where('id', $data['grade_id'])->exists(), 422);
+            $offered = DB::table('school_grades')->where('school_id', $school);
+            abort_if((clone $offered)->exists() && ! $offered->where('grade_id', $data['grade_id'])->exists(), 422, 'این پایه در مدرسه تعریف نشده است.');
             abort_if(DB::table('classrooms')->where('school_id', $school)->where('academic_year_id', $data['academic_year_id'])->where('name', $data['name'])->exists(), 409);
             $id = (string) DB::table('classrooms')->insertGetId(['school_id' => $school, ...$data, 'created_at' => now(), 'updated_at' => now()]);
 

@@ -34,7 +34,6 @@ async function activateAccount() {
 }
 function toggleActivation() { void router.push(activating.value ? '/login' : '/activate'); password.value = ''; confirmPassword.value = ''; inviteToken.value = ''; activationMessage.value = ''; }
 
-const schoolId = ref('');
 const currentPassword = ref('');
 const newPassword = ref('');
 const newConfirmation = ref('');
@@ -62,7 +61,9 @@ async function upgrade() {
 const install = ref<Event & {prompt: () => Promise<unknown>} | null>(null);
 function handleInstall(e: Event) { e.preventDefault(); install.value = e as typeof install.value; }
 async function installApp() { if (install.value) { await install.value.prompt(); install.value = null; } }
-function login() { const secret = password.value; password.value = ''; void session.login(username.value.trim(), secret, schoolId.value.trim()); }
+function login() { const secret = password.value; password.value = ''; void session.login(username.value.trim(), secret); }
+function selectSchool() { if (session.busy || !session.availableSchools.length) return; void session.selectSchool(schoolId.value); }
+const schoolId = ref('');
 onMounted(() => { window.addEventListener('beforeinstallprompt', handleInstall); if (config.config) void session.init(); void checkUpdate(); updateTimer = setInterval(() => void checkUpdate(), 60000); });
 onUnmounted(() => { window.removeEventListener('beforeinstallprompt', handleInstall); if (updateTimer) clearInterval(updateTimer); });
 watch(() => [session.ready, session.me, route.path], () => {
@@ -97,7 +98,6 @@ watch(() => [session.ready, session.me, route.path], () => {
           <q-btn type="submit" color="primary" label="فعال‌سازی حساب" class="full-width" :disable="session.busy" />
         </q-form>
         <q-form v-else class="q-gutter-md" @submit="login">
-          <q-input v-model="schoolId" outlined label="شناسه مدرسه (فقط در صورت عضویت در چند مدرسه)" dir="ltr" />
           <q-input v-model="username" outlined label="نام کاربری" dir="ltr" autocomplete="username" required />
           <q-input v-model="password" outlined label="رمز عبور" dir="ltr" type="password" autocomplete="current-password" required />
           <q-btn color="primary" label="ورود" type="submit" class="full-width" :disable="session.busy" />
@@ -115,7 +115,16 @@ watch(() => [session.ready, session.me, route.path], () => {
           <q-btn flat label="خروج" :disable="session.busy" @click="session.logout" />
         </q-form>
       </q-card>
-      <template v-else-if="session.me">
+      <q-card v-else-if="session.me && !session.me.school_id" flat bordered class="q-pa-lg">
+        <h1 class="text-h5 q-mt-none">انتخاب مدرسه</h1>
+        <p>برای ادامه، مدرسه فعال این نشست را صریحاً انتخاب کنید.</p>
+        <q-form class="q-gutter-md" @submit="selectSchool">
+          <q-select v-model="schoolId" outlined :options="session.availableSchools" option-label="name" option-value="id" emit-value map-options label="مدرسه مجاز" required />
+          <q-btn type="submit" color="primary" label="ورود به مدرسه انتخاب‌شده" :disable="session.busy || !schoolId" />
+        </q-form>
+        <q-btn flat label="خروج" :disable="session.busy" @click="session.logout" />
+      </q-card>
+      <template v-else-if="session.me && session.me.school_id">
 <nav class="row q-gutter-sm q-mb-md" aria-label="منوی پنل"><q-btn outline color="primary" label="مدیریت مدرسه" to="/school" :disable="session.busy" /><q-btn outline color="primary" label="تخصیص بازی" to="/assignments" :disable="session.busy" /><q-btn outline color="primary" label="گزارش‌ها" to="/reports" :disable="session.busy" /></nav>
         <div class="row justify-between items-center q-mb-md"><h1 class="text-h5 q-ma-none">سلام {{ session.me.name }}</h1><q-btn flat label="خروج" :disable="session.busy" @click="session.logout" /></div>
         <h2 v-if="session.school" class="text-h6">{{ session.school.branding?.display_name || session.school.name }}</h2>

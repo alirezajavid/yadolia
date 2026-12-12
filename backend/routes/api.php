@@ -9,6 +9,7 @@ use App\Modules\Curriculum\Http\CurriculumController;
 use App\Modules\Game\Http\GameController;
 use App\Modules\Game\Http\RuntimeController;
 use App\Modules\Identity\Http\AuthController;
+use App\Modules\Identity\Http\UserAdministrationController;
 use App\Modules\QuestionBank\Http\QuestionController;
 use App\Modules\Reward\Http\RewardController;
 use App\Modules\School\Http\SchoolController;
@@ -37,8 +38,16 @@ Route::prefix('v1')->group(function (): void {
             Route::post('redeem-invitation', [AuthController::class, 'redeem'])->middleware('throttle:10,1,redeem');
             Route::middleware(RequireRoleSession::class)->group(function (): void {
                 Route::get('me', [AuthController::class, 'me']);
+                Route::get('available-schools', [AuthController::class, 'managerSchools']);
+                Route::post('select-school', [AuthController::class, 'selectSchool'])->middleware('throttle:10,1,select-school');
                 Route::patch('account/password', [AuthController::class, 'changePassword'])->middleware('throttle:5,1,password-change');
                 Route::post('logout', [AuthController::class, 'logout']);
+                Route::get('users', [UserAdministrationController::class, 'index']);
+                Route::post('users', [UserAdministrationController::class, 'create']);
+                Route::patch('users/{user}', [UserAdministrationController::class, 'update'])->whereNumber('user');
+                Route::delete('users/{user}', [UserAdministrationController::class, 'disable'])->whereNumber('user');
+                Route::post('users/{user}/roles', [UserAdministrationController::class, 'addRole'])->whereNumber('user');
+                Route::delete('users/{user}/roles/{school}/{schoolRole}', [UserAdministrationController::class, 'removeRole'])->whereNumber(['user', 'school']);
                 Route::get('schools', [SchoolController::class, 'index']);
                 Route::post('schools', [SchoolController::class, 'create']);
                 Route::patch('schools/{school}', [SchoolController::class, 'update'])->whereNumber('school');

@@ -8,6 +8,7 @@ const routes: RouteRecordRaw[] = [
       { path: '', component: () => import('@/pages/IndexPage.vue') },
       { path: 'login', component: () => import('@/pages/IndexPage.vue') },
       { path: 'schools', component: () => import('@/pages/IndexPage.vue') },
+      { path: 'users', component: () => import('@/pages/IndexPage.vue') },
       { path: 'school-requests', component: () => import('@/pages/IndexPage.vue') },
       { path: 'plans', component: () => import('@/pages/IndexPage.vue') },
       { path: 'subjects', component: () => import('@/pages/IndexPage.vue') },
