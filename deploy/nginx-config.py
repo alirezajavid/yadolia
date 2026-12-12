@@ -10,11 +10,12 @@ def safe_path(value):
         raise ValueError("Invalid absolute path")
     return value.rstrip("/")
 
-def render(domain, root, socket, cert, key):
+def render(domain, root, socket, cert, key, deploy_public=True):
     if not re.fullmatch(r"[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+", domain):
         raise ValueError("Invalid DNS domain")
     root, socket, cert, key = map(safe_path, (root, socket, cert, key))
-    hosts = {r:domain if r=="public" else r+"."+domain for r in ROLES}
+    roles = {r: mode for r, mode in ROLES.items() if deploy_public or r != "public"}
+    hosts = {r:domain if r=="public" else r+"."+domain for r in roles}
     hosts["api"]="api."+domain
     servers = [f"""server {{
     listen 80;
@@ -49,7 +50,7 @@ def render(domain, root, socket, cert, key):
     location ~ \\.php$ {{ return 404; }}
     location ~ /\\. {{ return 404; }}
 }}""")
-    for role,mode in ROLES.items():
+    for role,mode in roles.items():
         dist=f"frontend/apps/{role}/dist/{mode}"
         servers.append(header(hosts[role],f"{root}/current/{dist}")+f"""
     location ^~ /assets/ {{
@@ -92,5 +93,6 @@ if __name__ == "__main__":
     p.add_argument("--php-socket",required=True)
     p.add_argument("--cert",required=True)
     p.add_argument("--key",required=True)
+    p.add_argument("--no-public", action="store_true")
     args=p.parse_args()
-    print(render(args.domain,args.root,args.php_socket,args.cert,args.key),end="")
+    print(render(args.domain,args.root,args.php_socket,args.cert,args.key,not args.no_public),end="")

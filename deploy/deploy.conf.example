@@ -4,6 +4,9 @@ PROJECT_REPO=git@github.com:alirezajavid/yadolia.git
 GITHUB_REPOSITORY=alirezajavid/yadolia
 BRANCH=main
 BASE_DOMAIN=temporary.example
+# false: public vhost must be disabled or independently hosted; deploy only role apps/API.
+DEPLOY_PUBLIC=true
+
 FETCH_TIMEOUT=45
 PHP_FPM_SERVICE=php8.4-fpm.service
 # MySQL credentials outside repo, mode 0600, owner deploy user:

@@ -2,6 +2,7 @@ import importlib.util
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 BASE=Path(__file__).parents[1]
@@ -14,6 +15,7 @@ runtime=load("prepare-runtime")
 nginx=load("nginx-config")
 ci=load("check-ci")
 env=load("init-env")
+smoke=load("smoke-release")
 
 class HostTests(unittest.TestCase):
     def test_domain_and_assets(self):
@@ -40,6 +42,44 @@ class HostTests(unittest.TestCase):
                 runtime.prepare(candidate,root,urls)
             with self.assertRaises(ValueError):
                 runtime.prepare(candidate,root,{**urls,"admin":urls["teacher"]})
+
+    def test_public_disabled(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            candidate=root/"candidate"
+            urls={r:"https://"+r+".site.test" for r in [*runtime.ROLES,"api"]}
+            for role,mode in runtime.ROLES.items():
+                if role=="public":
+                    continue
+                dist=candidate/"frontend/apps"/role/"dist"/mode
+                dist.mkdir(parents=True)
+                (dist/"index.html").write_text("<html>")
+                (dist/"release.json").write_text("{}")
+            runtime.prepare(candidate,root,urls,False)
+            self.assertFalse((candidate/"frontend/apps/public").exists())
+            self.assertFalse((root/"shared/assets/public").exists())
+            (candidate/"backend").mkdir()
+            (candidate/"backend/VERSION").write_text("0.18.0")
+            calls=[]
+            def request(url, headers=None, status=200):
+                calls.append(url)
+                if url.endswith("/health"):
+                    return b'{"status":"ok","version":"0.18.0"}',{}
+                if url.endswith("/runtime-config.json"):
+                    role=url.split("://")[1].split(".")[0]
+                    return json.dumps({"schemaVersion":1,"role":role,"appOrigin":urls[role],"apiBaseUrl":urls["api"]+"/api/v1"}).encode(),{"Cache-Control":"no-store"}
+                if status==401:
+                    return b"",{"Access-Control-Allow-Origin":headers["Origin"],"Cache-Control":"no-store"}
+                return b"<html>",{}
+            with patch.dict("os.environ",{**{r.upper()+"_URL":u for r,u in urls.items()},"DEPLOY_PUBLIC":"false"}), patch.object(smoke.sys,"argv",["smoke",str(candidate)]), patch.object(smoke,"request",side_effect=request):
+                smoke.main()
+            self.assertFalse(any(url.startswith(urls["public"]) for url in calls))
+            for role in ["admin","manager","teacher","student","parent","api"]:
+                self.assertTrue(any(url.startswith(urls[role]) for url in calls))
+            config=nginx.render("site.test","/opt/yadolia","/run/php/php8.4-fpm.sock","/etc/cert.pem","/etc/key.pem",False)
+            self.assertEqual(config.count("listen 443 ssl;"),6)
+            self.assertNotIn("frontend/apps/public",config)
+            self.assertNotIn("server_name site.test;",config)
 
     def test_ci_requires_both_exact_commit_and_latest(self):
         sha="a"*40

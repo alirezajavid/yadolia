@@ -6,8 +6,10 @@ export GIT_TERMINAL_PROMPT=0
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 CONFIG="${DEPLOY_CONFIG:-/etc/yadolia/deploy.conf}"
 force=0
+reconcile=0
+if [[ ${1:-} == --reconcile ]]; then reconcile=1; shift; fi
 if [[ ${1:-} == --force ]]; then force=1; shift; fi
-if (( $# )); then echo 'Usage: deploy.sh [--force]' >&2; exit 2; fi
+if (( $# || (force && reconcile) )); then echo 'Usage: deploy.sh [--force | --reconcile]' >&2; exit 2; fi
 log() { printf '[%s] %s\n' "$(date -u +%FT%TZ)" "$*"; }
 die() { log "ERROR: $*" >&2; exit 1; }
 
@@ -17,6 +19,8 @@ die() { log "ERROR: $*" >&2; exit 1; }
 source "$CONFIG"
 : "${DEPLOY_ROOT:?Set DEPLOY_ROOT}" "${PROJECT_REPO:?Set PROJECT_REPO}" "${BASE_DOMAIN:?Set BASE_DOMAIN}"
 BRANCH="${BRANCH:-main}"
+export DEPLOY_PUBLIC="${DEPLOY_PUBLIC:-true}"
+[[ "$DEPLOY_PUBLIC" == true || "$DEPLOY_PUBLIC" == false ]] || die 'DEPLOY_PUBLIC must be true or false'
 BUILD_HOOK="${BUILD_HOOK:-}"
 CI_GATE_HOOK="${CI_GATE_HOOK:-}"
 : "${PREPARE_HOOK:?Set PREPARE_HOOK}" "${RELOAD_HOOK:?Set RELOAD_HOOK}" "${SMOKE_HOOK:?Set SMOKE_HOOK}" "${PUBLISH_HOOK:?Set PUBLISH_HOOK}" "${ROLLBACK_HOOK:?Set ROLLBACK_HOOK}"
@@ -36,7 +40,9 @@ exec 9>"$DEPLOY_ROOT/state/deploy.lock"
 flock -n 9 || exit 0
 pending="$DEPLOY_ROOT/state/pending"
 current="$DEPLOY_ROOT/current"
-[[ ! -e "$pending" ]] || die "Unresolved deployment journal at $pending; reconcile current/release metadata before retry"
+if (( ! reconcile )); then
+  [[ ! -e "$pending" ]] || die "Unresolved deployment journal at $pending; reconcile current/release metadata before retry"
+fi
 if [[ -e "$current" || -L "$current" ]]; then
   [[ -L "$current" && -d "$current" && -f "$current/.deployed" ]] || die 'Unexpected or incomplete current release'
 fi
@@ -50,6 +56,24 @@ export TEACHER_URL="${TEACHER_URL:-https://teacher.$BASE_DOMAIN}"
 export STUDENT_URL="${STUDENT_URL:-https://student.$BASE_DOMAIN}"
 export PARENT_URL="${PARENT_URL:-https://parent.$BASE_DOMAIN}"
 export DEPLOY_ROOT BRANCH
+
+# Explicit operator recovery only: the previous generation must already be active.
+if (( reconcile )); then
+  [[ -f "$pending" && ! -L "$pending" ]] || die 'Missing or invalid deployment journal'
+  mapfile -t entries < "$pending"
+  [[ ${#entries[@]} == 2 && ${entries[0]} == previous=* && ${entries[1]} == candidate=* ]] || die 'Invalid journal format'
+  previous="${entries[0]#previous=}"
+  candidate="${entries[1]#candidate=}"
+  for target in "$previous" "$candidate"; do
+    [[ -n "$target" && "$(dirname "$target")" == "$DEPLOY_ROOT/releases" && -d "$target" && ! -L "$target" && "$(readlink -f "$target")" == "$target" ]] || die 'Invalid journal release path'
+  done
+  [[ "$previous" != "$candidate" && "$(readlink -f "$current")" == "$previous" && -f "$previous/.deployed" && -f "$candidate/.failed" ]] || die 'Journal does not describe a failed candidate with previous release active'
+  [[ "$(cat "$previous/.deployed")" =~ ^[0-9a-f]{40,64}$ ]] || die 'Invalid previous SHA'
+  "$ROLLBACK_HOOK" "$previous" "$candidate"
+  mv -- "$pending" "$(mktemp "$DEPLOY_ROOT/state/reconciled.XXXXXX")"
+  log 'Journal reconciled after successful rollback smoke; no database changes performed.'
+  exit 0
+fi
 
 fetch_head() {
   local repo="$1" dir="$2"

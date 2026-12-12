@@ -7,6 +7,8 @@ script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 # Wrapper symlinks are in deploy/hooks; resolve actual script directory.
 script_dir="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"
 source "${DEPLOY_CONFIG:-/etc/yadolia/deploy.conf}"
+export DEPLOY_PUBLIC="${DEPLOY_PUBLIC:-true}"
+[[ "$DEPLOY_PUBLIC" == true || "$DEPLOY_PUBLIC" == false ]] || { echo "Invalid DEPLOY_PUBLIC" >&2; exit 1; }
 : "${DEPLOY_ROOT:?}" "${PHP_FPM_SERVICE:?}" "${DB_BACKUP_CONFIG:?}" "${DB_BACKUP_NAME:?}"
 [[ "$PHP_FPM_SERVICE" =~ ^php[0-9]+\.[0-9]+-fpm\.service$ ]] || { echo 'Invalid PHP service' >&2; exit 1; }
 [[ "$DB_BACKUP_NAME" =~ ^[a-zA-Z0-9_]+$ ]] || { echo 'Invalid DB name' >&2; exit 1; }

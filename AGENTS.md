@@ -16,7 +16,7 @@ This single monorepo holds Yadolia source, canonical product documentation and a
 - Add/maintain relevant tests, lint, typecheck, documentation, and acceptance criteria. Report any checks not run. Do not claim a deployed feature unless verified.
 - Keep release/version/build contracts and user-facing changelog synchronized. Conventional Commits. Do not change architectural decisions without an ADR.
 
-- Production auto-deploy polls main in this repository every 30 seconds; a new commit triggers coordinated build of backend and all six frontend apps. Use deploy/deploy.sh and its mandatory activation, smoke, and rollback gates; never publish release metadata before smoke.
+- Production auto-deploy polls main in this repository every 30 seconds; a new commit triggers coordinated build of backend and all six frontend apps by default; operator-owned DEPLOY_PUBLIC=false excludes only the disabled/independently hosted public site. Use deploy/deploy.sh and its mandatory activation, smoke, and rollback gates; never publish release metadata before smoke.
 
 - For user-facing feat/fix/perf/security commits, use reviewed Persian Changelog-fa and Changelog-audience trailers (or explicitly internal); maintain product backend/VERSION. Generate the Persian release notes from the exact project SHA range before activation; see release/README.md.
 

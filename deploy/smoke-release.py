@@ -28,7 +28,10 @@ def main():
     result = json.loads(body)
     if result.get("status") != "ok" or result.get("version") != version:
         raise ValueError("API version mismatch")
+    deploy_public = os.environ.get("DEPLOY_PUBLIC", "true") != "false"
     for role, mode in ROLES.items():
+        if role == "public" and not deploy_public:
+            continue
         origin = os.environ[role.upper()+"_URL"].rstrip("/")
         body, _ = request(origin + "/")
         if b"<html" not in body.lower():
@@ -45,7 +48,7 @@ def main():
             if headers.get("Access-Control-Allow-Origin") != origin or "no-store" not in headers.get("Cache-Control",""):
                 raise ValueError(f"{role}: CORS or private caching mismatch")
     request(api + "/admin/me", {"Origin":"https://invalid.invalid","Accept":"application/json"}, status=403)
-    print("HTTPS smoke successful for API and all six apps.")
+    print("HTTPS smoke successful for API and " + ("all six apps." if deploy_public else "five role apps (public disabled)."))
 
 if __name__ == "__main__":
     main()

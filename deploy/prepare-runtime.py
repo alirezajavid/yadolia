@@ -15,12 +15,13 @@ def origin(value):
         raise ValueError("Invalid production HTTPS origin")
     return f"https://{p.hostname}"
 
-def prepare(candidate, deploy_root, origins):
-    all_origins = [origin(origins[r]) for r in [*ROLES, "api"]]
-    if len(set(all_origins)) != 7:
+def prepare(candidate, deploy_root, origins, deploy_public=True):
+    roles = {r: mode for r, mode in ROLES.items() if deploy_public or r != "public"}
+    all_origins = [origin(origins[r]) for r in [*roles, "api"]]
+    if len(set(all_origins)) != len(roles) + 1:
         raise ValueError("Origins must be distinct")
     api = origin(origins["api"]) + "/api/v1"
-    for role, mode in ROLES.items():
+    for role, mode in roles.items():
         dist = candidate / "frontend/apps" / role / "dist" / mode
         if not (dist / "index.html").is_file() or not (dist / "release.json").is_file():
             raise ValueError(f"Missing build: {role}")
@@ -55,4 +56,4 @@ def preserve(source, destination):
             preserve_file(src, destination / src.relative_to(source))
 
 if __name__ == "__main__":
-    prepare(Path(sys.argv[1]), Path(os.environ["DEPLOY_ROOT"]), {r:os.environ[r.upper()+"_URL"] for r in [*ROLES,"api"]})
+    prepare(Path(sys.argv[1]), Path(os.environ["DEPLOY_ROOT"]), {r:os.environ[r.upper()+"_URL"] for r in [*ROLES,"api"]}, os.environ.get("DEPLOY_PUBLIC", "true") != "false")

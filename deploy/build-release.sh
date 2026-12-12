@@ -21,6 +21,7 @@ export QCLI_RELEASE_BUILD="$(python3 -c 'import json,sys; print(json.load(open(s
   cd "$frontend"
   pnpm install --frozen-lockfile
   for role in admin manager teacher student parent public; do
+    if [[ "$role" == public && "${DEPLOY_PUBLIC:-true}" == false ]]; then continue; fi
     mode=spa
     case "$role" in manager|teacher|student) mode=pwa;; esac
     if [[ "$mode" == pwa ]]; then

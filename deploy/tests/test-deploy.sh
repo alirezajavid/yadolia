@@ -86,4 +86,16 @@ assert test "$(readlink -f "$current")" != "$second"
 touch "$tmp/install/state/pending"
 expect_fail
 assert test -f "$tmp/install/state/pending"
+# Explicit recovery preserves journal on failure, then archives it after a successful rollback.
+candidate="$tmp/install/releases/failed-candidate"
+mkdir "$candidate"
+printf '1\n' > "$candidate/.failed"
+printf 'previous=%s\ncandidate=%s\n' "$(readlink -f "$current")" "$candidate" > "$tmp/install/state/pending"
+export FAIL_HOOK=rollback
+if run --reconcile; then echo 'Expected recovery failure' >&2; exit 1; fi
+assert test -f "$tmp/install/state/pending"
+export FAIL_HOOK=""
+run --reconcile
+assert test ! -f "$tmp/install/state/pending"
+assert test "$(find "$tmp/install/state" -name 'reconciled.*' | wc -l)" -eq 1
 echo 'PASS: initial deploy, no-op, build failure, smoke/publish rollback, retry, lock, force, crash guard'
