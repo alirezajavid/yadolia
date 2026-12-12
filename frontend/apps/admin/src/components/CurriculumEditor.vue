@@ -19,8 +19,8 @@ const error = ref(''), message = ref('');
 const iranSystem = computed(() => systems.value.find((item) => item.code === 'ir'));
 const columns = [
   { name: 'title', label: 'نظام آموزشی', field: 'title', align: 'right' as const },
-  { name: 'code', label: 'کد', field: 'code', align: 'right' as const },
-  { name: 'locale', label: 'زبان', field: 'locale', align: 'right' as const },
+  { name: 'code', label: 'کد', field: 'code', align: 'left' as const },
+  { name: 'locale', label: 'زبان', field: 'locale', align: 'left' as const },
   { name: 'actions', label: 'عملیات', field: 'id', align: 'right' as const },
 ];
 const types = [{ label: 'پایه', value: 'grade' }, { label: 'رشته', value: 'track' }, { label: 'درس', value: 'subject' }, { label: 'فصل', value: 'chapter' }, { label: 'مبحث', value: 'topic' }, { label: 'مهارت', value: 'skill' }, { label: 'زیرمهارت', value: 'subskill' }];

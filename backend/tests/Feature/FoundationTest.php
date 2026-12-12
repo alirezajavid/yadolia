@@ -627,3 +627,29 @@ it('creates a fully credentialed manager inline and requires explicit school sel
     api($this, 'manager', 'GET', 'me', [], $manager)->assertOk()->assertJsonPath('school_id', $school['id']);
     api($this, 'manager', 'GET', 'grades', [], $manager)->assertOk()->assertJsonCount(1)->assertJsonPath('0.id', $grade);
 });
+
+it('keeps school managers out of the system admin and blocks assigning admins as managers', function (): void {
+    $admin = login($this, 'admin', 'root-test');
+    $managerId = api($this, 'admin', 'POST', 'users', [
+        'first_name' => 'School', 'last_name' => 'Manager', 'username' => 'protected-manager', 'national_id' => '1234567891',
+        'mobile' => '09123456789', 'password' => 'Testing123456', 'active' => true, 'manager_candidate' => true, 'super_admin' => false,
+    ], $admin)->assertCreated()->json('id');
+    $grade = DB::table('grades')->where('level', 4)->value('id');
+    $school = api($this, 'admin', 'POST', 'schools', ['name' => 'Protected School', 'slug' => 'protected-school', 'address' => 'School address', 'grade_ids' => [$grade], 'manager_id' => $managerId], $admin)->assertCreated()->json();
+    $profile = [
+        'first_name' => 'School', 'last_name' => 'Manager', 'username' => 'protected-manager', 'national_id' => '1234567891',
+        'mobile' => '09123456789', 'password' => null, 'active' => true, 'manager_candidate' => true, 'super_admin' => true,
+    ];
+    api($this, 'admin', 'PATCH', 'users/'.$managerId, $profile, $admin)->assertStatus(422);
+    DB::table('users')->where('id', $managerId)->update(['super_admin' => true]);
+    $adminAttempt = [];
+    api($this, 'admin', 'GET', 'csrf', [], $adminAttempt)->assertOk();
+    api($this, 'admin', 'POST', 'login', ['username' => 'protected-manager', 'password' => 'Testing123456'], $adminAttempt)->assertUnauthorized();
+
+    $systemAdminId = api($this, 'admin', 'POST', 'users', [
+        'first_name' => 'System', 'last_name' => 'Admin', 'username' => 'protected-admin', 'national_id' => null,
+        'mobile' => null, 'password' => 'Testing123456', 'active' => true, 'manager_candidate' => false, 'super_admin' => true,
+    ], $admin)->assertCreated()->json('id');
+    api($this, 'admin', 'POST', 'schools', ['name' => 'Invalid School', 'slug' => 'invalid-school', 'address' => 'School address', 'grade_ids' => [$grade], 'manager_id' => $systemAdminId], $admin)->assertStatus(422);
+    expect($school['manager_id'])->toBe($managerId);
+});

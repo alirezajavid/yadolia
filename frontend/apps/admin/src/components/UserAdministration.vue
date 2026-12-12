@@ -12,11 +12,11 @@ const rows = ref<User[]>([]), schools = ref<School[]>([]);
 const form = ref(false), editing = ref<User | null>(null), search = ref(''), error = ref(''), message = ref('');
 const roleFilter = ref('all');
 const firstName = ref(''), lastName = ref(''), username = ref(''), nationalId = ref(''), mobile = ref(''), password = ref('');
-const active = ref(true), superAdmin = ref(false), managerCandidate = ref(false), roleSchool = ref(''), roleName = ref('teacher');
+const active = ref(true), managerCandidate = ref(false), roleSchool = ref(''), roleName = ref('teacher');
 const columns = [
   { name: 'name', label: 'نام', field: 'name', align: 'right' as const },
-  { name: 'username', label: 'نام کاربری', field: 'username', align: 'right' as const },
-  { name: 'mobile', label: 'موبایل', field: 'mobile', align: 'right' as const },
+  { name: 'username', label: 'نام کاربری', field: 'username', align: 'left' as const },
+  { name: 'mobile', label: 'موبایل', field: 'mobile', align: 'left' as const },
   { name: 'roles', label: 'نقش‌ها و مدارس', field: 'roles', align: 'right' as const },
   { name: 'status', label: 'وضعیت', field: 'active', align: 'right' as const },
   { name: 'actions', label: 'عملیات', field: 'id', align: 'right' as const },
@@ -45,13 +45,15 @@ const filteredRows = computed(() => {
 });
 const schoolOptions = computed(() => schools.value.map((school) => ({ label: school.name, value: school.id })));
 const roleOptions = [{ label: 'معلم', value: 'teacher' }, { label: 'والد', value: 'parent' }, { label: 'دانش‌آموز', value: 'student' }];
+const isSchoolManager = computed(() => !!editing.value?.roles.some((role) => role.role === 'manager'));
 
-function resetForm() { editing.value = null; firstName.value = ''; lastName.value = ''; username.value = ''; nationalId.value = ''; mobile.value = ''; password.value = ''; active.value = true; superAdmin.value = false; managerCandidate.value = false; roleSchool.value = ''; form.value = true; }
-function editRow(row: User) { editing.value = row; firstName.value = row.first_name || row.name.split(' ')[0] || ''; lastName.value = row.last_name || row.name.split(' ').slice(1).join(' '); username.value = row.username || ''; nationalId.value = row.national_id || ''; mobile.value = row.mobile || ''; password.value = ''; active.value = !!Number(row.active); superAdmin.value = !!Number(row.super_admin); managerCandidate.value = !!Number(row.manager_candidate); roleSchool.value = ''; form.value = true; }
+function resetForm() { editing.value = null; firstName.value = ''; lastName.value = ''; username.value = ''; nationalId.value = ''; mobile.value = ''; password.value = ''; active.value = true; managerCandidate.value = false; roleSchool.value = ''; form.value = true; }
+function editRow(row: User) { editing.value = row; firstName.value = row.first_name || row.name.split(' ')[0] || ''; lastName.value = row.last_name || row.name.split(' ').slice(1).join(' '); username.value = row.username || ''; nationalId.value = row.national_id || ''; mobile.value = row.mobile || ''; password.value = ''; active.value = !!Number(row.active); managerCandidate.value = !!Number(row.manager_candidate); roleSchool.value = ''; form.value = true; }
+function setManagerCandidate(value: boolean) { managerCandidate.value = value; }
 function closeForm() { form.value = false; editing.value = null; }
 async function run(action: () => Promise<void>) { if (session.busy) return; session.busy = true; error.value = ''; message.value = ''; try { await action(); } catch (e) { error.value = e instanceof ApiError ? e.message : 'ارتباط با سامانه برقرار نشد.'; } finally { session.busy = false; } }
 async function load() { await run(async () => { [rows.value, schools.value] = await Promise.all([collectPages<User>(api, 'users'), collectPages<School>(api, 'schools')]); }); }
-function payload() { return { first_name: firstName.value.trim(), last_name: lastName.value.trim(), username: username.value.trim().toLocaleLowerCase(), national_id: nationalId.value.trim() || null, mobile: mobile.value.trim() || null, password: password.value || null, active: active.value, super_admin: superAdmin.value, manager_candidate: managerCandidate.value }; }
+function payload() { return { first_name: firstName.value.trim(), last_name: lastName.value.trim(), username: username.value.trim().toLocaleLowerCase(), national_id: nationalId.value.trim() || null, mobile: mobile.value.trim() || null, password: password.value || null, active: active.value, super_admin: editing.value ? !!Number(editing.value.super_admin) : false, manager_candidate: managerCandidate.value }; }
 async function save() { await run(async () => { await api(editing.value ? `users/${editing.value.id}` : 'users', editing.value ? 'PATCH' : 'POST', payload()); message.value = editing.value ? 'کاربر ذخیره شد.' : 'کاربر ساخته شد.'; closeForm(); rows.value = await collectPages<User>(api, 'users'); }); }
 async function disable(row: User) { if (!window.confirm(`حساب «${row.name}» غیرفعال شود؟ سوابق او حفظ می‌شود.`)) return; await run(async () => { await api(`users/${row.id}`, 'DELETE'); message.value = 'حساب غیرفعال شد و سوابق آن باقی ماند.'; rows.value = await collectPages<User>(api, 'users'); }); }
 async function addRole() { if (!editing.value || !roleSchool.value) return; await run(async () => { const userId = editing.value?.id; await api(`users/${userId}/roles`, 'POST', { school_id: roleSchool.value, role: roleName.value }); message.value = 'نقش اضافه شد.'; rows.value = await collectPages<User>(api, 'users'); editing.value = rows.value.find((row) => row.id === userId) || editing.value; }); }
@@ -87,7 +89,8 @@ onMounted(() => { void load(); });
         </section>
         <section class="form-section">
           <h2 class="text-subtitle1 q-mt-none">دسترسی و وضعیت</h2>
-          <div class="form-checks"><q-checkbox v-model="managerCandidate" label="قابل انتخاب به‌عنوان مدیر مدرسه" /><q-checkbox v-model="superAdmin" label="ادمین سامانه" /><q-checkbox v-model="active" label="حساب فعال" /></div>
+          <div class="form-checks"><q-checkbox :model-value="managerCandidate" label="قابل انتخاب به‌عنوان مدیر مدرسه" @update:model-value="setManagerCandidate" /><q-checkbox v-model="active" label="حساب فعال" /></div>
+          <q-banner v-if="managerCandidate || isSchoolManager" class="bg-blue-1 q-mt-md">مدیر مدرسه فقط به پنل مدرسه دسترسی دارد و نمی‌تواند ادمین سامانه باشد.</q-banner>
           <q-banner class="bg-blue-1 q-mt-md">حذف فیزیکی انجام نمی‌شود؛ غیرفعال‌سازی سوابق و روابط کاربر را حفظ می‌کند.</q-banner>
         </section>
         <div class="form-actions"><q-btn color="primary" icon="save" label="ذخیره کاربر" type="submit" :disable="session.busy" /></div>

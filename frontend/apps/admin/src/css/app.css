@@ -1,7 +1,14 @@
 @import '@yadolia/design-system/base.css';
 
-.admin-page .q-table--dense th,
-.admin-page .q-table--dense td { padding: 6px 8px; }
+.admin-page .q-table__middle { border: 1px solid #d5dce8; border-radius: 12px; overflow: auto; }
+.admin-page .q-table { border-collapse: separate; border-spacing: 0; min-width: 100%; }
+.admin-page .q-table--dense thead tr { height: 56px; }
+.admin-page .q-table--dense th { height: 56px; padding: 14px 12px; background: #f3f6fb; border-bottom: 2px solid #c4cfdf; color: #233044; font-size: .9rem; font-weight: 700; line-height: 1.4; white-space: nowrap; }
+.admin-page .q-table--dense td { min-height: 48px; padding: 10px 12px; vertical-align: middle; }
+.admin-page .q-table--dense tbody tr:hover { background: #f8fafc; }
+.admin-page .q-table--dense tbody tr:last-child td { border-bottom: 0; }
+.admin-page .q-table--dense th:not(:last-child),
+.admin-page .q-table--dense td:not(:last-child) { border-inline-end: 1px solid #e1e6ef; }
 .admin-page .table-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .admin-page .table-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .admin-page .q-btn { border-radius: 10px; }
