@@ -16,5 +16,6 @@ class DatabaseSeeder extends Seeder
         }
         $this->call(IranSchoolCatalogSeeder::class);
         $this->call(InitialSchoolsSeeder::class);
+        $this->call(QuestionBankSeedSeeder::class);
     }
 }
