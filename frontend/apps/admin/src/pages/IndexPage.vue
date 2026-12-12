@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import TextbookLibrary from '@/components/TextbookLibrary.vue';
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useRuntimeConfigStore } from '@/stores/runtime-config';
@@ -93,6 +94,7 @@ onUnmounted(() => { window.removeEventListener('beforeinstallprompt', handleInst
       <template v-if="session.me">
         <h2 v-if="session.school" class="text-h6">{{ session.school.branding?.display_name || session.school.name }}</h2>
         <q-btn v-if="install" outline color="primary" label="نصب برنامه" class="full-width q-mb-md" @click="installApp" />
+        <TextbookLibrary v-if="section === 'library'" />
         <UserAdministration v-if="section === 'users'" />
         <SchoolAdministration v-else-if="['schools','plans','school-requests','subjects'].includes(section)" :key="section" />
         <CurriculumEditor v-if="section === 'education-systems'" />

@@ -266,7 +266,7 @@ final class SchoolController
     public function createClass(Request $r): JsonResponse
     {
         $this->actor($r)->allow(Role::Manager);
-        $data = $r->validate(['name' => 'required|string|max:100', 'academic_year_id' => 'required|string|regex:/^[1-9][0-9]{0,18}$/', 'grade_id' => 'required|string|regex:/^[1-9][0-9]{0,18}$/']);
+        $data = $r->validate(['name' => 'required|string|max:100', 'academic_year_id' => 'required|string|regex:/^[1-9][0-9]{0,18}$/', 'grade_id' => 'required|string|regex:/^[1-9][0-9]{0,18}$/', 'track_id' => 'nullable|integer|min:1']);
 
         return response()->json(['id' => $this->schools->createClass($this->actor($r), $data)], 201);
     }

@@ -176,6 +176,11 @@ final class SchoolService
             abort_unless(DB::table('grades')->where('id', $data['grade_id'])->exists(), 422);
             $offered = DB::table('school_grades')->where('school_id', $school);
             abort_if((clone $offered)->exists() && ! $offered->where('grade_id', $data['grade_id'])->exists(), 422, 'این پایه در مدرسه تعریف نشده است.');
+            if (isset($data['track_id'])) {
+                abort_unless(DB::table('school_grade_tracks')->where('school_id', $school)->where('grade_id', $data['grade_id'])->where('track_id', $data['track_id'])->exists(), 422, 'این رشته در مدرسه تعریف نشده است.');
+            } else {
+                abort_if(DB::table('school_grade_tracks')->where('school_id', $school)->where('grade_id', $data['grade_id'])->exists(), 422, 'رشته کلاس را انتخاب کنید.');
+            }
             abort_if(DB::table('classrooms')->where('school_id', $school)->where('academic_year_id', $data['academic_year_id'])->where('name', $data['name'])->exists(), 409);
             $id = (string) DB::table('classrooms')->insertGetId(['school_id' => $school, ...$data, 'created_at' => now(), 'updated_at' => now()]);
 
@@ -211,6 +216,9 @@ final class SchoolService
             $class = $this->classroom($actor, $classroom);
             abort_unless($class->state === 'active', 409);
             abort_unless(DB::table('subjects')->where('id', $data['subject_id'])->where('grade_id', $class->grade_id)->exists(), 422);
+            if ($class->track_id !== null) {
+                abort_unless(DB::table('grade_track_subjects')->where('track_id', $class->track_id)->where('subject_id', $data['subject_id'])->exists(), 422, 'درس در برنامه این رشته وجود ندارد.');
+            }
             abort_unless(DB::table('memberships as m')->join('membership_roles as r', 'r.membership_id', '=', 'm.id')->where('m.school_id', $school)->where('m.id', $data['teacher_membership_id'])
                 ->where('m.active', true)->where('r.role', 'teacher')->exists(), 404);
             $subject = DB::table('classroom_subjects')->where('school_id', $school)->where('classroom_id', $classroom)->where('subject_id', $data['subject_id'])->first();

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import TextbookLibrary from '@/components/TextbookLibrary.vue';
 import { useRoute, useRouter } from 'vue-router';
 import { onMounted, onUnmounted, ref, computed, watch } from 'vue';
 import { api } from '@/stores/session';
@@ -70,7 +71,8 @@ watch(() => [session.ready, session.me, route.path], () => {
         <q-btn flat color="primary" class="full-width q-mt-md" :label="activating ? 'بازگشت به ورود' : 'کد دعوت دارم'" :disable="session.busy" @click="toggleActivation" />
       </q-card>
       <template v-if="session.me">
-<nav class="row q-gutter-sm q-mb-md" aria-label="منوی پنل"><q-btn outline color="primary" label="فرزندان" to="/children" :disable="session.busy" /><q-btn outline color="primary" label="گزارش پیشرفت" to="/reports" :disable="session.busy" /></nav>
+<nav class="row q-gutter-sm q-mb-md" aria-label="منوی پنل"><q-btn outline color="primary" label="فرزندان" to="/children" :disable="session.busy" /><q-btn outline color="primary" label="گزارش پیشرفت" to="/reports" :disable="session.busy" /><q-btn outline color="primary" icon="local_library" label="کتابخانه" to="/library" :disable="session.busy" /></nav>
+        <TextbookLibrary v-if="route.path === '/library'" />
         <div class="row justify-between items-center q-mb-md"><h1 class="text-h5 q-ma-none">سلام {{ session.me.name }}</h1><q-btn flat label="خروج" :disable="session.busy" @click="session.logout" /></div>
         <h2 v-if="session.school" class="text-h6">{{ session.school.branding?.display_name || session.school.name }}</h2>
         <q-btn v-if="install" outline color="primary" label="نصب برنامه" class="full-width q-mb-md" @click="installApp" />

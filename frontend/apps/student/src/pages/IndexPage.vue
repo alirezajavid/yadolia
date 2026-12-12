@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import TextbookLibrary from '@/components/TextbookLibrary.vue';
 import { useRoute, useRouter } from 'vue-router';
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { api } from '@/services/api';
@@ -61,6 +62,7 @@ async function syncRoute() {
   if (starting || !student.ready || student.busy) return;
   if (!student.me) { if (!['/login','/activate'].includes(route.path)) await router.replace('/login'); return; }
   if (['/','/login','/activate'].includes(route.path)) { await router.replace('/assignments'); return; }
+  if (route.path === '/library') { if (student.assignment) await student.home(); return; }
   if (route.path === '/assignments') { if (student.assignment) await student.home(); return; }
   if (typeof route.params.id === 'string') {
     const item = student.assignments.find(a=>a.id===route.params.id);
@@ -108,7 +110,9 @@ async function startStage(stage: Parameters<typeof student.start>[0]) {
           <q-btn flat label="خروج" :disable="student.busy" @click="student.logout" />
         </div>
         <q-btn v-if="install" outline color="primary" label="نصب برنامه" class="full-width q-mb-md" @click="installApp" />
-        <template v-if="!student.assignment">
+        <q-btn v-if="!student.assignment" outline color="primary" icon="local_library" label="کتابخانه" to="/library" class="q-mb-md" />
+        <template v-if="route.path === '/library'"><q-btn flat label="بازگشت به بازی‌ها" to="/assignments" /><TextbookLibrary /></template>
+        <template v-else-if="!student.assignment">
           <q-card v-if="student.rewards" flat bordered class="q-pa-md q-mb-md">
             <div class="row justify-around"><span>⭐ {{ student.rewards.stars }} ستاره</span><span>🪙 {{ student.rewards.coins }} سکه</span></div>
             <p v-if="student.rewards.badges.length" class="q-mt-sm q-mb-none">🏅 {{ student.rewards.badges.length }} نشان تلاش</p>
