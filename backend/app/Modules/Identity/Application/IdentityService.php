@@ -38,7 +38,9 @@ final class IdentityService
             return $this->managerSchools($user->id)->exists() ? new IdentityContext($user->id, $role, null, null) : null;
         }
         if ($role === Role::Admin) {
-            return $user->super_admin && is_string($session['credential'] ?? null) && hash_equals(hash('sha256', (string) $user->password), $session['credential']) ? new IdentityContext($user->id, $role, null, null) : null;
+            $isSchoolManager = $this->managerSchools($user->id)->exists();
+
+            return $user->super_admin && ! $isSchoolManager && is_string($session['credential'] ?? null) && hash_equals(hash('sha256', (string) $user->password), $session['credential']) ? new IdentityContext($user->id, $role, null, null) : null;
         }
         $membership = DB::table('memberships as m')->join('membership_roles as r', function ($join) {
             $join->on('r.school_id', '=', 'm.school_id')->on('r.membership_id', '=', 'm.id');

@@ -72,6 +72,7 @@ final class SchoolService
     {
         $user = DB::table('users')->where('id', $userId)->where('active', true)->lockForUpdate()->first();
         abort_unless($user, 422, 'مدیر انتخاب‌شده فعال نیست.');
+        abort_if((bool) $user->super_admin, 422, 'ادمین سامانه نمی‌تواند مدیر مدرسه باشد.');
         $eligible = $user->manager_candidate || DB::table('memberships as m')->join('membership_roles as r', 'r.membership_id', '=', 'm.id')
             ->where('m.user_id', $userId)->where('m.active', true)->where('r.role', 'manager')->exists();
         abort_unless($eligible, 422, 'کاربر انتخاب‌شده مدیر مدرسه نیست.');

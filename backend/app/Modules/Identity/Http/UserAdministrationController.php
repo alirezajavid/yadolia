@@ -101,6 +101,15 @@ final class UserAdministrationController
         return $data;
     }
 
+    private function guardAdministratorEligibility(?string $id, array $data): void
+    {
+        if (! ($data['super_admin'] ?? false)) {
+            return;
+        }
+        abort_if(($data['manager_candidate'] ?? false) || ($id !== null && $this->assignedManager($id)), 422,
+            'مدیر مدرسه نمی‌تواند ادمین سامانه باشد.');
+    }
+
     private function audit(IdentityContext $actor, string $user, string $action, ?string $school = null): void
     {
         DB::table('audit_logs')->insert(['school_id' => $school, 'actor_id' => $actor->userId, 'entity_id' => $user, 'action' => $action, 'created_at' => now()]);
@@ -110,6 +119,7 @@ final class UserAdministrationController
     {
         $actor = $this->admin($request);
         $data = $this->profile($request);
+        $this->guardAdministratorEligibility(null, $data);
         $id = DB::transaction(function () use ($actor, $data): string {
             $this->lockAdministrators($actor);
             $id = (string) DB::table('users')->insertGetId([...$data, 'created_at' => now()]);
@@ -153,6 +163,7 @@ final class UserAdministrationController
             $this->lockAdministrators($actor);
             $user = DB::table('users')->where('id', $id)->lockForUpdate()->first();
             abort_unless($user, 404);
+            $this->guardAdministratorEligibility($id, $data);
             $this->protectLastAdministrator($user, $data);
             abort_if($id === (string) $actor->userId && (! $data['active'] || ! $data['super_admin'] || isset($data['password'])), 409, 'برای تغییر رمز خود از صفحه حساب استفاده کنید؛ نقش و وضعیت حساب خود را نمی‌توانید تغییر دهید.');
             abort_if($user->username !== null && empty($data['username']), 422, 'نام کاربری حساب فعال نمی‌تواند خالی باشد.');
