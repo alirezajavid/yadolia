@@ -14,7 +14,7 @@ const props=defineProps<{global?:boolean}>();
 const session=useSessionStore();
 const route=useRoute(), router=useRouter();
 const form=computed(()=>route.path.endsWith('/new')||route.path.endsWith('/edit'));
-const columns=[{name:'title',label:'عنوان بازی',field:'title',align:'right' as const},{name:'version',label:'نسخه',field:'version',align:'right' as const},{name:'published_at',label:'زمان انتشار',field:'published_at',align:'right' as const},{name:'actions',label:'عملیات',field:'id',align:'right' as const}];
+const columns=[{name:'title',label:'عنوان بازی',field:'title',align:'right' as const},{name:'version',label:'نسخه',field:'version',align:'left' as const},{name:'published_at',label:'زمان انتشار',field:'published_at',align:'left' as const},{name:'actions',label:'عملیات',field:'id',align:'right' as const}];
 function remove(g:Game){if(window.confirm('پیش‌نویس حذف شود؟'))void run(async()=>{await api('games/'+g.id+'/versions/'+g.version_id,'DELETE');await loadGames();});}
 async function fill(){
   const g=games.value.find(g=>g.version_id===route.params.id && g.id===route.params.gameId);

@@ -13,7 +13,7 @@ const route=useRoute();
 const conceptKey=ref<string|null>(null);
 const form=computed(()=>route.path.endsWith('/new')||route.path.endsWith('/edit'));
 const revise=ref('');
-const columns=[{name:'title',label:'متن سؤال',field:'title',align:'right' as const},{name:'version',label:'نسخه',field:'version',align:'right' as const},{name:'kind',label:'نوع',field:'kind',align:'right' as const},{name:'actions',label:'عملیات',field:'id',align:'right' as const}];
+const columns=[{name:'title',label:'متن سؤال',field:'title',align:'right' as const},{name:'version',label:'نسخه',field:'version',align:'left' as const},{name:'kind',label:'نوع',field:'kind',align:'left' as const},{name:'actions',label:'عملیات',field:'id',align:'right' as const}];
 function remove(q:Question){if(window.confirm('پیش‌نویس حذف شود؟'))void run(async()=>{await api('questions/'+q.question_id+'/versions/'+q.id,'DELETE');await loadQuestions();});}
 async function fill() {
   revise.value=''; pending.value=null; originalSkills.value=[]; conceptKey.value=null; skill.value='';
