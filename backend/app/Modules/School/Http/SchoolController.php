@@ -48,7 +48,7 @@ final class SchoolController
     public function create(Request $r): JsonResponse
     {
         $this->actor($r)->allow(Role::Admin);
-        $data = $r->validate(['name' => 'required|string|max:120', 'slug' => 'required|string|max:80|regex:/^[a-z0-9-]+$/|unique:schools,slug', 'manager_name' => 'required_without:manager_id|string|max:120', 'manager_id' => 'required_without:manager_name|integer|exists:users,id', 'address' => 'sometimes|required|string|max:500', 'grade_ids' => 'sometimes|required|array|min:1', 'grade_ids.*' => 'integer|distinct|exists:grades,id']);
+        $data = $r->validate(['name' => 'required|string|max:120', 'slug' => 'required|string|max:80|regex:/^[a-z0-9-]+$/|unique:schools,slug', 'manager_name' => 'required_without:manager_id|string|max:120', 'manager_id' => 'required_without:manager_name|integer|exists:users,id', 'address' => 'required_with:manager_id|string|max:500', 'grade_ids' => 'required_with:manager_id|array|min:1', 'grade_ids.*' => 'integer|distinct|exists:grades,id']);
 
         return response()->json($this->schools->createSchool($this->actor($r), $data), 201);
     }

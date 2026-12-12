@@ -37,9 +37,31 @@ final class AuthController
 
     public function login(Request $request): JsonResponse
     {
-        $data = $request->validate(['username' => ['required', 'string', 'max:80'], 'password' => ['required', 'string', 'max:128'], 'school_id' => $this->role($request) === Role::Manager ? ['nullable', 'string', 'max:80'] : ['nullable', 'string', 'regex:/^[1-9][0-9]{0,18}$/']]);
+        $data = $request->validate(['username' => ['required', 'string', 'max:80'], 'password' => ['required', 'string', 'max:128'], 'choose_school' => ['sometimes', 'boolean'], 'school_id' => $this->role($request) === Role::Manager ? ['nullable', 'string', 'max:80'] : ['nullable', 'string', 'regex:/^[1-9][0-9]{0,18}$/']]);
 
-        return $this->start($request, $this->identity->passwordSession($this->role($request), $data['username'], $data['password'], $data['school_id'] ?? null));
+        return $this->start($request, $this->identity->passwordSession($this->role($request), $data['username'], $data['password'], $data['school_id'] ?? null, $this->role($request) === Role::Manager && ($data['choose_school'] ?? false)));
+    }
+
+    public function managerSchools(Request $request): JsonResponse
+    {
+        $context = IdentityContext::from($request);
+        $context->allow(Role::Manager);
+
+        return response()->json($this->identity->managerSchools($context->userId)->get());
+    }
+
+    public function selectSchool(Request $request): JsonResponse
+    {
+        $context = IdentityContext::from($request);
+        $context->allow(Role::Manager);
+        abort_unless($context->schoolId === null, 409, 'برای انتخاب مدرسه دیگر دوباره وارد شوید.');
+        $data = $request->validate(['school_id' => ['required', 'string', 'regex:/^[1-9][0-9]{0,18}$/']]);
+        $session = $request->session()->get('identity');
+        $session['school_id'] = $data['school_id'];
+        unset($session['school_selection_pending']);
+        abort_unless($this->identity->resolve($session), 403, 'به این مدرسه دسترسی ندارید.');
+
+        return $this->start($request, $session);
     }
 
     public function exchange(Request $request): JsonResponse

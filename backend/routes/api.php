@@ -38,6 +38,8 @@ Route::prefix('v1')->group(function (): void {
             Route::post('redeem-invitation', [AuthController::class, 'redeem'])->middleware('throttle:10,1,redeem');
             Route::middleware(RequireRoleSession::class)->group(function (): void {
                 Route::get('me', [AuthController::class, 'me']);
+                Route::get('available-schools', [AuthController::class, 'managerSchools']);
+                Route::post('select-school', [AuthController::class, 'selectSchool'])->middleware('throttle:10,1,select-school');
                 Route::patch('account/password', [AuthController::class, 'changePassword'])->middleware('throttle:5,1,password-change');
                 Route::post('logout', [AuthController::class, 'logout']);
                 Route::get('users', [UserAdministrationController::class, 'index']);

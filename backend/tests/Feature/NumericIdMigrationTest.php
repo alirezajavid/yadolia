@@ -12,7 +12,7 @@ use Illuminate\Support\Str;
 it('copies legacy records and their references before switching to auto increment identifiers', function (): void {
     $migration = 'database/migrations/2026_12_11_000002_convert_domain_ids_to_auto_increment.php';
     $paths = array_map(fn (string $file) => 'database/migrations/'.basename($file), glob(database_path('migrations/*.php')));
-    $legacy = array_values(array_filter($paths, fn (string $path) => $path !== $migration));
+    $legacy = array_values(array_filter($paths, fn (string $path) => strcmp($path, $migration) < 0));
 
     try {
         expect(Artisan::call('migrate:fresh', ['--path' => $legacy, '--force' => true]))->toBe(0);

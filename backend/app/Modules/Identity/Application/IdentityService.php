@@ -12,6 +12,15 @@ use Illuminate\Support\Str;
 
 final class IdentityService
 {
+    public function managerSchools(string $userId)
+    {
+        return DB::table('memberships as m')->join('membership_roles as r', function ($join): void {
+            $join->on('r.school_id', '=', 'm.school_id')->on('r.membership_id', '=', 'm.id');
+        })->join('schools as s', 's.id', '=', 'm.school_id')
+            ->where('m.user_id', $userId)->where('m.active', true)->where('s.active', true)->where('r.role', Role::Manager->value)
+            ->select('s.id', 's.name')->distinct()->orderBy('s.name')->orderBy('s.id');
+    }
+
     public function resolve(array $session): ?IdentityContext
     {
         $role = Role::tryFrom($session['role'] ?? '');
@@ -24,6 +33,9 @@ final class IdentityService
         }
         if ($role === Role::Manager && (! is_string($session['credential'] ?? null) || ! hash_equals(hash('sha256', (string) $user->password), $session['credential']))) {
             return null;
+        }
+        if ($role === Role::Manager && ($session['school_selection_pending'] ?? false) === true && ($session['school_id'] ?? null) === null) {
+            return $this->managerSchools($user->id)->exists() ? new IdentityContext($user->id, $role, null, null) : null;
         }
         if ($role === Role::Admin) {
             return $user->super_admin && is_string($session['credential'] ?? null) && hash_equals(hash('sha256', (string) $user->password), $session['credential']) ? new IdentityContext($user->id, $role, null, null) : null;
@@ -61,7 +73,7 @@ final class IdentityService
         return new IdentityContext($user->id, $role, $membership->school_id, $membership->id);
     }
 
-    public function passwordSession(Role $role, string $username, string $password, ?string $school): array
+    public function passwordSession(Role $role, string $username, string $password, ?string $school, bool $chooseSchool = false): array
     {
         abort_if(strlen($password) > 72 || str_contains($password, "\0"), 401, 'نام کاربری یا رمز عبور معتبر نیست.');
         if ($role === Role::Manager && $school !== null) {
@@ -73,6 +85,13 @@ final class IdentityService
         $hash = $user?->password ?? '$2y$12$4T5.d84nQM8hZfN3k2R3kOe7HbHnFbOkeuPH/pmj0zpd9kZEIUS4C';
         $valid = Hash::check($password, $hash);
         abort_unless($user && $user->password && $valid, 401, 'نام کاربری یا رمز عبور معتبر نیست.');
+        if ($role === Role::Manager && $school === null && $chooseSchool) {
+            $session = ['user_id' => $user->id, 'role' => $role->value, 'school_id' => null, 'method' => 'password',
+                'credential' => hash('sha256', $user->password), 'school_selection_pending' => true];
+            abort_unless($this->resolve($session), 401, 'نام کاربری یا رمز عبور معتبر نیست.');
+
+            return $session;
+        }
         if ($role !== Role::Admin && $school === null) {
             $schools = DB::table('memberships as m')->join('membership_roles as r', function ($join) {
                 $join->on('r.school_id', '=', 'm.school_id')->on('r.membership_id', '=', 'm.id');

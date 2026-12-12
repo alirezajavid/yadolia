@@ -14,9 +14,16 @@ final class CurriculumController
 {
     public function grades(Request $r): JsonResponse
     {
-        IdentityContext::from($r);
+        $actor = IdentityContext::from($r);
+        $grades = DB::table('grades');
+        if ($actor->schoolId !== null) {
+            $offered = DB::table('school_grades')->where('school_id', $actor->schoolId);
+            if ((clone $offered)->exists()) {
+                $grades->whereIn('id', $offered->select('grade_id'));
+            }
+        }
 
-        return response()->json(DB::table('grades')->orderBy('level')->get());
+        return response()->json($grades->orderBy('level')->get());
     }
 
     public function subjects(Request $r): JsonResponse

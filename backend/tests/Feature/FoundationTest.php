@@ -553,3 +553,37 @@ it('seeds three school managers and requires changing the initial password befor
     api($this, 'admin', 'PATCH', 'schools/'.$school->id, ['name' => $school->name, 'active' => true, 'manager_id' => $other, 'manager_name' => 'نام نادرست'], $admin)->assertUnprocessable();
     api($this, 'admin', 'PATCH', 'schools/'.$school->id, ['name' => $school->name, 'active' => true, 'manager_id' => $user->id, 'manager_name' => 'خانم پیرایش'], $admin)->assertOk();
 });
+
+it('allows an admin to assign one manager to multiple schools and requires an authorized selection after login', function (): void {
+    $admin = login($this, 'admin', 'root-test');
+    $profile = [
+        'first_name' => 'Test', 'last_name' => 'Manager', 'username' => 'multi-manager',
+        'national_id' => '1234567891', 'mobile' => '09123456789', 'password' => 'Testing123456',
+        'active' => true, 'manager_candidate' => true, 'super_admin' => false,
+    ];
+    $managerId = api($this, 'admin', 'POST', 'users', $profile, $admin)->assertCreated()->json('id');
+    $grade = DB::table('grades')->where('level', 4)->value('id');
+    $schoolIds = [];
+    foreach (['multi-first', 'multi-second'] as $slug) {
+        $schoolIds[] = api($this, 'admin', 'POST', 'schools', ['name' => $slug, 'slug' => $slug,
+            'address' => 'School address', 'grade_ids' => [$grade], 'manager_id' => $managerId], $admin)->assertCreated()->json('id');
+    }
+    expect(DB::table('memberships')->where('user_id', $managerId)->count())->toBe(2);
+    expect(Hash::check('Testing123456', DB::table('users')->where('id', $managerId)->value('password')))->toBeTrue();
+    api($this, 'admin', 'DELETE', 'users/'.$managerId, [], $admin)->assertConflict();
+    $manager = [];
+    api($this, 'manager', 'GET', 'csrf', [], $manager)->assertOk();
+    api($this, 'manager', 'POST', 'login', ['username' => 'multi-manager', 'password' => 'Testing123456', 'choose_school' => true], $manager)->assertOk()->assertJsonPath('school_id', null);
+    api($this, 'manager', 'GET', 'me', [], $manager)->assertOk()->assertJsonPath('school_id', null);
+    api($this, 'manager', 'GET', 'classrooms', [], $manager)->assertForbidden();
+    api($this, 'manager', 'GET', 'available-schools', [], $manager)->assertOk()->assertJsonCount(2);
+    api($this, 'manager', 'POST', 'select-school', ['school_id' => '999999'], $manager)->assertForbidden();
+    api($this, 'manager', 'POST', 'select-school', ['school_id' => $schoolIds[0]], $manager)->assertOk()->assertJsonPath('school_id', $schoolIds[0]);
+    api($this, 'manager', 'GET', 'grades', [], $manager)->assertOk()->assertJsonCount(1)->assertJsonPath('0.id', $grade);
+    api($this, 'manager', 'GET', 'users', [], $manager)->assertForbidden();
+    api($this, 'manager', 'GET', 'classrooms', [], $manager)->assertOk();
+    api($this, 'manager', 'POST', 'select-school', ['school_id' => $schoolIds[1]], $manager)->assertConflict();
+    api($this, 'manager', 'POST', 'logout', [], $manager)->assertOk();
+    api($this, 'manager', 'POST', 'login', ['username' => 'multi-manager', 'password' => 'Testing123456', 'choose_school' => true], $manager)->assertOk();
+    api($this, 'manager', 'POST', 'select-school', ['school_id' => $schoolIds[1]], $manager)->assertOk()->assertJsonPath('school_id', $schoolIds[1]);
+});

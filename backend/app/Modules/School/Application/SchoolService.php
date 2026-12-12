@@ -155,6 +155,8 @@ final class SchoolService
             $this->entitlements->classroom($school, $plan);
             abort_unless(DB::table('academic_years')->where('school_id', $school)->where('id', $data['academic_year_id'])->exists(), 404);
             abort_unless(DB::table('grades')->where('id', $data['grade_id'])->exists(), 422);
+            $offered = DB::table('school_grades')->where('school_id', $school);
+            abort_if((clone $offered)->exists() && ! $offered->where('grade_id', $data['grade_id'])->exists(), 422, 'این پایه در مدرسه تعریف نشده است.');
             abort_if(DB::table('classrooms')->where('school_id', $school)->where('academic_year_id', $data['academic_year_id'])->where('name', $data['name'])->exists(), 409);
             $id = (string) DB::table('classrooms')->insertGetId(['school_id' => $school, ...$data, 'created_at' => now(), 'updated_at' => now()]);
 

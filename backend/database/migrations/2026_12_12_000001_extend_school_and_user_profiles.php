@@ -27,7 +27,10 @@ return new class extends Migration
             $table->foreignId('grade_id')->constrained('grades');
             $table->unique(['school_id', 'grade_id']);
         });
-        DB::table('school_grades')->insertUsing(['school_id', 'grade_id'], DB::table('classrooms')->select('school_id', 'grade_id')->distinct());
+        // Existing schools have not declared their full grade range yet.
+        // Leave those ranges unset until the administrator configures them.
+        DB::table('users')->whereIn('id', DB::table('memberships as m')->join('membership_roles as r', 'r.membership_id', '=', 'm.id')
+            ->where('r.role', 'manager')->where('m.active', true)->select('m.user_id'))->update(['manager_candidate' => true]);
     }
 
     public function down(): void

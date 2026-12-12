@@ -50,7 +50,10 @@ final class UserAdministrationController
 
     private function digits(string $value): string
     {
-        return strtr(trim($value), array_combine(preg_split('//u', '۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩', -1, PREG_SPLIT_NO_EMPTY), str_split('01234567890123456789')));
+        return strtr(trim($value), [
+            '۰' => '0', '۱' => '1', '۲' => '2', '۳' => '3', '۴' => '4', '۵' => '5', '۶' => '6', '۷' => '7', '۸' => '8', '۹' => '9',
+            '٠' => '0', '١' => '1', '٢' => '2', '٣' => '3', '٤' => '4', '٥' => '5', '٦' => '6', '٧' => '7', '٨' => '8', '٩' => '9',
+        ]);
     }
 
     private function profile(Request $request, ?string $id = null): array
@@ -67,8 +70,8 @@ final class UserAdministrationController
             'first_name' => 'required|string|max:60',
             'last_name' => 'required|string|max:60',
             'username' => ['nullable', $id === null ? 'required' : 'present', 'string', 'regex:/^[a-z0-9_.-]{3,80}$/', Rule::unique('users', 'username')->ignore($id)],
-            'national_id' => [$id === null ? 'required' : 'nullable', 'string', 'regex:/^[0-9]{10}$/', Rule::unique('users', 'national_id')->ignore($id)],
-            'mobile' => [$id === null ? 'required' : 'nullable', 'string', 'regex:/^09[0-9]{9}$/'],
+            'national_id' => [$id === null && $request->boolean('manager_candidate') ? 'required' : 'nullable', 'string', 'regex:/^[0-9]{10}$/', Rule::unique('users', 'national_id')->ignore($id)],
+            'mobile' => [$id === null && $request->boolean('manager_candidate') ? 'required' : 'nullable', 'string', 'regex:/^09[0-9]{9}$/'],
             'password' => [$id === null ? 'required' : 'nullable', 'string', 'min:12', 'max:72'],
             'super_admin' => 'required|boolean',
             'manager_candidate' => 'required|boolean',
@@ -90,6 +93,9 @@ final class UserAdministrationController
             unset($data['password']);
         }
         $data['name'] = trim($data['first_name'].' '.$data['last_name']);
+        if (isset($data['password'])) {
+            abort_if(empty($data['username']), 422, 'برای تعیین رمز عبور، نام کاربری لازم است.');
+        }
         $data['updated_at'] = now();
 
         return $data;
@@ -105,6 +111,7 @@ final class UserAdministrationController
         $actor = $this->admin($request);
         $data = $this->profile($request);
         $id = DB::transaction(function () use ($actor, $data): string {
+            $this->lockAdministrators($actor);
             $id = (string) DB::table('users')->insertGetId([...$data, 'created_at' => now()]);
             $this->audit($actor, $id, 'admin.user.created');
 
@@ -120,16 +127,25 @@ final class UserAdministrationController
             ->where('m.user_id', $id)->where('m.active', true)->where('r.role', 'manager')->exists();
     }
 
+    private function lockAdministrators(IdentityContext $actor): void
+    {
+        $admins = DB::table('users')->where('super_admin', true)->where('active', true)->orderBy('id')->lockForUpdate()->pluck('id');
+        abort_unless($admins->contains($actor->userId), 403);
+    }
+
     public function update(Request $request): JsonResponse
     {
         $actor = $this->admin($request);
         $id = (string) $request->route('user');
         $data = $this->profile($request, $id);
         DB::transaction(function () use ($actor, $id, $data): void {
+            $this->lockAdministrators($actor);
             $user = DB::table('users')->where('id', $id)->lockForUpdate()->first();
             abort_unless($user, 404);
             abort_if($id === (string) $actor->userId && (! $data['active'] || ! $data['super_admin'] || isset($data['password'])), 409, 'برای تغییر رمز خود از صفحه حساب استفاده کنید؛ نقش و وضعیت حساب خود را نمی‌توانید تغییر دهید.');
-            abort_if(! $data['active'] && $this->assignedManager($id), 409, 'ابتدا مدیر مدارس مرتبط را تغییر دهید.');
+            abort_if($user->username !== null && empty($data['username']), 422, 'نام کاربری حساب فعال نمی‌تواند خالی باشد.');
+            abort_if($data['super_admin'] && (empty($data['username']) || (! $user->password && ! isset($data['password']))), 422, 'برای ادمین نام کاربری و رمز عبور لازم است.');
+            abort_if((! $data['active'] || ! $data['manager_candidate']) && $this->assignedManager($id), 409, 'ابتدا مدیر مدارس مرتبط را تغییر دهید.');
             DB::table('users')->where('id', $id)->update($data);
             $this->audit($actor, $id, 'admin.user.updated');
         });
@@ -143,6 +159,7 @@ final class UserAdministrationController
         $id = (string) $request->route('user');
         abort_if($id === (string) $actor->userId, 409, 'حساب خود را نمی‌توانید حذف کنید.');
         DB::transaction(function () use ($actor, $id): void {
+            $this->lockAdministrators($actor);
             abort_unless(DB::table('users')->where('id', $id)->lockForUpdate()->first(), 404);
             abort_if($this->assignedManager($id), 409, 'ابتدا مدیر مدارس مرتبط را تغییر دهید.');
             DB::table('users')->where('id', $id)->update(['active' => false, 'updated_at' => now()]);
@@ -192,10 +209,21 @@ final class UserAdministrationController
             $dependent = match ($role) {
                 'teacher' => DB::table('teacher_assignments')->where('school_id', $school)->where('teacher_membership_id', $membership->id)->whereNull('ends_at')->exists(),
                 'parent' => DB::table('parent_links')->where('school_id', $school)->where('parent_membership_id', $membership->id)->whereNull('revoked_at')->exists(),
-                'student' => DB::table('enrollments as e')->join('student_profiles as p', 'p.id', '=', 'e.student_id')->where('p.membership_id', $membership->id)->where('p.school_id', $school)->whereNull('e.left_at')->exists(),
+                'student' => DB::table('student_profiles')->where('school_id', $school)->where('membership_id', $membership->id)->where(function ($q): void {
+                    $q->whereExists(function ($sub): void {
+                        $sub->selectRaw('1')->from('enrollments')->whereColumn('student_id', 'student_profiles.id')->whereNull('left_at');
+                    })->orWhereExists(function ($sub): void {
+                        $sub->selectRaw('1')->from('parent_links')->whereColumn('student_id', 'student_profiles.id')->whereNull('revoked_at');
+                    });
+                })->exists(),
+                default => true,
             };
             abort_if($dependent, 409, 'ابتدا وابستگی‌های فعال این نقش را پایان دهید.');
             abort_unless(DB::table('membership_roles')->where(['school_id' => $school, 'membership_id' => $membership->id, 'role' => $role])->delete(), 404);
+            if ($role === 'student') {
+                $student = DB::table('student_profiles')->where('school_id', $school)->where('membership_id', $membership->id)->value('id');
+                DB::table('student_access_grants')->where('school_id', $school)->where('student_id', $student)->whereNull('revoked_at')->update(['revoked_at' => now()]);
+            }
             $this->audit($actor, $id, 'admin.user.role.removed', $school);
         });
 

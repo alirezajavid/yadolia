@@ -28,6 +28,10 @@ final class RequireRoleSession
             abort_unless(in_array($request->route()->getActionMethod(), ['me', 'logout', 'changePassword'], true)
                 && $request->route()->getControllerClass() === AuthController::class, 403, 'ابتدا رمز عبور خود را تغییر دهید.');
         }
+        if ($context->role === Role::Manager && $context->schoolId === null) {
+            abort_unless($request->route()->getControllerClass() === AuthController::class
+                && in_array($request->route()->getActionMethod(), ['me', 'logout', 'changePassword', 'managerSchools', 'selectSchool'], true), 403, 'ابتدا مدرسه خود را انتخاب کنید.');
+        }
         $request->attributes->set(IdentityContext::class, $context);
 
         return $next($request);
