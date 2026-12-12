@@ -32,7 +32,8 @@ final class TextbookImporter
                 }
                 $key = ['system_id' => $system, 'official_code' => $data['id'], 'edition' => $year[1]];
                 DB::table('textbooks')->insertOrIgnore([...$key, 'title' => $data['title'],
-                    'source_url' => $data['files'][0]['source_url'], 'published' => false]);
+                    'source_url' => $data['files'][0]['source_url'], 'storage_path' => $data['files'][0]['local_path'], 'published' => false]);
+                DB::table('textbooks')->where($key)->whereNull('storage_path')->update(['storage_path' => $data['files'][0]['local_path']]);
                 DB::table('textbooks')->where($key)->update([
                     'source_metadata' => json_encode($record, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE),
                 ]);

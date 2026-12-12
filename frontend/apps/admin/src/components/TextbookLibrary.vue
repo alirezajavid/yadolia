@@ -1,101 +1,326 @@
 <script setup lang="ts">
-import { onMounted, ref, computed } from 'vue';
+import { computed, onMounted, reactive, ref } from 'vue';
 import { useQuasar } from 'quasar';
 import { api } from '@/stores/session';
-interface Book { id: number; title: string; official_code: string; edition: string; grade_id: number; track_title: string | null; branch_title: string | null; published: boolean }
-interface Grade { id: number; level: number; title: string }
-interface Page { data: Book[]; current_page: number; last_page: number }
+
+type Grade = { id: number; level: number; title: string; stage_id: number | null };
+type Subject = { id: number; title: string; grade_id: number };
+type Track = { id: number; title: string; stage_id: number; branch_title: string; group_title: string };
+type Placement = {
+  grade_id: number;
+  subject_id: number;
+  track_id: number | null;
+  grade_title?: string;
+  subject_title?: string;
+  track_title?: string | null;
+};
+type Book = {
+  id: number;
+  title: string;
+  official_code: string;
+  edition: string;
+  source_url: string;
+  storage_path: string | null;
+  study_url: string;
+  published: boolean;
+  grade_id: number;
+  grade_title: string;
+  subject_id: number;
+  subject_title: string;
+  track_id: number | null;
+  track_title: string | null;
+  branch_title: string | null;
+  group_title: string | null;
+};
+type BookDetail = Omit<Book, 'grade_id' | 'grade_title' | 'subject_id' | 'subject_title' | 'track_id' | 'track_title' | 'branch_title' | 'group_title'> & { placements: Placement[] };
+type Page = { data: Book[]; current_page: number; last_page: number };
+type PlacementInput = { grade_id: number | null; subject_id: number | null; track_id: number | null };
+
 const $q = useQuasar();
-const grades = ref<Grade[]>([]), books = ref<Book[]>([]);
-const selected = ref<string | null>(null), search = ref(''), destination = ref<number | null>(null);
-const moving = ref<Book | null>(null);
-const page = ref(1), lastPage = ref(1), busy = ref(false), error = ref('');
-const activeGrade = computed(() => grades.value.find(g => String(g.id) === selected.value));
-const nodes = computed(() => [
-  { id: 'primary', label: 'ابتدایی', children: grades.value.filter(g => g.level <= 6).map(g => ({ id: String(g.id), label: g.title })) },
-  { id: 'middle', label: 'متوسطه اول', children: grades.value.filter(g => g.level >= 7 && g.level <= 9).map(g => ({ id: String(g.id), label: g.title })) },
-  { id: 'upper', label: 'متوسطه دوم', children: grades.value.filter(g => g.level >= 10).map(g => ({ id: String(g.id), label: g.title })) },
-]);
-async function load(target = 1) {
-  const grade = activeGrade.value;
-  if (!grade) { books.value = []; return; }
-  busy.value = true; error.value = '';
-  try {
-    const result = await api<Page>('library?grade_id=' + grade.id + '&page=' + target);
-    if (activeGrade.value?.id !== grade.id) return;
-    books.value = result.data; page.value = result.current_page; lastPage.value = result.last_page;
-  } catch (e) { error.value = e instanceof Error ? e.message : 'دریافت کتابخانه ممکن نشد.'; }
-  finally { busy.value = false; }
-}
-const visible = computed(() => {
-  const map = new Map<number, Book & { tracks: string[] }>();
-  for (const book of books.value) {
-    if (!map.has(book.id)) map.set(book.id, { ...book, tracks: [] });
-    const label = [book.branch_title, book.track_title].filter(Boolean).join(' / ');
-    if (label) map.get(book.id)?.tracks.push(label);
-  }
-  return [...map.values()].filter(b => [b.title, b.edition, ...b.tracks].join(' ').includes(search.value || ''));
+const grades = ref<Grade[]>([]);
+const tracks = ref<Track[]>([]);
+const subjects = reactive<Record<string, Subject[]>>({});
+const books = ref<Book[]>([]);
+const selected = ref<string | null>(null);
+const search = ref('');
+const page = ref(1);
+const lastPage = ref(1);
+const busy = ref(false);
+const error = ref('');
+const message = ref('');
+const form = ref(false);
+const editingId = ref<number | null>(null);
+const placements = ref<PlacementInput[]>([]);
+const fields = reactive({
+  title: '',
+  official_code: '',
+  edition: '',
+  source_url: '',
+  storage_path: '',
+  published: false,
 });
-function remove(book: Book) {
-  const grade = activeGrade.value;
-  if (!grade) return;
-  $q.dialog({ title: 'حذف از پایه', message: 'کتاب «' + book.title + '» فقط از این پایه حذف شود؟', cancel: true, persistent: true }).onOk(() => {
-    void (async () => {
-      try { await api('library/' + book.id + '/grades/' + grade.id, 'DELETE'); await load(); }
-      catch (e) { error.value = e instanceof Error ? e.message : 'حذف انجام نشد.'; }
-    })();
+
+const activeGrade = computed(() => grades.value.find((grade) => String(grade.id) === selected.value));
+const nodes = computed(() => [
+  { id: 'primary', label: 'ابتدایی', children: grades.value.filter((grade) => grade.level <= 6).map((grade) => ({ id: String(grade.id), label: grade.title })) },
+  { id: 'middle', label: 'متوسطه اول', children: grades.value.filter((grade) => grade.level >= 7 && grade.level <= 9).map((grade) => ({ id: String(grade.id), label: grade.title })) },
+  { id: 'upper', label: 'متوسطه دوم', children: grades.value.filter((grade) => grade.level >= 10).map((grade) => ({ id: String(grade.id), label: grade.title })) },
+]);
+const visible = computed(() => {
+  const grouped = new Map<number, Book & { subjects: string[]; tracks: string[]; grades: string[] }>();
+  for (const book of books.value) {
+    const current = grouped.get(book.id);
+    const item = current || { ...book, subjects: [], tracks: [], grades: [] };
+    if (book.subject_title && !item.subjects.includes(book.subject_title)) item.subjects.push(book.subject_title);
+    const track = [book.branch_title, book.group_title, book.track_title].filter(Boolean).join(' / ');
+    if (track && !item.tracks.includes(track)) item.tracks.push(track);
+    if (book.grade_title && !item.grades.includes(book.grade_title)) item.grades.push(book.grade_title);
+    grouped.set(book.id, item);
+  }
+  return [...grouped.values()];
+});
+
+async function run(action: () => Promise<void>) {
+  busy.value = true;
+  error.value = '';
+  try { await action(); } catch (cause) { error.value = cause instanceof Error ? cause.message : 'عملیات کتابخانه انجام نشد.'; } finally { busy.value = false; }
+}
+
+async function loadSubjects(gradeId: number | null) {
+  if (!gradeId) return;
+  const key = String(gradeId);
+  if (!subjects[key]) subjects[key] = await api<Subject[]>('grades/' + gradeId + '/subjects');
+}
+
+async function loadStructure() {
+  const [gradeRows, structure] = await Promise.all([
+    api<Grade[]>('grades'),
+    api<{ tracks: Track[] }>('education-structure'),
+  ]);
+  grades.value = gradeRows;
+  tracks.value = structure.tracks;
+  const firstGrade = grades.value[0];
+  if (!selected.value && firstGrade) selected.value = String(firstGrade.id);
+  await Promise.all(grades.value.map((grade) => loadSubjects(grade.id)));
+}
+
+async function load(target = 1) {
+  if (!activeGrade.value) { books.value = []; return; }
+  const query = new URLSearchParams({ grade_id: String(activeGrade.value.id), page: String(target) });
+  if (search.value.trim()) query.set('search', search.value.trim());
+  const result = await api<Page>('library?' + query.toString());
+  books.value = result.data;
+  page.value = result.current_page;
+  lastPage.value = result.last_page;
+}
+
+function selectGrade(id: string | null) {
+  selected.value = id;
+  void run(() => load(1));
+}
+
+function resetForm() {
+  editingId.value = null;
+  fields.title = '';
+  fields.official_code = '';
+  fields.edition = '';
+  fields.source_url = '';
+  fields.storage_path = '';
+  fields.published = false;
+  const firstPlacement = { grade_id: activeGrade.value?.id || grades.value[0]?.id || null, subject_id: null, track_id: null };
+  placements.value = [firstPlacement];
+  if (firstPlacement.grade_id) void loadSubjects(firstPlacement.grade_id);
+}
+
+function newBook() {
+  resetForm();
+  form.value = true;
+}
+
+async function editBook(id: number) {
+  await run(async () => {
+    const book = await api<BookDetail>('library/' + id);
+    editingId.value = book.id;
+    fields.title = book.title;
+    fields.official_code = book.official_code;
+    fields.edition = book.edition;
+    fields.source_url = book.source_url;
+    fields.storage_path = book.storage_path || '';
+    fields.published = Boolean(book.published);
+    placements.value = book.placements.map((placement) => ({ grade_id: placement.grade_id, subject_id: placement.subject_id, track_id: placement.track_id }));
+    await Promise.all(placements.value.map((placement) => loadSubjects(placement.grade_id)));
+    form.value = true;
   });
 }
-async function move() {
-  if (!moving.value || !destination.value || !activeGrade.value) return;
-  try {
-    await api('library/' + moving.value.id + '/grades/' + activeGrade.value.id, 'PATCH', { grade_id: destination.value });
-    moving.value = null; await load();
-  } catch (e) { error.value = e instanceof Error ? e.message : 'انتقال انجام نشد.'; }
+
+function addPlacement() {
+  placements.value.push({ grade_id: activeGrade.value?.id || grades.value[0]?.id || null, subject_id: null, track_id: null });
 }
-onMounted(async () => {
-  try { grades.value = await api<Grade[]>('grades'); }
-  catch (e) { error.value = e instanceof Error ? e.message : 'دریافت پایه‌ها ممکن نشد.'; }
+
+function removePlacement(index: number) {
+  if (placements.value.length > 1) placements.value.splice(index, 1);
+}
+
+async function setPlacementGrade(placement: PlacementInput, value: number | null) {
+  placement.grade_id = value == null ? null : Number(value);
+  placement.subject_id = null;
+  placement.track_id = null;
+  await loadSubjects(placement.grade_id);
+}
+
+function subjectOptions(placement: PlacementInput) {
+  return placement.grade_id ? subjects[String(placement.grade_id)] || [] : [];
+}
+
+function trackOptions(placement: PlacementInput) {
+  const grade = grades.value.find((item) => item.id === placement.grade_id);
+  return grade?.stage_id == null ? [] : tracks.value.filter((track) => track.stage_id === grade.stage_id);
+}
+
+function trackLabel(track: Track) {
+  return [track.branch_title, track.group_title, track.title].filter(Boolean).join(' / ');
+}
+
+async function save() {
+  await run(async () => {
+    const normalized = placements.value
+      .filter((placement) => placement.grade_id && placement.subject_id)
+      .map((placement) => ({ subject_id: Number(placement.subject_id), track_id: placement.track_id ? Number(placement.track_id) : null }));
+    if (!normalized.length) throw new Error('حداقل یک درس برای کتاب انتخاب کنید.');
+    const payload = {
+      title: fields.title.trim(),
+      official_code: fields.official_code.trim(),
+      edition: fields.edition.trim(),
+      source_url: fields.source_url.trim(),
+      storage_path: fields.storage_path.trim() || null,
+      published: fields.published,
+      placements: normalized,
+    };
+    await api(editingId.value ? 'library/' + editingId.value : 'library', editingId.value ? 'PATCH' : 'POST', payload);
+    message.value = editingId.value ? 'کتاب و طبقه‌بندی آن ذخیره شد.' : 'کتاب اضافه شد.';
+    form.value = false;
+    await load(page.value);
+  });
+}
+
+function removeFromGrade(book: Book & { grades: string[] }) {
+  const grade = activeGrade.value;
+  if (!grade) return;
+  $q.dialog({ title: 'حذف تخصیص پایه', message: 'کتاب «' + book.title + '» فقط از پایهٔ ' + grade.title + ' حذف شود؟', cancel: true, persistent: true }).onOk(() => {
+    void run(async () => {
+      await api('library/' + book.id + '/grades/' + grade.id, 'DELETE');
+      await load(page.value);
+    });
+  });
+}
+
+function deleteBook(book: Book) {
+  $q.dialog({ title: 'حذف کامل کتاب', message: 'کتاب «' + book.title + '» و همهٔ تخصیص‌های درسی آن حذف شود؟', cancel: true, persistent: true }).onOk(() => {
+    void run(async () => {
+      await api('library/' + book.id, 'DELETE');
+      message.value = 'کتاب حذف شد.';
+      await load(page.value);
+    });
+  });
+}
+
+onMounted(() => {
+  void run(async () => {
+    await loadStructure();
+    await load(1);
+  });
 });
 </script>
+
 <template>
   <section aria-label="مدیریت کتابخانه">
-    <h2 class="text-h5"><q-icon name="local_library" /> مدیریت کتابخانه درسی</h2>
-    <q-banner v-if="error" class="bg-orange-1" role="alert">{{ error }}</q-banner>
-    <div class="row q-col-gutter-md">
-      <div class="col-12 col-md-4">
-        <q-card flat bordered class="q-pa-sm">
-          <q-tree :nodes="nodes" node-key="id" v-model:selected="selected" default-expand-all @update:selected="load(1)" />
-        </q-card>
-      </div>
-      <div class="col-12 col-md-8">
-        <h3 class="text-h6">{{ activeGrade?.title || 'یک پایه را انتخاب کنید' }}</h3>
-        <q-input v-model="search" outlined clearable label="جستجو در این صفحه" class="q-mb-md" />
-        <q-linear-progress v-if="busy" indeterminate />
-        <p v-if="activeGrade && !busy && !visible.length">کتابی یافت نشد.</p>
-        <q-card v-for="book in visible" :key="book.id" flat bordered class="q-pa-md q-mb-sm">
-          <h4 class="text-h6 q-ma-none">{{ book.title }}</h4>
-          <p>سال تحصیلی: {{ book.edition }} — کد: {{ book.official_code }}</p>
-          <p v-if="book.tracks.length">{{ [...new Set(book.tracks)].join('، ') }}</p>
-          <q-badge v-else-if="(activeGrade?.level || 0) >= 10" color="orange-9">نیازمند تعیین رشته</q-badge>
-          <q-badge v-if="!book.published" color="grey-8">پیش‌نویس</q-badge>
-          <div class="row q-gutter-sm q-mt-sm">
-            <q-btn flat icon="drive_file_move" label="انتقال به پایه" @click="moving = book; destination = null" />
-            <q-btn flat icon="delete_outline" color="negative" label="حذف از پایه" @click="remove(book)" />
-          </div>
-        </q-card>
-        <q-pagination v-if="lastPage > 1 && activeGrade" :model-value="page" :max="lastPage" :disable="busy" @update:model-value="load" />
+    <div v-if="!form" class="table-heading">
+      <h2 class="text-h5 q-ma-none"><q-icon name="local_library" /> مدیریت کتاب‌های درسی</h2>
+      <div class="table-actions">
+        <q-btn color="primary" icon="add" label="افزودن کتاب" @click="newBook" />
+        <q-btn flat round dense icon="refresh" aria-label="تازه‌سازی کتابخانه" :disable="busy" @click="run(() => load(page))"><q-tooltip>تازه‌سازی</q-tooltip></q-btn>
       </div>
     </div>
-    <q-dialog :model-value="!!moving" @update:model-value="v => { if (!v) moving = null }">
-      <q-card style="min-width: min(320px, 90vw)">
-        <q-card-section>انتقال کتاب {{ moving?.title }}</q-card-section>
-        <q-card-section>
-          <q-select v-model="destination" :options="grades.filter(g => g.id !== activeGrade?.id)" option-value="id" option-label="title" emit-value map-options outlined label="پایه مقصد" />
-          <p class="q-mt-sm">در پایه جدید رشته باید دوباره بررسی شود.</p>
-        </q-card-section>
-        <q-card-actions align="right"><q-btn flat label="انصراف" v-close-popup /><q-btn color="primary" label="انتقال" :disable="!destination" @click="move" /></q-card-actions>
-      </q-card>
-    </q-dialog>
+    <q-banner v-if="error" class="bg-orange-1 q-mb-md" role="alert">{{ error }}</q-banner>
+    <q-banner v-if="message" class="bg-green-1 q-mb-md" role="status">{{ message }}</q-banner>
+
+    <template v-if="!form">
+      <div class="row q-col-gutter-md">
+        <div class="col-12 col-md-4">
+          <q-card flat bordered class="q-pa-sm">
+            <q-tree :nodes="nodes" node-key="id" v-model:selected="selected" default-expand-all @update:selected="selectGrade" />
+          </q-card>
+        </div>
+        <div class="col-12 col-md-8">
+          <div class="row items-center q-col-gutter-sm q-mb-md">
+            <div class="col"><q-input v-model="search" outlined clearable label="جست‌وجو در عنوان، کد یا درس" @keyup.enter="load(1)" /></div>
+            <div class="col-auto"><q-btn color="primary" icon="search" aria-label="جست‌وجو" @click="load(1)" /></div>
+          </div>
+          <h3 class="text-h6">{{ activeGrade?.title || 'یک پایه را انتخاب کنید' }}</h3>
+          <q-linear-progress v-if="busy" indeterminate />
+          <p v-if="activeGrade && !busy && !visible.length">کتابی یافت نشد.</p>
+          <q-card v-for="book in visible" :key="book.id" flat bordered class="q-pa-md q-mb-sm">
+            <div class="row items-start justify-between q-col-gutter-sm">
+              <div class="col">
+                <h4 class="text-h6 q-ma-none">{{ book.title }}</h4>
+                <p class="q-my-sm">سال تحصیلی: {{ book.edition }} — کد رسمی: <span dir="ltr">{{ book.official_code }}</span></p>
+                <p v-if="book.subjects.length" class="q-my-sm">درس‌ها: {{ book.subjects.join('، ') }}</p>
+                <p v-if="book.tracks.length" class="q-my-sm">رشته‌ها: {{ book.tracks.join('، ') }}</p>
+                <q-badge v-if="!book.published" color="grey-8">پیش‌نویس</q-badge>
+              </div>
+              <div class="row q-gutter-xs">
+                <q-btn flat color="primary" icon="open_in_new" label="مطالعه" :href="book.study_url || book.source_url" target="_blank" rel="noopener noreferrer" />
+                <q-btn flat color="primary" icon="edit" label="ویرایش" @click="editBook(book.id)" />
+                <q-btn flat color="negative" icon="delete_forever" label="حذف کامل" @click="deleteBook(book)" />
+                <q-btn flat color="negative" icon="remove_circle_outline" label="حذف از این پایه" @click="removeFromGrade(book)" />
+              </div>
+            </div>
+          </q-card>
+          <q-pagination v-if="lastPage > 1 && activeGrade" v-model="page" :max="lastPage" :disable="busy" @update:model-value="load" />
+        </div>
+      </div>
+    </template>
+
+    <q-card v-else flat bordered class="q-pa-md">
+      <div class="row items-center justify-between q-mb-md">
+        <h3 class="text-h6 q-ma-none">{{ editingId ? 'ویرایش کتاب درسی' : 'افزودن کتاب درسی' }}</h3>
+        <q-btn flat icon="arrow_back" label="بازگشت" @click="form = false" />
+      </div>
+      <q-form class="admin-form q-gutter-lg" @submit="save">
+        <div class="form-grid">
+          <q-input v-model="fields.title" outlined label="عنوان کتاب" required maxlength="200" />
+          <q-input v-model="fields.official_code" outlined label="کد رسمی کتاب" dir="ltr" required maxlength="80" />
+          <q-input v-model="fields.edition" outlined label="سال تحصیلی (مثال: 1405-1406)" dir="ltr" required maxlength="30" />
+          <q-toggle v-model="fields.published" label="قابل نمایش برای کاربران" />
+          <q-input v-model="fields.source_url" class="form-span" outlined label="نشانی رسمی PDF" dir="ltr" type="url" required />
+          <q-input v-model="fields.storage_path" class="form-span" outlined label="مسیر PDF محلی (اختیاری)" dir="ltr" hint="نمونه: docs/book/grade-01/book.pdf" />
+        </div>
+        <q-separator />
+        <div class="row items-center justify-between">
+          <div><h4 class="text-subtitle1 q-ma-none">تخصیص درسی</h4><p class="text-caption q-ma-none">هر کتاب می‌تواند به چند پایه، درس و رشته متصل شود.</p></div>
+          <q-btn flat color="primary" icon="add" label="افزودن تخصیص" @click="addPlacement" />
+        </div>
+        <q-card v-for="(placement, index) in placements" :key="index" flat bordered class="q-pa-md">
+          <div class="row q-col-gutter-md items-end">
+            <div class="col-12 col-md-3">
+              <q-select v-model="placement.grade_id" outlined :options="grades" option-label="title" option-value="id" emit-value map-options label="پایه" @update:model-value="setPlacementGrade(placement, $event)" />
+            </div>
+            <div class="col-12 col-md-4">
+              <q-select v-model="placement.subject_id" outlined :options="subjectOptions(placement)" option-label="title" option-value="id" emit-value map-options label="درس" :disable="!placement.grade_id" />
+            </div>
+            <div v-if="(grades.find((grade) => grade.id === placement.grade_id)?.level || 0) >= 10" class="col-12 col-md-4">
+              <q-select v-model="placement.track_id" outlined :options="trackOptions(placement)" :option-label="trackLabel" option-value="id" emit-value map-options label="رشته" :disable="!placement.subject_id" />
+            </div>
+            <div class="col-auto">
+              <q-btn flat round color="negative" icon="delete_outline" aria-label="حذف تخصیص" :disable="placements.length <= 1" @click="removePlacement(index)" />
+            </div>
+          </div>
+        </q-card>
+        <div class="form-actions">
+          <q-btn type="submit" color="primary" icon="save" label="ذخیره کتاب" :disable="busy" />
+          <q-btn flat label="انصراف" @click="form = false" />
+        </div>
+      </q-form>
+    </q-card>
   </section>
 </template>
