@@ -41,7 +41,11 @@ it('copies legacy records and their references before switching to auto incremen
         expect(DB::table('subjects')->first()->grade_id)->toBe(DB::table('grades')->value('id'));
         expect(DB::table('audit_logs')->first()->legacy_entity_id)->toBe($school);
         expect(DB::table('audit_logs')->first()->entity_id)->toBe($newSchool);
-        expect(DB::table('old_users')->where('id', $user)->exists())->toBeTrue();
+        require_once database_path('migrations/support/NumericSchema.php');
+        expect(Schema::hasTable('old_users'))->toBeFalse();
+        foreach (NumericSchema::TABLES as $table) {
+            expect(Schema::hasTable('old_'.$table))->toBeFalse();
+        }
 
         $next = DB::table('schools')->insertGetId(['name' => 'Second school', 'slug' => 'second']);
         expect($next)->toBe(2);
@@ -49,7 +53,6 @@ it('copies legacy records and their references before switching to auto incremen
         expect(fn () => DB::table('subjects')->insert(['grade_id' => '999999', 'title' => 'Orphan']))
             ->toThrow(QueryException::class);
 
-        require_once database_path('migrations/support/NumericSchema.php');
         foreach (NumericSchema::TABLES as $table) {
             $id = collect(Schema::getColumns($table))->firstWhere('name', 'id');
             expect($id['auto_increment'])->toBeTrue();
