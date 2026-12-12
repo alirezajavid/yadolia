@@ -1,4 +1,5 @@
 /docs/book/**/*.pdf
+
 /docs/book/**/*.pdf.part
 /docs/book/**/*.pdf.part.*
 /docs/book/manifest.json.download-errors.log
