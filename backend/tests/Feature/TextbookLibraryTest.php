@@ -62,7 +62,7 @@ it('seeds the manifest once and keeps administrator grade edits', function (): v
     $book = DB::table('textbook_subjects as bs')->join('subjects as s', 's.id', '=', 'bs.subject_id')->select('bs.textbook_id', 's.grade_id')->first();
     $request = Request::create('/api/v1/admin/library', 'DELETE');
     $request->attributes->set(IdentityContext::class, new IdentityContext('1', Role::Admin, null, null));
-    app(LibraryController::class)->removeGrade($request, $book->textbook_id, $book->grade_id);
+    app(LibraryController::class)->removeGrade($request, (int) $book->textbook_id, (int) $book->grade_id);
     $this->seed(IranTextbookSeeder::class);
     expect(DB::table('textbook_subjects')->where('textbook_id', $book->textbook_id)->whereIn('subject_id', DB::table('subjects')->where('grade_id', $book->grade_id)->select('id'))->exists())->toBeFalse();
 });
