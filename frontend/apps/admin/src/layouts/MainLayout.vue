@@ -3,14 +3,19 @@ import { ref } from 'vue';
 import { useSessionStore } from '@/stores/session';
 const session = useSessionStore();
 const drawer = ref(true);
-const links: [string, string][] = [
-  ['schools','مدارس'], ['school-requests','درخواست‌های مدارس'], ['plans','پلن‌های اشتراک'],
-  ['subjects','دروس'], ['education-systems','نظام‌های آموزشی'], ['questions','بانک سؤال'],
-  ['games','بازی‌های آموزشی'], ['account/password','تغییر رمز عبور'],
+const links = [
+  { path: 'schools', label: 'مدارس', icon: 'school' },
+  { path: 'school-requests', label: 'درخواست‌های مدارس', icon: 'pending_actions' },
+  { path: 'plans', label: 'پلن‌های اشتراک', icon: 'workspace_premium' },
+  { path: 'subjects', label: 'دروس', icon: 'menu_book' },
+  { path: 'education-systems', label: 'نظام‌های آموزشی', icon: 'account_balance' },
+  { path: 'questions', label: 'بانک سؤال', icon: 'quiz' },
+  { path: 'games', label: 'بازی‌های آموزشی', icon: 'sports_esports' },
+  { path: 'account/password', label: 'تغییر رمز عبور', icon: 'lock_reset' },
 ];
 </script>
 <template>
-  <q-layout view="hHh lpR fFf">
+  <q-layout dir="rtl" view="hHh lpR fFf">
     <q-header class="bg-primary text-white">
       <q-toolbar>
         <q-btn v-if="session.me" flat round dense icon="menu" aria-label="منوی مدیریت" @click="drawer = !drawer" />
@@ -20,8 +25,11 @@ const links: [string, string][] = [
     <q-drawer v-if="session.me" v-model="drawer" side="right" show-if-above bordered :width="250">
       <q-list padding>
         <q-item-label header>مدیریت سامانه</q-item-label>
-        <q-item v-for="link in links" :key="link[0]" clickable :to="'/'+link[0]" :disable="session.busy">
-          <q-item-section>{{ link[1] }}</q-item-section>
+        <q-item v-for="link in links" :key="link.path" clickable :to="'/'+link.path" :disable="session.busy">
+          <q-item-section avatar>
+            <q-icon :name="link.icon" aria-hidden="true" />
+          </q-item-section>
+          <q-item-section>{{ link.label }}</q-item-section>
         </q-item>
       </q-list>
     </q-drawer>
