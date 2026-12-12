@@ -1,3 +1,6 @@
 /docs/book/**/*.pdf
+
+/docs/book/**/*.pdf.part
 /docs/book/**/*.pdf.part.*
-/docs/book/manifest.json
+/docs/book/manifest.json.download-errors.log
+/docs/book/manifest.json.tmp

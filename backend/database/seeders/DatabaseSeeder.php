@@ -15,6 +15,10 @@ class DatabaseSeeder extends Seeder
             DB::table('subscription_plans')->insert(['key' => 'trial-v1', 'title' => 'آزمایشی', 'kind' => 'trial', 'max_classrooms' => 5, 'max_students_per_classroom' => 10, 'created_at' => now(), 'updated_at' => now()]);
         }
         $this->call(IranSchoolCatalogSeeder::class);
+        $this->call(IranEducationStructureSeeder::class);
+        if (app()->environment('production')) {
+            $this->call(IranTextbookSeeder::class);
+        }
         $this->call(InitialSchoolsSeeder::class);
         $this->call(QuestionBankSeedSeeder::class);
     }
