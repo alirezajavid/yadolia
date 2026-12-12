@@ -66,7 +66,8 @@ onMounted(() => { window.addEventListener('beforeinstallprompt', handleInstall);
 onUnmounted(() => { window.removeEventListener('beforeinstallprompt', handleInstall); if (updateTimer) clearInterval(updateTimer); });
 </script>
 <template>
-  <q-page class="q-pa-md admin-page" :class="{ 'login-page': session.ready && !session.me }" :style="session.ready && !session.me ? loginPageStyle : undefined">
+  <q-page class="q-pa-md admin-page" :class="{ 'login-page': session.ready && !session.me }">
+    <div v-if="session.ready && !session.me" class="login-background-layer" :style="loginPageStyle" aria-hidden="true" />
     <main class="portal-shell q-mx-auto">
       <q-card v-if="available" flat bordered class="q-pa-md q-mb-md">
         <h2 class="text-h6 q-mt-none">نسخه {{ available.version }} آماده بروزرسانی است</h2>
@@ -122,7 +123,9 @@ onUnmounted(() => { window.removeEventListener('beforeinstallprompt', handleInst
 </template>
 <style scoped>
 .portal-shell { max-width: 90rem; }
-.login-page { display: flex; min-height: calc(100vh - 50px); align-items: center; justify-content: center; background-color: #071c30; }
+.login-page { position: relative; display: flex; min-height: calc(100vh - 50px); align-items: center; justify-content: center; overflow: hidden; background-color: #071c30; }
+.login-background-layer { position: absolute; z-index: 0; inset: 0; background-position: center; background-repeat: no-repeat; background-size: cover; pointer-events: none; }
+.login-page > .portal-shell { position: relative; z-index: 1; }
 .login-stage { width: min(100%, 480px); }
 .admin-login-card { border: 0; border-radius: 24px; box-shadow: 0 24px 70px rgba(2, 20, 36, .28); }
 .profile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 0; }
