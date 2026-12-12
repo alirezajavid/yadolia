@@ -66,6 +66,7 @@ return new class extends Migration
             $t->string('source_url', 2048);
             $t->string('storage_path', 255)->nullable();
             $t->boolean('published')->default(false);
+            $t->json('source_metadata')->nullable();
             $t->unique(['system_id', 'official_code', 'edition']);
         });
         Schema::create('textbook_subjects', function (Blueprint $t): void {

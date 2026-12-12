@@ -51,14 +51,15 @@ final class LibraryController
         $actor = IdentityContext::from($request);
         $data = $request->validate(['grade_id' => 'nullable|integer|min:1', 'subject_id' => 'nullable|integer|min:1', 'track_id' => 'nullable|integer|min:1', 'edition' => 'nullable|string|max:30']);
         $q = DB::table('textbooks as b')
-            ->join('textbook_subjects as bs', 'bs.textbook_id', '=', 'b.id')
-            ->join('subjects as s', 's.id', '=', 'bs.subject_id')
-            ->join('grades as g', 'g.id', '=', 's.grade_id')
+            ->leftJoin('textbook_subjects as bs', 'bs.textbook_id', '=', 'b.id')
+            ->leftJoin('subjects as s', 's.id', '=', 'bs.subject_id')
+            ->leftJoin('grades as g', 'g.id', '=', 's.grade_id')
             ->leftJoin('education_tracks as t', 't.id', '=', 'bs.track_id')
             ->leftJoin('education_groups as eg', 'eg.id', '=', 't.group_id')
             ->leftJoin('education_branches as eb', 'eb.id', '=', 'eg.branch_id')
             ->leftJoin('education_stages as es', 'es.id', '=', 'g.stage_id');
         if ($actor->role !== Role::Admin) {
+            $q->whereNotNull('bs.subject_id');
             $q->where('b.published', true);
             $this->scope($q, $actor);
         }
@@ -68,8 +69,12 @@ final class LibraryController
             }
         }
 
-        return response()->json($q->select('b.id', 'b.title', 'b.official_code', 'b.edition', 'b.source_url', 'b.published', 'g.id as grade_id', 'g.title as grade_title', 's.id as subject_id', 's.title as subject_title', 'bs.track_id', 't.title as track_title', 'eg.title as group_title', 'eb.title as branch_title', 'es.title as stage_title')
-            ->distinct()->orderBy('g.id')->orderBy('b.title')->orderBy('b.id')->paginate(50));
+        $columns = ['b.id', 'b.title', 'b.official_code', 'b.edition', 'b.source_url', 'b.published', 'g.id as grade_id', 'g.title as grade_title', 's.id as subject_id', 's.title as subject_title', 'bs.track_id', 't.title as track_title', 'eg.title as group_title', 'eb.title as branch_title', 'es.title as stage_title'];
+        if ($actor->role === Role::Admin) {
+            $columns[] = 'b.source_metadata';
+        }
+
+        return response()->json($q->select($columns)->distinct()->orderBy('g.id')->orderBy('b.title')->orderBy('b.id')->paginate(50));
     }
 
     private function scope(Builder $q, IdentityContext $actor): void
