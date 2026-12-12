@@ -30,7 +30,13 @@ final class CurriculumController
     {
         IdentityContext::from($r);
 
-        return response()->json(DB::table('subjects')->where('grade_id', $r->route('grade'))->orderBy('title')->get());
+        $data = $r->validate(['track_id' => 'nullable|integer|min:1']);
+        $subjects = DB::table('subjects')->where('grade_id', $r->route('grade'));
+        if (isset($data['track_id'])) {
+            $subjects->whereIn('id', DB::table('grade_track_subjects')->where('track_id', $data['track_id'])->select('subject_id'));
+        }
+
+        return response()->json($subjects->orderBy('title')->get());
     }
 
     public function createSubject(Request $r): JsonResponse
@@ -65,6 +71,7 @@ final class CurriculumController
             $q = DB::table('subjects')->where('grade_id', $r->route('grade'))->where('id', $id);
             abort_unless($q->lockForUpdate()->first(), 404);
             abort_if(DB::table('classroom_subjects')->where('subject_id', $id)->exists() || DB::table('game_versions')->where('subject_id', $id)->exists(), 409, 'درس در حال استفاده است.');
+            abort_if(DB::table('grade_track_subjects')->where('subject_id', $id)->exists() || DB::table('textbook_subjects')->where('subject_id', $id)->exists(), 409, 'درس در برنامه رشته یا کتابخانه استفاده شده است.');
             $q->delete();
         });
 
