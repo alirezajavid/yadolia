@@ -1,0 +1,3 @@
+/docs/book/**/*.pdf
+/docs/book/**/*.pdf.part.*
+/docs/book/manifest.json
