@@ -59,7 +59,7 @@ final class LibraryController
             ->leftJoin('education_branches as eb', 'eb.id', '=', 'eg.branch_id')
             ->leftJoin('education_stages as es', 'es.id', '=', 'g.stage_id');
         if ($actor->role !== Role::Admin) {
-            $q->whereNotNull('bs.subject_id');
+            $q->whereNotNull('bs.subject_id')->where(fn (Builder $classified) => $classified->where('g.level', '<', 10)->orWhereNotNull('bs.track_id'));
             $q->where('b.published', true);
             $this->scope($q, $actor);
         }
@@ -75,6 +75,44 @@ final class LibraryController
         }
 
         return response()->json($q->select($columns)->distinct()->orderBy('g.id')->orderBy('b.title')->orderBy('b.id')->paginate(50));
+    }
+
+    public function removeGrade(Request $request, int $book, int $grade): JsonResponse
+    {
+        IdentityContext::from($request)->allow(Role::Admin);
+        DB::transaction(function () use ($book, $grade): void {
+            abort_unless(DB::table('textbooks')->where('id', $book)->lockForUpdate()->exists(), 404);
+            $removed = DB::table('textbook_subjects')->where('textbook_id', $book)
+                ->whereIn('subject_id', DB::table('subjects')->where('grade_id', $grade)->select('id'))->delete();
+            abort_unless($removed > 0, 404);
+        });
+
+        return response()->json(['message' => 'کتاب از پایه حذف شد.']);
+    }
+
+    public function moveGrade(Request $request, int $book, int $grade): JsonResponse
+    {
+        IdentityContext::from($request)->allow(Role::Admin);
+        $data = $request->validate(['grade_id' => 'required|integer|exists:grades,id']);
+        abort_if((int) $data['grade_id'] === $grade, 422);
+        DB::transaction(function () use ($book, $grade, $data): void {
+            $record = DB::table('textbooks')->where('id', $book)->lockForUpdate()->first();
+            abort_unless($record, 404);
+            $target = DB::table('grades')->where('id', $data['grade_id'])->first();
+            $removed = DB::table('textbook_subjects')->where('textbook_id', $book)
+                ->whereIn('subject_id', DB::table('subjects')->where('grade_id', $grade)->select('id'))->delete();
+            abort_unless($removed > 0, 404);
+            if (! DB::table('textbook_subjects')->where('textbook_id', $book)->whereIn('subject_id', DB::table('subjects')->where('grade_id', $target->id)->select('id'))->exists()) {
+                DB::table('subjects')->insertOrIgnore(['grade_id' => $target->id, 'title' => $record->title]);
+                $subject = DB::table('subjects')->where('grade_id', $target->id)->where('title', $record->title)->value('id');
+                DB::table('textbook_subjects')->insert(['textbook_id' => $book, 'subject_id' => $subject, 'track_id' => null]);
+                if ($target->level >= 10) {
+                    DB::table('textbooks')->where('id', $book)->update(['published' => false]);
+                }
+            }
+        });
+
+        return response()->json(['message' => 'پایه کتاب تغییر کرد.']);
     }
 
     private function scope(Builder $q, IdentityContext $actor): void
