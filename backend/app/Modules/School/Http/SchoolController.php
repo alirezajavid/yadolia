@@ -28,19 +28,27 @@ final class SchoolController
             ->join('users as u', 'u.id', '=', 'm.user_id')->whereColumn('m.school_id', 'sc.id')
             ->where('r.role', 'manager')->where('m.active', true)->orderBy('m.id')->limit(1);
 
-        return response()->json(DB::table('schools as sc')
+        $schools = DB::table('schools as sc')
             ->leftJoin('school_subscriptions as sub', function ($join) {
                 $join->on('sub.school_id', '=', 'sc.id')->whereNull('sub.ended_at');
             })->leftJoin('subscription_plans as p', 'p.id', '=', 'sub.plan_id')
             ->select('sc.*', 'sub.state as subscription_state', 'p.title as plan_title', 'p.kind as plan_kind')
             ->addSelect(['manager_id' => (clone $managers)->select('u.id'), 'manager_name' => (clone $managers)->select('u.name')])
-            ->orderBy('sc.name')->paginate(50));
+            ->orderBy('sc.name')->paginate(50);
+        $grades = DB::table('school_grades')->whereIn('school_id', $schools->pluck('id'))->get()->groupBy('school_id');
+        $schools->through(function ($row) use ($grades) {
+            $row->grade_ids = $grades->get($row->id, collect())->pluck('grade_id')->values();
+
+            return $row;
+        });
+
+        return response()->json($schools);
     }
 
     public function create(Request $r): JsonResponse
     {
         $this->actor($r)->allow(Role::Admin);
-        $data = $r->validate(['name' => 'required|string|max:120', 'slug' => 'required|string|max:80|regex:/^[a-z0-9-]+$/|unique:schools,slug', 'manager_name' => 'required|string|max:120']);
+        $data = $r->validate(['name' => 'required|string|max:120', 'slug' => 'required|string|max:80|regex:/^[a-z0-9-]+$/|unique:schools,slug', 'manager_name' => 'required_without:manager_id|string|max:120', 'manager_id' => 'required_without:manager_name|integer|exists:users,id', 'address' => 'sometimes|required|string|max:500', 'grade_ids' => 'sometimes|required|array|min:1', 'grade_ids.*' => 'integer|distinct|exists:grades,id']);
 
         return response()->json($this->schools->createSchool($this->actor($r), $data), 201);
     }
@@ -50,15 +58,25 @@ final class SchoolController
         $actor = $this->actor($r);
         $actor->allow(Role::Admin);
         $id = $r->route('school');
-        $data = $r->validate(['name' => 'required|string|max:120', 'active' => 'required|boolean', 'manager_id' => 'required_with:manager_name|string|regex:/^[1-9][0-9]{0,18}$/', 'manager_name' => 'required_with:manager_id|string|max:120']);
-        DB::transaction(function () use ($id, $data): void {
+        $data = $r->validate(['name' => 'required|string|max:120', 'active' => 'required|boolean', 'manager_id' => 'required_with:manager_name|integer|exists:users,id', 'manager_name' => 'sometimes|required|string|max:120', 'address' => 'sometimes|required|string|max:500', 'grade_ids' => 'sometimes|required|array|min:1', 'grade_ids.*' => 'integer|distinct|exists:grades,id']);
+        DB::transaction(function () use ($id, $data, $actor): void {
             abort_unless(DB::table('schools')->where('id', $id)->lockForUpdate()->first(), 404);
             if (isset($data['manager_id'], $data['manager_name'])) {
                 abort_unless(DB::table('memberships as m')->join('membership_roles as r', 'r.membership_id', '=', 'm.id')
                     ->where('m.school_id', $id)->where('m.user_id', $data['manager_id'])->where('m.active', true)->where('r.role', 'manager')->exists(), 422, 'شناسه مدیر متعلق به این مدرسه نیست.');
                 DB::table('users')->where('id', $data['manager_id'])->update(['name' => $data['manager_name'], 'updated_at' => now()]);
+            } elseif (isset($data['manager_id'])) {
+                $this->schools->setManager((string) $id, (string) $data['manager_id']);
             }
-            DB::table('schools')->where('id', $id)->update(['name' => $data['name'], 'active' => $data['active'], 'updated_at' => now()]);
+            if (isset($data['grade_ids'])) {
+                $this->schools->setGrades((string) $id, $data['grade_ids']);
+            }
+            $fields = ['name' => $data['name'], 'active' => $data['active'], 'updated_at' => now()];
+            if (isset($data['address'])) {
+                $fields['address'] = $data['address'];
+            }
+            DB::table('schools')->where('id', $id)->update($fields);
+            DB::table('audit_logs')->insert(['school_id' => $id, 'actor_id' => $actor->userId, 'entity_id' => $id, 'action' => 'school.updated', 'created_at' => now()]);
         });
 
         return response()->json(['message' => 'مدرسه ذخیره شد.']);
