@@ -37,7 +37,12 @@ const username = ref('');
 const password = ref('');
 const schoolId = ref('');
 const build = import.meta.env.QCLI_RELEASE_BUILD || '';
-const loginPageStyle = computed(() => ({ '--admin-login-background': `url(${loginBackground})` }));
+const loginPageStyle = computed(() => ({
+  backgroundImage: `linear-gradient(90deg, rgba(7, 28, 48, .82), rgba(7, 28, 48, .45)), url("${loginBackground}")`,
+  backgroundPosition: 'center',
+  backgroundRepeat: 'no-repeat',
+  backgroundSize: 'cover',
+}));
 const available = ref<ReleaseNotice|null>(null);
 const upgradeBusy = ref(false);
 const upgradeError = ref('');
@@ -73,7 +78,7 @@ onUnmounted(() => { window.removeEventListener('beforeinstallprompt', handleInst
       <q-banner v-else-if="session.error" class="bg-orange-1 q-mb-md" role="alert">{{ session.error }}</q-banner>
       <q-linear-progress v-if="session.busy" indeterminate class="q-mb-md" />
       <div v-if="session.ready && !session.me" class="login-stage">
-        <q-card flat bordered class="admin-login-card q-pa-lg">
+        <q-card flat bordered class="admin-login-card q-pa-xl">
           <q-icon name="school" size="42px" color="primary" aria-hidden="true" />
           <h1 class="text-h4 q-mt-md q-mb-sm">ورود به مدیریت یادولیا</h1>
           <p class="text-body2 text-grey-7 q-mt-none">مدیریت کاربران، مدارس و محتوای آموزشی</p>
@@ -117,7 +122,7 @@ onUnmounted(() => { window.removeEventListener('beforeinstallprompt', handleInst
 </template>
 <style scoped>
 .portal-shell { max-width: 90rem; }
-.login-page { display: flex; min-height: calc(100vh - 50px); align-items: center; justify-content: center; background: linear-gradient(90deg, rgba(7, 28, 48, .82), rgba(7, 28, 48, .45)), var(--admin-login-background) center/cover; }
+.login-page { display: flex; min-height: calc(100vh - 50px); align-items: center; justify-content: center; background-color: #071c30; }
 .login-stage { width: min(100%, 480px); }
 .admin-login-card { border: 0; border-radius: 24px; box-shadow: 0 24px 70px rgba(2, 20, 36, .28); }
 .profile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 0; }
