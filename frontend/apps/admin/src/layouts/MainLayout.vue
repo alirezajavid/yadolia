@@ -7,6 +7,7 @@ const version = import.meta.env.QCLI_RELEASE_VERSION || '';
 // the physical right, so keep the logical side and the layout view aligned.
 const drawer = ref(false);
 const links = [
+  { path: 'library', label: 'کتابخانه', icon: 'local_library' },
   { path: 'schools', label: 'مدارس', icon: 'school' },
   { path: 'users', label: 'کاربران و نقش‌ها', icon: 'manage_accounts' },
   { path: 'school-requests', label: 'درخواست‌های مدارس', icon: 'pending_actions' },

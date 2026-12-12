@@ -10,6 +10,7 @@ use App\Modules\Game\Http\GameController;
 use App\Modules\Game\Http\RuntimeController;
 use App\Modules\Identity\Http\AuthController;
 use App\Modules\Identity\Http\UserAdministrationController;
+use App\Modules\Library\Http\LibraryController;
 use App\Modules\QuestionBank\Http\QuestionController;
 use App\Modules\Reward\Http\RewardController;
 use App\Modules\School\Http\SchoolController;
@@ -125,6 +126,10 @@ Route::prefix('v1')->group(function (): void {
                 Route::get('assignments/{assignment}/students/{student}/mastery', [ReportController::class, 'mastery'])->whereNumber(['assignment', 'student']);
                 Route::get('rewards', [RewardController::class, 'index']);
                 Route::get('recommended-assignments', [AssignmentController::class, 'recommendations']);
+                Route::get('education-structure', [LibraryController::class, 'structure']);
+                Route::get('school/grade-tracks', [LibraryController::class, 'schoolTracks']);
+                Route::post('school/grade-tracks', [LibraryController::class, 'offerTrack']);
+                Route::get('library', [LibraryController::class, 'index']);
                 Route::get('grades', [CurriculumController::class, 'grades']);
                 Route::get('grades/{grade}/subjects', [CurriculumController::class, 'subjects'])->whereNumber('grade');
                 Route::post('grades/{grade}/subjects', [CurriculumController::class, 'createSubject'])->whereNumber('grade');

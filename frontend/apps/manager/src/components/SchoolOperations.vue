@@ -4,7 +4,10 @@ import { setCssVar } from 'quasar';
 import { ApiError, collectPages } from '@yadolia/runtime-config';
 import { api, useSessionStore } from '@/stores/session';
 type Title={id:string;title:string};
-type ClassRow={id:string;name:string;grade_id:string;state:string};
+type ClassRow={id:string;name:string;grade_id:string;state:string;track_id?:number|null};
+type Track={id:number;title:string};
+type Offered={grade_id:number;track_id:number};
+const tracks=ref<Track[]>([]), offeredTracks=ref<Offered[]>([]), trackId=ref<number|null>(null), offerId=ref<number|null>(null);
 type Assignment={id:string;teacher_name:string;subject_title:string};
 type Staff={id:string;name:string;role:string;active:boolean};
 type Student={id:string;display_name:string;active:boolean};
@@ -18,6 +21,8 @@ const subscription=ref<Subscription|null>(null);
 const school=ref<School|null>(null);
 const display=ref(''), primary=ref('#4d45ba'), secondary=ref('#26a69a'), authMode=ref('link_only');
 const yearTitle=ref(''), starts=ref(''), ends=ref(''), className=ref(''), yearId=ref(''), gradeId=ref('');
+const availableTracks=computed(()=>tracks.value.filter(t=>offeredTracks.value.some(o=>String(o.grade_id)===String(gradeId.value)&&o.track_id===t.id)));
+watch(gradeId,()=>{trackId.value=null;offerId.value=null;});
 const staffName=ref(''), staffRole=ref('teacher'), classId=ref(''), subjectId=ref(''), teacherId=ref(''), studentName=ref(''), parentId=ref(''), studentId=ref(''), consent=ref(false);
 const invite=ref(''), inviteTitle=ref(''), error=ref(''), message=ref('');
 const activeClasses=computed(()=>classes.value.filter(c=>c.state==='active'));
@@ -32,6 +37,7 @@ async function load() {
   [years.value,grades.value,classes.value,staff.value,subscription.value,school.value]=await Promise.all([
     collectPages<Title>(api,'academic-years'),api<Title[]>('grades'),collectPages<ClassRow>(api,'classrooms'),collectPages<Staff>(api,'staff'),api<Subscription>('subscription'),api<School>('school')
   ]);
+  const structure=await api<{tracks:Track[]}>('education-structure'); tracks.value=structure.tracks; offeredTracks.value=await api<Offered[]>('school/grade-tracks');
   display.value=school.value.branding?.display_name || school.value.name;
   primary.value=school.value.branding?.primary || '#4d45ba'; secondary.value=school.value.branding?.secondary || '#26a69a'; authMode.value=school.value.student_auth_mode;
   if(classId.value) await loadClass(classId.value);
@@ -41,14 +47,15 @@ watch(()=>session.busy,busy=>{if(!busy && !session.busy && !initialized) {initia
 async function loadClass(id:string) {
   const c=classes.value.find(x=>x.id===id);
   if(!c) return;
-  [students.value,subjects.value,assignments.value]=await Promise.all([collectPages<Student>(api,'classrooms/'+id+'/students'),api<Title[]>('grades/'+c.grade_id+'/subjects'),collectPages<Assignment>(api,'classrooms/'+id+'/teacher-assignments')]);
+  [students.value,subjects.value,assignments.value]=await Promise.all([collectPages<Student>(api,'classrooms/'+id+'/students'),api<Title[]>('grades/'+c.grade_id+'/subjects'+(c.track_id?'?track_id='+c.track_id:'')),collectPages<Assignment>(api,'classrooms/'+id+'/teacher-assignments')]);
 }
 function selectClass(id:string) {
   classId.value=id; subjectId.value=''; students.value=[]; subjects.value=[]; assignments.value=[]; studentId.value=''; consent.value=false;
   if(id) void run(()=>loadClass(id));
 }
 function createYear() {void run(async()=>{ await api('academic-years','POST',{title:yearTitle.value,starts_on:starts.value,ends_on:ends.value}); yearTitle.value=''; starts.value=''; ends.value=''; message.value='سال تحصیلی ثبت شد.'; years.value=await collectPages<Title>(api,'academic-years'); });}
-function createClass() {void run(async()=>{ await api('classrooms','POST',{name:className.value,academic_year_id:yearId.value,grade_id:gradeId.value}); className.value=''; message.value='کلاس ثبت شد.'; [classes.value,subscription.value]=await Promise.all([collectPages<ClassRow>(api,'classrooms'),api<Subscription>('subscription')]); session.rows=classes.value; });}
+function offerTrack() {void run(async()=>{await api('school/grade-tracks','POST',{grade_id:gradeId.value,track_id:offerId.value});offeredTracks.value=await api<Offered[]>('school/grade-tracks');offerId.value=null;});}
+function createClass() {void run(async()=>{ await api('classrooms','POST',{name:className.value,academic_year_id:yearId.value,grade_id:gradeId.value,track_id:trackId.value}); className.value=''; message.value='کلاس ثبت شد.'; [classes.value,subscription.value]=await Promise.all([collectPages<ClassRow>(api,'classrooms'),api<Subscription>('subscription')]); session.rows=classes.value; });}
 function inviteStaff() {void run(async()=>{const r=await api<{invitation_token:string}>('staff','POST',{name:staffName.value,role:staffRole.value}); invite.value=r.invitation_token; inviteTitle.value='کد دعوت '+staffName.value; staffName.value=''; staff.value=await collectPages<Staff>(api,'staff'); message.value='حساب ایجاد شد.'; });}
 function assign() {void run(async()=>{ await api('classrooms/'+classId.value+'/teacher-assignments','POST',{teacher_membership_id:teacherId.value,subject_id:subjectId.value}); message.value='معلم به درس این کلاس تخصیص یافت.'; assignments.value=await collectPages<Assignment>(api,'classrooms/'+classId.value+'/teacher-assignments'); });}
 function endAssignment(a:Assignment) {if(!window.confirm('تخصیص '+a.teacher_name+' به '+a.subject_title+' پایان یابد؟'))return;void run(async()=>{await api('classrooms/'+classId.value+'/teacher-assignments/'+a.id,'DELETE');assignments.value=await collectPages<Assignment>(api,'classrooms/'+classId.value+'/teacher-assignments');message.value='تخصیص پایان یافت.';});}
@@ -101,6 +108,11 @@ async function copyInvite() {try {await navigator.clipboard.writeText(invite.val
         <q-input v-model="className" outlined label="نام کلاس" maxlength="100" required />
         <q-select v-model="yearId" outlined :options="years" option-label="title" option-value="id" emit-value map-options label="سال تحصیلی" />
         <q-select v-model="gradeId" outlined :options="grades" option-label="title" option-value="id" emit-value map-options label="پایه" />
+        <template v-if="gradeId">
+          <q-select v-model="offerId" outlined :options="tracks" option-label="title" option-value="id" emit-value map-options label="افزودن رشته به پایه مدرسه" />
+          <q-btn outline color="primary" label="فعال‌سازی رشته" :disable="session.busy || !offerId" @click="offerTrack" />
+          <q-select v-if="availableTracks.length" v-model="trackId" outlined :options="availableTracks" option-label="title" option-value="id" emit-value map-options label="رشته کلاس" />
+        </template>
         <q-btn color="primary" type="submit" label="ایجاد کلاس" :disable="session.busy || !yearId || !gradeId" />
       </q-form>
     </q-card>

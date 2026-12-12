@@ -97,3 +97,20 @@ Artisan::command('yadolia:check-production {database}', function (): int {
 
     return 0;
 })->purpose('Verify production security settings and database identity before migration');
+
+Artisan::command('yadolia:import-textbooks {manifest}', function (): int {
+    try {
+        $manifest = json_decode((string) file_get_contents((string) $this->argument('manifest')), true, 512, JSON_THROW_ON_ERROR);
+        if (! is_array($manifest) || ! array_is_list($manifest)) {
+            throw new InvalidArgumentException('Expected a JSON array.');
+        }
+        $count = app(\App\Modules\Library\Application\TextbookImporter::class)->import($manifest);
+        $this->info("Imported {$count} reviewed textbook records.");
+
+        return 0;
+    } catch (\Throwable $error) {
+        $this->error('Textbook import failed: '.$error->getMessage());
+
+        return 1;
+    }
+})->purpose('Import explicitly classified textbook metadata from a reviewed local manifest');
