@@ -137,7 +137,9 @@ it('streams a local textbook PDF from the persistent book directory', function (
     $request->attributes->set(IdentityContext::class, new IdentityContext('1', Role::Admin, null, null));
 
     try {
-        $response = app(LibraryController::class)->read($request, (int) $id);
+        // HTTP route parameters are strings; keep this regression test aligned with
+        // the value delivered by Laravel's router.
+        $response = app(LibraryController::class)->read($request, (string) $id);
         expect($response)->toBeInstanceOf(BinaryFileResponse::class)
             ->and($response->getStatusCode())->toBe(200)
             ->and($response->headers->get('Content-Type'))->toContain('application/pdf')

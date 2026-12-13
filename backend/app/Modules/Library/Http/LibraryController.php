@@ -144,10 +144,11 @@ final class LibraryController
         return response()->json(['message' => 'کتاب حذف شد.']);
     }
 
-    public function read(Request $request, int $book): Response
+    public function read(Request $request, int|string $book): Response
     {
         $actor = IdentityContext::from($request);
-        $record = $this->accessibleBook($actor, $book);
+        // Laravel route parameters arrive as strings even when constrained by whereNumber().
+        $record = $this->accessibleBook($actor, (int) $book);
         $path = $this->localPdfPath($record->storage_path);
         if ($path !== null) {
             $filename = basename($path);
