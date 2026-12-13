@@ -91,6 +91,9 @@ Route::prefix('v1')->group(function (): void {
                 Route::patch('education-systems/{system}/versions/{version}', [CatalogController::class, 'updateVersion'])->whereNumber(['system', 'version']);
                 Route::delete('education-systems/{system}/versions/{version}', [CatalogController::class, 'deleteVersion'])->whereNumber(['system', 'version']);
                 Route::post('education-systems/{system}/skills', [CatalogController::class, 'createSkill'])->whereNumber('system');
+                Route::get('skills', [CatalogController::class, 'skills']);
+                Route::patch('skills/{skill}', [CatalogController::class, 'updateSkill'])->whereNumber('skill');
+                Route::delete('skills/{skill}', [CatalogController::class, 'deleteSkill'])->whereNumber('skill');
                 Route::get('curriculum-versions/{version}/nodes', [CatalogController::class, 'nodes'])->whereNumber('version');
                 Route::post('curriculum-versions/{version}/nodes', [CatalogController::class, 'createNode'])->whereNumber('version');
                 Route::patch('curriculum-versions/{version}/nodes/{node}', [CatalogController::class, 'updateNode'])->whereNumber(['version', 'node']);

@@ -52,6 +52,108 @@ final class CatalogService
         });
     }
 
+    public function skills(IdentityContext $actor, array $filters)
+    {
+        $actor->allow(Role::Admin);
+        $latest = DB::table('skill_versions')
+            ->select('skill_id', DB::raw('MAX(version) AS version'))
+            ->groupBy('skill_id');
+        $query = DB::table('skills as s')
+            ->join('education_systems as es', 'es.id', '=', 's.system_id')
+            ->join('subjects as sub', 'sub.id', '=', 's.subject_id')
+            ->join('grades as g', 'g.id', '=', 'sub.grade_id')
+            ->joinSub($latest, 'latest', function ($join): void {
+                $join->on('latest.skill_id', '=', 's.id');
+            })
+            ->join('skill_versions as sv', function ($join): void {
+                $join->on('sv.skill_id', '=', 's.id')->on('sv.version', '=', 'latest.version');
+            })
+            ->select([
+                's.id', 's.system_id', 'es.code as system_code', 'es.title as system_title',
+                's.subject_id', 'sub.title as subject_title', 'sub.grade_id', 'g.level as grade_level',
+                'g.title as grade_title', 's.stable_code', 'sv.id as skill_version_id',
+                'sv.version', 'sv.title', 'sv.definition', 'sv.expected_time_ms',
+            ])
+            ->orderBy('g.level')->orderBy('sub.title')->orderBy('s.stable_code');
+
+        if (isset($filters['system_id'])) {
+            $query->where('s.system_id', $filters['system_id']);
+        }
+        if (isset($filters['grade_id'])) {
+            $query->where('sub.grade_id', $filters['grade_id']);
+        }
+        if (isset($filters['subject_id'])) {
+            $query->where('s.subject_id', $filters['subject_id']);
+        }
+        if (isset($filters['search']) && $filters['search'] !== '') {
+            $search = '%'.$filters['search'].'%';
+            $query->where(function ($q) use ($search): void {
+                $q->where('s.stable_code', 'like', $search)->orWhere('sv.title', 'like', $search)->orWhere('sv.definition', 'like', $search);
+            });
+        }
+
+        return $query->paginate(50);
+    }
+
+    public function updateSkill(IdentityContext $actor, string $skill, array $data): string
+    {
+        $actor->allow(Role::Admin);
+
+        return DB::transaction(function () use ($skill, $data): string {
+            $row = DB::table('skills')->where('id', $skill)->lockForUpdate()->first();
+            abort_unless($row, 404);
+            $latest = DB::table('skill_versions')->where('skill_id', $skill)->orderByDesc('version')->lockForUpdate()->first();
+            abort_unless($latest, 409, 'نسخه‌ای برای این مهارت ثبت نشده است.');
+
+            if (isset($data['stable_code']) && $data['stable_code'] !== $row->stable_code) {
+                abort_if(DB::table('skills')->where('system_id', $row->system_id)->where('subject_id', $row->subject_id)->where('stable_code', $data['stable_code'])->where('id', '!=', $skill)->exists(), 409, 'شناسه پایدار مهارت تکراری است.');
+                DB::table('skills')->where('id', $skill)->update(['stable_code' => $data['stable_code']]);
+            }
+
+            unset($data['stable_code']);
+            $data = array_filter($data, static fn ($value, $key): bool => $value !== null || $key === 'definition', ARRAY_FILTER_USE_BOTH);
+            $published = DB::table('curriculum_nodes as cn')
+                ->join('curriculum_versions as cv', 'cv.id', '=', 'cn.version_id')
+                ->where('cn.skill_version_id', $latest->id)
+                ->whereNotNull('cv.published_at')
+                ->exists();
+            if ($published) {
+                $newVersion = (int) $latest->version + 1;
+
+                return (string) DB::table('skill_versions')->insertGetId([
+                    'skill_id' => $skill,
+                    'version' => $newVersion,
+                    'title' => $data['title'] ?? $latest->title,
+                    'definition' => array_key_exists('definition', $data) ? $data['definition'] : $latest->definition,
+                    'expected_time_ms' => array_key_exists('expected_time_ms', $data) ? $data['expected_time_ms'] : $latest->expected_time_ms,
+                ]);
+            }
+
+            DB::table('skill_versions')->where('id', $latest->id)->update($data);
+
+            return (string) $latest->id;
+        });
+    }
+
+    public function deleteSkill(IdentityContext $actor, string $skill): void
+    {
+        $actor->allow(Role::Admin);
+
+        DB::transaction(function () use ($skill): void {
+            $row = DB::table('skills')->where('id', $skill)->lockForUpdate()->first();
+            abort_unless($row, 404);
+            $versions = DB::table('skill_versions')->where('skill_id', $skill)->pluck('id');
+            abort_if($versions->isEmpty(), 409, 'نسخه‌ای برای این مهارت ثبت نشده است.');
+            $used = DB::table('curriculum_nodes')->whereIn('skill_version_id', $versions)->exists()
+                || DB::table('question_version_skills')->whereIn('skill_version_id', $versions)->exists()
+                || DB::table('skill_evidence')->whereIn('skill_version_id', $versions)->exists()
+                || DB::table('skill_review_schedules')->whereIn('skill_version_id', $versions)->exists();
+            abort_if($used, 409, 'این مهارت در برنامه درسی، بانک سؤال یا سوابق یادگیری استفاده شده و قابل حذف نیست.');
+            DB::table('skill_versions')->where('skill_id', $skill)->delete();
+            DB::table('skills')->where('id', $skill)->delete();
+        });
+    }
+
     public function node(IdentityContext $actor, string $version, array $data): string
     {
         $actor->allow(Role::Admin);

@@ -655,3 +655,27 @@ it('keeps school managers out of the system admin and blocks assigning admins as
     api($this, 'admin', 'POST', 'schools', ['name' => 'Invalid School', 'slug' => 'invalid-school', 'address' => 'School address', 'grade_ids' => [$grade], 'manager_id' => $systemAdminId], $admin)->assertStatus(422);
     expect($school['manager_id'])->toBe($managerId);
 });
+
+it('provides admin CRUD for grade-scoped skills and protects referenced history', function (): void {
+    $admin = login($this, 'admin', 'root-test');
+    $system = DB::table('education_systems')->where('code', 'ir')->first();
+    $subject = DB::table('subjects')->join('grades', 'grades.id', '=', 'subjects.grade_id')->where('grades.level', 4)->where('subjects.title', 'ریاضی')->first(['subjects.id', 'subjects.grade_id']);
+
+    $created = api($this, 'admin', 'POST', 'education-systems/'.$system->id.'/skills', [
+        'subject_id' => $subject->id, 'stable_code' => 'test.grade4.math.fractions', 'title' => 'درک کسرها',
+        'definition' => 'نمایش و مقایسه کسرهای ساده', 'expected_time_ms' => 60000,
+    ], $admin)->assertCreated()->json('id');
+    $skillId = DB::table('skill_versions')->where('id', $created)->value('skill_id');
+
+    api($this, 'admin', 'GET', 'skills?grade_id='.$subject->grade_id.'&subject_id='.$subject->id, [], $admin)
+        ->assertOk()->assertJsonPath('data.0.subject_id', (string) $subject->id);
+    api($this, 'admin', 'PATCH', 'skills/'.$skillId, ['title' => 'درک و مقایسه کسرها', 'expected_time_ms' => 90000], $admin)
+        ->assertOk()->assertJsonPath('message', 'مهارت ذخیره شد.');
+    expect(DB::table('skill_versions')->where('skill_id', $skillId)->count())->toBe(1);
+
+    $version = DB::table('curriculum_versions')->insertGetId(['system_id' => $system->id, 'version' => 999, 'title' => 'test-skill-published', 'published_at' => now()]);
+    DB::table('curriculum_nodes')->insert(['version_id' => $version, 'parent_id' => null, 'kind' => 'skill', 'title' => 'درک و مقایسه کسرها', 'position' => 0, 'skill_version_id' => DB::table('skill_versions')->where('skill_id', $skillId)->max('id')]);
+    api($this, 'admin', 'PATCH', 'skills/'.$skillId, ['title' => 'نسخه دوم کسرها'], $admin)->assertOk();
+    expect(DB::table('skill_versions')->where('skill_id', $skillId)->count())->toBe(2);
+    api($this, 'admin', 'DELETE', 'skills/'.$skillId, [], $admin)->assertConflict();
+});

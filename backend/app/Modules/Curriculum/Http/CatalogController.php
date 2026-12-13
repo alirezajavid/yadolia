@@ -59,6 +59,40 @@ final class CatalogController
         return response()->json(['id' => $this->catalog->createSkill($actor, $r->route('system'), $data)], 201);
     }
 
+    public function skills(Request $r): JsonResponse
+    {
+        $this->admin($r);
+        $data = $r->validate([
+            'system_id' => 'nullable|integer|exists:education_systems,id',
+            'grade_id' => 'nullable|integer|exists:grades,id',
+            'subject_id' => 'nullable|integer|exists:subjects,id',
+            'search' => 'nullable|string|max:120',
+        ]);
+
+        return response()->json($this->catalog->skills(IdentityContext::from($r), $data));
+    }
+
+    public function updateSkill(Request $r): JsonResponse
+    {
+        $actor = $this->admin($r);
+        $data = $r->validate([
+            'stable_code' => 'sometimes|required|string|regex:/^[A-Za-z0-9_.-]+$/|max:120',
+            'title' => 'sometimes|required|string|max:120',
+            'definition' => 'nullable|string|max:3000',
+            'expected_time_ms' => 'nullable|integer|min:100|max:3600000',
+        ]);
+        $version = $this->catalog->updateSkill($actor, $r->route('skill'), $data);
+
+        return response()->json(['skill_version_id' => $version, 'message' => 'مهارت ذخیره شد.']);
+    }
+
+    public function deleteSkill(Request $r): JsonResponse
+    {
+        $this->catalog->deleteSkill($this->admin($r), $r->route('skill'));
+
+        return response()->json(['message' => 'مهارت حذف شد.']);
+    }
+
     public function nodes(Request $r): JsonResponse
     {
         return response()->json($this->catalog->nodes(IdentityContext::from($r), $r->route('version')));
