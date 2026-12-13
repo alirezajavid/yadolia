@@ -106,7 +106,7 @@ it('supports full administrator textbook CRUD with multiple books per subject', 
 
     $showRequest = Request::create('/api/v1/admin/library/'.$bookId);
     $showRequest->attributes->set(IdentityContext::class, $admin);
-    expect($controller->show($showRequest, $bookId)->getData()->placements)->toHaveCount(1);
+    expect($controller->show($showRequest, (string) $bookId)->getData()->placements)->toHaveCount(1);
 
     $deleteRequest = Request::create('/api/v1/admin/library/'.$bookId, 'DELETE');
     $deleteRequest->attributes->set(IdentityContext::class, $admin);
