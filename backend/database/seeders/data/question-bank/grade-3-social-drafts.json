@@ -1,0 +1,983 @@
+{
+  "grade": 3,
+  "subject": "مطالعات اجتماعی",
+  "status": "draft",
+  "assessment_mode": "descriptive_activity_practice",
+  "source_url": "http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/10/C307.pdf",
+  "questions": [
+    {
+      "concept_key": "g3-social-s01-q01",
+      "skill_code": "g3-social-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام مورد بخشی از رشد انسان است?",
+        "options": [
+          {
+            "id": "a",
+            "text": "بزرگ‌تر شدن"
+          },
+          {
+            "id": "b",
+            "text": "بی‌تغییر ماندن"
+          },
+          {
+            "id": "c",
+            "text": "فراموش کردن تجربه‌ها"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "انسان در گذر زمان رشد و تغییر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        2
+      ]
+    },
+    {
+      "concept_key": "g3-social-s01-q02",
+      "skill_code": "g3-social-s01",
+      "kind": "true_false",
+      "prompt": {
+        "text": "همه‌ی انسان‌ها در توانایی‌ها و علاقه‌ها دقیقاً یکسان‌اند."
+      },
+      "answer_spec": {
+        "value": false
+      },
+      "explanation": "آدم‌ها تفاوت‌های فردی دارند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        7
+      ]
+    },
+    {
+      "concept_key": "g3-social-s01-q03",
+      "skill_code": "g3-social-s01",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "دو ویژگی بنویس که تو را از یک دوستت متفاوت می‌کند."
+      },
+      "answer_spec": {
+        "rubric": [
+          "دو تفاوت واقعی",
+          "بیان روشن"
+        ]
+      },
+      "explanation": "تفاوت‌ها طبیعی و ارزشمندند.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        10
+      ]
+    },
+    {
+      "concept_key": "g3-social-s01-q04",
+      "skill_code": "g3-social-s01",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "رویدادهای زندگی را از زودتر به دیرتر مرتب کن.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "تولد"
+          },
+          {
+            "id": "o2",
+            "text": "رفتن به مدرسه"
+          },
+          {
+            "id": "o3",
+            "text": "بزرگ‌تر شدن"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      "explanation": "رشد در گذر زمان رخ می‌دهد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        4,
+        7
+      ]
+    },
+    {
+      "concept_key": "g3-social-s01-q05",
+      "skill_code": "g3-social-s01",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "آدم‌ها علاوه بر تفاوت‌ها، شباهت‌های ______ نیز دارند."
+      },
+      "answer_spec": {
+        "text": "زیادی"
+      },
+      "explanation": "انسان‌ها هم شباهت و هم تفاوت دارند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        12
+      ]
+    },
+    {
+      "concept_key": "g3-social-s01-q06",
+      "skill_code": "g3-social-s01",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "چرا شناخت توانایی‌های خود مهم است؟"
+      },
+      "answer_spec": {
+        "rubric": [
+          "ارتباط با انتخاب و پیشرفت",
+          "پاسخ روشن"
+        ]
+      },
+      "explanation": "شناخت توانایی‌ها به رشد بهتر کمک می‌کند.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        10
+      ]
+    },
+    {
+      "concept_key": "g3-social-s01-q07",
+      "skill_code": "g3-social-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام رفتار نشان می‌دهد تفاوت دیگران را پذیرفته‌ایم?",
+        "options": [
+          {
+            "id": "a",
+            "text": "احترام به علاقه‌ی دوست"
+          },
+          {
+            "id": "b",
+            "text": "مسخره کردن دوست"
+          },
+          {
+            "id": "c",
+            "text": "نادیده گرفتن او"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "پذیرش تفاوت با احترام همراه است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        7
+      ]
+    },
+    {
+      "concept_key": "g3-social-s01-q08",
+      "skill_code": "g3-social-s01",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک تغییر مهم از سال‌های گذشته‌ی خودت را بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "تغییر واقعی",
+          "بیان زمان یا نتیجه"
+        ]
+      },
+      "explanation": "مقایسه‌ی گذشته و حال به شناخت رشد کمک می‌کند.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        4
+      ]
+    },
+    {
+      "concept_key": "g3-social-s01-q09",
+      "skill_code": "g3-social-s01",
+      "kind": "true_false",
+      "prompt": {
+        "text": "تجربه‌های زندگی می‌توانند به رشد و یادگیری ما کمک کنند."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "تجربه‌ها بخشی از یادگیری‌اند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        4,
+        7
+      ]
+    },
+    {
+      "concept_key": "g3-social-s01-q10",
+      "skill_code": "g3-social-s01",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک هدف ساده برای بهتر شدن در مدرسه بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "هدف روشن",
+          "قابل انجام بودن"
+        ]
+      },
+      "explanation": "هدف‌گذاری به رشد فردی کمک می‌کند.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        10
+      ]
+    },
+    {
+      "concept_key": "g3-social-s02-q01",
+      "skill_code": "g3-social-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام کار نمونه‌ی همکاری در خانواده است?",
+        "options": [
+          {
+            "id": "a",
+            "text": "مرتب کردن خانه با هم"
+          },
+          {
+            "id": "b",
+            "text": "رها کردن کارها"
+          },
+          {
+            "id": "c",
+            "text": "ایجاد مزاحمت"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "همکاری یعنی اعضا برای کار مشترک کمک کنند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        30
+      ]
+    },
+    {
+      "concept_key": "g3-social-s02-q02",
+      "skill_code": "g3-social-s02",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "قانون‌های خانه برای ایجاد ______ میان اعضای خانواده‌اند."
+      },
+      "answer_spec": {
+        "text": "نظم"
+      },
+      "explanation": "قانون‌ها زندگی مشترک را منظم می‌کنند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        33
+      ]
+    },
+    {
+      "concept_key": "g3-social-s02-q03",
+      "skill_code": "g3-social-s02",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "دو مسئولیت مناسب برای یک دانش‌آموز در خانه بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "دو مسئولیت مناسب",
+          "رعایت توانایی کودک"
+        ]
+      },
+      "explanation": "هر عضو خانواده مسئولیت‌هایی دارد.",
+      "difficulty": 1,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        30,
+        33
+      ]
+    },
+    {
+      "concept_key": "g3-social-s02-q04",
+      "skill_code": "g3-social-s02",
+      "kind": "true_false",
+      "prompt": {
+        "text": "قدردانی از بزرگ‌ترها فقط با هدیه دادن انجام می‌شود."
+      },
+      "answer_spec": {
+        "value": false
+      },
+      "explanation": "تشکر و احترام نیز قدردانی‌اند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        22
+      ]
+    },
+    {
+      "concept_key": "g3-social-s02-q05",
+      "skill_code": "g3-social-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "وقتی در خانواده مشکلی پیش می‌آید، کدام رفتار بهتر است?",
+        "options": [
+          {
+            "id": "a",
+            "text": "گفت‌وگوی آرام"
+          },
+          {
+            "id": "b",
+            "text": "داد زدن"
+          },
+          {
+            "id": "c",
+            "text": "پنهان کردن مشکل"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "گفت‌وگو و همکاری به حل مشکل کمک می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        20
+      ]
+    },
+    {
+      "concept_key": "g3-social-s02-q06",
+      "skill_code": "g3-social-s02",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "اگر یکی از اعضای خانواده خسته باشد، چگونه می‌توانی کمکش کنی؟"
+      },
+      "answer_spec": {
+        "rubric": [
+          "پیشنهاد عملی",
+          "توجه به نیاز دیگری"
+        ]
+      },
+      "explanation": "همکاری با توجه به نیاز اعضا انجام می‌شود.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        18,
+        30
+      ]
+    },
+    {
+      "concept_key": "g3-social-s02-q07",
+      "skill_code": "g3-social-s02",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "برای انجام یک کار گروهی خانوادگی ترتیب مناسب را بچین.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "مشخص کردن کار"
+          },
+          {
+            "id": "o2",
+            "text": "تقسیم وظیفه"
+          },
+          {
+            "id": "o3",
+            "text": "انجام و بررسی کار"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      "explanation": "کار مشترک با برنامه‌ریزی و تقسیم وظیفه بهتر انجام می‌شود.",
+      "difficulty": 2,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        30
+      ]
+    },
+    {
+      "concept_key": "g3-social-s02-q08",
+      "skill_code": "g3-social-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام گزینه نشان‌دهنده‌ی احترام در خانواده است?",
+        "options": [
+          {
+            "id": "a",
+            "text": "گوش دادن هنگام صحبت دیگران"
+          },
+          {
+            "id": "b",
+            "text": "قطع کردن حرف دیگران"
+          },
+          {
+            "id": "c",
+            "text": "بی‌توجهی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "گوش دادن و رعایت نوبت نشانه‌ی احترام است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        18
+      ]
+    },
+    {
+      "concept_key": "g3-social-s02-q09",
+      "skill_code": "g3-social-s02",
+      "kind": "true_false",
+      "prompt": {
+        "text": "تغییر اعضای خانواده می‌تواند نیازمند همکاری تازه باشد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "تغییرها مسئولیت‌ها و نیازهای تازه ایجاد می‌کنند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        20
+      ]
+    },
+    {
+      "concept_key": "g3-social-s02-q10",
+      "skill_code": "g3-social-s02",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک قانون مفید برای خانه‌ی خود پیشنهاد کن و دلیلش را بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "قانون مناسب",
+          "دلیل روشن"
+        ]
+      },
+      "explanation": "قانون خوب به نظم و آرامش کمک می‌کند.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        33
+      ]
+    },
+    {
+      "concept_key": "g3-social-s03-q01",
+      "skill_code": "g3-social-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام مورد از نیازهای خانواده است?",
+        "options": [
+          {
+            "id": "a",
+            "text": "غذا"
+          },
+          {
+            "id": "b",
+            "text": "خرید بدون برنامه"
+          },
+          {
+            "id": "c",
+            "text": "اسباب‌بازی بی‌پایان"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "غذا و پوشاک از نیازهای اساسی‌اند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        38
+      ]
+    },
+    {
+      "concept_key": "g3-social-s03-q02",
+      "skill_code": "g3-social-s03",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "چیزهایی مانند آب، خاک و جنگل از ______ طبیعی هستند."
+      },
+      "answer_spec": {
+        "text": "منابع"
+      },
+      "explanation": "منابع طبیعی در زندگی استفاده می‌شوند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        40
+      ]
+    },
+    {
+      "concept_key": "g3-social-s03-q03",
+      "skill_code": "g3-social-s03",
+      "kind": "true_false",
+      "prompt": {
+        "text": "مصرف درست یعنی استفاده‌ی اندازه و دوری از اسراف."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "مصرف درست منابع را حفظ می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        44
+      ]
+    },
+    {
+      "concept_key": "g3-social-s03-q04",
+      "skill_code": "g3-social-s03",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "دو راه برای صرفه‌جویی در آب بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "دو راه عملی",
+          "ارتباط با آب"
+        ]
+      },
+      "explanation": "صرفه‌جویی از منابع محافظت می‌کند.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        44
+      ]
+    },
+    {
+      "concept_key": "g3-social-s03-q05",
+      "skill_code": "g3-social-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام کار به بازیافت کمک می‌کند?",
+        "options": [
+          {
+            "id": "a",
+            "text": "جدا کردن کاغذ از زباله‌ی تر"
+          },
+          {
+            "id": "b",
+            "text": "مخلوط کردن همه‌ی زباله‌ها"
+          },
+          {
+            "id": "c",
+            "text": "ریختن زباله در خیابان"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "جدا کردن مواد، بازیافت را آسان می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        48
+      ]
+    },
+    {
+      "concept_key": "g3-social-s03-q06",
+      "skill_code": "g3-social-s03",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "چرا نباید غذا را اسراف کنیم؟"
+      },
+      "answer_spec": {
+        "rubric": [
+          "توجه به ارزش منابع",
+          "دلیل روشن"
+        ]
+      },
+      "explanation": "غذا با منابع و زحمت فراوان تهیه می‌شود.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        44
+      ]
+    },
+    {
+      "concept_key": "g3-social-s03-q07",
+      "skill_code": "g3-social-s03",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "مراحل ساده‌ی بازیافت کاغذ را مرتب کن.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "جدا کردن کاغذ"
+          },
+          {
+            "id": "o2",
+            "text": "جمع‌آوری"
+          },
+          {
+            "id": "o3",
+            "text": "تحویل به مرکز بازیافت"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      "explanation": "تفکیک و تحویل مواد، پایه‌ی بازیافت است.",
+      "difficulty": 2,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        48
+      ]
+    },
+    {
+      "concept_key": "g3-social-s03-q08",
+      "skill_code": "g3-social-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام گزینه منبع انسانی در تأمین نیازهاست?",
+        "options": [
+          {
+            "id": "a",
+            "text": "کار و مهارت افراد"
+          },
+          {
+            "id": "b",
+            "text": "باران"
+          },
+          {
+            "id": "c",
+            "text": "خاک"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "دانش و کار انسان‌ها در تأمین نیازها نقش دارد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        40
+      ]
+    },
+    {
+      "concept_key": "g3-social-s03-q09",
+      "skill_code": "g3-social-s03",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "خرید با فهرست و به اندازه، از ______ جلوگیری می‌کند."
+      },
+      "answer_spec": {
+        "text": "اسراف"
+      },
+      "explanation": "برنامه‌ریزی مصرف را کنترل می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        44
+      ]
+    },
+    {
+      "concept_key": "g3-social-s03-q10",
+      "skill_code": "g3-social-s03",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک وسیله را نام ببر که با تعمیر آن از خرید دوباره جلوگیری می‌شود."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مناسب",
+          "ارتباط با مصرف درست"
+        ]
+      },
+      "explanation": "تعمیر، مصرف منابع را کاهش می‌دهد.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        44
+      ]
+    },
+    {
+      "concept_key": "g3-social-s04-q01",
+      "skill_code": "g3-social-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام مکان معمولاً بخشی از مدرسه است?",
+        "options": [
+          {
+            "id": "a",
+            "text": "کتابخانه"
+          },
+          {
+            "id": "b",
+            "text": "اتاق خواب"
+          },
+          {
+            "id": "c",
+            "text": "آشپزخانه‌ی خانه"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مدرسه مکان‌های گوناگون برای یادگیری دارد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        72
+      ]
+    },
+    {
+      "concept_key": "g3-social-s04-q02",
+      "skill_code": "g3-social-s04",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "جهت‌های اصلی عبارت‌اند از شمال، جنوب، شرق و ______."
+      },
+      "answer_spec": {
+        "text": "غرب"
+      },
+      "explanation": "این چهار جهت اصلی‌اند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        84
+      ]
+    },
+    {
+      "concept_key": "g3-social-s04-q03",
+      "skill_code": "g3-social-s04",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "دو راه برای ایمن رفتن از خانه تا مدرسه بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "دو رفتار ایمن",
+          "ارتباط با مسیر"
+        ]
+      },
+      "explanation": "شناخت مسیر و رعایت قانون‌های عبور و مرور مهم است.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        82,
+        88
+      ]
+    },
+    {
+      "concept_key": "g3-social-s04-q04",
+      "skill_code": "g3-social-s04",
+      "kind": "true_false",
+      "prompt": {
+        "text": "برای عبور از خیابان باید به چراغ و محل مناسب عبور توجه کنیم."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "رعایت قواعد، ایمنی را بیشتر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        88
+      ]
+    },
+    {
+      "concept_key": "g3-social-s04-q05",
+      "skill_code": "g3-social-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام وسیله برای فرستادن نامه استفاده می‌شود?",
+        "options": [
+          {
+            "id": "a",
+            "text": "پاکت نامه"
+          },
+          {
+            "id": "b",
+            "text": "قابلمه"
+          },
+          {
+            "id": "c",
+            "text": "تخته"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "پست برای جابه‌جایی نامه و بسته است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        86
+      ]
+    },
+    {
+      "concept_key": "g3-social-s04-q06",
+      "skill_code": "g3-social-s04",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "مدرسه‌ی خود را با استفاده از دو مکان آن توصیف کن."
+      },
+      "answer_spec": {
+        "rubric": [
+          "نام مدرسه یا مکان",
+          "دو ویژگی مکانی"
+        ]
+      },
+      "explanation": "شناخت مکان‌های پیرامون، آگاهی فضایی را تقویت می‌کند.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        72,
+        76
+      ]
+    },
+    {
+      "concept_key": "g3-social-s04-q07",
+      "skill_code": "g3-social-s04",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "برای عبور ایمن از خیابان مراحل را مرتب کن.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "ایستادن در محل مناسب"
+          },
+          {
+            "id": "o2",
+            "text": "نگاه کردن به دو طرف"
+          },
+          {
+            "id": "o3",
+            "text": "عبور با توجه به مسیر"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      "explanation": "ایستادن، نگاه کردن و عبور از محل مناسب ایمنی را بیشتر می‌کند.",
+      "difficulty": 2,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        88
+      ]
+    },
+    {
+      "concept_key": "g3-social-s04-q08",
+      "skill_code": "g3-social-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "برای گفتن جای کتابخانه به دوستت کدام اطلاعات مفیدتر است?",
+        "options": [
+          {
+            "id": "a",
+            "text": "گفتن مکان و نشانه‌ی نزدیک"
+          },
+          {
+            "id": "b",
+            "text": "گفتن یک رنگ بی‌ربط"
+          },
+          {
+            "id": "c",
+            "text": "سکوت کردن"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "نشانی و نشانه‌های اطراف، مکان را مشخص می‌کنند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        76
+      ]
+    },
+    {
+      "concept_key": "g3-social-s04-q09",
+      "skill_code": "g3-social-s04",
+      "kind": "true_false",
+      "prompt": {
+        "text": "خانه‌ها می‌توانند از نظر شکل و مصالح با هم متفاوت باشند."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "خانه‌ها با نیاز، محیط و امکانات متفاوت ساخته می‌شوند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        58,
+        60
+      ]
+    },
+    {
+      "concept_key": "g3-social-s04-q10",
+      "skill_code": "g3-social-s04",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک نشانی ساده برای خانه‌ی فرضی خود بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "ذکر خیابان یا کوچه",
+          "استفاده از نشانه‌ی مکانی"
+        ]
+      },
+      "explanation": "نشانی باید به پیدا کردن مکان کمک کند.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        82
+      ]
+    }
+  ]
+}

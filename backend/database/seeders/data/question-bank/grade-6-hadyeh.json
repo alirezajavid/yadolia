@@ -1,0 +1,183 @@
+{
+  "grade": 6,
+  "subject": "هدیه‌های آسمان",
+  "subject_source_url": "https://126.roshd.ir/E6/HediyehayeAseman.html",
+  "objectives_source_url": "https://www.roshd.ir/Portals/15/PDF/ebtedaee%20.pdf",
+  "book_metadata": {
+    "title": "هدیه‌های آسمان ششم دبستان",
+    "edition_year": 1391,
+    "official_code": "C602",
+    "official_part_urls": [
+      "https://126.roshd.ir/001-025-C34-36d3a.pdf?fileticket=jz7y-Ji9oJ0%3D&mid=476&tabid=99",
+      "https://126.roshd.ir/026-050-C34-381a6.pdf?fileticket=rXLcIZM5qsE%3D&mid=476&tabid=99",
+      "https://126.roshd.ir/051-072-C34-30208.pdf?fileticket=1jIQ8POJoAc%3D&mid=476&tabid=99"
+    ]
+  },
+  "skills": [
+    {
+      "code": "g6-hadyeh-s01",
+      "title": "خداشناسی، توحید و آفرینش",
+      "source_page": 7
+    },
+    {
+      "code": "g6-hadyeh-s02",
+      "title": "معاد، مسئولیت و انتخاب اخلاقی",
+      "source_page": 18
+    },
+    {
+      "code": "g6-hadyeh-s03",
+      "title": "اخلاق، آداب و سبک زندگی",
+      "source_page": 38
+    },
+    {
+      "code": "g6-hadyeh-s04",
+      "title": "پیامبر، امام، عبادت و مناسک",
+      "source_page": 54
+    }
+  ],
+  "chapters": [
+    {
+      "code": "g6-hadyeh-ch01",
+      "title": "تنها او",
+      "page_start": 10,
+      "skill_codes": [
+        "g6-hadyeh-s01"
+      ]
+    },
+    {
+      "code": "g6-hadyeh-ch02",
+      "title": "تنها تو را می‌پرستیم",
+      "page_start": 14,
+      "skill_codes": [
+        "g6-hadyeh-s01",
+        "g6-hadyeh-s04"
+      ]
+    },
+    {
+      "code": "g6-hadyeh-ch03",
+      "title": "جهان دیگر",
+      "page_start": 18,
+      "skill_codes": [
+        "g6-hadyeh-s02"
+      ]
+    },
+    {
+      "code": "g6-hadyeh-ch04",
+      "title": "یاد آن روز بزرگ",
+      "page_start": 20,
+      "skill_codes": [
+        "g6-hadyeh-s02"
+      ]
+    },
+    {
+      "code": "g6-hadyeh-ch05",
+      "title": "شتر بان باایمان",
+      "page_start": 22,
+      "skill_codes": [
+        "g6-hadyeh-s03"
+      ]
+    },
+    {
+      "code": "g6-hadyeh-ch06",
+      "title": "سرور آزادگان",
+      "page_start": 26,
+      "skill_codes": [
+        "g6-hadyeh-s03",
+        "g6-hadyeh-s04"
+      ]
+    },
+    {
+      "code": "g6-hadyeh-ch07",
+      "title": "سیمای خوبان",
+      "page_start": 30,
+      "skill_codes": [
+        "g6-hadyeh-s03",
+        "g6-hadyeh-s04"
+      ]
+    },
+    {
+      "code": "g6-hadyeh-ch08",
+      "title": "جانشینان امام زمان",
+      "page_start": 36,
+      "skill_codes": [
+        "g6-hadyeh-s04"
+      ]
+    },
+    {
+      "code": "g6-hadyeh-ch09",
+      "title": "آداب زندگی",
+      "page_start": 38,
+      "skill_codes": [
+        "g6-hadyeh-s03"
+      ]
+    },
+    {
+      "code": "g6-hadyeh-ch10",
+      "title": "راه تندرستی",
+      "page_start": 42,
+      "skill_codes": [
+        "g6-hadyeh-s03"
+      ]
+    },
+    {
+      "code": "g6-hadyeh-ch11",
+      "title": "پاداش بزرگ",
+      "page_start": 46,
+      "skill_codes": [
+        "g6-hadyeh-s02",
+        "g6-hadyeh-s03"
+      ]
+    },
+    {
+      "code": "g6-hadyeh-ch12",
+      "title": "احکام سفر",
+      "page_start": 50,
+      "skill_codes": [
+        "g6-hadyeh-s04"
+      ]
+    },
+    {
+      "code": "g6-hadyeh-ch13",
+      "title": "عید مسلمانان",
+      "page_start": 54,
+      "skill_codes": [
+        "g6-hadyeh-s04"
+      ]
+    },
+    {
+      "code": "g6-hadyeh-ch14",
+      "title": "راز موفقیت",
+      "page_start": 56,
+      "skill_codes": [
+        "g6-hadyeh-s03"
+      ]
+    },
+    {
+      "code": "g6-hadyeh-ch15",
+      "title": "رهبر کوچک",
+      "page_start": 58,
+      "skill_codes": [
+        "g6-hadyeh-s04"
+      ]
+    },
+    {
+      "code": "g6-hadyeh-ch16",
+      "title": "زیارت",
+      "page_start": 64,
+      "skill_codes": [
+        "g6-hadyeh-s04"
+      ]
+    },
+    {
+      "code": "g6-hadyeh-ch17",
+      "title": "دانش‌آموز نمونه",
+      "page_start": 68,
+      "skill_codes": [
+        "g6-hadyeh-s03",
+        "g6-hadyeh-s04"
+      ]
+    }
+  ],
+  "extraction_status": "structure_verified_official_roshd_parts",
+  "skill_mapping_status": "draft_for_teacher_review"
+}

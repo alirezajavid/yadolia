@@ -1,0 +1,1071 @@
+{
+  "grade": 6,
+  "subject": "فارسی",
+  "status": "draft",
+  "source_url": "https://126.roshd.ir/E6/Farsi.html",
+  "questions": [
+    {
+      "concept_key": "g6-persian-ch01-s01-q01",
+      "skill_code": "g6-persian-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "برای فهم بهتر یک متن، کدام کار مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "ایده‌ی اصلی و جزئیات مهم را پیدا کنیم"
+          },
+          {
+            "id": "b",
+            "text": "فقط آخرین واژه را بخوانیم"
+          },
+          {
+            "id": "c",
+            "text": "عنوان را نادیده بگیریم"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "یافتن ایده‌ی اصلی و جزئیات به درک متن کمک می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        1,
+        20
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch01-s01-q02",
+      "skill_code": "g6-persian-s01",
+      "kind": "true_false",
+      "prompt": {
+        "text": "عنوان متن می‌تواند سرنخی درباره‌ی موضوع آن بدهد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "عنوان معمولاً خواننده را با موضوع کلی آشنا می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        1,
+        20
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch02-s01-q03",
+      "skill_code": "g6-persian-s01",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پاسخ مستند به پرسش متن، باید به ______ متن مراجعه کنیم."
+      },
+      "answer_spec": {
+        "text": "جزئیات"
+      },
+      "explanation": "جزئیات متن پاسخ را پشتیبانی می‌کنند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        25,
+        45
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch03-s01-q04",
+      "skill_code": "g6-persian-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "اگر نویسنده چند نمونه برای یک ادعا آورده باشد، آن نمونه‌ها چه نقشی دارند؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "ادعا را روشن و پشتیبانی می‌کنند"
+          },
+          {
+            "id": "b",
+            "text": "موضوع را عوض می‌کنند"
+          },
+          {
+            "id": "c",
+            "text": "عنوان را حذف می‌کنند"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "نمونه‌ها فهم و پشتیبانی از ایده را بیشتر می‌کنند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        46,
+        72
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch04-s01-q05",
+      "skill_code": "g6-persian-s01",
+      "kind": "true_false",
+      "prompt": {
+        "text": "خلاصه‌نویسی یعنی همه‌ی جمله‌های متن را بدون تغییر دوباره بنویسیم."
+      },
+      "answer_spec": {
+        "value": false
+      },
+      "explanation": "خلاصه، نکته‌های اصلی را کوتاه و با بیان خودمان بیان می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        73,
+        94
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch05-s01-q06",
+      "skill_code": "g6-persian-s01",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "مراحل پاسخ‌گویی به یک متن را مرتب کنید.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "متن را با دقت بخوان"
+          },
+          {
+            "id": "o2",
+            "text": "پرسش را مشخص کن"
+          },
+          {
+            "id": "o3",
+            "text": "شاهد مناسب در متن پیدا کن"
+          },
+          {
+            "id": "o4",
+            "text": "پاسخ را با جمله‌ی کامل بنویس"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "خواندن و یافتن شاهد، پاسخ دقیق را ممکن می‌کند.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        95,
+        119
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch06-s01-q07",
+      "skill_code": "g6-persian-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام گزینه نتیجه‌گیری منطقی‌تری است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "از چند رفتار مسئولانه می‌توان مسئولیت‌پذیری شخصیت را فهمید."
+          },
+          {
+            "id": "b",
+            "text": "چون متن کوتاه است، هیچ پیامی ندارد."
+          },
+          {
+            "id": "c",
+            "text": "عنوان همیشه پاسخ همه‌ی پرسش‌هاست."
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "نتیجه‌گیری باید بر شواهد متن تکیه کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        120,
+        145
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch03-s01-q08",
+      "skill_code": "g6-persian-s01",
+      "kind": "true_false",
+      "prompt": {
+        "text": "می‌توان برای یک متن هم موضوع و هم پیام جداگانه مشخص کرد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "موضوع درباره‌ی محور متن و پیام درباره‌ی نتیجه یا آموزه‌ی آن است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        46,
+        72
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch04-s01-q09",
+      "skill_code": "g6-persian-s01",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "تغییر زبان متن به بیان کوتاه‌تر و حفظ نکته‌های اصلی را ______ می‌نامیم."
+      },
+      "answer_spec": {
+        "text": "خلاصه‌نویسی"
+      },
+      "explanation": "خلاصه‌نویسی متن را فشرده و معنادار می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        73,
+        94
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch06-s01-q10",
+      "skill_code": "g6-persian-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "برای تشخیص دیدگاه نویسنده، بیشتر به چه چیزی توجه می‌کنیم؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "نظرها و دلیل‌های مطرح‌شده در متن"
+          },
+          {
+            "id": "b",
+            "text": "تعداد صفحه‌ها"
+          },
+          {
+            "id": "c",
+            "text": "رنگ جلد کتاب"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "دیدگاه از نظرها و دلیل‌های نویسنده فهمیده می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        120,
+        145
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch01-s02-q01",
+      "skill_code": "g6-persian-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام گزینه با «آغاز» هم‌معنی است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "شروع"
+          },
+          {
+            "id": "b",
+            "text": "پایان"
+          },
+          {
+            "id": "c",
+            "text": "میانه"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "آغاز و شروع هم‌معنی‌اند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        1,
+        20
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch02-s02-q02",
+      "skill_code": "g6-persian-s02",
+      "kind": "true_false",
+      "prompt": {
+        "text": "واژه‌های «خوشحال» و «شادمان» هم‌معنی‌اند."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "هر دو واژه شادی و سرور را می‌رسانند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        25,
+        45
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch03-s02-q03",
+      "skill_code": "g6-persian-s02",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "واژه‌ی مخالف «آشکار»، ______ است."
+      },
+      "answer_spec": {
+        "text": "پنهان"
+      },
+      "explanation": "آشکار یعنی نمایان و مخالف آن پنهان است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        46,
+        72
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch04-s02-q04",
+      "skill_code": "g6-persian-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام گزینه املای درست دارد؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "مسئولیت"
+          },
+          {
+            "id": "b",
+            "text": "مسولیت"
+          },
+          {
+            "id": "c",
+            "text": "مسئولیتت"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "شکل درست واژه با همزه‌ی میانی «مسئولیت» است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        73,
+        94
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch05-s02-q05",
+      "skill_code": "g6-persian-s02",
+      "kind": "true_false",
+      "prompt": {
+        "text": "همه‌ی واژه‌های هم‌آوا، معنی یکسان دارند."
+      },
+      "answer_spec": {
+        "value": false
+      },
+      "explanation": "هم‌آواها ممکن است تلفظ یکسان اما معنی و املای متفاوت داشته باشند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        95,
+        119
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch06-s02-q06",
+      "skill_code": "g6-persian-s02",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "واژه‌ی «دانش‌آموز» از دو بخش معنایی ______ و «آموز» ساخته شده است."
+      },
+      "answer_spec": {
+        "text": "دانش"
+      },
+      "explanation": "ترکیب دو بخش، معنای واژه‌ی جدید را می‌سازد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        120,
+        145
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch01-s02-q07",
+      "skill_code": "g6-persian-s02",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "برای یافتن معنی واژه‌ی ناآشنا چه کارهایی انجام دهیم؟",
+        "options": [
+          {
+            "id": "o1",
+            "text": "جمله‌ی پیرامون واژه را بخوان"
+          },
+          {
+            "id": "o2",
+            "text": "به واژه‌های هم‌خانواده فکر کن"
+          },
+          {
+            "id": "o3",
+            "text": "معنی مناسب را در جمله بیازما"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      "explanation": "بافت جمله و هم‌خانواده‌ها در فهم واژه کمک می‌کنند.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        1,
+        20
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch02-s02-q08",
+      "skill_code": "g6-persian-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام واژه با «کوشا» هم‌خانواده است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "کوشش"
+          },
+          {
+            "id": "b",
+            "text": "کوشک"
+          },
+          {
+            "id": "c",
+            "text": "کشاورز"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "کوشا و کوشش از یک خانواده‌ی واژگانی هستند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        25,
+        45
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch04-s02-q09",
+      "skill_code": "g6-persian-s02",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در املا، توجه به معنی جمله می‌تواند انتخاب شکل درست واژه را آسان کند."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "معنی و بافت جمله به تشخیص واژه‌ی درست کمک می‌کنند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        73,
+        94
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch05-s02-q10",
+      "skill_code": "g6-persian-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام گزینه مخالف «سخاوت» است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "خساست"
+          },
+          {
+            "id": "b",
+            "text": "مهربانی"
+          },
+          {
+            "id": "c",
+            "text": "بخشش"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "خساوت به بخشندگی و خساست به تنگ‌نظری اشاره دارد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        95,
+        119
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch02-s03-q01",
+      "skill_code": "g6-persian-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در جمله‌ی «دانش‌آموز کتاب را خواند»، مفعول کدام است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "کتاب"
+          },
+          {
+            "id": "b",
+            "text": "دانش‌آموز"
+          },
+          {
+            "id": "c",
+            "text": "خواند"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "کتاب چیزی است که عمل خواندن بر آن انجام شده است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        25,
+        45
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch03-s03-q02",
+      "skill_code": "g6-persian-s03",
+      "kind": "true_false",
+      "prompt": {
+        "text": "فعل، انجام کار یا روی دادن حالت را نشان می‌دهد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "فعل هسته‌ی خبری جمله است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        46,
+        72
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch04-s03-q03",
+      "skill_code": "g6-persian-s03",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "در جمله‌ی «هوای پاک دل‌پذیر است»، واژه‌ی «پاک» نقش ______ دارد."
+      },
+      "answer_spec": {
+        "text": "صفت"
+      },
+      "explanation": "پاک ویژگی هوای را بیان می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        73,
+        94
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch05-s03-q04",
+      "skill_code": "g6-persian-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام جمله نشانه‌ی پرسش دارد؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "چرا دیر رسیدی؟"
+          },
+          {
+            "id": "b",
+            "text": "امروز زود رسیدم."
+          },
+          {
+            "id": "c",
+            "text": "چه روز زیبایی!"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "جمله‌ی پرسشی با علامت سؤال پایان می‌یابد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        95,
+        119
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch06-s03-q05",
+      "skill_code": "g6-persian-s03",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در نگارش، پاراگراف باید حول یک موضوع اصلی شکل بگیرد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "وحدت موضوعی، متن را منسجم و قابل فهم می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        120,
+        145
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch01-s03-q06",
+      "skill_code": "g6-persian-s03",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "جمله‌ای که انجام کار را خبر می‌دهد، جمله‌ی ______ نام دارد."
+      },
+      "answer_spec": {
+        "text": "خبری"
+      },
+      "explanation": "جمله‌ی خبری اطلاعاتی درباره‌ی کاری یا حالتی می‌دهد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        1,
+        20
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch02-s03-q07",
+      "skill_code": "g6-persian-s03",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "برای نوشتن یک بند منسجم چه مراحلی را طی کنیم؟",
+        "options": [
+          {
+            "id": "o1",
+            "text": "موضوع را انتخاب کن"
+          },
+          {
+            "id": "o2",
+            "text": "جمله‌ی اصلی را بنویس"
+          },
+          {
+            "id": "o3",
+            "text": "جزئیات مرتبط اضافه کن"
+          },
+          {
+            "id": "o4",
+            "text": "بند را بازبینی کن"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "انتخاب و بازبینی، نوشته را منسجم‌تر می‌کند.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        25,
+        45
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch03-s03-q08",
+      "skill_code": "g6-persian-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام گزینه جمله‌ی کامل‌تری است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "پرندگان در آسمان پرواز می‌کنند."
+          },
+          {
+            "id": "b",
+            "text": "در آسمان."
+          },
+          {
+            "id": "c",
+            "text": "پرندگان."
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "جمله‌ی کامل پیام روشنی دارد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        46,
+        72
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch05-s03-q09",
+      "skill_code": "g6-persian-s03",
+      "kind": "true_false",
+      "prompt": {
+        "text": "بازخوانی متن پس از نوشتن برای اصلاح املا و نشانه‌گذاری مفید است."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "بازبینی خطاهای نگارشی را آشکار می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        95,
+        119
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch06-s03-q10",
+      "skill_code": "g6-persian-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام نشانه برای پایان جمله‌ی خبری مناسب است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "نقطه"
+          },
+          {
+            "id": "b",
+            "text": "ویرگول"
+          },
+          {
+            "id": "c",
+            "text": "علامت سؤال"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "جمله‌ی خبری معمولاً با نقطه پایان می‌یابد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        120,
+        145
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch01-s04-q01",
+      "skill_code": "g6-persian-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام گزینه یک تشبیه ساده دارد؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "صورتش مانند ماه روشن بود."
+          },
+          {
+            "id": "b",
+            "text": "او به مدرسه رفت."
+          },
+          {
+            "id": "c",
+            "text": "کتاب را باز کرد."
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "واژه‌ی «مانند» دو چیز را به هم مانند می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        1,
+        20
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch02-s04-q02",
+      "skill_code": "g6-persian-s04",
+      "kind": "true_false",
+      "prompt": {
+        "text": "حکایت معمولاً داستانی کوتاه با پیام اخلاقی یا آموزشی است."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "حکایت از راه داستان، نکته‌ای آموزنده منتقل می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        25,
+        45
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch03-s04-q03",
+      "skill_code": "g6-persian-s04",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "شعری که در پایان مصراع‌ها آهنگ و قافیه‌ی منظم دارد، از ویژگی‌های ______ بهره می‌برد."
+      },
+      "answer_spec": {
+        "text": "شعر"
+      },
+      "explanation": "قافیه و آهنگ از ویژگی‌های مهم شعر هستند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        46,
+        72
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch04-s04-q04",
+      "skill_code": "g6-persian-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در گفت‌وگوی گروهی، کدام رفتار درست‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "با دقت گوش بدهیم و نظرمان را با دلیل بیان کنیم."
+          },
+          {
+            "id": "b",
+            "text": "حرف دیگران را قطع کنیم."
+          },
+          {
+            "id": "c",
+            "text": "فقط نظر خودمان را تکرار کنیم."
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "گفت‌وگو بر شنیدن، احترام و استدلال استوار است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        73,
+        94
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch05-s04-q05",
+      "skill_code": "g6-persian-s04",
+      "kind": "true_false",
+      "prompt": {
+        "text": "هر متنی که وزن داشته باشد، الزاماً حکایت است."
+      },
+      "answer_spec": {
+        "value": false
+      },
+      "explanation": "حکایت نوعی داستان است و وزن به‌تنهایی آن را حکایت نمی‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        95,
+        119
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch06-s04-q06",
+      "skill_code": "g6-persian-s04",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "برای ارائه‌ی شفاهی یک موضوع چه کارهایی انجام دهیم؟",
+        "options": [
+          {
+            "id": "o1",
+            "text": "موضوع و نکته‌های اصلی را آماده کن"
+          },
+          {
+            "id": "o2",
+            "text": "ترتیب ارائه را مشخص کن"
+          },
+          {
+            "id": "o3",
+            "text": "با صدای روشن ارائه کن"
+          },
+          {
+            "id": "o4",
+            "text": "به پرسش‌ها پاسخ بده"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "آمادگی و نظم، ارائه‌ی مؤثر را ممکن می‌کند.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        120,
+        145
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch01-s04-q07",
+      "skill_code": "g6-persian-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "پیام یک حکایت را چگونه بهتر پیدا می‌کنیم؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "رفتار شخصیت‌ها و نتیجه‌ی داستان را بررسی کنیم"
+          },
+          {
+            "id": "b",
+            "text": "فقط نام شخصیت را بخوانیم"
+          },
+          {
+            "id": "c",
+            "text": "تعداد جمله‌ها را بشماریم"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "رفتار و نتیجه، پیام حکایت را آشکار می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        1,
+        20
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch03-s04-q08",
+      "skill_code": "g6-persian-s04",
+      "kind": "true_false",
+      "prompt": {
+        "text": "قافیه معمولاً در پایان مصراع‌ها یا جمله‌های شعری تکرار می‌شود."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "تکرار آوا یا واژه‌ی پایانی به ایجاد قافیه کمک می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        46,
+        72
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch04-s04-q09",
+      "skill_code": "g6-persian-s04",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "در نمایش‌نامه، سخنان شخصیت‌ها معمولاً به صورت ______ نوشته می‌شود."
+      },
+      "answer_spec": {
+        "text": "گفت‌وگو"
+      },
+      "explanation": "نمایش‌نامه بر گفت‌وگو و کنش شخصیت‌ها تکیه دارد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        73,
+        94
+      ]
+    },
+    {
+      "concept_key": "g6-persian-ch06-s04-q10",
+      "skill_code": "g6-persian-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام گزینه به «علم و عمل» نزدیک‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "دانستن زمانی ارزشمندتر است که به رفتار درست تبدیل شود."
+          },
+          {
+            "id": "b",
+            "text": "دانستن بدون استفاده همیشه کافی است."
+          },
+          {
+            "id": "c",
+            "text": "عمل کردن بدون فکر بهترین راه است."
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "پیوند دانستن و عمل کردن پیام آموزشی این بخش است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        120,
+        145
+      ]
+    }
+  ]
+}

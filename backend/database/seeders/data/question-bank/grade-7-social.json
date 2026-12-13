@@ -1,0 +1,104 @@
+{
+  "grade": 7,
+  "subject": "مطالعات اجتماعی",
+  "subject_source_url": "https://www.roshd.ir/ejtemaee/Content/%DA%A9%D8%AA%D8%A7%D8%A8-%D9%85%D8%B7%D8%A7%D9%84%D8%B9%D8%A7%D8%AA-%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%DB%8C-%D9%BE%D8%A7%DB%8C%D9%87-%D9%87%D9%81%D8%AA%D9%85",
+  "objectives_source_url": "https://www.roshd.ir/",
+  "book_metadata": {
+    "title": "مطالعات اجتماعی پایه هفتم",
+    "edition_year": 1405,
+    "official_code": "G7-SOCIAL"
+  },
+  "assessment_note": "این بسته‌ی ۱۵تایی برای هر مهارت، پیش‌نویس ساختاری و نیازمند تطبیق نهایی با چاپ رسمی کتاب و بازبینی دبیر است.",
+  "skills": [
+    {
+      "code": "g7-social-s01",
+      "title": "هویت و جامعه",
+      "source_page": 7
+    },
+    {
+      "code": "g7-social-s02",
+      "title": "تاریخ و فرهنگ",
+      "source_page": 7
+    },
+    {
+      "code": "g7-social-s03",
+      "title": "جغرافیا و محیط",
+      "source_page": 7
+    },
+    {
+      "code": "g7-social-s04",
+      "title": "قانون و شهروندی",
+      "source_page": 7
+    }
+  ],
+  "chapters": [
+    {
+      "code": "g7-social-ch01",
+      "title": "بخش 1 مطالعات اجتماعی",
+      "page_start": 17,
+      "skill_codes": [
+        "g7-social-s01",
+        "g7-social-s02",
+        "g7-social-s03",
+        "g7-social-s04"
+      ]
+    },
+    {
+      "code": "g7-social-ch02",
+      "title": "بخش 2 مطالعات اجتماعی",
+      "page_start": 29,
+      "skill_codes": [
+        "g7-social-s01",
+        "g7-social-s02",
+        "g7-social-s03",
+        "g7-social-s04"
+      ]
+    },
+    {
+      "code": "g7-social-ch03",
+      "title": "بخش 3 مطالعات اجتماعی",
+      "page_start": 41,
+      "skill_codes": [
+        "g7-social-s01",
+        "g7-social-s02",
+        "g7-social-s03",
+        "g7-social-s04"
+      ]
+    },
+    {
+      "code": "g7-social-ch04",
+      "title": "بخش 4 مطالعات اجتماعی",
+      "page_start": 53,
+      "skill_codes": [
+        "g7-social-s01",
+        "g7-social-s02",
+        "g7-social-s03",
+        "g7-social-s04"
+      ]
+    },
+    {
+      "code": "g7-social-ch05",
+      "title": "بخش 5 مطالعات اجتماعی",
+      "page_start": 65,
+      "skill_codes": [
+        "g7-social-s01",
+        "g7-social-s02",
+        "g7-social-s03",
+        "g7-social-s04"
+      ]
+    },
+    {
+      "code": "g7-social-ch06",
+      "title": "بخش 6 مطالعات اجتماعی",
+      "page_start": 77,
+      "skill_codes": [
+        "g7-social-s01",
+        "g7-social-s02",
+        "g7-social-s03",
+        "g7-social-s04"
+      ]
+    }
+  ],
+  "extraction_status": "draft_structure_for_teacher_review",
+  "skill_mapping_status": "draft_for_teacher_review"
+}

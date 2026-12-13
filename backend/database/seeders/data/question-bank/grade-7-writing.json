@@ -1,0 +1,104 @@
+{
+  "grade": 7,
+  "subject": "نگارش",
+  "subject_source_url": "https://www.roshd.ir/",
+  "objectives_source_url": "https://www.roshd.ir/",
+  "book_metadata": {
+    "title": "نگارش پایه هفتم",
+    "edition_year": 1405,
+    "official_code": "G7-WRITING"
+  },
+  "assessment_note": "این بسته‌ی ۱۵تایی برای هر مهارت، پیش‌نویس ساختاری و نیازمند تطبیق نهایی با چاپ رسمی کتاب و بازبینی دبیر است.",
+  "skills": [
+    {
+      "code": "g7-writing-s01",
+      "title": "درست‌نویسی و املا",
+      "source_page": 7
+    },
+    {
+      "code": "g7-writing-s02",
+      "title": "جمله و بند",
+      "source_page": 7
+    },
+    {
+      "code": "g7-writing-s03",
+      "title": "تولید متن",
+      "source_page": 7
+    },
+    {
+      "code": "g7-writing-s04",
+      "title": "ویرایش و بازنویسی",
+      "source_page": 7
+    }
+  ],
+  "chapters": [
+    {
+      "code": "g7-writing-ch01",
+      "title": "بخش 1 نگارش",
+      "page_start": 17,
+      "skill_codes": [
+        "g7-writing-s01",
+        "g7-writing-s02",
+        "g7-writing-s03",
+        "g7-writing-s04"
+      ]
+    },
+    {
+      "code": "g7-writing-ch02",
+      "title": "بخش 2 نگارش",
+      "page_start": 29,
+      "skill_codes": [
+        "g7-writing-s01",
+        "g7-writing-s02",
+        "g7-writing-s03",
+        "g7-writing-s04"
+      ]
+    },
+    {
+      "code": "g7-writing-ch03",
+      "title": "بخش 3 نگارش",
+      "page_start": 41,
+      "skill_codes": [
+        "g7-writing-s01",
+        "g7-writing-s02",
+        "g7-writing-s03",
+        "g7-writing-s04"
+      ]
+    },
+    {
+      "code": "g7-writing-ch04",
+      "title": "بخش 4 نگارش",
+      "page_start": 53,
+      "skill_codes": [
+        "g7-writing-s01",
+        "g7-writing-s02",
+        "g7-writing-s03",
+        "g7-writing-s04"
+      ]
+    },
+    {
+      "code": "g7-writing-ch05",
+      "title": "بخش 5 نگارش",
+      "page_start": 65,
+      "skill_codes": [
+        "g7-writing-s01",
+        "g7-writing-s02",
+        "g7-writing-s03",
+        "g7-writing-s04"
+      ]
+    },
+    {
+      "code": "g7-writing-ch06",
+      "title": "بخش 6 نگارش",
+      "page_start": 77,
+      "skill_codes": [
+        "g7-writing-s01",
+        "g7-writing-s02",
+        "g7-writing-s03",
+        "g7-writing-s04"
+      ]
+    }
+  ],
+  "extraction_status": "draft_structure_for_teacher_review",
+  "skill_mapping_status": "draft_for_teacher_review"
+}

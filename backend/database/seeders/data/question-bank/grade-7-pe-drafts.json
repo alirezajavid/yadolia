@@ -1,0 +1,1577 @@
+{
+  "grade": 7,
+  "subject": "تربیت بدنی",
+  "status": "draft",
+  "assessment_mode": "mixed_practice",
+  "source_url": "https://www.roshd.ir/",
+  "questions": [
+    {
+      "concept_key": "g7-pe-s01-q01",
+      "skill_code": "g7-pe-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام گزینه نمونه‌ی مناسب‌تری از مهارت «آمادگی جسمانی» در تربیت بدنی است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "توجه به مفهوم و توضیح دلیل پاسخ"
+          },
+          {
+            "id": "b",
+            "text": "حفظ کردن بدون فهم"
+          },
+          {
+            "id": "c",
+            "text": "رها کردن فعالیت پیش از بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "فهم مفهوم و توضیح دلیل، یادگیری پایدارتر ایجاد می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        9,
+        10
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s01-q02",
+      "skill_code": "g7-pe-s01",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مهارت «آمادگی جسمانی»، بررسی نتیجه و اصلاح اشتباه‌ها بخشی از یادگیری است."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "بازبینی و اصلاح، مهارت را به عملکرد واقعی پیوند می‌دهد.",
+      "difficulty": 1,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        10,
+        11
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s01-q03",
+      "skill_code": "g7-pe-s01",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیشرفت در «آمادگی جسمانی» باید با ______ و دقت تمرین کرد."
+      },
+      "answer_spec": {
+        "text": "پیوستگی"
+      },
+      "explanation": "تمرین پیوسته و دقیق، پیشرفت مهارتی را بیشتر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        11,
+        12
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s01-q04",
+      "skill_code": "g7-pe-s01",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک مثال واقعی از کاربرد مهارت «آمادگی جسمانی» در کلاس یا زندگی بنویس و دلیل ارتباطش را توضیح بده."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مرتبط",
+          "توضیح دلیل",
+          "استفاده از واژه‌های دقیق"
+        ]
+      },
+      "explanation": "پاسخ موقعیتی انتقال یادگیری به زندگی را می‌سنجد.",
+      "difficulty": 1,
+      "expected_time_ms": 90000,
+      "source_pages": [
+        12,
+        13
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s01-q05",
+      "skill_code": "g7-pe-s01",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "مراحل انجام یک فعالیت در مهارت «آمادگی جسمانی» را مرتب کن.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "فهم هدف"
+          },
+          {
+            "id": "o2",
+            "text": "انتخاب راهبرد"
+          },
+          {
+            "id": "o3",
+            "text": "انجام فعالیت"
+          },
+          {
+            "id": "o4",
+            "text": "بازبینی نتیجه"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "فعالیت یادگیری با هدف‌گذاری، اجرا و بازبینی کامل می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        13,
+        14
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s01-q06",
+      "skill_code": "g7-pe-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام گزینه نمونه‌ی مناسب‌تری از مهارت «آمادگی جسمانی» در تربیت بدنی است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "توجه به مفهوم و توضیح دلیل پاسخ"
+          },
+          {
+            "id": "b",
+            "text": "حفظ کردن بدون فهم"
+          },
+          {
+            "id": "c",
+            "text": "رها کردن فعالیت پیش از بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "فهم مفهوم و توضیح دلیل، یادگیری پایدارتر ایجاد می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        14,
+        15
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s01-q07",
+      "skill_code": "g7-pe-s01",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مهارت «آمادگی جسمانی»، بررسی نتیجه و اصلاح اشتباه‌ها بخشی از یادگیری است."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "بازبینی و اصلاح، مهارت را به عملکرد واقعی پیوند می‌دهد.",
+      "difficulty": 1,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        15,
+        16
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s01-q08",
+      "skill_code": "g7-pe-s01",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیشرفت در «آمادگی جسمانی» باید با ______ و دقت تمرین کرد."
+      },
+      "answer_spec": {
+        "text": "پیوستگی"
+      },
+      "explanation": "تمرین پیوسته و دقیق، پیشرفت مهارتی را بیشتر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        16,
+        17
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s01-q09",
+      "skill_code": "g7-pe-s01",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک مثال واقعی از کاربرد مهارت «آمادگی جسمانی» در کلاس یا زندگی بنویس و دلیل ارتباطش را توضیح بده."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مرتبط",
+          "توضیح دلیل",
+          "استفاده از واژه‌های دقیق"
+        ]
+      },
+      "explanation": "پاسخ موقعیتی انتقال یادگیری به زندگی را می‌سنجد.",
+      "difficulty": 1,
+      "expected_time_ms": 90000,
+      "source_pages": [
+        17,
+        18
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s01-q10",
+      "skill_code": "g7-pe-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام گزینه نمونه‌ی مناسب‌تری از مهارت «آمادگی جسمانی» در تربیت بدنی است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "توجه به مفهوم و توضیح دلیل پاسخ"
+          },
+          {
+            "id": "b",
+            "text": "حفظ کردن بدون فهم"
+          },
+          {
+            "id": "c",
+            "text": "رها کردن فعالیت پیش از بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "فهم مفهوم و توضیح دلیل، یادگیری پایدارتر ایجاد می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        8,
+        9
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s01-q11",
+      "skill_code": "g7-pe-s01",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مهارت «آمادگی جسمانی»، بررسی نتیجه و اصلاح اشتباه‌ها بخشی از یادگیری است."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "بازبینی و اصلاح، مهارت را به عملکرد واقعی پیوند می‌دهد.",
+      "difficulty": 2,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        9,
+        10
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s01-q12",
+      "skill_code": "g7-pe-s01",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیشرفت در «آمادگی جسمانی» باید با ______ و دقت تمرین کرد."
+      },
+      "answer_spec": {
+        "text": "پیوستگی"
+      },
+      "explanation": "تمرین پیوسته و دقیق، پیشرفت مهارتی را بیشتر می‌کند.",
+      "difficulty": 2,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        10,
+        11
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s01-q13",
+      "skill_code": "g7-pe-s01",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک مثال واقعی از کاربرد مهارت «آمادگی جسمانی» در کلاس یا زندگی بنویس و دلیل ارتباطش را توضیح بده."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مرتبط",
+          "توضیح دلیل",
+          "استفاده از واژه‌های دقیق"
+        ]
+      },
+      "explanation": "پاسخ موقعیتی انتقال یادگیری به زندگی را می‌سنجد.",
+      "difficulty": 2,
+      "expected_time_ms": 90000,
+      "source_pages": [
+        11,
+        12
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s01-q14",
+      "skill_code": "g7-pe-s01",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "مراحل انجام یک فعالیت در مهارت «آمادگی جسمانی» را مرتب کن.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "فهم هدف"
+          },
+          {
+            "id": "o2",
+            "text": "انتخاب راهبرد"
+          },
+          {
+            "id": "o3",
+            "text": "انجام فعالیت"
+          },
+          {
+            "id": "o4",
+            "text": "بازبینی نتیجه"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "فعالیت یادگیری با هدف‌گذاری، اجرا و بازبینی کامل می‌شود.",
+      "difficulty": 2,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        12,
+        13
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s01-q15",
+      "skill_code": "g7-pe-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام گزینه نمونه‌ی مناسب‌تری از مهارت «آمادگی جسمانی» در تربیت بدنی است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "توجه به مفهوم و توضیح دلیل پاسخ"
+          },
+          {
+            "id": "b",
+            "text": "حفظ کردن بدون فهم"
+          },
+          {
+            "id": "c",
+            "text": "رها کردن فعالیت پیش از بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "فهم مفهوم و توضیح دلیل، یادگیری پایدارتر ایجاد می‌کند.",
+      "difficulty": 2,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        13,
+        14
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s02-q01",
+      "skill_code": "g7-pe-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام گزینه نمونه‌ی مناسب‌تری از مهارت «مهارت‌های حرکتی» در تربیت بدنی است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "توجه به مفهوم و توضیح دلیل پاسخ"
+          },
+          {
+            "id": "b",
+            "text": "حفظ کردن بدون فهم"
+          },
+          {
+            "id": "c",
+            "text": "رها کردن فعالیت پیش از بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "فهم مفهوم و توضیح دلیل، یادگیری پایدارتر ایجاد می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        31,
+        32
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s02-q02",
+      "skill_code": "g7-pe-s02",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مهارت «مهارت‌های حرکتی»، بررسی نتیجه و اصلاح اشتباه‌ها بخشی از یادگیری است."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "بازبینی و اصلاح، مهارت را به عملکرد واقعی پیوند می‌دهد.",
+      "difficulty": 1,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        32,
+        33
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s02-q03",
+      "skill_code": "g7-pe-s02",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیشرفت در «مهارت‌های حرکتی» باید با ______ و دقت تمرین کرد."
+      },
+      "answer_spec": {
+        "text": "پیوستگی"
+      },
+      "explanation": "تمرین پیوسته و دقیق، پیشرفت مهارتی را بیشتر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        33,
+        34
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s02-q04",
+      "skill_code": "g7-pe-s02",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک مثال واقعی از کاربرد مهارت «مهارت‌های حرکتی» در کلاس یا زندگی بنویس و دلیل ارتباطش را توضیح بده."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مرتبط",
+          "توضیح دلیل",
+          "استفاده از واژه‌های دقیق"
+        ]
+      },
+      "explanation": "پاسخ موقعیتی انتقال یادگیری به زندگی را می‌سنجد.",
+      "difficulty": 1,
+      "expected_time_ms": 90000,
+      "source_pages": [
+        34,
+        35
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s02-q05",
+      "skill_code": "g7-pe-s02",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "مراحل انجام یک فعالیت در مهارت «مهارت‌های حرکتی» را مرتب کن.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "فهم هدف"
+          },
+          {
+            "id": "o2",
+            "text": "انتخاب راهبرد"
+          },
+          {
+            "id": "o3",
+            "text": "انجام فعالیت"
+          },
+          {
+            "id": "o4",
+            "text": "بازبینی نتیجه"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "فعالیت یادگیری با هدف‌گذاری، اجرا و بازبینی کامل می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        35,
+        36
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s02-q06",
+      "skill_code": "g7-pe-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام گزینه نمونه‌ی مناسب‌تری از مهارت «مهارت‌های حرکتی» در تربیت بدنی است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "توجه به مفهوم و توضیح دلیل پاسخ"
+          },
+          {
+            "id": "b",
+            "text": "حفظ کردن بدون فهم"
+          },
+          {
+            "id": "c",
+            "text": "رها کردن فعالیت پیش از بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "فهم مفهوم و توضیح دلیل، یادگیری پایدارتر ایجاد می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        36,
+        37
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s02-q07",
+      "skill_code": "g7-pe-s02",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مهارت «مهارت‌های حرکتی»، بررسی نتیجه و اصلاح اشتباه‌ها بخشی از یادگیری است."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "بازبینی و اصلاح، مهارت را به عملکرد واقعی پیوند می‌دهد.",
+      "difficulty": 1,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        37,
+        38
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s02-q08",
+      "skill_code": "g7-pe-s02",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیشرفت در «مهارت‌های حرکتی» باید با ______ و دقت تمرین کرد."
+      },
+      "answer_spec": {
+        "text": "پیوستگی"
+      },
+      "explanation": "تمرین پیوسته و دقیق، پیشرفت مهارتی را بیشتر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        38,
+        39
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s02-q09",
+      "skill_code": "g7-pe-s02",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک مثال واقعی از کاربرد مهارت «مهارت‌های حرکتی» در کلاس یا زندگی بنویس و دلیل ارتباطش را توضیح بده."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مرتبط",
+          "توضیح دلیل",
+          "استفاده از واژه‌های دقیق"
+        ]
+      },
+      "explanation": "پاسخ موقعیتی انتقال یادگیری به زندگی را می‌سنجد.",
+      "difficulty": 1,
+      "expected_time_ms": 90000,
+      "source_pages": [
+        39,
+        40
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s02-q10",
+      "skill_code": "g7-pe-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام گزینه نمونه‌ی مناسب‌تری از مهارت «مهارت‌های حرکتی» در تربیت بدنی است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "توجه به مفهوم و توضیح دلیل پاسخ"
+          },
+          {
+            "id": "b",
+            "text": "حفظ کردن بدون فهم"
+          },
+          {
+            "id": "c",
+            "text": "رها کردن فعالیت پیش از بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "فهم مفهوم و توضیح دلیل، یادگیری پایدارتر ایجاد می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        30,
+        31
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s02-q11",
+      "skill_code": "g7-pe-s02",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مهارت «مهارت‌های حرکتی»، بررسی نتیجه و اصلاح اشتباه‌ها بخشی از یادگیری است."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "بازبینی و اصلاح، مهارت را به عملکرد واقعی پیوند می‌دهد.",
+      "difficulty": 2,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        31,
+        32
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s02-q12",
+      "skill_code": "g7-pe-s02",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیشرفت در «مهارت‌های حرکتی» باید با ______ و دقت تمرین کرد."
+      },
+      "answer_spec": {
+        "text": "پیوستگی"
+      },
+      "explanation": "تمرین پیوسته و دقیق، پیشرفت مهارتی را بیشتر می‌کند.",
+      "difficulty": 2,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        32,
+        33
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s02-q13",
+      "skill_code": "g7-pe-s02",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک مثال واقعی از کاربرد مهارت «مهارت‌های حرکتی» در کلاس یا زندگی بنویس و دلیل ارتباطش را توضیح بده."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مرتبط",
+          "توضیح دلیل",
+          "استفاده از واژه‌های دقیق"
+        ]
+      },
+      "explanation": "پاسخ موقعیتی انتقال یادگیری به زندگی را می‌سنجد.",
+      "difficulty": 2,
+      "expected_time_ms": 90000,
+      "source_pages": [
+        33,
+        34
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s02-q14",
+      "skill_code": "g7-pe-s02",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "مراحل انجام یک فعالیت در مهارت «مهارت‌های حرکتی» را مرتب کن.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "فهم هدف"
+          },
+          {
+            "id": "o2",
+            "text": "انتخاب راهبرد"
+          },
+          {
+            "id": "o3",
+            "text": "انجام فعالیت"
+          },
+          {
+            "id": "o4",
+            "text": "بازبینی نتیجه"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "فعالیت یادگیری با هدف‌گذاری، اجرا و بازبینی کامل می‌شود.",
+      "difficulty": 2,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        34,
+        35
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s02-q15",
+      "skill_code": "g7-pe-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام گزینه نمونه‌ی مناسب‌تری از مهارت «مهارت‌های حرکتی» در تربیت بدنی است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "توجه به مفهوم و توضیح دلیل پاسخ"
+          },
+          {
+            "id": "b",
+            "text": "حفظ کردن بدون فهم"
+          },
+          {
+            "id": "c",
+            "text": "رها کردن فعالیت پیش از بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "فهم مفهوم و توضیح دلیل، یادگیری پایدارتر ایجاد می‌کند.",
+      "difficulty": 2,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        35,
+        36
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s03-q01",
+      "skill_code": "g7-pe-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام گزینه نمونه‌ی مناسب‌تری از مهارت «بازی و همکاری» در تربیت بدنی است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "توجه به مفهوم و توضیح دلیل پاسخ"
+          },
+          {
+            "id": "b",
+            "text": "حفظ کردن بدون فهم"
+          },
+          {
+            "id": "c",
+            "text": "رها کردن فعالیت پیش از بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "فهم مفهوم و توضیح دلیل، یادگیری پایدارتر ایجاد می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        53,
+        54
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s03-q02",
+      "skill_code": "g7-pe-s03",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مهارت «بازی و همکاری»، بررسی نتیجه و اصلاح اشتباه‌ها بخشی از یادگیری است."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "بازبینی و اصلاح، مهارت را به عملکرد واقعی پیوند می‌دهد.",
+      "difficulty": 1,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        54,
+        55
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s03-q03",
+      "skill_code": "g7-pe-s03",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیشرفت در «بازی و همکاری» باید با ______ و دقت تمرین کرد."
+      },
+      "answer_spec": {
+        "text": "پیوستگی"
+      },
+      "explanation": "تمرین پیوسته و دقیق، پیشرفت مهارتی را بیشتر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        55,
+        56
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s03-q04",
+      "skill_code": "g7-pe-s03",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک مثال واقعی از کاربرد مهارت «بازی و همکاری» در کلاس یا زندگی بنویس و دلیل ارتباطش را توضیح بده."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مرتبط",
+          "توضیح دلیل",
+          "استفاده از واژه‌های دقیق"
+        ]
+      },
+      "explanation": "پاسخ موقعیتی انتقال یادگیری به زندگی را می‌سنجد.",
+      "difficulty": 1,
+      "expected_time_ms": 90000,
+      "source_pages": [
+        56,
+        57
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s03-q05",
+      "skill_code": "g7-pe-s03",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "مراحل انجام یک فعالیت در مهارت «بازی و همکاری» را مرتب کن.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "فهم هدف"
+          },
+          {
+            "id": "o2",
+            "text": "انتخاب راهبرد"
+          },
+          {
+            "id": "o3",
+            "text": "انجام فعالیت"
+          },
+          {
+            "id": "o4",
+            "text": "بازبینی نتیجه"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "فعالیت یادگیری با هدف‌گذاری، اجرا و بازبینی کامل می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        57,
+        58
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s03-q06",
+      "skill_code": "g7-pe-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام گزینه نمونه‌ی مناسب‌تری از مهارت «بازی و همکاری» در تربیت بدنی است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "توجه به مفهوم و توضیح دلیل پاسخ"
+          },
+          {
+            "id": "b",
+            "text": "حفظ کردن بدون فهم"
+          },
+          {
+            "id": "c",
+            "text": "رها کردن فعالیت پیش از بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "فهم مفهوم و توضیح دلیل، یادگیری پایدارتر ایجاد می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        58,
+        59
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s03-q07",
+      "skill_code": "g7-pe-s03",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مهارت «بازی و همکاری»، بررسی نتیجه و اصلاح اشتباه‌ها بخشی از یادگیری است."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "بازبینی و اصلاح، مهارت را به عملکرد واقعی پیوند می‌دهد.",
+      "difficulty": 1,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        59,
+        60
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s03-q08",
+      "skill_code": "g7-pe-s03",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیشرفت در «بازی و همکاری» باید با ______ و دقت تمرین کرد."
+      },
+      "answer_spec": {
+        "text": "پیوستگی"
+      },
+      "explanation": "تمرین پیوسته و دقیق، پیشرفت مهارتی را بیشتر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        60,
+        61
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s03-q09",
+      "skill_code": "g7-pe-s03",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک مثال واقعی از کاربرد مهارت «بازی و همکاری» در کلاس یا زندگی بنویس و دلیل ارتباطش را توضیح بده."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مرتبط",
+          "توضیح دلیل",
+          "استفاده از واژه‌های دقیق"
+        ]
+      },
+      "explanation": "پاسخ موقعیتی انتقال یادگیری به زندگی را می‌سنجد.",
+      "difficulty": 1,
+      "expected_time_ms": 90000,
+      "source_pages": [
+        61,
+        62
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s03-q10",
+      "skill_code": "g7-pe-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام گزینه نمونه‌ی مناسب‌تری از مهارت «بازی و همکاری» در تربیت بدنی است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "توجه به مفهوم و توضیح دلیل پاسخ"
+          },
+          {
+            "id": "b",
+            "text": "حفظ کردن بدون فهم"
+          },
+          {
+            "id": "c",
+            "text": "رها کردن فعالیت پیش از بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "فهم مفهوم و توضیح دلیل، یادگیری پایدارتر ایجاد می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        52,
+        53
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s03-q11",
+      "skill_code": "g7-pe-s03",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مهارت «بازی و همکاری»، بررسی نتیجه و اصلاح اشتباه‌ها بخشی از یادگیری است."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "بازبینی و اصلاح، مهارت را به عملکرد واقعی پیوند می‌دهد.",
+      "difficulty": 2,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        53,
+        54
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s03-q12",
+      "skill_code": "g7-pe-s03",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیشرفت در «بازی و همکاری» باید با ______ و دقت تمرین کرد."
+      },
+      "answer_spec": {
+        "text": "پیوستگی"
+      },
+      "explanation": "تمرین پیوسته و دقیق، پیشرفت مهارتی را بیشتر می‌کند.",
+      "difficulty": 2,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        54,
+        55
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s03-q13",
+      "skill_code": "g7-pe-s03",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک مثال واقعی از کاربرد مهارت «بازی و همکاری» در کلاس یا زندگی بنویس و دلیل ارتباطش را توضیح بده."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مرتبط",
+          "توضیح دلیل",
+          "استفاده از واژه‌های دقیق"
+        ]
+      },
+      "explanation": "پاسخ موقعیتی انتقال یادگیری به زندگی را می‌سنجد.",
+      "difficulty": 2,
+      "expected_time_ms": 90000,
+      "source_pages": [
+        55,
+        56
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s03-q14",
+      "skill_code": "g7-pe-s03",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "مراحل انجام یک فعالیت در مهارت «بازی و همکاری» را مرتب کن.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "فهم هدف"
+          },
+          {
+            "id": "o2",
+            "text": "انتخاب راهبرد"
+          },
+          {
+            "id": "o3",
+            "text": "انجام فعالیت"
+          },
+          {
+            "id": "o4",
+            "text": "بازبینی نتیجه"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "فعالیت یادگیری با هدف‌گذاری، اجرا و بازبینی کامل می‌شود.",
+      "difficulty": 2,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        56,
+        57
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s03-q15",
+      "skill_code": "g7-pe-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام گزینه نمونه‌ی مناسب‌تری از مهارت «بازی و همکاری» در تربیت بدنی است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "توجه به مفهوم و توضیح دلیل پاسخ"
+          },
+          {
+            "id": "b",
+            "text": "حفظ کردن بدون فهم"
+          },
+          {
+            "id": "c",
+            "text": "رها کردن فعالیت پیش از بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "فهم مفهوم و توضیح دلیل، یادگیری پایدارتر ایجاد می‌کند.",
+      "difficulty": 2,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        57,
+        58
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s04-q01",
+      "skill_code": "g7-pe-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام گزینه نمونه‌ی مناسب‌تری از مهارت «ایمنی و سلامت» در تربیت بدنی است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "توجه به مفهوم و توضیح دلیل پاسخ"
+          },
+          {
+            "id": "b",
+            "text": "حفظ کردن بدون فهم"
+          },
+          {
+            "id": "c",
+            "text": "رها کردن فعالیت پیش از بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "فهم مفهوم و توضیح دلیل، یادگیری پایدارتر ایجاد می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        75,
+        76
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s04-q02",
+      "skill_code": "g7-pe-s04",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مهارت «ایمنی و سلامت»، بررسی نتیجه و اصلاح اشتباه‌ها بخشی از یادگیری است."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "بازبینی و اصلاح، مهارت را به عملکرد واقعی پیوند می‌دهد.",
+      "difficulty": 1,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        76,
+        77
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s04-q03",
+      "skill_code": "g7-pe-s04",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیشرفت در «ایمنی و سلامت» باید با ______ و دقت تمرین کرد."
+      },
+      "answer_spec": {
+        "text": "پیوستگی"
+      },
+      "explanation": "تمرین پیوسته و دقیق، پیشرفت مهارتی را بیشتر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        77,
+        78
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s04-q04",
+      "skill_code": "g7-pe-s04",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک مثال واقعی از کاربرد مهارت «ایمنی و سلامت» در کلاس یا زندگی بنویس و دلیل ارتباطش را توضیح بده."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مرتبط",
+          "توضیح دلیل",
+          "استفاده از واژه‌های دقیق"
+        ]
+      },
+      "explanation": "پاسخ موقعیتی انتقال یادگیری به زندگی را می‌سنجد.",
+      "difficulty": 1,
+      "expected_time_ms": 90000,
+      "source_pages": [
+        78,
+        79
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s04-q05",
+      "skill_code": "g7-pe-s04",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "مراحل انجام یک فعالیت در مهارت «ایمنی و سلامت» را مرتب کن.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "فهم هدف"
+          },
+          {
+            "id": "o2",
+            "text": "انتخاب راهبرد"
+          },
+          {
+            "id": "o3",
+            "text": "انجام فعالیت"
+          },
+          {
+            "id": "o4",
+            "text": "بازبینی نتیجه"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "فعالیت یادگیری با هدف‌گذاری، اجرا و بازبینی کامل می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        79,
+        80
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s04-q06",
+      "skill_code": "g7-pe-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام گزینه نمونه‌ی مناسب‌تری از مهارت «ایمنی و سلامت» در تربیت بدنی است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "توجه به مفهوم و توضیح دلیل پاسخ"
+          },
+          {
+            "id": "b",
+            "text": "حفظ کردن بدون فهم"
+          },
+          {
+            "id": "c",
+            "text": "رها کردن فعالیت پیش از بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "فهم مفهوم و توضیح دلیل، یادگیری پایدارتر ایجاد می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        80,
+        81
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s04-q07",
+      "skill_code": "g7-pe-s04",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مهارت «ایمنی و سلامت»، بررسی نتیجه و اصلاح اشتباه‌ها بخشی از یادگیری است."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "بازبینی و اصلاح، مهارت را به عملکرد واقعی پیوند می‌دهد.",
+      "difficulty": 1,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        81,
+        82
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s04-q08",
+      "skill_code": "g7-pe-s04",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیشرفت در «ایمنی و سلامت» باید با ______ و دقت تمرین کرد."
+      },
+      "answer_spec": {
+        "text": "پیوستگی"
+      },
+      "explanation": "تمرین پیوسته و دقیق، پیشرفت مهارتی را بیشتر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        82,
+        83
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s04-q09",
+      "skill_code": "g7-pe-s04",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک مثال واقعی از کاربرد مهارت «ایمنی و سلامت» در کلاس یا زندگی بنویس و دلیل ارتباطش را توضیح بده."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مرتبط",
+          "توضیح دلیل",
+          "استفاده از واژه‌های دقیق"
+        ]
+      },
+      "explanation": "پاسخ موقعیتی انتقال یادگیری به زندگی را می‌سنجد.",
+      "difficulty": 1,
+      "expected_time_ms": 90000,
+      "source_pages": [
+        83,
+        84
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s04-q10",
+      "skill_code": "g7-pe-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام گزینه نمونه‌ی مناسب‌تری از مهارت «ایمنی و سلامت» در تربیت بدنی است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "توجه به مفهوم و توضیح دلیل پاسخ"
+          },
+          {
+            "id": "b",
+            "text": "حفظ کردن بدون فهم"
+          },
+          {
+            "id": "c",
+            "text": "رها کردن فعالیت پیش از بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "فهم مفهوم و توضیح دلیل، یادگیری پایدارتر ایجاد می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        74,
+        75
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s04-q11",
+      "skill_code": "g7-pe-s04",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مهارت «ایمنی و سلامت»، بررسی نتیجه و اصلاح اشتباه‌ها بخشی از یادگیری است."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "بازبینی و اصلاح، مهارت را به عملکرد واقعی پیوند می‌دهد.",
+      "difficulty": 2,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        75,
+        76
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s04-q12",
+      "skill_code": "g7-pe-s04",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیشرفت در «ایمنی و سلامت» باید با ______ و دقت تمرین کرد."
+      },
+      "answer_spec": {
+        "text": "پیوستگی"
+      },
+      "explanation": "تمرین پیوسته و دقیق، پیشرفت مهارتی را بیشتر می‌کند.",
+      "difficulty": 2,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        76,
+        77
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s04-q13",
+      "skill_code": "g7-pe-s04",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک مثال واقعی از کاربرد مهارت «ایمنی و سلامت» در کلاس یا زندگی بنویس و دلیل ارتباطش را توضیح بده."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مرتبط",
+          "توضیح دلیل",
+          "استفاده از واژه‌های دقیق"
+        ]
+      },
+      "explanation": "پاسخ موقعیتی انتقال یادگیری به زندگی را می‌سنجد.",
+      "difficulty": 2,
+      "expected_time_ms": 90000,
+      "source_pages": [
+        77,
+        78
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s04-q14",
+      "skill_code": "g7-pe-s04",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "مراحل انجام یک فعالیت در مهارت «ایمنی و سلامت» را مرتب کن.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "فهم هدف"
+          },
+          {
+            "id": "o2",
+            "text": "انتخاب راهبرد"
+          },
+          {
+            "id": "o3",
+            "text": "انجام فعالیت"
+          },
+          {
+            "id": "o4",
+            "text": "بازبینی نتیجه"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "فعالیت یادگیری با هدف‌گذاری، اجرا و بازبینی کامل می‌شود.",
+      "difficulty": 2,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        78,
+        79
+      ]
+    },
+    {
+      "concept_key": "g7-pe-s04-q15",
+      "skill_code": "g7-pe-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام گزینه نمونه‌ی مناسب‌تری از مهارت «ایمنی و سلامت» در تربیت بدنی است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "توجه به مفهوم و توضیح دلیل پاسخ"
+          },
+          {
+            "id": "b",
+            "text": "حفظ کردن بدون فهم"
+          },
+          {
+            "id": "c",
+            "text": "رها کردن فعالیت پیش از بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "فهم مفهوم و توضیح دلیل، یادگیری پایدارتر ایجاد می‌کند.",
+      "difficulty": 2,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        79,
+        80
+      ]
+    }
+  ]
+}

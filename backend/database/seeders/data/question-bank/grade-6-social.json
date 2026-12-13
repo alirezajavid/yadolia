@@ -1,0 +1,29 @@
+{
+  "grade":6,
+  "subject":"مطالعات اجتماعی",
+  "subject_source_url":"http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/16/C607.pdf",
+  "objectives_source_url":"https://www.roshd.ir/Portals/15/PDF/ebtedaee%20.pdf",
+  "book_metadata":{"title":"مطالعات اجتماعی ششم دبستان","edition_year":1405,"official_code":"C607","local_path":"docs/book/grade-06/book-14189-C607.pdf"},
+  "skills":[
+    {"code":"g6-social-s01","title":"فضا، مکان و جغرافیا","source_page":4},
+    {"code":"g6-social-s02","title":"زمان، تاریخ و تداوم و تغییر","source_page":4},
+    {"code":"g6-social-s03","title":"فرهنگ، هویت و نظام اجتماعی","source_page":4},
+    {"code":"g6-social-s04","title":"منابع، اقتصاد و مسئولیت شهروندی","source_page":4}
+  ],
+  "chapters":[
+    {"code":"g6-social-l01","title":"دوستان ما","page_start":11,"skill_codes":["g6-social-s03","g6-social-s04"]},
+    {"code":"g6-social-l02","title":"تصمیم‌گیری","page_start":21,"skill_codes":["g6-social-s03","g6-social-s04"]},
+    {"code":"g6-social-l03","title":"کشاورزی در ایران","page_start":31,"skill_codes":["g6-social-s01","g6-social-s04"]},
+    {"code":"g6-social-l04","title":"ایران و منابع انرژی","page_start":45,"skill_codes":["g6-social-s01","g6-social-s04"]},
+    {"code":"g6-social-l05","title":"پیشرفت علوم و فنون در دورهٔ اسلامی","page_start":59,"skill_codes":["g6-social-s02","g6-social-s03"]},
+    {"code":"g6-social-l06","title":"سفری به اصفهان","page_start":71,"skill_codes":["g6-social-s01","g6-social-s02","g6-social-s03"]},
+    {"code":"g6-social-l07","title":"اوقات فراغت","page_start":83,"skill_codes":["g6-social-s03","g6-social-s04"]},
+    {"code":"g6-social-l08","title":"پوشاک ما","page_start":95,"skill_codes":["g6-social-s03","g6-social-s04"]},
+    {"code":"g6-social-l09","title":"دریاهای ایران","page_start":107,"skill_codes":["g6-social-s01","g6-social-s04"]},
+    {"code":"g6-social-l10","title":"ایران و همسایگان","page_start":119,"skill_codes":["g6-social-s01","g6-social-s03"]},
+    {"code":"g6-social-l11","title":"ایستادگی در برابر بیگانگان","page_start":131,"skill_codes":["g6-social-s02","g6-social-s03","g6-social-s04"]},
+    {"code":"g6-social-l12","title":"آزادی خرمشهر","page_start":141,"skill_codes":["g6-social-s02","g6-social-s03","g6-social-s04"]}
+  ],
+  "extraction_status":"structure_verified_local_official_pdf",
+  "skill_mapping_status":"draft_for_teacher_review"
+}

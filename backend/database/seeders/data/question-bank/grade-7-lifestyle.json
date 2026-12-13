@@ -1,0 +1,104 @@
+{
+  "grade": 7,
+  "subject": "تفکر و سبک زندگی",
+  "subject_source_url": "https://www.roshd.ir/",
+  "objectives_source_url": "https://www.roshd.ir/",
+  "book_metadata": {
+    "title": "تفکر و سبک زندگی پایه هفتم",
+    "edition_year": 1405,
+    "official_code": "G7-LIFESTYLE"
+  },
+  "assessment_note": "این بسته‌ی ۱۵تایی برای هر مهارت، پیش‌نویس ساختاری و نیازمند تطبیق نهایی با چاپ رسمی کتاب و بازبینی دبیر است.",
+  "skills": [
+    {
+      "code": "g7-lifestyle-s01",
+      "title": "خودشناسی و هویت",
+      "source_page": 7
+    },
+    {
+      "code": "g7-lifestyle-s02",
+      "title": "ارتباط و گفت‌وگو",
+      "source_page": 7
+    },
+    {
+      "code": "g7-lifestyle-s03",
+      "title": "تصمیم‌گیری و حل تعارض",
+      "source_page": 7
+    },
+    {
+      "code": "g7-lifestyle-s04",
+      "title": "مسئولیت و سبک زندگی",
+      "source_page": 7
+    }
+  ],
+  "chapters": [
+    {
+      "code": "g7-lifestyle-ch01",
+      "title": "بخش 1 تفکر و سبک زندگی",
+      "page_start": 17,
+      "skill_codes": [
+        "g7-lifestyle-s01",
+        "g7-lifestyle-s02",
+        "g7-lifestyle-s03",
+        "g7-lifestyle-s04"
+      ]
+    },
+    {
+      "code": "g7-lifestyle-ch02",
+      "title": "بخش 2 تفکر و سبک زندگی",
+      "page_start": 29,
+      "skill_codes": [
+        "g7-lifestyle-s01",
+        "g7-lifestyle-s02",
+        "g7-lifestyle-s03",
+        "g7-lifestyle-s04"
+      ]
+    },
+    {
+      "code": "g7-lifestyle-ch03",
+      "title": "بخش 3 تفکر و سبک زندگی",
+      "page_start": 41,
+      "skill_codes": [
+        "g7-lifestyle-s01",
+        "g7-lifestyle-s02",
+        "g7-lifestyle-s03",
+        "g7-lifestyle-s04"
+      ]
+    },
+    {
+      "code": "g7-lifestyle-ch04",
+      "title": "بخش 4 تفکر و سبک زندگی",
+      "page_start": 53,
+      "skill_codes": [
+        "g7-lifestyle-s01",
+        "g7-lifestyle-s02",
+        "g7-lifestyle-s03",
+        "g7-lifestyle-s04"
+      ]
+    },
+    {
+      "code": "g7-lifestyle-ch05",
+      "title": "بخش 5 تفکر و سبک زندگی",
+      "page_start": 65,
+      "skill_codes": [
+        "g7-lifestyle-s01",
+        "g7-lifestyle-s02",
+        "g7-lifestyle-s03",
+        "g7-lifestyle-s04"
+      ]
+    },
+    {
+      "code": "g7-lifestyle-ch06",
+      "title": "بخش 6 تفکر و سبک زندگی",
+      "page_start": 77,
+      "skill_codes": [
+        "g7-lifestyle-s01",
+        "g7-lifestyle-s02",
+        "g7-lifestyle-s03",
+        "g7-lifestyle-s04"
+      ]
+    }
+  ],
+  "extraction_status": "draft_structure_for_teacher_review",
+  "skill_mapping_status": "draft_for_teacher_review"
+}

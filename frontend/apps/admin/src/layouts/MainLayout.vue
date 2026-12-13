@@ -14,6 +14,7 @@ const links = [
   { path: 'plans', label: 'پلن‌های اشتراک', icon: 'workspace_premium' },
   { path: 'subjects', label: 'دروس', icon: 'menu_book' },
   { path: 'education-systems', label: 'نظام‌های آموزشی', icon: 'account_balance' },
+  { path: 'skills', label: 'مهارت‌های درسی', icon: 'psychology' },
   { path: 'questions', label: 'بانک سؤال', icon: 'quiz' },
   { path: 'games', label: 'بازی‌های آموزشی', icon: 'sports_esports' },
 ];

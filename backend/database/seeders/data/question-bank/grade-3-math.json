@@ -1,0 +1,26 @@
+{
+  "grade": 3,
+  "subject": "ریاضی",
+  "subject_source_url":"http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/10/C305.pdf",
+  "objectives_source_url":"https://www.roshd.ir/Portals/15/PDF/ebtedaee%20.pdf",
+  "book_metadata":{"title":"ریاضی سوم ابتدایی","edition_year":1405,"official_code":"C305","local_path":"docs/book/grade-03/book-14159-C305.pdf"},
+  "structure":{"chapter_count":8,"lessons_per_chapter":4,"includes_problem_solving":true,"includes_review":true},
+  "skills":[
+    {"code":"g3-math-s01","title":"حل مسئله و انتخاب راهبرد","source_page":86},
+    {"code":"g3-math-s02","title":"استدلال، توضیح و ارتباط ریاضی","source_page":86},
+    {"code":"g3-math-s03","title":"عدد، عملیات و بازنمایی","source_page":86},
+    {"code":"g3-math-s04","title":"اندازه‌گیری، هندسه و داده‌ها","source_page":86}
+  ],
+  "chapters":[
+    {"code":"g3-math-ch01","title":"الگوها","page_start":8,"skill_codes":["g3-math-s01","g3-math-s02","g3-math-s03","g3-math-s04"]},
+    {"code":"g3-math-ch02","title":"عددهای چهاررقمی","page_start":26,"skill_codes":["g3-math-s01","g3-math-s02","g3-math-s03"]},
+    {"code":"g3-math-ch03","title":"عددهای کسری","page_start":44,"skill_codes":["g3-math-s01","g3-math-s02","g3-math-s03","g3-math-s04"]},
+    {"code":"g3-math-ch04","title":"ضرب و تقسیم","page_start":62,"skill_codes":["g3-math-s01","g3-math-s02","g3-math-s03"]},
+    {"code":"g3-math-ch05","title":"محیط و مساحت","page_start":80,"skill_codes":["g3-math-s01","g3-math-s02","g3-math-s04"]},
+    {"code":"g3-math-ch06","title":"جمع و تفریق","page_start":98,"skill_codes":["g3-math-s01","g3-math-s02","g3-math-s03"]},
+    {"code":"g3-math-ch07","title":"آمار و احتمال","page_start":116,"skill_codes":["g3-math-s01","g3-math-s02","g3-math-s04"]},
+    {"code":"g3-math-ch08","title":"ضرب عددها","page_start":134,"skill_codes":["g3-math-s01","g3-math-s02","g3-math-s03"]}
+  ],
+  "extraction_status":"structure_verified_local_official_pdf",
+  "skill_mapping_status":"draft_for_teacher_review"
+}

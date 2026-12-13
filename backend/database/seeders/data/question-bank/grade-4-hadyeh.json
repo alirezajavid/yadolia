@@ -1,0 +1,36 @@
+{
+  "grade":4,
+  "subject":"هدیه‌های آسمان",
+  "subject_source_url":"http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/12/C402.pdf",
+  "objectives_source_url":"https://www.roshd.ir/Portals/15/PDF/ebtedaee%20.pdf",
+  "book_metadata":{"title":"هدیه‌های آسمان چهارم دبستان","edition_year":1405,"official_code":"C402","local_path":"docs/book/grade-04/book-14165-C402.pdf"},
+  "skills":[
+    {"code":"g4-hadyeh-s01","title":"شناخت خدا، پیامبران و مفاهیم دینی","source_page":84},
+    {"code":"g4-hadyeh-s02","title":"عبادت، احکام و عمل به آموخته‌ها","source_page":84},
+    {"code":"g4-hadyeh-s03","title":"اندیشیدن و گفت‌وگو دربارهٔ پیام درس","source_page":84},
+    {"code":"g4-hadyeh-s04","title":"اخلاق، مسئولیت و زندگی اجتماعی","source_page":84}
+  ],
+  "chapters":[
+    {"code":"g4-hadyeh-l01","title":"دانه‌ای که نمی‌خواست بروید!","page_start":8,"skill_codes":["g4-hadyeh-s01","g4-hadyeh-s03","g4-hadyeh-s04"]},
+    {"code":"g4-hadyeh-l02","title":"کودکی بر آب","page_start":14,"skill_codes":["g4-hadyeh-s01","g4-hadyeh-s03"]},
+    {"code":"g4-hadyeh-l03","title":"ما به مسجد می‌رویم","page_start":22,"skill_codes":["g4-hadyeh-s02","g4-hadyeh-s04"]},
+    {"code":"g4-hadyeh-l04","title":"یک نماز و ده رکوع!","page_start":32,"skill_codes":["g4-hadyeh-s02","g4-hadyeh-s03"]},
+    {"code":"g4-hadyeh-l05","title":"سخنی که سه بار تکرار شد!","page_start":40,"skill_codes":["g4-hadyeh-s03","g4-hadyeh-s04"]},
+    {"code":"g4-hadyeh-l06","title":"حرمی با دو گنبد","page_start":45,"skill_codes":["g4-hadyeh-s01","g4-hadyeh-s03"]},
+    {"code":"g4-hadyeh-l07","title":"نماز در کوهستان","page_start":50,"skill_codes":["g4-hadyeh-s02","g4-hadyeh-s04"]},
+    {"code":"g4-hadyeh-l08","title":"دیدار دوست","page_start":56,"skill_codes":["g4-hadyeh-s01","g4-hadyeh-s03","g4-hadyeh-s04"]},
+    {"code":"g4-hadyeh-l09","title":"کودک شجاع","page_start":64,"skill_codes":["g4-hadyeh-s03","g4-hadyeh-s04"]},
+    {"code":"g4-hadyeh-l10","title":"روشن‌ترین شب","page_start":69,"skill_codes":["g4-hadyeh-s01","g4-hadyeh-s03"]},
+    {"code":"g4-hadyeh-l11","title":"درس آزاد","page_start":76,"skill_codes":["g4-hadyeh-s03","g4-hadyeh-s04"]},
+    {"code":"g4-hadyeh-l12","title":"روزی برای تمام بچه‌ها","page_start":82,"skill_codes":["g4-hadyeh-s01","g4-hadyeh-s04"]},
+    {"code":"g4-hadyeh-l13","title":"خاله نرگس","page_start":88,"skill_codes":["g4-hadyeh-s03","g4-hadyeh-s04"]},
+    {"code":"g4-hadyeh-l14","title":"اولین بانوی مسلمان","page_start":93,"skill_codes":["g4-hadyeh-s01","g4-hadyeh-s03"]},
+    {"code":"g4-hadyeh-l15","title":"یک ماجرای زیبا","page_start":97,"skill_codes":["g4-hadyeh-s03","g4-hadyeh-s04"]},
+    {"code":"g4-hadyeh-l16","title":"اسب طلایی","page_start":104,"skill_codes":["g4-hadyeh-s01","g4-hadyeh-s03"]},
+    {"code":"g4-hadyeh-l17","title":"آقای بهاری، خانم بهاری","page_start":109,"skill_codes":["g4-hadyeh-s03","g4-hadyeh-s04"]},
+    {"code":"g4-hadyeh-l18","title":"چشمان همیشه باز","page_start":115,"skill_codes":["g4-hadyeh-s03","g4-hadyeh-s04"]},
+    {"code":"g4-hadyeh-l19","title":"خداجون از تو ممنونم","page_start":122,"skill_codes":["g4-hadyeh-s01","g4-hadyeh-s04"]}
+  ],
+  "extraction_status":"structure_verified_local_official_pdf",
+  "skill_mapping_status":"draft_for_teacher_review"
+}

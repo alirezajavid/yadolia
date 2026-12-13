@@ -1,0 +1,29 @@
+{
+  "grade":5,
+  "subject":"آموزش قرآن",
+  "subject_source_url":"http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/14/C501.pdf",
+  "objectives_source_url":"https://www.roshd.ir/Portals/15/PDF/ebtedaee%20.pdf",
+  "book_metadata":{"title":"آموزش قرآن پنجم دبستان","edition_year":1405,"official_code":"C501","local_path":"docs/book/grade-05/book-14174-C501.pdf"},
+  "skills":[
+    {"code":"g5-quran-s01","title":"روخوانی و روان‌خوانی قرآن","source_page":3},
+    {"code":"g5-quran-s02","title":"شناخت قواعد و نشانه‌های قرآنی","source_page":3},
+    {"code":"g5-quran-s03","title":"درک پیام و معنای آیات","source_page":5},
+    {"code":"g5-quran-s04","title":"انس با قرآن و کاربست پیام‌ها","source_page":5}
+  ],
+  "chapters":[
+    {"code":"g5-quran-l01","title":"نماز در قرآن","page_start":1,"skill_codes":["g5-quran-s01","g5-quran-s02","g5-quran-s03","g5-quran-s04"]},
+    {"code":"g5-quran-l02","title":"سورهٔ لقمان","page_start":9,"skill_codes":["g5-quran-s01","g5-quran-s02","g5-quran-s03","g5-quran-s04"]},
+    {"code":"g5-quran-l03","title":"سورهٔ اعراف","page_start":15,"skill_codes":["g5-quran-s01","g5-quran-s02","g5-quran-s03","g5-quran-s04"]},
+    {"code":"g5-quran-l04","title":"قصهٔ آیه‌ها: بشارت","page_start":21,"skill_codes":["g5-quran-s01","g5-quran-s03","g5-quran-s04"]},
+    {"code":"g5-quran-l05","title":"سورهٔ اسراء","page_start":29,"skill_codes":["g5-quran-s01","g5-quran-s02","g5-quran-s03"]},
+    {"code":"g5-quran-l06","title":"سورهٔ یوسف","page_start":35,"skill_codes":["g5-quran-s01","g5-quran-s02","g5-quran-s03","g5-quran-s04"]},
+    {"code":"g5-quran-l07","title":"قصهٔ آیه‌ها: خواب صد ساله","page_start":41,"skill_codes":["g5-quran-s01","g5-quran-s03","g5-quran-s04"]},
+    {"code":"g5-quran-l08","title":"سورهٔ ابراهیم","page_start":49,"skill_codes":["g5-quran-s01","g5-quran-s02","g5-quran-s03"]},
+    {"code":"g5-quran-l09","title":"سورهٔ نحل","page_start":55,"skill_codes":["g5-quran-s01","g5-quran-s02","g5-quran-s03","g5-quran-s04"]},
+    {"code":"g5-quran-l10","title":"سورهٔ حجر","page_start":61,"skill_codes":["g5-quran-s01","g5-quran-s02","g5-quran-s03"]},
+    {"code":"g5-quran-l11","title":"سورهٔ زمر و قصهٔ فرعون","page_start":67,"skill_codes":["g5-quran-s01","g5-quran-s03","g5-quran-s04"]},
+    {"code":"g5-quran-l12","title":"سورهٔ فرقان و دعای ختم قرآن","page_start":75,"skill_codes":["g5-quran-s01","g5-quran-s03","g5-quran-s04"]}
+  ],
+  "extraction_status":"structure_verified_local_official_pdf",
+  "skill_mapping_status":"draft_for_teacher_review"
+}

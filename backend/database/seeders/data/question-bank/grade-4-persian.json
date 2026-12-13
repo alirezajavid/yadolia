@@ -1,0 +1,24 @@
+{
+  "grade":4,
+  "subject":"فارسی",
+  "subject_source_url":"http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/12/C403.pdf",
+  "objectives_source_url":"https://www.roshd.ir/Portals/15/PDF/ebtedaee%20.pdf",
+  "book_metadata":{"title":"فارسی چهارم دبستان","edition_year":1405,"official_code":"C403","local_path":"docs/book/grade-04/book-14166-C403.pdf"},
+  "skills":[
+    {"code":"g4-persian-s01","title":"درک و دریافت خوانداری","source_page":6},
+    {"code":"g4-persian-s02","title":"نوشتن، املا و نگارش","source_page":5},
+    {"code":"g4-persian-s03","title":"گوش‌دادن و سخن‌گفتن","source_page":6},
+    {"code":"g4-persian-s04","title":"واژه‌آموزی، دانش زبانی و تفکر","source_page":6}
+  ],
+  "chapters":[
+    {"code":"g4-persian-l01","title":"آفرینش","page_start":9,"skill_codes":["g4-persian-s01","g4-persian-s02","g4-persian-s03","g4-persian-s04"]},
+    {"code":"g4-persian-l02","title":"دانایی و هوشیاری","page_start":29,"skill_codes":["g4-persian-s01","g4-persian-s02","g4-persian-s03","g4-persian-s04"]},
+    {"code":"g4-persian-l03","title":"ایران من","page_start":53,"skill_codes":["g4-persian-s01","g4-persian-s02","g4-persian-s03","g4-persian-s04"]},
+    {"code":"g4-persian-l04","title":"فرهنگ بومی","page_start":73,"skill_codes":["g4-persian-s01","g4-persian-s02","g4-persian-s03","g4-persian-s04"]},
+    {"code":"g4-persian-l05","title":"نام‌آوران","page_start":79,"skill_codes":["g4-persian-s01","g4-persian-s02","g4-persian-s03","g4-persian-s04"]},
+    {"code":"g4-persian-l06","title":"راه زندگی","page_start":103,"skill_codes":["g4-persian-s01","g4-persian-s02","g4-persian-s03","g4-persian-s04"]},
+    {"code":"g4-persian-l07","title":"علم و عمل","page_start":123,"skill_codes":["g4-persian-s01","g4-persian-s02","g4-persian-s03","g4-persian-s04"]}
+  ],
+  "extraction_status":"structure_verified_local_official_pdf",
+  "skill_mapping_status":"draft_for_teacher_review"
+}

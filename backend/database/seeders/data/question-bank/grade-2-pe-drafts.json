@@ -1,0 +1,1045 @@
+{
+  "grade": 2,
+  "subject": "تربیت بدنی",
+  "status": "draft",
+  "assessment_mode": "activity_practice",
+  "source_url": "http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/8/C220.pdf",
+  "questions": [
+    {
+      "concept_key": "g2-pe-s01-q01",
+      "skill_code": "g2-pe-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در درس آمادگی جسمانی در فعالیت بدنی کدام گزینه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "رعایت دستور و اجرای درست"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به دستور فعالیت"
+          },
+          {
+            "id": "c",
+            "text": "انجام کار بدون فکر و بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مهارت «آمادگی جسمانی» با تمرین آگاهانه و رفتار درست تقویت می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        7,
+        8
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s01-q02",
+      "skill_code": "g2-pe-s01",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مهارت «آمادگی جسمانی»، توجه به دستور فعالیت و بازبینی نتیجه اهمیت دارد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "توجه به فرایند و بررسی نتیجه، یادگیری را عمیق‌تر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        8,
+        9
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s01-q03",
+      "skill_code": "g2-pe-s01",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیشرفت در «آمادگی جسمانی» باید با ______ و دقت تمرین کنیم."
+      },
+      "answer_spec": {
+        "text": "تلاش"
+      },
+      "explanation": "تلاش پیوسته و دقت، پایه‌ی پیشرفت در مهارت است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        9,
+        10
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s01-q04",
+      "skill_code": "g2-pe-s01",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک نمونه از کاربرد مهارت «آمادگی جسمانی» در زندگی یا کلاس بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مرتبط",
+          "توضیح روشن",
+          "رعایت دستور فعالیت"
+        ]
+      },
+      "explanation": "پاسخ موقعیتی نشان می‌دهد دانش‌آموز مهارت را به عمل پیوند داده است.",
+      "difficulty": 1,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        10,
+        11
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s01-q05",
+      "skill_code": "g2-pe-s01",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "مراحل انجام یک فعالیت در مهارت «آمادگی جسمانی» را مرتب کن.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "فهمیدن هدف فعالیت"
+          },
+          {
+            "id": "o2",
+            "text": "انتخاب ابزار یا روش مناسب"
+          },
+          {
+            "id": "o3",
+            "text": "انجام فعالیت"
+          },
+          {
+            "id": "o4",
+            "text": "بررسی و اصلاح نتیجه"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "هر فعالیت یادگیری با هدف‌گذاری، اجرا و بازبینی کامل‌تر می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        6,
+        7
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s01-q06",
+      "skill_code": "g2-pe-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در درس آمادگی جسمانی در فعالیت بدنی کدام گزینه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "رعایت دستور و اجرای درست"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به دستور فعالیت"
+          },
+          {
+            "id": "c",
+            "text": "انجام کار بدون فکر و بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مهارت «آمادگی جسمانی» با تمرین آگاهانه و رفتار درست تقویت می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        7,
+        8
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s01-q07",
+      "skill_code": "g2-pe-s01",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مهارت «آمادگی جسمانی»، توجه به دستور فعالیت و بازبینی نتیجه اهمیت دارد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "توجه به فرایند و بررسی نتیجه، یادگیری را عمیق‌تر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        8,
+        9
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s01-q08",
+      "skill_code": "g2-pe-s01",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیشرفت در «آمادگی جسمانی» باید با ______ و دقت تمرین کنیم."
+      },
+      "answer_spec": {
+        "text": "تلاش"
+      },
+      "explanation": "تلاش پیوسته و دقت، پایه‌ی پیشرفت در مهارت است.",
+      "difficulty": 2,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        9,
+        10
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s01-q09",
+      "skill_code": "g2-pe-s01",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک نمونه از کاربرد مهارت «آمادگی جسمانی» در زندگی یا کلاس بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مرتبط",
+          "توضیح روشن",
+          "رعایت دستور فعالیت"
+        ]
+      },
+      "explanation": "پاسخ موقعیتی نشان می‌دهد دانش‌آموز مهارت را به عمل پیوند داده است.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        10,
+        11
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s01-q10",
+      "skill_code": "g2-pe-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در درس آمادگی جسمانی در فعالیت بدنی کدام گزینه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "رعایت دستور و اجرای درست"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به دستور فعالیت"
+          },
+          {
+            "id": "c",
+            "text": "انجام کار بدون فکر و بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مهارت «آمادگی جسمانی» با تمرین آگاهانه و رفتار درست تقویت می‌شود.",
+      "difficulty": 2,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        6,
+        7
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s02-q01",
+      "skill_code": "g2-pe-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در درس مهارت‌های حرکتی در فعالیت بدنی کدام گزینه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "رعایت دستور و اجرای درست"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به دستور فعالیت"
+          },
+          {
+            "id": "c",
+            "text": "انجام کار بدون فکر و بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مهارت «مهارت‌های حرکتی» با تمرین آگاهانه و رفتار درست تقویت می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        25,
+        26
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s02-q02",
+      "skill_code": "g2-pe-s02",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مهارت «مهارت‌های حرکتی»، توجه به دستور فعالیت و بازبینی نتیجه اهمیت دارد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "توجه به فرایند و بررسی نتیجه، یادگیری را عمیق‌تر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        26,
+        27
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s02-q03",
+      "skill_code": "g2-pe-s02",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیشرفت در «مهارت‌های حرکتی» باید با ______ و دقت تمرین کنیم."
+      },
+      "answer_spec": {
+        "text": "تلاش"
+      },
+      "explanation": "تلاش پیوسته و دقت، پایه‌ی پیشرفت در مهارت است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        27,
+        28
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s02-q04",
+      "skill_code": "g2-pe-s02",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک نمونه از کاربرد مهارت «مهارت‌های حرکتی» در زندگی یا کلاس بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مرتبط",
+          "توضیح روشن",
+          "رعایت دستور فعالیت"
+        ]
+      },
+      "explanation": "پاسخ موقعیتی نشان می‌دهد دانش‌آموز مهارت را به عمل پیوند داده است.",
+      "difficulty": 1,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        28,
+        29
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s02-q05",
+      "skill_code": "g2-pe-s02",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "مراحل انجام یک فعالیت در مهارت «مهارت‌های حرکتی» را مرتب کن.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "فهمیدن هدف فعالیت"
+          },
+          {
+            "id": "o2",
+            "text": "انتخاب ابزار یا روش مناسب"
+          },
+          {
+            "id": "o3",
+            "text": "انجام فعالیت"
+          },
+          {
+            "id": "o4",
+            "text": "بررسی و اصلاح نتیجه"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "هر فعالیت یادگیری با هدف‌گذاری، اجرا و بازبینی کامل‌تر می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        24,
+        25
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s02-q06",
+      "skill_code": "g2-pe-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در درس مهارت‌های حرکتی در فعالیت بدنی کدام گزینه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "رعایت دستور و اجرای درست"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به دستور فعالیت"
+          },
+          {
+            "id": "c",
+            "text": "انجام کار بدون فکر و بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مهارت «مهارت‌های حرکتی» با تمرین آگاهانه و رفتار درست تقویت می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        25,
+        26
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s02-q07",
+      "skill_code": "g2-pe-s02",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مهارت «مهارت‌های حرکتی»، توجه به دستور فعالیت و بازبینی نتیجه اهمیت دارد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "توجه به فرایند و بررسی نتیجه، یادگیری را عمیق‌تر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        26,
+        27
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s02-q08",
+      "skill_code": "g2-pe-s02",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیشرفت در «مهارت‌های حرکتی» باید با ______ و دقت تمرین کنیم."
+      },
+      "answer_spec": {
+        "text": "تلاش"
+      },
+      "explanation": "تلاش پیوسته و دقت، پایه‌ی پیشرفت در مهارت است.",
+      "difficulty": 2,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        27,
+        28
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s02-q09",
+      "skill_code": "g2-pe-s02",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک نمونه از کاربرد مهارت «مهارت‌های حرکتی» در زندگی یا کلاس بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مرتبط",
+          "توضیح روشن",
+          "رعایت دستور فعالیت"
+        ]
+      },
+      "explanation": "پاسخ موقعیتی نشان می‌دهد دانش‌آموز مهارت را به عمل پیوند داده است.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        28,
+        29
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s02-q10",
+      "skill_code": "g2-pe-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در درس مهارت‌های حرکتی در فعالیت بدنی کدام گزینه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "رعایت دستور و اجرای درست"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به دستور فعالیت"
+          },
+          {
+            "id": "c",
+            "text": "انجام کار بدون فکر و بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مهارت «مهارت‌های حرکتی» با تمرین آگاهانه و رفتار درست تقویت می‌شود.",
+      "difficulty": 2,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        24,
+        25
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s03-q01",
+      "skill_code": "g2-pe-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در درس بازی، همکاری و قوانین در فعالیت بدنی کدام گزینه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "رعایت دستور و اجرای درست"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به دستور فعالیت"
+          },
+          {
+            "id": "c",
+            "text": "انجام کار بدون فکر و بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مهارت «بازی، همکاری و قوانین» با تمرین آگاهانه و رفتار درست تقویت می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        43,
+        44
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s03-q02",
+      "skill_code": "g2-pe-s03",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مهارت «بازی، همکاری و قوانین»، توجه به دستور فعالیت و بازبینی نتیجه اهمیت دارد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "توجه به فرایند و بررسی نتیجه، یادگیری را عمیق‌تر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        44,
+        45
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s03-q03",
+      "skill_code": "g2-pe-s03",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیشرفت در «بازی، همکاری و قوانین» باید با ______ و دقت تمرین کنیم."
+      },
+      "answer_spec": {
+        "text": "تلاش"
+      },
+      "explanation": "تلاش پیوسته و دقت، پایه‌ی پیشرفت در مهارت است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        45,
+        46
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s03-q04",
+      "skill_code": "g2-pe-s03",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک نمونه از کاربرد مهارت «بازی، همکاری و قوانین» در زندگی یا کلاس بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مرتبط",
+          "توضیح روشن",
+          "رعایت دستور فعالیت"
+        ]
+      },
+      "explanation": "پاسخ موقعیتی نشان می‌دهد دانش‌آموز مهارت را به عمل پیوند داده است.",
+      "difficulty": 1,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        46,
+        47
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s03-q05",
+      "skill_code": "g2-pe-s03",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "مراحل انجام یک فعالیت در مهارت «بازی، همکاری و قوانین» را مرتب کن.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "فهمیدن هدف فعالیت"
+          },
+          {
+            "id": "o2",
+            "text": "انتخاب ابزار یا روش مناسب"
+          },
+          {
+            "id": "o3",
+            "text": "انجام فعالیت"
+          },
+          {
+            "id": "o4",
+            "text": "بررسی و اصلاح نتیجه"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "هر فعالیت یادگیری با هدف‌گذاری، اجرا و بازبینی کامل‌تر می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        42,
+        43
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s03-q06",
+      "skill_code": "g2-pe-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در درس بازی، همکاری و قوانین در فعالیت بدنی کدام گزینه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "رعایت دستور و اجرای درست"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به دستور فعالیت"
+          },
+          {
+            "id": "c",
+            "text": "انجام کار بدون فکر و بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مهارت «بازی، همکاری و قوانین» با تمرین آگاهانه و رفتار درست تقویت می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        43,
+        44
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s03-q07",
+      "skill_code": "g2-pe-s03",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مهارت «بازی، همکاری و قوانین»، توجه به دستور فعالیت و بازبینی نتیجه اهمیت دارد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "توجه به فرایند و بررسی نتیجه، یادگیری را عمیق‌تر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        44,
+        45
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s03-q08",
+      "skill_code": "g2-pe-s03",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیشرفت در «بازی، همکاری و قوانین» باید با ______ و دقت تمرین کنیم."
+      },
+      "answer_spec": {
+        "text": "تلاش"
+      },
+      "explanation": "تلاش پیوسته و دقت، پایه‌ی پیشرفت در مهارت است.",
+      "difficulty": 2,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        45,
+        46
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s03-q09",
+      "skill_code": "g2-pe-s03",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک نمونه از کاربرد مهارت «بازی، همکاری و قوانین» در زندگی یا کلاس بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مرتبط",
+          "توضیح روشن",
+          "رعایت دستور فعالیت"
+        ]
+      },
+      "explanation": "پاسخ موقعیتی نشان می‌دهد دانش‌آموز مهارت را به عمل پیوند داده است.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        46,
+        47
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s03-q10",
+      "skill_code": "g2-pe-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در درس بازی، همکاری و قوانین در فعالیت بدنی کدام گزینه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "رعایت دستور و اجرای درست"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به دستور فعالیت"
+          },
+          {
+            "id": "c",
+            "text": "انجام کار بدون فکر و بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مهارت «بازی، همکاری و قوانین» با تمرین آگاهانه و رفتار درست تقویت می‌شود.",
+      "difficulty": 2,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        42,
+        43
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s04-q01",
+      "skill_code": "g2-pe-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در درس ایمنی و بهداشت ورزشی در فعالیت بدنی کدام گزینه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "رعایت دستور و اجرای درست"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به دستور فعالیت"
+          },
+          {
+            "id": "c",
+            "text": "انجام کار بدون فکر و بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مهارت «ایمنی و بهداشت ورزشی» با تمرین آگاهانه و رفتار درست تقویت می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        61,
+        62
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s04-q02",
+      "skill_code": "g2-pe-s04",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مهارت «ایمنی و بهداشت ورزشی»، توجه به دستور فعالیت و بازبینی نتیجه اهمیت دارد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "توجه به فرایند و بررسی نتیجه، یادگیری را عمیق‌تر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        62,
+        63
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s04-q03",
+      "skill_code": "g2-pe-s04",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیشرفت در «ایمنی و بهداشت ورزشی» باید با ______ و دقت تمرین کنیم."
+      },
+      "answer_spec": {
+        "text": "تلاش"
+      },
+      "explanation": "تلاش پیوسته و دقت، پایه‌ی پیشرفت در مهارت است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        63,
+        64
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s04-q04",
+      "skill_code": "g2-pe-s04",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک نمونه از کاربرد مهارت «ایمنی و بهداشت ورزشی» در زندگی یا کلاس بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مرتبط",
+          "توضیح روشن",
+          "رعایت دستور فعالیت"
+        ]
+      },
+      "explanation": "پاسخ موقعیتی نشان می‌دهد دانش‌آموز مهارت را به عمل پیوند داده است.",
+      "difficulty": 1,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        64,
+        65
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s04-q05",
+      "skill_code": "g2-pe-s04",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "مراحل انجام یک فعالیت در مهارت «ایمنی و بهداشت ورزشی» را مرتب کن.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "فهمیدن هدف فعالیت"
+          },
+          {
+            "id": "o2",
+            "text": "انتخاب ابزار یا روش مناسب"
+          },
+          {
+            "id": "o3",
+            "text": "انجام فعالیت"
+          },
+          {
+            "id": "o4",
+            "text": "بررسی و اصلاح نتیجه"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "هر فعالیت یادگیری با هدف‌گذاری، اجرا و بازبینی کامل‌تر می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        60,
+        61
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s04-q06",
+      "skill_code": "g2-pe-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در درس ایمنی و بهداشت ورزشی در فعالیت بدنی کدام گزینه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "رعایت دستور و اجرای درست"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به دستور فعالیت"
+          },
+          {
+            "id": "c",
+            "text": "انجام کار بدون فکر و بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مهارت «ایمنی و بهداشت ورزشی» با تمرین آگاهانه و رفتار درست تقویت می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        61,
+        62
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s04-q07",
+      "skill_code": "g2-pe-s04",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مهارت «ایمنی و بهداشت ورزشی»، توجه به دستور فعالیت و بازبینی نتیجه اهمیت دارد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "توجه به فرایند و بررسی نتیجه، یادگیری را عمیق‌تر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        62,
+        63
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s04-q08",
+      "skill_code": "g2-pe-s04",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیشرفت در «ایمنی و بهداشت ورزشی» باید با ______ و دقت تمرین کنیم."
+      },
+      "answer_spec": {
+        "text": "تلاش"
+      },
+      "explanation": "تلاش پیوسته و دقت، پایه‌ی پیشرفت در مهارت است.",
+      "difficulty": 2,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        63,
+        64
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s04-q09",
+      "skill_code": "g2-pe-s04",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک نمونه از کاربرد مهارت «ایمنی و بهداشت ورزشی» در زندگی یا کلاس بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مرتبط",
+          "توضیح روشن",
+          "رعایت دستور فعالیت"
+        ]
+      },
+      "explanation": "پاسخ موقعیتی نشان می‌دهد دانش‌آموز مهارت را به عمل پیوند داده است.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        64,
+        65
+      ]
+    },
+    {
+      "concept_key": "g2-pe-s04-q10",
+      "skill_code": "g2-pe-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در درس ایمنی و بهداشت ورزشی در فعالیت بدنی کدام گزینه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "رعایت دستور و اجرای درست"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به دستور فعالیت"
+          },
+          {
+            "id": "c",
+            "text": "انجام کار بدون فکر و بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مهارت «ایمنی و بهداشت ورزشی» با تمرین آگاهانه و رفتار درست تقویت می‌شود.",
+      "difficulty": 2,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        60,
+        61
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "grade": 3,
+  "subject": "فارسی",
+  "subject_source_url": "http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/10/C303.pdf",
+  "objectives_source_url": "https://www.roshd.ir/Portals/15/PDF/ebtedaee%20.pdf",
+  "book_metadata": {
+    "title": "فارسی سوم دبستان",
+    "edition_year": 1405,
+    "official_code": "C303",
+    "local_path": "docs/book/grade-03/book-14157-C303.pdf"
+  },
+  "skills": [
+    {
+      "code": "g3-persian-s01",
+      "title": "خواندن روان و درک متن",
+      "source_page": 6
+    },
+    {
+      "code": "g3-persian-s02",
+      "title": "واژه‌آموزی، املا و معنی",
+      "source_page": 6
+    },
+    {
+      "code": "g3-persian-s03",
+      "title": "نوشتن و تولید متن",
+      "source_page": 6
+    },
+    {
+      "code": "g3-persian-s04",
+      "title": "گوش‌دادن، سخن‌گفتن و تفکر زبانی",
+      "source_page": 6
+    }
+  ],
+  "chapters": [
+    {
+      "code": "g3-persian-ch01",
+      "title": "نهادها و محلّه‌ی ما",
+      "page_start": 11,
+      "skill_codes": [
+        "g3-persian-s01",
+        "g3-persian-s02",
+        "g3-persian-s03",
+        "g3-persian-s04"
+      ]
+    },
+    {
+      "code": "g3-persian-ch02",
+      "title": "بهداشت و ورزش",
+      "page_start": 29,
+      "skill_codes": [
+        "g3-persian-s01",
+        "g3-persian-s02",
+        "g3-persian-s03",
+        "g3-persian-s04"
+      ]
+    },
+    {
+      "code": "g3-persian-ch03",
+      "title": "آسمان و طبیعت پاک",
+      "page_start": 45,
+      "skill_codes": [
+        "g3-persian-s01",
+        "g3-persian-s02",
+        "g3-persian-s03",
+        "g3-persian-s04"
+      ]
+    },
+    {
+      "code": "g3-persian-ch04",
+      "title": "راه زندگی",
+      "page_start": 65,
+      "skill_codes": [
+        "g3-persian-s01",
+        "g3-persian-s02",
+        "g3-persian-s03",
+        "g3-persian-s04"
+      ]
+    },
+    {
+      "code": "g3-persian-ch05",
+      "title": "هنر و ادب",
+      "page_start": 79,
+      "skill_codes": [
+        "g3-persian-s01",
+        "g3-persian-s02",
+        "g3-persian-s03",
+        "g3-persian-s04"
+      ]
+    },
+    {
+      "code": "g3-persian-ch06",
+      "title": "ایران من",
+      "page_start": 93,
+      "skill_codes": [
+        "g3-persian-s01",
+        "g3-persian-s02",
+        "g3-persian-s03",
+        "g3-persian-s04"
+      ]
+    },
+    {
+      "code": "g3-persian-ch07",
+      "title": "طبیعت",
+      "page_start": 109,
+      "skill_codes": [
+        "g3-persian-s01",
+        "g3-persian-s02",
+        "g3-persian-s03",
+        "g3-persian-s04"
+      ]
+    }
+  ],
+  "extraction_status": "structure_verified_local_official_pdf",
+  "skill_mapping_status": "draft_for_teacher_review"
+}

@@ -1,0 +1,93 @@
+{
+  "grade": 4,
+  "subject": "مطالعات اجتماعی",
+  "subject_source_url": "http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/12/C408.pdf",
+  "book_metadata": {
+    "title": "مطالعات اجتماعی چهارم دبستان",
+    "edition_year": 1405,
+    "official_code": "C408",
+    "local_path": "docs/book/grade-04/book-C408.pdf"
+  },
+  "assessment_note": "بسته‌ی اولیه‌ی مطالعات اجتماعی با رویکرد فعالیت‌محور و برای بازبینی معلم طراحی شده است؛ سؤال‌ها کپی متن کتاب نیستند و صفحه‌ی منبع را نگه می‌دارند.",
+  "skills": [
+    {
+      "code": "g4-social-s01",
+      "title": "شناخت جامعه و هویت",
+      "source_page": 7
+    },
+    {
+      "code": "g4-social-s02",
+      "title": "خانواده، مسئولیت و قانون",
+      "source_page": 7
+    },
+    {
+      "code": "g4-social-s03",
+      "title": "منابع، محیط و زندگی روزمره",
+      "source_page": 7
+    },
+    {
+      "code": "g4-social-s04",
+      "title": "مکان، زمان و شهروندی",
+      "source_page": 7
+    }
+  ],
+  "chapters": [
+    {
+      "code": "g4-social-ch01",
+      "title": "بخش 1 مطالعات اجتماعی چهارم دبستان",
+      "page_start": 17,
+      "skill_codes": [
+        "g4-social-s01",
+        "g4-social-s02",
+        "g4-social-s03",
+        "g4-social-s04"
+      ]
+    },
+    {
+      "code": "g4-social-ch02",
+      "title": "بخش 2 مطالعات اجتماعی چهارم دبستان",
+      "page_start": 29,
+      "skill_codes": [
+        "g4-social-s01",
+        "g4-social-s02",
+        "g4-social-s03",
+        "g4-social-s04"
+      ]
+    },
+    {
+      "code": "g4-social-ch03",
+      "title": "بخش 3 مطالعات اجتماعی چهارم دبستان",
+      "page_start": 41,
+      "skill_codes": [
+        "g4-social-s01",
+        "g4-social-s02",
+        "g4-social-s03",
+        "g4-social-s04"
+      ]
+    },
+    {
+      "code": "g4-social-ch04",
+      "title": "بخش 4 مطالعات اجتماعی چهارم دبستان",
+      "page_start": 53,
+      "skill_codes": [
+        "g4-social-s01",
+        "g4-social-s02",
+        "g4-social-s03",
+        "g4-social-s04"
+      ]
+    },
+    {
+      "code": "g4-social-ch05",
+      "title": "بخش 5 مطالعات اجتماعی چهارم دبستان",
+      "page_start": 65,
+      "skill_codes": [
+        "g4-social-s01",
+        "g4-social-s02",
+        "g4-social-s03",
+        "g4-social-s04"
+      ]
+    }
+  ],
+  "extraction_status": "draft_structure_for_teacher_review",
+  "skill_mapping_status": "draft_for_teacher_review"
+}

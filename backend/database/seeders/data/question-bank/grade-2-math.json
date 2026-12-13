@@ -1,0 +1,37 @@
+{
+  "grade": 2,
+  "subject": "ریاضی",
+  "subject_source_url": "https://126.roshd.ir/001-050-C63570.pdf?fileticket=N_dlRZyNYfs%3D&mid=472&tabid=90",
+  "objectives_source_url": "https://www.roshd.ir/Portals/15/PDF/ebtedaee%20.pdf",
+  "book_metadata": {
+    "title": "ریاضی دوم دبستان",
+    "edition_year": 1391,
+    "isbn": "978-964-05-1981-3"
+  },
+  "structure": {
+    "chapter_count": 8,
+    "units_per_chapter": 4,
+    "includes_problem_solving_unit": true,
+    "includes_review_unit": true
+  },
+  "skills": [
+    {"code": "g2-math-s01", "title": "حل مسئله و پافشاری تا رسیدن به پاسخ", "source_page": 86},
+    {"code": "g2-math-s02", "title": "گفتمان و استدلال ریاضی", "source_page": 86},
+    {"code": "g2-math-s03", "title": "اتصال مفاهیم و بازنمایی‌های ریاضی", "source_page": 86},
+    {"code": "g2-math-s04", "title": "کار با اعداد و عملیات", "source_page": 86},
+    {"code": "g2-math-s05", "title": "هندسه و اندازه‌گیری", "source_page": 86},
+    {"code": "g2-math-s06", "title": "الگو، آمار و احتمال مقدماتی", "source_page": 86}
+  ],
+  "chapters": [
+    {"code": "g2-math-ch01", "title": "عدد و رقم", "page_start": 1, "skill_codes": ["g2-math-s01", "g2-math-s02", "g2-math-s03", "g2-math-s04"]},
+    {"code": "g2-math-ch02", "title": "جمع و تفریق اعداد دو رقمی", "page_start": 19, "skill_codes": ["g2-math-s01", "g2-math-s02", "g2-math-s03", "g2-math-s04"]},
+    {"code": "g2-math-ch03", "title": "اشکال هندسی", "page_start": 37, "skill_codes": ["g2-math-s01", "g2-math-s02", "g2-math-s03", "g2-math-s05"]},
+    {"code": "g2-math-ch04", "title": "عددهای سه رقمی", "page_start": 55, "skill_codes": ["g2-math-s01", "g2-math-s02", "g2-math-s03", "g2-math-s04"]},
+    {"code": "g2-math-ch05", "title": "اندازه‌گیری", "page_start": 73, "skill_codes": ["g2-math-s01", "g2-math-s02", "g2-math-s03", "g2-math-s05"]},
+    {"code": "g2-math-ch06", "title": "جمع و تفریق اعداد سه رقمی", "page_start": 91, "skill_codes": ["g2-math-s01", "g2-math-s02", "g2-math-s03", "g2-math-s04"]},
+    {"code": "g2-math-ch07", "title": "کسر و احتمال", "page_start": 109, "skill_codes": ["g2-math-s01", "g2-math-s02", "g2-math-s04", "g2-math-s06"]},
+    {"code": "g2-math-ch08", "title": "آمار و نمودار", "page_start": 127, "skill_codes": ["g2-math-s01", "g2-math-s02", "g2-math-s03", "g2-math-s06"]}
+  ],
+  "extraction_status": "structure_verified_source_review_pending",
+  "skill_mapping_status": "draft_for_teacher_review"
+}

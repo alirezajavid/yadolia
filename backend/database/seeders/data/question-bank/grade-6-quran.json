@@ -1,0 +1,176 @@
+{
+  "grade": 6,
+  "subject": "آموزش قرآن",
+  "subject_source_url": "https://126.roshd.ir/E6/Quran.html",
+  "objectives_source_url": "https://www.roshd.ir/Portals/15/PDF/ebtedaee%20.pdf",
+  "book_metadata": {
+    "title": "آموزش قرآن ششم دبستان",
+    "edition_year": 1391,
+    "official_code": "C601",
+    "official_part_urls": [
+      "https://126.roshd.ir/000-C34-41fbc.pdf?fileticket=ERfoyoaskYg%3D&mid=475&tabid=101",
+      "https://126.roshd.ir/002-009-C34-4438f.pdf?fileticket=ljLH-1WKyzo%3D&mid=475&tabid=101",
+      "https://126.roshd.ir/010-015-C34-40136.pdf?fileticket=i4Kpe8WRazw%3D&mid=475&tabid=101",
+      "https://126.roshd.ir/016-023-C34-4e350.pdf?fileticket=vGk-IeaYf00%3D&mid=475&tabid=101",
+      "https://126.roshd.ir/024-029-C34-44b5a.pdf?fileticket=TKZOVcXLviQ%3D&mid=475&tabid=101",
+      "https://126.roshd.ir/030-037-C34-46ab2.pdf?fileticket=M782QTJOWcc%3D&mid=475&tabid=101"
+    ]
+  },
+  "assessment_note": "تمرین‌های این بسته برای تمرین شفاهی/کلاسی هستند؛ راهنمای رسمی کتاب ارزشیابی کتبی قرآن را توصیه نمی‌کند.",
+  "skills": [
+    {
+      "code": "g6-quran-s01",
+      "title": "روخوانی، روان‌خوانی و رعایت آداب تلاوت",
+      "source_page": 7
+    },
+    {
+      "code": "g6-quran-s02",
+      "title": "واژگان و فهم معنای ساده‌ی آیات",
+      "source_page": 8
+    },
+    {
+      "code": "g6-quran-s03",
+      "title": "پیام قرآنی و بیان مفهوم",
+      "source_page": 8
+    },
+    {
+      "code": "g6-quran-s04",
+      "title": "انس با قرآن و کاربرد اخلاقی",
+      "source_page": 9
+    }
+  ],
+  "chapters": [
+    {
+      "code": "g6-quran-ch01",
+      "title": "یادآوری؛ نماز در قرآن",
+      "page_start": 1,
+      "skill_codes": [
+        "g6-quran-s01",
+        "g6-quran-s03"
+      ]
+    },
+    {
+      "code": "g6-quran-ch02",
+      "title": "تنها تو را می‌پرستیم",
+      "page_start": 10,
+      "skill_codes": [
+        "g6-quran-s01",
+        "g6-quran-s02",
+        "g6-quran-s03"
+      ]
+    },
+    {
+      "code": "g6-quran-ch03",
+      "title": "مؤمنان برادرند",
+      "page_start": 16,
+      "skill_codes": [
+        "g6-quran-s02",
+        "g6-quran-s03",
+        "g6-quran-s04"
+      ]
+    },
+    {
+      "code": "g6-quran-ch04",
+      "title": "مالک برتری",
+      "page_start": 23,
+      "skill_codes": [
+        "g6-quran-s01",
+        "g6-quran-s03"
+      ]
+    },
+    {
+      "code": "g6-quran-ch05",
+      "title": "گسترش آسمان",
+      "page_start": 29,
+      "skill_codes": [
+        "g6-quran-s02",
+        "g6-quran-s03"
+      ]
+    },
+    {
+      "code": "g6-quran-ch06",
+      "title": "همیشه در تپش",
+      "page_start": 37,
+      "skill_codes": [
+        "g6-quran-s01",
+        "g6-quran-s04"
+      ]
+    },
+    {
+      "code": "g6-quran-ch07",
+      "title": "نظم در آفرینش",
+      "page_start": 43,
+      "skill_codes": [
+        "g6-quran-s02",
+        "g6-quran-s03",
+        "g6-quran-s04"
+      ]
+    },
+    {
+      "code": "g6-quran-ch08",
+      "title": "مردان پارسی",
+      "page_start": 53,
+      "skill_codes": [
+        "g6-quran-s01",
+        "g6-quran-s04"
+      ]
+    },
+    {
+      "code": "g6-quran-ch09",
+      "title": "آب و آبادانی",
+      "page_start": 59,
+      "skill_codes": [
+        "g6-quran-s02",
+        "g6-quran-s04"
+      ]
+    },
+    {
+      "code": "g6-quran-ch10",
+      "title": "مادر فلزات",
+      "page_start": 70,
+      "skill_codes": [
+        "g6-quran-s01",
+        "g6-quran-s03"
+      ]
+    },
+    {
+      "code": "g6-quran-ch11",
+      "title": "خدای تصویرگر",
+      "page_start": 88,
+      "skill_codes": [
+        "g6-quran-s02",
+        "g6-quran-s03"
+      ]
+    },
+    {
+      "code": "g6-quran-ch12",
+      "title": "حزب‌الله پیروز است",
+      "page_start": 79,
+      "skill_codes": [
+        "g6-quran-s01",
+        "g6-quran-s04"
+      ]
+    },
+    {
+      "code": "g6-quran-ch13",
+      "title": "همه تسبیح‌گوی او",
+      "page_start": 94,
+      "skill_codes": [
+        "g6-quran-s02",
+        "g6-quran-s03",
+        "g6-quran-s04"
+      ]
+    },
+    {
+      "code": "g6-quran-ch14",
+      "title": "قرآن در تابستان",
+      "page_start": 97,
+      "skill_codes": [
+        "g6-quran-s01",
+        "g6-quran-s04"
+      ]
+    }
+  ],
+  "extraction_status": "structure_verified_official_roshd_parts",
+  "skill_mapping_status": "draft_for_teacher_review"
+}

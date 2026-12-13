@@ -1,0 +1,958 @@
+{
+  "grade": 3,
+  "subject": "نگارش فارسی",
+  "status": "draft",
+  "assessment_mode": "descriptive_writing_practice",
+  "source_url": "http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/10/C304.pdf",
+  "questions": [
+    {
+      "concept_key": "g3-writing-s01-q01",
+      "skill_code": "g3-writing-s01",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "درباره‌ی «حیاط مدرسه» یک بند چهار جمله‌ای بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "موضوع روشن",
+          "جمله‌های مرتبط",
+          "رعایت نشانه‌گذاری"
+        ]
+      },
+      "explanation": "بند باید موضوع واحد و جمله‌های مرتبط داشته باشد.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        8
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s01-q02",
+      "skill_code": "g3-writing-s01",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "برای موضوع «یک روز بارانی» یک بند کوتاه بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "دست‌کم سه جمله‌ی مرتبط",
+          "واژه‌های توصیفی"
+        ]
+      },
+      "explanation": "توصیف، بند را کامل‌تر می‌کند.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        20
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s01-q03",
+      "skill_code": "g3-writing-s01",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "مراحل نوشتن یک بند را به ترتیب بچین.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "انتخاب موضوع"
+          },
+          {
+            "id": "o2",
+            "text": "نوشتن جمله‌ی اصلی"
+          },
+          {
+            "id": "o3",
+            "text": "افزودن جمله‌های مرتبط"
+          },
+          {
+            "id": "o4",
+            "text": "بازخوانی و اصلاح"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "نوشتن از انتخاب موضوع آغاز و با بازبینی کامل می‌شود.",
+      "difficulty": 2,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        8,
+        20
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s01-q04",
+      "skill_code": "g3-writing-s01",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "جمله‌ی اصلی بند «کتاب دوست خوب ماست» را بنویس و دو جمله برای توضیح آن اضافه کن."
+      },
+      "answer_spec": {
+        "rubric": [
+          "جمله‌ی اصلی مرتبط",
+          "دو توضیح مرتبط"
+        ]
+      },
+      "explanation": "بند باید حول یک موضوع واحد شکل بگیرد.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        32
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s01-q05",
+      "skill_code": "g3-writing-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام گزینه برای آغاز بند درباره‌ی پاکیزگی مناسب‌تر است?",
+        "options": [
+          {
+            "id": "a",
+            "text": "پاکیزگی به سلامت و زیبایی زندگی کمک می‌کند."
+          },
+          {
+            "id": "b",
+            "text": "دیروز سه‌شنبه بود."
+          },
+          {
+            "id": "c",
+            "text": "من یک مداد دارم."
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "جمله‌ی آغازین باید موضوع بند را معرفی کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        44
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s01-q06",
+      "skill_code": "g3-writing-s01",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "سه جمله درباره‌ی پرنده‌ها را با حفظ موضوع در یک بند منسجم بازنویسی کن."
+      },
+      "answer_spec": {
+        "rubric": [
+          "ارتباط جمله‌ها",
+          "حفظ موضوع",
+          "نشانه‌گذاری"
+        ]
+      },
+      "explanation": "جمله‌های مرتبط یک بند منسجم می‌سازند.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        56
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s01-q07",
+      "skill_code": "g3-writing-s01",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "در پایان یک بند، نوشته را یک بار ______ می‌کنیم تا خطاهای آن را پیدا کنیم."
+      },
+      "answer_spec": {
+        "text": "بازخوانی"
+      },
+      "explanation": "بازخوانی مرحله‌ای برای اصلاح نوشته است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        70
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s01-q08",
+      "skill_code": "g3-writing-s01",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک بند درباره‌ی «کمک به خانواده» بنویس و دست‌کم یک مثال بیاور."
+      },
+      "answer_spec": {
+        "rubric": [
+          "موضوع",
+          "مثال",
+          "پیوستگی"
+        ]
+      },
+      "explanation": "مثال، موضوع بند را روشن‌تر می‌کند.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        76
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s01-q09",
+      "skill_code": "g3-writing-s01",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در یک بند، همه‌ی جمله‌ها باید با موضوع اصلی ارتباط داشته باشند."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "ارتباط جمله‌ها شرط انسجام بند است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        87
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s01-q10",
+      "skill_code": "g3-writing-s01",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "برای عنوان «اگر درخت‌ها نبودند...» یک بند خلاقانه بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "پاسخ خلاق",
+          "رعایت موضوع",
+          "جمله‌بندی درست"
+        ]
+      },
+      "explanation": "موضوع فرضی فرصت خیال‌پردازی می‌دهد.",
+      "difficulty": 3,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        93
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s02-q01",
+      "skill_code": "g3-writing-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام جمله کامل‌تر است?",
+        "options": [
+          {
+            "id": "a",
+            "text": "دانش‌آموزان."
+          },
+          {
+            "id": "b",
+            "text": "دانش‌آموزان در حیاط مدرسه بازی می‌کنند."
+          },
+          {
+            "id": "c",
+            "text": "در حیاط."
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "b"
+        ]
+      },
+      "explanation": "جمله‌ی کامل پیام روشنی دارد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        13
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s02-q02",
+      "skill_code": "g3-writing-s02",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "با واژه‌ی «مهربانی» یک جمله‌ی خبری بساز."
+      },
+      "answer_spec": {
+        "rubric": [
+          "جمله‌ی کامل",
+          "کاربرد درست واژه"
+        ]
+      },
+      "explanation": "جمله باید معنی کامل داشته باشد.",
+      "difficulty": 1,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        27
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s02-q03",
+      "skill_code": "g3-writing-s02",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "جمله‌ی «کودک کتاب را خواند» را با افزودن دو واژه گسترش بده."
+      },
+      "answer_spec": {
+        "rubric": [
+          "حفظ معنای اصلی",
+          "افزودن واژه‌های مناسب"
+        ]
+      },
+      "explanation": "گسترش جمله با افزودن اطلاعات مرتبط انجام می‌شود.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        39
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s02-q04",
+      "skill_code": "g3-writing-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام جمله پرسشی است?",
+        "options": [
+          {
+            "id": "a",
+            "text": "امروز به کتابخانه رفتی؟"
+          },
+          {
+            "id": "b",
+            "text": "امروز به کتابخانه رفتم."
+          },
+          {
+            "id": "c",
+            "text": "امروز به کتابخانه برو."
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "جمله‌ی پرسشی برای پرسیدن ساخته می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        53
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s02-q05",
+      "skill_code": "g3-writing-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام جمله امری است?",
+        "options": [
+          {
+            "id": "a",
+            "text": "لطفاً کتابت را باز کن."
+          },
+          {
+            "id": "b",
+            "text": "کتابم روی میز است."
+          },
+          {
+            "id": "c",
+            "text": "آیا کتاب را دیدی؟"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "جمله‌ی امری درخواست یا فرمان را بیان می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        65
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s02-q06",
+      "skill_code": "g3-writing-s02",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "از جمله‌ی «باران بارید» یک جمله‌ی پرسشی و یک جمله‌ی امری بساز."
+      },
+      "answer_spec": {
+        "rubric": [
+          "یک پرسشی درست",
+          "یک امری درست"
+        ]
+      },
+      "explanation": "با تغییر هدف گوینده، نوع جمله تغییر می‌کند.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        80
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s02-q07",
+      "skill_code": "g3-writing-s02",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "هر جمله برای کامل شدن به یک ______ روشن نیاز دارد."
+      },
+      "answer_spec": {
+        "text": "معنی"
+      },
+      "explanation": "جمله باید پیام کامل و روشن داشته باشد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        88
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s02-q08",
+      "skill_code": "g3-writing-s02",
+      "kind": "true_false",
+      "prompt": {
+        "text": "جمله‌ی پرسشی معمولاً با نشانه‌ی سؤال پایان می‌یابد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "نشانه‌ی سؤال برای جمله‌های پرسشی به کار می‌رود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        89
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s02-q09",
+      "skill_code": "g3-writing-s02",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "دو جمله درباره‌ی یک موضوع مشترک بنویس و با یک واژه‌ی مناسب آن‌ها را مرتبط کن."
+      },
+      "answer_spec": {
+        "rubric": [
+          "دو جمله‌ی مرتبط",
+          "واژه‌ی پیونددهنده‌ی مناسب"
+        ]
+      },
+      "explanation": "ارتباط جمله‌ها متن را روان‌تر می‌کند.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        98
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s02-q10",
+      "skill_code": "g3-writing-s02",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "برای ساختن جمله‌ی «دانش‌آموزان درخت کاشتند» واژه‌ها را مرتب کن.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "دانش‌آموزان"
+          },
+          {
+            "id": "o2",
+            "text": "درخت"
+          },
+          {
+            "id": "o3",
+            "text": "کاشتند"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      "explanation": "ترتیب درست واژه‌ها معنی جمله را کامل می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        101
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s03-q01",
+      "skill_code": "g3-writing-s03",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "کلمه‌ی درست را انتخاب کن: «باغبان به گل‌ها ______ داد.» (آب / آپ)"
+      },
+      "answer_spec": {
+        "text": "آب"
+      },
+      "explanation": "«آب» با ب نوشته می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        15
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s03-q02",
+      "skill_code": "g3-writing-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام واژه درست نوشته شده است?",
+        "options": [
+          {
+            "id": "a",
+            "text": "مسعول"
+          },
+          {
+            "id": "b",
+            "text": "مسئول"
+          },
+          {
+            "id": "c",
+            "text": "مسول"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "b"
+        ]
+      },
+      "explanation": "شکل درست واژه «مسئول» است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        35
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s03-q03",
+      "skill_code": "g3-writing-s03",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "از متن یکی از درس‌ها پنج واژه انتخاب کن و آن‌ها را با دقت بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "انتخاب پنج واژه",
+          "رونویسی درست"
+        ]
+      },
+      "explanation": "رونویسی دقیق به تقویت املاء کمک می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        47
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s03-q04",
+      "skill_code": "g3-writing-s03",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "در واژه‌ی «مدرسه»، نشانه‌ی صدای «س» حرف ______ است."
+      },
+      "answer_spec": {
+        "text": "س"
+      },
+      "explanation": "حرف «س» صدای س را نشان می‌دهد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        59
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s03-q05",
+      "skill_code": "g3-writing-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام گزینه از نظر املایی درست است?",
+        "options": [
+          {
+            "id": "a",
+            "text": "خواهر"
+          },
+          {
+            "id": "b",
+            "text": "خاهر"
+          },
+          {
+            "id": "c",
+            "text": "خاهَر"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "املای درست این واژه «خواهر» است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        65
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s03-q06",
+      "skill_code": "g3-writing-s03",
+      "kind": "true_false",
+      "prompt": {
+        "text": "پیش از نوشتن املا، گوش دادن دقیق به واژه‌ها و جمله‌ها مهم است."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "گوش دادن دقیق مقدمه‌ی نوشتن درست است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        70
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s03-q07",
+      "skill_code": "g3-writing-s03",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "جمله‌ی «بهار آمد و باغ زیبا شد» را با رعایت فاصله و نشانه‌ی پایان بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "فاصله‌ی درست",
+          "نشانه‌ی پایان"
+        ]
+      },
+      "explanation": "فاصله‌گذاری و نشانه‌گذاری بخشی از درست‌نویسی است.",
+      "difficulty": 1,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        82
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s03-q08",
+      "skill_code": "g3-writing-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام نشانه برای پایان جمله‌ی خبری مناسب است?",
+        "options": [
+          {
+            "id": "a",
+            "text": "."
+          },
+          {
+            "id": "b",
+            "text": "؟"
+          },
+          {
+            "id": "c",
+            "text": "!"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "جمله‌ی خبری معمولاً با نقطه پایان می‌یابد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        88
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s03-q09",
+      "skill_code": "g3-writing-s03",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "در نوشتن، کلمه‌ها را با ______ مناسب از هم جدا می‌کنیم."
+      },
+      "answer_spec": {
+        "text": "فاصله"
+      },
+      "explanation": "فاصله‌گذاری خواندن متن را آسان می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        94
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s03-q10",
+      "skill_code": "g3-writing-s03",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "دو واژه‌ی هم‌آوا بنویس و برای هرکدام یک جمله بساز."
+      },
+      "answer_spec": {
+        "rubric": [
+          "دو واژه‌ی هم‌آوا",
+          "دو جمله‌ی درست"
+        ]
+      },
+      "explanation": "توجه به معنی در تشخیص املای هم‌آواها کمک می‌کند.",
+      "difficulty": 3,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        101
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s04-q01",
+      "skill_code": "g3-writing-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در بازبینی نوشته، نخست کدام کار مناسب‌تر است?",
+        "options": [
+          {
+            "id": "a",
+            "text": "خواندن دوباره‌ی متن"
+          },
+          {
+            "id": "b",
+            "text": "پاک کردن همه‌ی جمله‌ها"
+          },
+          {
+            "id": "c",
+            "text": "افزودن واژه‌های بی‌ربط"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "بازخوانی خطاها و ناهماهنگی‌ها را آشکار می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        20
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s04-q02",
+      "skill_code": "g3-writing-s04",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "این جمله را بهتر و دقیق‌تر بنویس: «امروز خوب بود.»"
+      },
+      "answer_spec": {
+        "rubric": [
+          "افزودن جزئیات",
+          "روشن‌تر شدن پیام"
+        ]
+      },
+      "explanation": "جزئیات، نوشته را دقیق‌تر می‌کند.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        32
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s04-q03",
+      "skill_code": "g3-writing-s04",
+      "kind": "true_false",
+      "prompt": {
+        "text": "بازنویسی یعنی همان نوشته را بدون هیچ تغییری دوباره نوشتن."
+      },
+      "answer_spec": {
+        "value": false
+      },
+      "explanation": "در بازنویسی، متن برای بهتر شدن اصلاح می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        44
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s04-q04",
+      "skill_code": "g3-writing-s04",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک عنوان مناسب برای بندی درباره‌ی دوستی با کتاب پیشنهاد کن."
+      },
+      "answer_spec": {
+        "rubric": [
+          "ارتباط عنوان با موضوع",
+          "کوتاه و روشن بودن"
+        ]
+      },
+      "explanation": "عنوان باید با محتوای نوشته هماهنگ باشد.",
+      "difficulty": 1,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        59
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s04-q05",
+      "skill_code": "g3-writing-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام گزینه یک آغاز خلاقانه برای داستان است?",
+        "options": [
+          {
+            "id": "a",
+            "text": "صبح که بیدار شدم، مدادم حرف می‌زد."
+          },
+          {
+            "id": "b",
+            "text": "من به مدرسه رفتم."
+          },
+          {
+            "id": "c",
+            "text": "کتاب روی میز بود."
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "آغاز خلاقانه خواننده را به ادامه‌ی داستان علاقه‌مند می‌کند.",
+      "difficulty": 2,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        71
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s04-q06",
+      "skill_code": "g3-writing-s04",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "پایان دیگری برای یک داستان درباره‌ی کمک کردن به دوستت بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "ارتباط با موضوع",
+          "پایان روشن",
+          "خلاقیت"
+        ]
+      },
+      "explanation": "بازآفرینی پایان، توانایی تخیل و بازنویسی را تقویت می‌کند.",
+      "difficulty": 3,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        76
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s04-q07",
+      "skill_code": "g3-writing-s04",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "مراحل ویرایش نوشته را مرتب کن.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "خواندن دوباره"
+          },
+          {
+            "id": "o2",
+            "text": "پیدا کردن خطاها"
+          },
+          {
+            "id": "o3",
+            "text": "اصلاح جمله‌ها و نشانه‌ها"
+          },
+          {
+            "id": "o4",
+            "text": "خواندن نهایی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "ویرایش فرایندی مرحله‌ای است.",
+      "difficulty": 2,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        87
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s04-q08",
+      "skill_code": "g3-writing-s04",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "از یک جمله‌ی ساده درباره‌ی طبیعت، یک جمله‌ی تصویری‌تر بساز."
+      },
+      "answer_spec": {
+        "rubric": [
+          "حفظ موضوع",
+          "افزودن توصیف"
+        ]
+      },
+      "explanation": "واژه‌های توصیفی تصویر ذهنی می‌سازند.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        93
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s04-q09",
+      "skill_code": "g3-writing-s04",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای اینکه نوشته‌ی ما خواناتر شود، باید به کاربرد نشانه‌های ______ توجه کنیم."
+      },
+      "answer_spec": {
+        "text": "نگارشی"
+      },
+      "explanation": "نشانه‌های نگارشی مکث و رابطه‌ی جمله‌ها را روشن می‌کنند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        98
+      ]
+    },
+    {
+      "concept_key": "g3-writing-s04-q10",
+      "skill_code": "g3-writing-s04",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک پیام کوتاه و خلاقانه برای تشویق هم‌کلاسی‌ات بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "پیام روشن",
+          "لحن مناسب",
+          "رعایت درست‌نویسی"
+        ]
+      },
+      "explanation": "نوشتن پیام کوتاه، کاربرد عملی مهارت نوشتن است.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        101
+      ]
+    }
+  ]
+}

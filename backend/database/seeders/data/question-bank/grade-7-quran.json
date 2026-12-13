@@ -1,0 +1,104 @@
+{
+  "grade": 7,
+  "subject": "آموزش قرآن",
+  "subject_source_url": "https://www.roshd.ir/",
+  "objectives_source_url": "https://www.roshd.ir/",
+  "book_metadata": {
+    "title": "آموزش قرآن پایه هفتم",
+    "edition_year": 1405,
+    "official_code": "G7-QURAN"
+  },
+  "assessment_note": "این بسته‌ی ۱۵تایی برای هر مهارت، پیش‌نویس ساختاری و نیازمند تطبیق نهایی با چاپ رسمی کتاب و بازبینی دبیر است.",
+  "skills": [
+    {
+      "code": "g7-quran-s01",
+      "title": "روخوانی و تجوید مقدماتی",
+      "source_page": 7
+    },
+    {
+      "code": "g7-quran-s02",
+      "title": "فهم پیام‌های قرآنی",
+      "source_page": 7
+    },
+    {
+      "code": "g7-quran-s03",
+      "title": "نماز و عبادت",
+      "source_page": 7
+    },
+    {
+      "code": "g7-quran-s04",
+      "title": "اخلاق و عمل",
+      "source_page": 7
+    }
+  ],
+  "chapters": [
+    {
+      "code": "g7-quran-ch01",
+      "title": "بخش 1 آموزش قرآن",
+      "page_start": 17,
+      "skill_codes": [
+        "g7-quran-s01",
+        "g7-quran-s02",
+        "g7-quran-s03",
+        "g7-quran-s04"
+      ]
+    },
+    {
+      "code": "g7-quran-ch02",
+      "title": "بخش 2 آموزش قرآن",
+      "page_start": 29,
+      "skill_codes": [
+        "g7-quran-s01",
+        "g7-quran-s02",
+        "g7-quran-s03",
+        "g7-quran-s04"
+      ]
+    },
+    {
+      "code": "g7-quran-ch03",
+      "title": "بخش 3 آموزش قرآن",
+      "page_start": 41,
+      "skill_codes": [
+        "g7-quran-s01",
+        "g7-quran-s02",
+        "g7-quran-s03",
+        "g7-quran-s04"
+      ]
+    },
+    {
+      "code": "g7-quran-ch04",
+      "title": "بخش 4 آموزش قرآن",
+      "page_start": 53,
+      "skill_codes": [
+        "g7-quran-s01",
+        "g7-quran-s02",
+        "g7-quran-s03",
+        "g7-quran-s04"
+      ]
+    },
+    {
+      "code": "g7-quran-ch05",
+      "title": "بخش 5 آموزش قرآن",
+      "page_start": 65,
+      "skill_codes": [
+        "g7-quran-s01",
+        "g7-quran-s02",
+        "g7-quran-s03",
+        "g7-quran-s04"
+      ]
+    },
+    {
+      "code": "g7-quran-ch06",
+      "title": "بخش 6 آموزش قرآن",
+      "page_start": 77,
+      "skill_codes": [
+        "g7-quran-s01",
+        "g7-quran-s02",
+        "g7-quran-s03",
+        "g7-quran-s04"
+      ]
+    }
+  ],
+  "extraction_status": "draft_structure_for_teacher_review",
+  "skill_mapping_status": "draft_for_teacher_review"
+}

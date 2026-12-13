@@ -1,0 +1,210 @@
+{
+  "grade": 3,
+  "subject": "هدیه‌های آسمان",
+  "subject_source_url": "http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/10/C302.pdf",
+  "objectives_source_url": "https://www.roshd.ir/Portals/15/PDF/ebtedaee%20.pdf",
+  "book_metadata": {
+    "title": "هدیه‌های آسمان سوم دبستان",
+    "edition_year": 1405,
+    "official_code": "C302",
+    "local_path": "docs/book/grade-03/book-14156-C302.pdf"
+  },
+  "assessment_note": "راهنمای کتاب بر ارزشیابی فعالیت‌محور و توصیفی تأکید دارد؛ سؤال‌های این بسته برای تمرین و گفت‌وگوی کلاسی هستند، نه سنجش حفظی صرف.",
+  "skills": [
+    {
+      "code": "g3-hadyeh-s01",
+      "title": "خداشناسی، پیامبری و قرآن",
+      "source_page": 7
+    },
+    {
+      "code": "g3-hadyeh-s02",
+      "title": "امامت و شخصیت‌های دینی",
+      "source_page": 7
+    },
+    {
+      "code": "g3-hadyeh-s03",
+      "title": "احکام، عبادت و مراسم اسلامی",
+      "source_page": 7
+    },
+    {
+      "code": "g3-hadyeh-s04",
+      "title": "اخلاق، آداب و مسئولیت اجتماعی",
+      "source_page": 7
+    }
+  ],
+  "chapters": [
+    {
+      "code": "g3-hadyeh-ch01",
+      "title": "آستین‌های خالی",
+      "page_start": 8,
+      "skill_codes": [
+        "g3-hadyeh-s04"
+      ]
+    },
+    {
+      "code": "g3-hadyeh-ch02",
+      "title": "غروب یک روز بهاری",
+      "page_start": 14,
+      "skill_codes": [
+        "g3-hadyeh-s01",
+        "g3-hadyeh-s04"
+      ]
+    },
+    {
+      "code": "g3-hadyeh-ch03",
+      "title": "همیشه با من",
+      "page_start": 20,
+      "skill_codes": [
+        "g3-hadyeh-s01"
+      ]
+    },
+    {
+      "code": "g3-hadyeh-ch04",
+      "title": "در کاخ نمرود",
+      "page_start": 26,
+      "skill_codes": [
+        "g3-hadyeh-s01",
+        "g3-hadyeh-s02"
+      ]
+    },
+    {
+      "code": "g3-hadyeh-ch05",
+      "title": "روز دهم",
+      "page_start": 32,
+      "skill_codes": [
+        "g3-hadyeh-s02",
+        "g3-hadyeh-s04"
+      ]
+    },
+    {
+      "code": "g3-hadyeh-ch06",
+      "title": "بانوی قهرمان",
+      "page_start": 40,
+      "skill_codes": [
+        "g3-hadyeh-s02",
+        "g3-hadyeh-s04"
+      ]
+    },
+    {
+      "code": "g3-hadyeh-ch07",
+      "title": "بوی بهشت",
+      "page_start": 46,
+      "skill_codes": [
+        "g3-hadyeh-s01",
+        "g3-hadyeh-s04"
+      ]
+    },
+    {
+      "code": "g3-hadyeh-ch08",
+      "title": "جشن تکلیف",
+      "page_start": 52,
+      "skill_codes": [
+        "g3-hadyeh-s03"
+      ]
+    },
+    {
+      "code": "g3-hadyeh-ch09",
+      "title": "گفت‌وگو با خدا",
+      "page_start": 60,
+      "skill_codes": [
+        "g3-hadyeh-s03",
+        "g3-hadyeh-s01"
+      ]
+    },
+    {
+      "code": "g3-hadyeh-ch10",
+      "title": "ماه مهمانی خدا",
+      "page_start": 66,
+      "skill_codes": [
+        "g3-hadyeh-s03",
+        "g3-hadyeh-s04"
+      ]
+    },
+    {
+      "code": "g3-hadyeh-ch11",
+      "title": "عید مسلمانان",
+      "page_start": 72,
+      "skill_codes": [
+        "g3-hadyeh-s03",
+        "g3-hadyeh-s04"
+      ]
+    },
+    {
+      "code": "g3-hadyeh-ch12",
+      "title": "سخن آسمانی",
+      "page_start": 77,
+      "skill_codes": [
+        "g3-hadyeh-s01"
+      ]
+    },
+    {
+      "code": "g3-hadyeh-ch13",
+      "title": "انتخاب پروانه",
+      "page_start": 84,
+      "skill_codes": [
+        "g3-hadyeh-s04"
+      ]
+    },
+    {
+      "code": "g3-hadyeh-ch14",
+      "title": "ام ابیها",
+      "page_start": 90,
+      "skill_codes": [
+        "g3-hadyeh-s02",
+        "g3-hadyeh-s04"
+      ]
+    },
+    {
+      "code": "g3-hadyeh-ch15",
+      "title": "همسفر ناشناس",
+      "page_start": 96,
+      "skill_codes": [
+        "g3-hadyeh-s04"
+      ]
+    },
+    {
+      "code": "g3-hadyeh-ch16",
+      "title": "داناترین مردم",
+      "page_start": 102,
+      "skill_codes": [
+        "g3-hadyeh-s02"
+      ]
+    },
+    {
+      "code": "g3-hadyeh-ch17",
+      "title": "خواب شیرین",
+      "page_start": 108,
+      "skill_codes": [
+        "g3-hadyeh-s01",
+        "g3-hadyeh-s04"
+      ]
+    },
+    {
+      "code": "g3-hadyeh-ch18",
+      "title": "آینه‌ی سخنگو",
+      "page_start": 114,
+      "skill_codes": [
+        "g3-hadyeh-s04"
+      ]
+    },
+    {
+      "code": "g3-hadyeh-ch19",
+      "title": "گندم از گندم بروید",
+      "page_start": 120,
+      "skill_codes": [
+        "g3-hadyeh-s04"
+      ]
+    },
+    {
+      "code": "g3-hadyeh-ch20",
+      "title": "باغ همیشه بهار",
+      "page_start": 124,
+      "skill_codes": [
+        "g3-hadyeh-s01",
+        "g3-hadyeh-s04"
+      ]
+    }
+  ],
+  "extraction_status": "structure_verified_local_official_pdf",
+  "skill_mapping_status": "draft_for_teacher_review"
+}

@@ -1,0 +1,93 @@
+{
+  "grade": 5,
+  "subject": "تربیت بدنی",
+  "subject_source_url": "http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/14/C520.pdf",
+  "book_metadata": {
+    "title": "تربیت بدنی پنجم دبستان",
+    "edition_year": 1405,
+    "official_code": "C520",
+    "local_path": "docs/book/grade-05/book-C520.pdf"
+  },
+  "assessment_note": "بسته‌ی اولیه‌ی تربیت بدنی با رویکرد فعالیت‌محور و برای بازبینی معلم طراحی شده است؛ سؤال‌ها کپی متن کتاب نیستند و صفحه‌ی منبع را نگه می‌دارند.",
+  "skills": [
+    {
+      "code": "g5-pe-s01",
+      "title": "آمادگی جسمانی",
+      "source_page": 7
+    },
+    {
+      "code": "g5-pe-s02",
+      "title": "مهارت‌های حرکتی",
+      "source_page": 7
+    },
+    {
+      "code": "g5-pe-s03",
+      "title": "بازی، همکاری و قوانین",
+      "source_page": 7
+    },
+    {
+      "code": "g5-pe-s04",
+      "title": "ایمنی و بهداشت ورزشی",
+      "source_page": 7
+    }
+  ],
+  "chapters": [
+    {
+      "code": "g5-pe-ch01",
+      "title": "بخش 1 تربیت بدنی پنجم دبستان",
+      "page_start": 17,
+      "skill_codes": [
+        "g5-pe-s01",
+        "g5-pe-s02",
+        "g5-pe-s03",
+        "g5-pe-s04"
+      ]
+    },
+    {
+      "code": "g5-pe-ch02",
+      "title": "بخش 2 تربیت بدنی پنجم دبستان",
+      "page_start": 29,
+      "skill_codes": [
+        "g5-pe-s01",
+        "g5-pe-s02",
+        "g5-pe-s03",
+        "g5-pe-s04"
+      ]
+    },
+    {
+      "code": "g5-pe-ch03",
+      "title": "بخش 3 تربیت بدنی پنجم دبستان",
+      "page_start": 41,
+      "skill_codes": [
+        "g5-pe-s01",
+        "g5-pe-s02",
+        "g5-pe-s03",
+        "g5-pe-s04"
+      ]
+    },
+    {
+      "code": "g5-pe-ch04",
+      "title": "بخش 4 تربیت بدنی پنجم دبستان",
+      "page_start": 53,
+      "skill_codes": [
+        "g5-pe-s01",
+        "g5-pe-s02",
+        "g5-pe-s03",
+        "g5-pe-s04"
+      ]
+    },
+    {
+      "code": "g5-pe-ch05",
+      "title": "بخش 5 تربیت بدنی پنجم دبستان",
+      "page_start": 65,
+      "skill_codes": [
+        "g5-pe-s01",
+        "g5-pe-s02",
+        "g5-pe-s03",
+        "g5-pe-s04"
+      ]
+    }
+  ],
+  "extraction_status": "draft_structure_for_teacher_review",
+  "skill_mapping_status": "draft_for_teacher_review"
+}

@@ -16,7 +16,11 @@ final class RoleOrigin
         $role = Role::tryFrom((string) $request->route('role'));
         abort_unless($role !== null, 404);
         $origin = config('yadolia.origins.'.$role->value);
-        abort_unless(is_string($origin) && $origin !== '' && $request->headers->get('Origin') === $origin, 403);
+        $pdfNavigation = $request->isMethod('GET')
+            && $request->routeIs('library.read')
+            && $request->headers->get('Origin') === null
+            && $request->headers->get('Sec-Fetch-Mode') === 'navigate';
+        abort_unless(is_string($origin) && $origin !== '' && ($request->headers->get('Origin') === $origin || $pdfNavigation), 403);
         abort_unless(count(array_keys(config('yadolia.origins', []), $origin, true)) === 1, 403);
         config(['session.cookie' => 'yadolia_'.$role->value.'_session', 'session.domain' => null, 'session.path' => '/', 'session.http_only' => true]);
         app(SessionManager::class)->forgetDrivers();

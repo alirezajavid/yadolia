@@ -1,0 +1,46 @@
+{
+  "grade": 2,
+  "subject": "آموزش قرآن",
+  "subject_source_urls": [
+    "https://126.roshd.ir/000-C8-12bdd.pdf?fileticket=YqumJGSIp_k%3D&mid=467&tabid=92",
+    "https://126.roshd.ir/002-013-C8-1b4aa.pdf?fileticket=j4uuaMv1xa8%3D&mid=467&tabid=92",
+    "https://126.roshd.ir/014-021-C8-10f00.pdf?fileticket=Hj0J61umaNw%3D&mid=467&tabid=92",
+    "https://126.roshd.ir/022-029-C8-1c4af.pdf?fileticket=5fEzWwGYvPU%3D&mid=467&tabid=92",
+    "https://126.roshd.ir/030-035-C8-11014.pdf?fileticket=xmVgcc8wF7w%3D&mid=467&tabid=92",
+    "https://126.roshd.ir/036-047-C8-1a06b.pdf?fileticket=jOdbgDBhpcI%3D&mid=467&tabid=92",
+    "https://126.roshd.ir/048-057-C8-10b5d.pdf?fileticket=4pMSZitefRo%3D&mid=467&tabid=92",
+    "https://126.roshd.ir/058-065-C8-16848.pdf?fileticket=aK5sSp3S-Zk%3D&mid=467&tabid=92",
+    "https://126.roshd.ir/066-073-C8-1ceec.pdf?fileticket=yR8q6wN6QnU%3D&mid=467&tabid=92",
+    "https://126.roshd.ir/074-081-C8-163dd.pdf?fileticket=XxCIci6uw8g%3D&mid=467&tabid=92",
+    "https://126.roshd.ir/082-089-C8-1eff7.pdf?fileticket=zBcnryPyLl8%3D&mid=467&tabid=92",
+    "https://126.roshd.ir/090-099-C8-1a92a.pdf?fileticket=kIni94XUQNM%3D&mid=467&tabid=92",
+    "https://126.roshd.ir/100-107-C8-1f993.pdf?fileticket=L_7H5z8aEAc%3D&mid=467&tabid=92",
+    "https://126.roshd.ir/108-123-C8-1d690.pdf?fileticket=oVmSY6X08YE%3D&mid=467&tabid=92"
+  ],
+  "objectives_source_url":"https://www.roshd.ir/Portals/15/PDF/ebtedaee%20.pdf",
+  "book_metadata":{"title":"آموزش قرآن دوم دبستان","edition_year":1391,"isbn":"978-964-05-2025-3"},
+  "skills":[
+    {"code":"g2-quran-s01","title":"روخوانی و روان‌خوانی قرآن","source_page":84},
+    {"code":"g2-quran-s02","title":"شناخت سوره‌ها و پیام قرآنی","source_page":84},
+    {"code":"g2-quran-s03","title":"تمرین، انس و تدبر مقدماتی","source_page":84},
+    {"code":"g2-quran-s04","title":"احترام به قرآن و کاربست آموخته‌ها","source_page":84}
+  ],
+  "chapters":[
+    {"code":"g2-quran-l01","title":"الف کوچک و سکون","page_start":2,"skill_codes":["g2-quran-s01","g2-quran-s03"]},
+    {"code":"g2-quran-l02","title":"تشدید و اتصالات","page_start":11,"skill_codes":["g2-quran-s01","g2-quran-s03"]},
+    {"code":"g2-quran-l03","title":"سورهٔ حمد","page_start":16,"skill_codes":["g2-quran-s01","g2-quran-s02","g2-quran-s03"]},
+    {"code":"g2-quran-l04","title":"سورهٔ ناس","page_start":21,"skill_codes":["g2-quran-s01","g2-quran-s02","g2-quran-s04"]},
+    {"code":"g2-quran-l05","title":"سورهٔ فلق","page_start":26,"skill_codes":["g2-quran-s01","g2-quran-s02","g2-quran-s03"]},
+    {"code":"g2-quran-l06","title":"سورهٔ توحید","page_start":36,"skill_codes":["g2-quran-s01","g2-quran-s02","g2-quran-s04"]},
+    {"code":"g2-quran-l07","title":"سورهٔ نصر","page_start":41,"skill_codes":["g2-quran-s01","g2-quran-s02","g2-quran-s03"]},
+    {"code":"g2-quran-l08","title":"سورهٔ کوثر","page_start":48,"skill_codes":["g2-quran-s01","g2-quran-s02","g2-quran-s04"]},
+    {"code":"g2-quran-l09","title":"سورهٔ عصر","page_start":56,"skill_codes":["g2-quran-s01","g2-quran-s02","g2-quran-s03"]},
+    {"code":"g2-quran-l10","title":"سورهٔ فیل و ماعون","page_start":63,"skill_codes":["g2-quran-s01","g2-quran-s02","g2-quran-s04"]},
+    {"code":"g2-quran-l11","title":"سورهٔ کافرون","page_start":72,"skill_codes":["g2-quran-s01","g2-quran-s02","g2-quran-s03"]},
+    {"code":"g2-quran-l12","title":"سورهٔ انشراح","page_start":78,"skill_codes":["g2-quran-s01","g2-quran-s02","g2-quran-s04"]},
+    {"code":"g2-quran-l13","title":"سورهٔ تین","page_start":85,"skill_codes":["g2-quran-s01","g2-quran-s02","g2-quran-s03"]},
+    {"code":"g2-quran-l14","title":"سورهٔ قدر","page_start":93,"skill_codes":["g2-quran-s01","g2-quran-s02","g2-quran-s04"]}
+  ],
+  "extraction_status":"structure_verified_source_review_pending",
+  "skill_mapping_status":"draft_for_teacher_review"
+}

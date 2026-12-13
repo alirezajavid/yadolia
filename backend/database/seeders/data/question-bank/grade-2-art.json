@@ -1,0 +1,93 @@
+{
+  "grade": 2,
+  "subject": "هنر",
+  "subject_source_url": "http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/8/C219.pdf",
+  "book_metadata": {
+    "title": "هنر دوم دبستان",
+    "edition_year": 1405,
+    "official_code": "C219",
+    "local_path": "docs/book/grade-02/book-C219.pdf"
+  },
+  "assessment_note": "بسته‌ی اولیه‌ی هنر با رویکرد فعالیت‌محور و برای بازبینی معلم طراحی شده است؛ سؤال‌ها کپی متن کتاب نیستند و صفحه‌ی منبع را نگه می‌دارند.",
+  "skills": [
+    {
+      "code": "g2-art-s01",
+      "title": "مشاهده و بیان هنری",
+      "source_page": 7
+    },
+    {
+      "code": "g2-art-s02",
+      "title": "رنگ، شکل و ترکیب‌بندی",
+      "source_page": 7
+    },
+    {
+      "code": "g2-art-s03",
+      "title": "ساخت و کاردستی",
+      "source_page": 7
+    },
+    {
+      "code": "g2-art-s04",
+      "title": "هنر و فرهنگ ایرانی",
+      "source_page": 7
+    }
+  ],
+  "chapters": [
+    {
+      "code": "g2-art-ch01",
+      "title": "بخش 1 هنر دوم دبستان",
+      "page_start": 17,
+      "skill_codes": [
+        "g2-art-s01",
+        "g2-art-s02",
+        "g2-art-s03",
+        "g2-art-s04"
+      ]
+    },
+    {
+      "code": "g2-art-ch02",
+      "title": "بخش 2 هنر دوم دبستان",
+      "page_start": 29,
+      "skill_codes": [
+        "g2-art-s01",
+        "g2-art-s02",
+        "g2-art-s03",
+        "g2-art-s04"
+      ]
+    },
+    {
+      "code": "g2-art-ch03",
+      "title": "بخش 3 هنر دوم دبستان",
+      "page_start": 41,
+      "skill_codes": [
+        "g2-art-s01",
+        "g2-art-s02",
+        "g2-art-s03",
+        "g2-art-s04"
+      ]
+    },
+    {
+      "code": "g2-art-ch04",
+      "title": "بخش 4 هنر دوم دبستان",
+      "page_start": 53,
+      "skill_codes": [
+        "g2-art-s01",
+        "g2-art-s02",
+        "g2-art-s03",
+        "g2-art-s04"
+      ]
+    },
+    {
+      "code": "g2-art-ch05",
+      "title": "بخش 5 هنر دوم دبستان",
+      "page_start": 65,
+      "skill_codes": [
+        "g2-art-s01",
+        "g2-art-s02",
+        "g2-art-s03",
+        "g2-art-s04"
+      ]
+    }
+  ],
+  "extraction_status": "draft_structure_for_teacher_review",
+  "skill_mapping_status": "draft_for_teacher_review"
+}

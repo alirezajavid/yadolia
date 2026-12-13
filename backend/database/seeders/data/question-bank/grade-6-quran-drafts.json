@@ -1,0 +1,1067 @@
+{
+  "grade": 6,
+  "subject": "آموزش قرآن",
+  "status": "draft",
+  "source_url": "https://126.roshd.ir/E6/Quran.html",
+  "assessment_mode": "oral_classroom_practice",
+  "questions": [
+    {
+      "concept_key": "g6-quran-ch01-s01-q01",
+      "skill_code": "g6-quran-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "برای روخوانی دقیق آیات، کدام کار مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "آرام و شمرده خواندن و توجه به حرکات"
+          },
+          {
+            "id": "b",
+            "text": "شتاب‌زده خواندن"
+          },
+          {
+            "id": "c",
+            "text": "نادیده گرفتن نشانه‌ها"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "راهنمای کتاب بر خواندن شمرده و اصلاح خطا تأکید دارد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        7,
+        10
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch01-s01-q02",
+      "skill_code": "g6-quran-s01",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در خواندن قرآن، اگر خطایی رخ دهد بهتر است با آرامش آن را اصلاح کنیم."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "روش اصلاح باید به یادگیری و اعتمادبه‌نفس کمک کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        7,
+        10
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch01-s01-q03",
+      "skill_code": "g6-quran-s01",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "خواندن قرآن با صدای روشن و ______ به روان‌خوانی کمک می‌کند."
+      },
+      "answer_spec": {
+        "text": "شمرده"
+      },
+      "explanation": "خواندن شمرده باعث دقت بیشتر می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        7,
+        10
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch02-s01-q04",
+      "skill_code": "g6-quran-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در فعالیت خواندن گروهی، کدام رفتار درست‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "هر دانش‌آموز بخشی را با دقت بخواند و به دیگران گوش دهد"
+          },
+          {
+            "id": "b",
+            "text": "فقط یک نفر همیشه بخواند"
+          },
+          {
+            "id": "c",
+            "text": "صدای دوستان را قطع کنیم"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "خواندن گروهی بر مشارکت و گوش دادن استوار است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        10,
+        16
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch03-s01-q05",
+      "skill_code": "g6-quran-s01",
+      "kind": "true_false",
+      "prompt": {
+        "text": "آوردن قرآن کامل و خواندن از روی آن می‌تواند اعتمادبه‌نفس خواندن را تقویت کند."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "این فعالیت در راهنمای رسمی کتاب پیش‌بینی شده است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        16,
+        22
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch04-s01-q06",
+      "skill_code": "g6-quran-s01",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "در هنگام تلاوت باید به محل مناسب ______ توجه کنیم."
+      },
+      "answer_spec": {
+        "text": "وقف"
+      },
+      "explanation": "وقف درست به خواندن و فهم بهتر کمک می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        23,
+        29
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch06-s01-q07",
+      "skill_code": "g6-quran-s01",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "برای اصلاح یک خطای روخوانی چه مراحلی مناسب است؟",
+        "options": [
+          {
+            "id": "o1",
+            "text": "تا پایان عبارت با آرامش گوش بده"
+          },
+          {
+            "id": "o2",
+            "text": "از دانش‌آموز بخواه دوباره دقیق بخواند"
+          },
+          {
+            "id": "o3",
+            "text": "در صورت نیاز بخش دشوار را تمرین کن"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      "explanation": "اصلاح تدریجی و آرام به یادگیری پایدار کمک می‌کند.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        37,
+        42
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch07-s01-q08",
+      "skill_code": "g6-quran-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام گزینه با آداب احترام به قرآن سازگارتر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "پاکیزگی و نگهداری درست کتاب"
+          },
+          {
+            "id": "b",
+            "text": "قرار دادن کتاب در جای نامناسب"
+          },
+          {
+            "id": "c",
+            "text": "بی‌توجهی به متن"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "رعایت پاکیزگی و احترام از توصیه‌های مقدماتی کتاب است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        5,
+        9
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch08-s01-q09",
+      "skill_code": "g6-quran-s01",
+      "kind": "true_false",
+      "prompt": {
+        "text": "روخوانی فقط حفظ کردن ترجمه‌ی واژه‌هاست."
+      },
+      "answer_spec": {
+        "value": false
+      },
+      "explanation": "روخوانی توانایی خواندن درست متن است و با ترجمه یکی نیست.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        53,
+        58
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch14-s01-q10",
+      "skill_code": "g6-quran-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "برای حفظ پیوستگی با قرآن در تابستان کدام کار مناسب است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "خواندن روزانه‌ی کوتاه و منظم"
+          },
+          {
+            "id": "b",
+            "text": "رها کردن کامل تمرین"
+          },
+          {
+            "id": "c",
+            "text": "فقط نگاه کردن به جلد"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "انس مستمر با قرآن با تمرین روزانه تقویت می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        97,
+        111
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch02-s02-q01",
+      "skill_code": "g6-quran-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در فعالیت فهم واژه‌های قرآنی، بهترین منبع اولیه کدام است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "ترجمه‌ی درج‌شده در کتاب و راهنمای آموزگار"
+          },
+          {
+            "id": "b",
+            "text": "حدس بدون توجه به متن"
+          },
+          {
+            "id": "c",
+            "text": "واژه‌نامه‌ی نامرتبط"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "کتاب برای برخی عبارت‌ها ترجمه‌ی ساده ارائه می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        10,
+        16
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch03-s02-q02",
+      "skill_code": "g6-quran-s02",
+      "kind": "true_false",
+      "prompt": {
+        "text": "معنی یک واژه را می‌توان با توجه به جمله و عبارت پیرامون آن بهتر فهمید."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "بافت عبارت به فهم معنای واژه کمک می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        16,
+        22
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch04-s02-q03",
+      "skill_code": "g6-quran-s02",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "در فعالیت واژگان، پیدا کردن معنی کلمه باید با توجه به ______ آیه انجام شود."
+      },
+      "answer_spec": {
+        "text": "بافت"
+      },
+      "explanation": "بافت از برداشت نادرست جلوگیری می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        23,
+        29
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch05-s02-q04",
+      "skill_code": "g6-quran-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام گزینه به فهم یک عبارت کوتاه کمک می‌کند؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "شناخت واژه‌های کلیدی و ارتباط آن‌ها"
+          },
+          {
+            "id": "b",
+            "text": "حفظ صدای واژه بدون معنا"
+          },
+          {
+            "id": "c",
+            "text": "جدا کردن عبارت از موضوع"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "واژه‌های کلیدی و ارتباطشان مفهوم را روشن می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        29,
+        36
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch06-s02-q05",
+      "skill_code": "g6-quran-s02",
+      "kind": "true_false",
+      "prompt": {
+        "text": "همه‌ی ترجمه‌های ساده‌ی بخش کار در کلاس برای ارزشیابی پایانی الزامی‌اند."
+      },
+      "answer_spec": {
+        "value": false
+      },
+      "explanation": "راهنمای رسمی آن‌ها را برای مطالعه و فعالیت می‌داند، نه الزام ارزشیابی پایانی.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        37,
+        42
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch07-s02-q06",
+      "skill_code": "g6-quran-s02",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "واژه‌ی «اجتنبوا» در فهرست رسمی واژگان به معنی ______ آمده است."
+      },
+      "answer_spec": {
+        "text": "دوری کنید"
+      },
+      "explanation": "فهرست واژگان رشد معنی این واژه را ثبت کرده است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        43,
+        52
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch09-s02-q07",
+      "skill_code": "g6-quran-s02",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "برای فهم معنای یک واژه‌ی قرآنی چه کنیم؟",
+        "options": [
+          {
+            "id": "o1",
+            "text": "واژه را در عبارت بخوان"
+          },
+          {
+            "id": "o2",
+            "text": "ترجمه‌ی کتاب را ببین"
+          },
+          {
+            "id": "o3",
+            "text": "معنی را با مفهوم پیام مقایسه کن"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      "explanation": "پیوند واژه و پیام، فهم را کامل‌تر می‌کند.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        59,
+        66
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch10-s02-q08",
+      "skill_code": "g6-quran-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "طبق فهرست رسمی واژگان، «الله» به چه معناست؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "خدا"
+          },
+          {
+            "id": "b",
+            "text": "انسان"
+          },
+          {
+            "id": "c",
+            "text": "زمین"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "فهرست واژگان رسمی آن را به معنی خدا آورده است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        70,
+        78
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch11-s02-q09",
+      "skill_code": "g6-quran-s02",
+      "kind": "true_false",
+      "prompt": {
+        "text": "می‌توان معنای واژه را بدون توجه به عبارت و موضوع همیشه درست حدس زد."
+      },
+      "answer_spec": {
+        "value": false
+      },
+      "explanation": "معنا به بافت و موضوع وابسته است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        88,
+        94
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch13-s02-q10",
+      "skill_code": "g6-quran-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "برای پاسخ شفاهی درباره‌ی معنی یک عبارت، کدام پاسخ بهتر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "معنی را ساده و مرتبط با پیام بیان کنیم"
+          },
+          {
+            "id": "b",
+            "text": "فقط یک واژه‌ی نامرتبط بگوییم"
+          },
+          {
+            "id": "c",
+            "text": "از پاسخ دادن خودداری کنیم"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "پاسخ ساده و مرتبط نشان‌دهنده‌ی فهم است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        94,
+        96
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch01-s03-q01",
+      "skill_code": "g6-quran-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "پیام قرآنی در کتاب بیشتر برای چه کاری است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "فهم یک آموزه و گفت‌وگو درباره‌ی کاربرد آن"
+          },
+          {
+            "id": "b",
+            "text": "حفظ اجباری همه‌ی ترجمه‌ها"
+          },
+          {
+            "id": "c",
+            "text": "تمرین محاسبات"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "پیام قرآنی برای فهم و ارتباط با زندگی مطرح می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        7,
+        10
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch02-s03-q02",
+      "skill_code": "g6-quran-s03",
+      "kind": "true_false",
+      "prompt": {
+        "text": "دانش‌آموز می‌تواند مفهوم پیام قرآنی را با زبان ساده توضیح دهد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "راهنمای رسمی بر بیان ساده‌ی مفهوم پیام تأکید دارد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        10,
+        16
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch03-s03-q03",
+      "skill_code": "g6-quran-s03",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای ارتباط پیام قرآنی با زندگی، باید یک ______ واقعی از آن بیان کنیم."
+      },
+      "answer_spec": {
+        "text": "مصداق"
+      },
+      "explanation": "مصداق، نمونه‌ی عملی یک مفهوم در زندگی است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        16,
+        22
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch04-s03-q04",
+      "skill_code": "g6-quran-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "اگر پیام بر برادری مؤمنان تأکید کند، کدام رفتار با آن سازگار است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "همکاری و یاری دوستان"
+          },
+          {
+            "id": "b",
+            "text": "تمسخر دیگران"
+          },
+          {
+            "id": "c",
+            "text": "بی‌تفاوتی به نیازمند"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "یاری و همکاری مصداق همدلی و برادری است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        23,
+        29
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch05-s03-q05",
+      "skill_code": "g6-quran-s03",
+      "kind": "true_false",
+      "prompt": {
+        "text": "پیام‌های قرآنی فقط برای خواندن هستند و به رفتار روزمره ارتباطی ندارند."
+      },
+      "answer_spec": {
+        "value": false
+      },
+      "explanation": "هدف پیام، فهم و کاربرد اخلاقی آن در زندگی است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        29,
+        36
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch06-s03-q06",
+      "skill_code": "g6-quran-s03",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "در گفت‌وگو درباره‌ی پیام، نظر خود را باید با یک ______ توضیح دهیم."
+      },
+      "answer_spec": {
+        "text": "دلیل"
+      },
+      "explanation": "دلیل، ارتباط نظر با پیام را روشن می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        37,
+        42
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch07-s03-q07",
+      "skill_code": "g6-quran-s03",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "برای تبدیل یک پیام به رفتار روزمره چه کنیم؟",
+        "options": [
+          {
+            "id": "o1",
+            "text": "مفهوم پیام را بفهم"
+          },
+          {
+            "id": "o2",
+            "text": "نمونه‌ای از زندگی پیدا کن"
+          },
+          {
+            "id": "o3",
+            "text": "رفتار مناسب را انتخاب کن"
+          },
+          {
+            "id": "o4",
+            "text": "تجربه را با گروه به اشتراک بگذار"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "فهم و مصداق‌یابی، کاربرد پیام را ممکن می‌کند.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        43,
+        52
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch09-s03-q08",
+      "skill_code": "g6-quran-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "پیام مربوط به آبادانی و آب، کدام مسئولیت را یادآوری می‌کند؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "حفاظت و مصرف درست منابع"
+          },
+          {
+            "id": "b",
+            "text": "اسراف آب"
+          },
+          {
+            "id": "c",
+            "text": "بی‌توجهی به محیط"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "آب و آبادانی با مسئولیت در مصرف منابع مرتبط است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        59,
+        66
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch13-s03-q09",
+      "skill_code": "g6-quran-s03",
+      "kind": "true_false",
+      "prompt": {
+        "text": "برای فهم پیام، گفت‌وگو با هم‌گروهی‌ها می‌تواند مفید باشد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "گفت‌وگو به دیدن مصداق‌ها و برداشت‌های مختلف کمک می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        85,
+        94
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch14-s03-q10",
+      "skill_code": "g6-quran-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام پاسخ مفهوم پیام را بهتر نشان می‌دهد؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "یک جمله‌ی ساده همراه با مثال رفتاری"
+          },
+          {
+            "id": "b",
+            "text": "تکرار عنوان درس بدون توضیح"
+          },
+          {
+            "id": "c",
+            "text": "بیان یک موضوع بی‌ربط"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مفهوم باید با زبان ساده و مثال روشن شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        97,
+        111
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch01-s04-q01",
+      "skill_code": "g6-quran-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "انس با قرآن بیشتر با کدام رفتار تقویت می‌شود؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "خواندن منظم و توجه به مفهوم"
+          },
+          {
+            "id": "b",
+            "text": "باز کردن کتاب بدون خواندن"
+          },
+          {
+            "id": "c",
+            "text": "تمرین فقط یک‌بار در سال"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "تداوم خواندن و فهم، انس با قرآن را تقویت می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        5,
+        9
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch02-s04-q02",
+      "skill_code": "g6-quran-s04",
+      "kind": "true_false",
+      "prompt": {
+        "text": "خواندن روزانه‌ی قرآن می‌تواند بخشی از برنامه‌ی زندگی باشد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "راهنمای کتاب بر خواندن روزانه تشویق می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        10,
+        16
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch03-s04-q03",
+      "skill_code": "g6-quran-s04",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "احترام به دیگران و همکاری، نمونه‌ای از کاربرد ______ قرآنی است."
+      },
+      "answer_spec": {
+        "text": "اخلاقی"
+      },
+      "explanation": "پیام‌های قرآنی در رفتار اخلاقی کاربرد پیدا می‌کنند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        16,
+        22
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch06-s04-q04",
+      "skill_code": "g6-quran-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام رفتار نشان می‌دهد دانش‌آموز مفهوم آیه را در زندگی به کار برده است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "راست‌گویی حتی در موقعیت دشوار"
+          },
+          {
+            "id": "b",
+            "text": "پنهان کردن خطا"
+          },
+          {
+            "id": "c",
+            "text": "آزار دوستان"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "کاربرد مفهومی در رفتار قابل مشاهده است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        37,
+        42
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch07-s04-q05",
+      "skill_code": "g6-quran-s04",
+      "kind": "true_false",
+      "prompt": {
+        "text": "توجه به نظم آفرینش می‌تواند حس مسئولیت نسبت به محیط را بیشتر کند."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "شناخت نظم و نعمت‌ها به مراقبت از محیط پیوند می‌خورد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        43,
+        52
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch09-s04-q06",
+      "skill_code": "g6-quran-s04",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "صرفه‌جویی در آب نمونه‌ای از ______‌پذیری اجتماعی است."
+      },
+      "answer_spec": {
+        "text": "مسئولیت"
+      },
+      "explanation": "حفاظت از منابع، مسئولیت اجتماعی است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        59,
+        66
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch10-s04-q07",
+      "skill_code": "g6-quran-s04",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "برای تبدیل یک پیام به برنامه‌ی عمل چه کنیم؟",
+        "options": [
+          {
+            "id": "o1",
+            "text": "پیام را بخوان"
+          },
+          {
+            "id": "o2",
+            "text": "مفهومش را توضیح بده"
+          },
+          {
+            "id": "o3",
+            "text": "یک رفتار قابل اجرا تعیین کن"
+          },
+          {
+            "id": "o4",
+            "text": "نتیجه را بررسی کن"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "برنامه‌ی عملی باید از فهم پیام به رفتار مشخص برسد.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        70,
+        78
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch11-s04-q08",
+      "skill_code": "g6-quran-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام رفتار با شکرگزاری نعمت‌ها سازگارتر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "استفاده‌ی درست و کمک به دیگران"
+          },
+          {
+            "id": "b",
+            "text": "اسراف"
+          },
+          {
+            "id": "c",
+            "text": "بی‌توجهی به نعمت"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "شکرگزاری با استفاده‌ی درست و خدمت همراه است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        88,
+        94
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch13-s04-q09",
+      "skill_code": "g6-quran-s04",
+      "kind": "true_false",
+      "prompt": {
+        "text": "حفظ پیام قرآنی وقتی بدون فشار و با علاقه انجام شود، می‌تواند ارزشمند باشد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "راهنمای رسمی تشویق بدون اجبار را مناسب می‌داند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        94,
+        96
+      ]
+    },
+    {
+      "concept_key": "g6-quran-ch14-s04-q10",
+      "skill_code": "g6-quran-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "تمرین قرائت در خانه بهتر است چگونه باشد؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "کوتاه، منظم و با توجه به اصلاح خطا"
+          },
+          {
+            "id": "b",
+            "text": "طولانی و بدون توجه به دقت"
+          },
+          {
+            "id": "c",
+            "text": "فقط در شب امتحان"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "تمرین پیوسته و آرام کیفیت قرائت را بهتر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        97,
+        111
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "grade": 4,
+  "subject": "آموزش قرآن",
+  "subject_source_url": "http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/12/C407.pdf",
+  "book_metadata": {
+    "title": "آموزش قرآن چهارم دبستان",
+    "edition_year": 1405,
+    "official_code": "C407",
+    "local_path": "docs/book/grade-04/book-C407.pdf"
+  },
+  "assessment_note": "بسته‌ی اولیه‌ی آموزش قرآن با رویکرد فعالیت‌محور و برای بازبینی معلم طراحی شده است؛ سؤال‌ها کپی متن کتاب نیستند و صفحه‌ی منبع را نگه می‌دارند.",
+  "skills": [
+    {
+      "code": "g4-quran-s01",
+      "title": "روخوانی و قواعد خواندن",
+      "source_page": 7
+    },
+    {
+      "code": "g4-quran-s02",
+      "title": "فهم پیام‌های قرآنی",
+      "source_page": 7
+    },
+    {
+      "code": "g4-quran-s03",
+      "title": "نماز و آداب عبادی",
+      "source_page": 7
+    },
+    {
+      "code": "g4-quran-s04",
+      "title": "اخلاق و کاربرد در زندگی",
+      "source_page": 7
+    }
+  ],
+  "chapters": [
+    {
+      "code": "g4-quran-ch01",
+      "title": "بخش 1 آموزش قرآن چهارم دبستان",
+      "page_start": 17,
+      "skill_codes": [
+        "g4-quran-s01",
+        "g4-quran-s02",
+        "g4-quran-s03",
+        "g4-quran-s04"
+      ]
+    },
+    {
+      "code": "g4-quran-ch02",
+      "title": "بخش 2 آموزش قرآن چهارم دبستان",
+      "page_start": 29,
+      "skill_codes": [
+        "g4-quran-s01",
+        "g4-quran-s02",
+        "g4-quran-s03",
+        "g4-quran-s04"
+      ]
+    },
+    {
+      "code": "g4-quran-ch03",
+      "title": "بخش 3 آموزش قرآن چهارم دبستان",
+      "page_start": 41,
+      "skill_codes": [
+        "g4-quran-s01",
+        "g4-quran-s02",
+        "g4-quran-s03",
+        "g4-quran-s04"
+      ]
+    },
+    {
+      "code": "g4-quran-ch04",
+      "title": "بخش 4 آموزش قرآن چهارم دبستان",
+      "page_start": 53,
+      "skill_codes": [
+        "g4-quran-s01",
+        "g4-quran-s02",
+        "g4-quran-s03",
+        "g4-quran-s04"
+      ]
+    },
+    {
+      "code": "g4-quran-ch05",
+      "title": "بخش 5 آموزش قرآن چهارم دبستان",
+      "page_start": 65,
+      "skill_codes": [
+        "g4-quran-s01",
+        "g4-quran-s02",
+        "g4-quran-s03",
+        "g4-quran-s04"
+      ]
+    }
+  ],
+  "extraction_status": "draft_structure_for_teacher_review",
+  "skill_mapping_status": "draft_for_teacher_review"
+}

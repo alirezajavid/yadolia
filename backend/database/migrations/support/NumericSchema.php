@@ -259,8 +259,9 @@ final class NumericSchema
         Schema::create('n_skills', function (Blueprint $t): void {
             $t->id();
             $t->foreignId('system_id')->constrained('n_education_systems');
+            $t->foreignId('subject_id')->constrained('n_subjects');
             $t->string('stable_code', 120);
-            $t->unique(['system_id', 'stable_code']);
+            $t->unique(['system_id', 'subject_id', 'stable_code']);
         });
         Schema::create('n_skill_versions', function (Blueprint $t): void {
             $t->id();
@@ -286,6 +287,8 @@ final class NumericSchema
             $t->id();
             $t->foreignId('owner_school_id')->nullable()->constrained('n_schools');
             $t->foreignId('owner_user_id')->constrained('n_users');
+            $t->foreignId('system_id')->constrained('n_education_systems');
+            $t->foreignId('subject_id')->constrained('n_subjects');
             $t->string('scope', 20);
             $t->string('kind', 30);
             $t->timestamps();

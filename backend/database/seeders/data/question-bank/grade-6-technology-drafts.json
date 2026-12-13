@@ -1,0 +1,1045 @@
+{
+  "grade": 6,
+  "subject": "کار و فناوری",
+  "status": "draft",
+  "assessment_mode": "mixed_practice",
+  "source_url": "http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/12/C610.pdf",
+  "questions": [
+    {
+      "concept_key": "g6-technology-s01-q01",
+      "skill_code": "g6-technology-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در درس طراحی و حل مسئله در فعالیت درسی کدام گزینه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "انتخاب راه‌حل و آزمون آن"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به دستور فعالیت"
+          },
+          {
+            "id": "c",
+            "text": "انجام کار بدون فکر و بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مهارت «طراحی و حل مسئله» با تمرین آگاهانه و رفتار درست تقویت می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        15,
+        16
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s01-q02",
+      "skill_code": "g6-technology-s01",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مهارت «طراحی و حل مسئله»، توجه به دستور فعالیت و بازبینی نتیجه اهمیت دارد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "توجه به فرایند و بررسی نتیجه، یادگیری را عمیق‌تر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        16,
+        17
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s01-q03",
+      "skill_code": "g6-technology-s01",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیشرفت در «طراحی و حل مسئله» باید با ______ و دقت تمرین کنیم."
+      },
+      "answer_spec": {
+        "text": "تلاش"
+      },
+      "explanation": "تلاش پیوسته و دقت، پایه‌ی پیشرفت در مهارت است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        17,
+        18
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s01-q04",
+      "skill_code": "g6-technology-s01",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک نمونه از کاربرد مهارت «طراحی و حل مسئله» در زندگی یا کلاس بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مرتبط",
+          "توضیح روشن",
+          "رعایت دستور فعالیت"
+        ]
+      },
+      "explanation": "پاسخ موقعیتی نشان می‌دهد دانش‌آموز مهارت را به عمل پیوند داده است.",
+      "difficulty": 1,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        18,
+        19
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s01-q05",
+      "skill_code": "g6-technology-s01",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "مراحل انجام یک فعالیت در مهارت «طراحی و حل مسئله» را مرتب کن.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "فهمیدن هدف فعالیت"
+          },
+          {
+            "id": "o2",
+            "text": "انتخاب ابزار یا روش مناسب"
+          },
+          {
+            "id": "o3",
+            "text": "انجام فعالیت"
+          },
+          {
+            "id": "o4",
+            "text": "بررسی و اصلاح نتیجه"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "هر فعالیت یادگیری با هدف‌گذاری، اجرا و بازبینی کامل‌تر می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        14,
+        15
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s01-q06",
+      "skill_code": "g6-technology-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در درس طراحی و حل مسئله در فعالیت درسی کدام گزینه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "انتخاب راه‌حل و آزمون آن"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به دستور فعالیت"
+          },
+          {
+            "id": "c",
+            "text": "انجام کار بدون فکر و بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مهارت «طراحی و حل مسئله» با تمرین آگاهانه و رفتار درست تقویت می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        15,
+        16
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s01-q07",
+      "skill_code": "g6-technology-s01",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مهارت «طراحی و حل مسئله»، توجه به دستور فعالیت و بازبینی نتیجه اهمیت دارد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "توجه به فرایند و بررسی نتیجه، یادگیری را عمیق‌تر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        16,
+        17
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s01-q08",
+      "skill_code": "g6-technology-s01",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیشرفت در «طراحی و حل مسئله» باید با ______ و دقت تمرین کنیم."
+      },
+      "answer_spec": {
+        "text": "تلاش"
+      },
+      "explanation": "تلاش پیوسته و دقت، پایه‌ی پیشرفت در مهارت است.",
+      "difficulty": 2,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        17,
+        18
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s01-q09",
+      "skill_code": "g6-technology-s01",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک نمونه از کاربرد مهارت «طراحی و حل مسئله» در زندگی یا کلاس بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مرتبط",
+          "توضیح روشن",
+          "رعایت دستور فعالیت"
+        ]
+      },
+      "explanation": "پاسخ موقعیتی نشان می‌دهد دانش‌آموز مهارت را به عمل پیوند داده است.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        18,
+        19
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s01-q10",
+      "skill_code": "g6-technology-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در درس طراحی و حل مسئله در فعالیت درسی کدام گزینه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "انتخاب راه‌حل و آزمون آن"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به دستور فعالیت"
+          },
+          {
+            "id": "c",
+            "text": "انجام کار بدون فکر و بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مهارت «طراحی و حل مسئله» با تمرین آگاهانه و رفتار درست تقویت می‌شود.",
+      "difficulty": 2,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        14,
+        15
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s02-q01",
+      "skill_code": "g6-technology-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در درس ابزار، مواد و فناوری در فعالیت درسی کدام گزینه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "انتخاب راه‌حل و آزمون آن"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به دستور فعالیت"
+          },
+          {
+            "id": "c",
+            "text": "انجام کار بدون فکر و بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مهارت «ابزار، مواد و فناوری» با تمرین آگاهانه و رفتار درست تقویت می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        33,
+        34
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s02-q02",
+      "skill_code": "g6-technology-s02",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مهارت «ابزار، مواد و فناوری»، توجه به دستور فعالیت و بازبینی نتیجه اهمیت دارد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "توجه به فرایند و بررسی نتیجه، یادگیری را عمیق‌تر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        34,
+        35
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s02-q03",
+      "skill_code": "g6-technology-s02",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیشرفت در «ابزار، مواد و فناوری» باید با ______ و دقت تمرین کنیم."
+      },
+      "answer_spec": {
+        "text": "تلاش"
+      },
+      "explanation": "تلاش پیوسته و دقت، پایه‌ی پیشرفت در مهارت است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        35,
+        36
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s02-q04",
+      "skill_code": "g6-technology-s02",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک نمونه از کاربرد مهارت «ابزار، مواد و فناوری» در زندگی یا کلاس بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مرتبط",
+          "توضیح روشن",
+          "رعایت دستور فعالیت"
+        ]
+      },
+      "explanation": "پاسخ موقعیتی نشان می‌دهد دانش‌آموز مهارت را به عمل پیوند داده است.",
+      "difficulty": 1,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        36,
+        37
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s02-q05",
+      "skill_code": "g6-technology-s02",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "مراحل انجام یک فعالیت در مهارت «ابزار، مواد و فناوری» را مرتب کن.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "فهمیدن هدف فعالیت"
+          },
+          {
+            "id": "o2",
+            "text": "انتخاب ابزار یا روش مناسب"
+          },
+          {
+            "id": "o3",
+            "text": "انجام فعالیت"
+          },
+          {
+            "id": "o4",
+            "text": "بررسی و اصلاح نتیجه"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "هر فعالیت یادگیری با هدف‌گذاری، اجرا و بازبینی کامل‌تر می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        32,
+        33
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s02-q06",
+      "skill_code": "g6-technology-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در درس ابزار، مواد و فناوری در فعالیت درسی کدام گزینه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "انتخاب راه‌حل و آزمون آن"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به دستور فعالیت"
+          },
+          {
+            "id": "c",
+            "text": "انجام کار بدون فکر و بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مهارت «ابزار، مواد و فناوری» با تمرین آگاهانه و رفتار درست تقویت می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        33,
+        34
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s02-q07",
+      "skill_code": "g6-technology-s02",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مهارت «ابزار، مواد و فناوری»، توجه به دستور فعالیت و بازبینی نتیجه اهمیت دارد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "توجه به فرایند و بررسی نتیجه، یادگیری را عمیق‌تر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        34,
+        35
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s02-q08",
+      "skill_code": "g6-technology-s02",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیشرفت در «ابزار، مواد و فناوری» باید با ______ و دقت تمرین کنیم."
+      },
+      "answer_spec": {
+        "text": "تلاش"
+      },
+      "explanation": "تلاش پیوسته و دقت، پایه‌ی پیشرفت در مهارت است.",
+      "difficulty": 2,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        35,
+        36
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s02-q09",
+      "skill_code": "g6-technology-s02",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک نمونه از کاربرد مهارت «ابزار، مواد و فناوری» در زندگی یا کلاس بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مرتبط",
+          "توضیح روشن",
+          "رعایت دستور فعالیت"
+        ]
+      },
+      "explanation": "پاسخ موقعیتی نشان می‌دهد دانش‌آموز مهارت را به عمل پیوند داده است.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        36,
+        37
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s02-q10",
+      "skill_code": "g6-technology-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در درس ابزار، مواد و فناوری در فعالیت درسی کدام گزینه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "انتخاب راه‌حل و آزمون آن"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به دستور فعالیت"
+          },
+          {
+            "id": "c",
+            "text": "انجام کار بدون فکر و بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مهارت «ابزار، مواد و فناوری» با تمرین آگاهانه و رفتار درست تقویت می‌شود.",
+      "difficulty": 2,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        32,
+        33
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s03-q01",
+      "skill_code": "g6-technology-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در درس فرایند ساخت و آزمون در فعالیت درسی کدام گزینه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "انتخاب راه‌حل و آزمون آن"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به دستور فعالیت"
+          },
+          {
+            "id": "c",
+            "text": "انجام کار بدون فکر و بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مهارت «فرایند ساخت و آزمون» با تمرین آگاهانه و رفتار درست تقویت می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        51,
+        52
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s03-q02",
+      "skill_code": "g6-technology-s03",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مهارت «فرایند ساخت و آزمون»، توجه به دستور فعالیت و بازبینی نتیجه اهمیت دارد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "توجه به فرایند و بررسی نتیجه، یادگیری را عمیق‌تر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        52,
+        53
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s03-q03",
+      "skill_code": "g6-technology-s03",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیشرفت در «فرایند ساخت و آزمون» باید با ______ و دقت تمرین کنیم."
+      },
+      "answer_spec": {
+        "text": "تلاش"
+      },
+      "explanation": "تلاش پیوسته و دقت، پایه‌ی پیشرفت در مهارت است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        53,
+        54
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s03-q04",
+      "skill_code": "g6-technology-s03",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک نمونه از کاربرد مهارت «فرایند ساخت و آزمون» در زندگی یا کلاس بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مرتبط",
+          "توضیح روشن",
+          "رعایت دستور فعالیت"
+        ]
+      },
+      "explanation": "پاسخ موقعیتی نشان می‌دهد دانش‌آموز مهارت را به عمل پیوند داده است.",
+      "difficulty": 1,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        54,
+        55
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s03-q05",
+      "skill_code": "g6-technology-s03",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "مراحل انجام یک فعالیت در مهارت «فرایند ساخت و آزمون» را مرتب کن.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "فهمیدن هدف فعالیت"
+          },
+          {
+            "id": "o2",
+            "text": "انتخاب ابزار یا روش مناسب"
+          },
+          {
+            "id": "o3",
+            "text": "انجام فعالیت"
+          },
+          {
+            "id": "o4",
+            "text": "بررسی و اصلاح نتیجه"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "هر فعالیت یادگیری با هدف‌گذاری، اجرا و بازبینی کامل‌تر می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        50,
+        51
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s03-q06",
+      "skill_code": "g6-technology-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در درس فرایند ساخت و آزمون در فعالیت درسی کدام گزینه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "انتخاب راه‌حل و آزمون آن"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به دستور فعالیت"
+          },
+          {
+            "id": "c",
+            "text": "انجام کار بدون فکر و بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مهارت «فرایند ساخت و آزمون» با تمرین آگاهانه و رفتار درست تقویت می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        51,
+        52
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s03-q07",
+      "skill_code": "g6-technology-s03",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مهارت «فرایند ساخت و آزمون»، توجه به دستور فعالیت و بازبینی نتیجه اهمیت دارد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "توجه به فرایند و بررسی نتیجه، یادگیری را عمیق‌تر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        52,
+        53
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s03-q08",
+      "skill_code": "g6-technology-s03",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیشرفت در «فرایند ساخت و آزمون» باید با ______ و دقت تمرین کنیم."
+      },
+      "answer_spec": {
+        "text": "تلاش"
+      },
+      "explanation": "تلاش پیوسته و دقت، پایه‌ی پیشرفت در مهارت است.",
+      "difficulty": 2,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        53,
+        54
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s03-q09",
+      "skill_code": "g6-technology-s03",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک نمونه از کاربرد مهارت «فرایند ساخت و آزمون» در زندگی یا کلاس بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مرتبط",
+          "توضیح روشن",
+          "رعایت دستور فعالیت"
+        ]
+      },
+      "explanation": "پاسخ موقعیتی نشان می‌دهد دانش‌آموز مهارت را به عمل پیوند داده است.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        54,
+        55
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s03-q10",
+      "skill_code": "g6-technology-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در درس فرایند ساخت و آزمون در فعالیت درسی کدام گزینه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "انتخاب راه‌حل و آزمون آن"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به دستور فعالیت"
+          },
+          {
+            "id": "c",
+            "text": "انجام کار بدون فکر و بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مهارت «فرایند ساخت و آزمون» با تمرین آگاهانه و رفتار درست تقویت می‌شود.",
+      "difficulty": 2,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        50,
+        51
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s04-q01",
+      "skill_code": "g6-technology-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در درس کارآفرینی و مصرف مسئولانه در فعالیت درسی کدام گزینه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "انتخاب راه‌حل و آزمون آن"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به دستور فعالیت"
+          },
+          {
+            "id": "c",
+            "text": "انجام کار بدون فکر و بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مهارت «کارآفرینی و مصرف مسئولانه» با تمرین آگاهانه و رفتار درست تقویت می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        69,
+        70
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s04-q02",
+      "skill_code": "g6-technology-s04",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مهارت «کارآفرینی و مصرف مسئولانه»، توجه به دستور فعالیت و بازبینی نتیجه اهمیت دارد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "توجه به فرایند و بررسی نتیجه، یادگیری را عمیق‌تر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        70,
+        71
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s04-q03",
+      "skill_code": "g6-technology-s04",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیشرفت در «کارآفرینی و مصرف مسئولانه» باید با ______ و دقت تمرین کنیم."
+      },
+      "answer_spec": {
+        "text": "تلاش"
+      },
+      "explanation": "تلاش پیوسته و دقت، پایه‌ی پیشرفت در مهارت است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        71,
+        72
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s04-q04",
+      "skill_code": "g6-technology-s04",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک نمونه از کاربرد مهارت «کارآفرینی و مصرف مسئولانه» در زندگی یا کلاس بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مرتبط",
+          "توضیح روشن",
+          "رعایت دستور فعالیت"
+        ]
+      },
+      "explanation": "پاسخ موقعیتی نشان می‌دهد دانش‌آموز مهارت را به عمل پیوند داده است.",
+      "difficulty": 1,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        72,
+        73
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s04-q05",
+      "skill_code": "g6-technology-s04",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "مراحل انجام یک فعالیت در مهارت «کارآفرینی و مصرف مسئولانه» را مرتب کن.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "فهمیدن هدف فعالیت"
+          },
+          {
+            "id": "o2",
+            "text": "انتخاب ابزار یا روش مناسب"
+          },
+          {
+            "id": "o3",
+            "text": "انجام فعالیت"
+          },
+          {
+            "id": "o4",
+            "text": "بررسی و اصلاح نتیجه"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "هر فعالیت یادگیری با هدف‌گذاری، اجرا و بازبینی کامل‌تر می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        68,
+        69
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s04-q06",
+      "skill_code": "g6-technology-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در درس کارآفرینی و مصرف مسئولانه در فعالیت درسی کدام گزینه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "انتخاب راه‌حل و آزمون آن"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به دستور فعالیت"
+          },
+          {
+            "id": "c",
+            "text": "انجام کار بدون فکر و بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مهارت «کارآفرینی و مصرف مسئولانه» با تمرین آگاهانه و رفتار درست تقویت می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        69,
+        70
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s04-q07",
+      "skill_code": "g6-technology-s04",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مهارت «کارآفرینی و مصرف مسئولانه»، توجه به دستور فعالیت و بازبینی نتیجه اهمیت دارد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "توجه به فرایند و بررسی نتیجه، یادگیری را عمیق‌تر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        70,
+        71
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s04-q08",
+      "skill_code": "g6-technology-s04",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیشرفت در «کارآفرینی و مصرف مسئولانه» باید با ______ و دقت تمرین کنیم."
+      },
+      "answer_spec": {
+        "text": "تلاش"
+      },
+      "explanation": "تلاش پیوسته و دقت، پایه‌ی پیشرفت در مهارت است.",
+      "difficulty": 2,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        71,
+        72
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s04-q09",
+      "skill_code": "g6-technology-s04",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک نمونه از کاربرد مهارت «کارآفرینی و مصرف مسئولانه» در زندگی یا کلاس بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مرتبط",
+          "توضیح روشن",
+          "رعایت دستور فعالیت"
+        ]
+      },
+      "explanation": "پاسخ موقعیتی نشان می‌دهد دانش‌آموز مهارت را به عمل پیوند داده است.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        72,
+        73
+      ]
+    },
+    {
+      "concept_key": "g6-technology-s04-q10",
+      "skill_code": "g6-technology-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در درس کارآفرینی و مصرف مسئولانه در فعالیت درسی کدام گزینه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "انتخاب راه‌حل و آزمون آن"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به دستور فعالیت"
+          },
+          {
+            "id": "c",
+            "text": "انجام کار بدون فکر و بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مهارت «کارآفرینی و مصرف مسئولانه» با تمرین آگاهانه و رفتار درست تقویت می‌شود.",
+      "difficulty": 2,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        68,
+        69
+      ]
+    }
+  ]
+}

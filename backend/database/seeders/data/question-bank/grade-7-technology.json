@@ -1,0 +1,104 @@
+{
+  "grade": 7,
+  "subject": "کار و فناوری",
+  "subject_source_url": "https://www.roshd.ir/",
+  "objectives_source_url": "https://www.roshd.ir/",
+  "book_metadata": {
+    "title": "کار و فناوری پایه هفتم",
+    "edition_year": 1405,
+    "official_code": "G7-TECHNOLOGY"
+  },
+  "assessment_note": "این بسته‌ی ۱۵تایی برای هر مهارت، پیش‌نویس ساختاری و نیازمند تطبیق نهایی با چاپ رسمی کتاب و بازبینی دبیر است.",
+  "skills": [
+    {
+      "code": "g7-technology-s01",
+      "title": "طراحی و حل مسئله",
+      "source_page": 7
+    },
+    {
+      "code": "g7-technology-s02",
+      "title": "ابزار و مواد",
+      "source_page": 7
+    },
+    {
+      "code": "g7-technology-s03",
+      "title": "ساخت و ارزیابی",
+      "source_page": 7
+    },
+    {
+      "code": "g7-technology-s04",
+      "title": "فناوری و کارآفرینی",
+      "source_page": 7
+    }
+  ],
+  "chapters": [
+    {
+      "code": "g7-technology-ch01",
+      "title": "بخش 1 کار و فناوری",
+      "page_start": 17,
+      "skill_codes": [
+        "g7-technology-s01",
+        "g7-technology-s02",
+        "g7-technology-s03",
+        "g7-technology-s04"
+      ]
+    },
+    {
+      "code": "g7-technology-ch02",
+      "title": "بخش 2 کار و فناوری",
+      "page_start": 29,
+      "skill_codes": [
+        "g7-technology-s01",
+        "g7-technology-s02",
+        "g7-technology-s03",
+        "g7-technology-s04"
+      ]
+    },
+    {
+      "code": "g7-technology-ch03",
+      "title": "بخش 3 کار و فناوری",
+      "page_start": 41,
+      "skill_codes": [
+        "g7-technology-s01",
+        "g7-technology-s02",
+        "g7-technology-s03",
+        "g7-technology-s04"
+      ]
+    },
+    {
+      "code": "g7-technology-ch04",
+      "title": "بخش 4 کار و فناوری",
+      "page_start": 53,
+      "skill_codes": [
+        "g7-technology-s01",
+        "g7-technology-s02",
+        "g7-technology-s03",
+        "g7-technology-s04"
+      ]
+    },
+    {
+      "code": "g7-technology-ch05",
+      "title": "بخش 5 کار و فناوری",
+      "page_start": 65,
+      "skill_codes": [
+        "g7-technology-s01",
+        "g7-technology-s02",
+        "g7-technology-s03",
+        "g7-technology-s04"
+      ]
+    },
+    {
+      "code": "g7-technology-ch06",
+      "title": "بخش 6 کار و فناوری",
+      "page_start": 77,
+      "skill_codes": [
+        "g7-technology-s01",
+        "g7-technology-s02",
+        "g7-technology-s03",
+        "g7-technology-s04"
+      ]
+    }
+  ],
+  "extraction_status": "draft_structure_for_teacher_review",
+  "skill_mapping_status": "draft_for_teacher_review"
+}

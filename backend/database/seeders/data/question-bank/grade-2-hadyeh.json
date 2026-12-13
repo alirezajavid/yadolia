@@ -1,0 +1,40 @@
+{
+  "grade": 2,
+  "subject": "هدیه‌های آسمان",
+  "subject_source_urls": [
+    "https://126.roshd.ir/001-050-C8bc2b.pdf?fileticket=0aVCl4rRN6U%3D&mid=468&tabid=93",
+    "https://126.roshd.ir/051-096-C8555a.pdf?fileticket=SsvWQrhPW98%3D&mid=468&tabid=93"
+  ],
+  "objectives_source_url": "https://www.roshd.ir/Portals/15/PDF/ebtedaee%20.pdf",
+  "book_metadata": {"title":"هدیه‌های آسمان دوم دبستان","edition_year":1391,"isbn":"978-964-05-2030-7"},
+  "skills": [
+    {"code":"g2-hadyeh-s01","title":"شناخت نعمت‌ها و مفاهیم دینی","source_page":84},
+    {"code":"g2-hadyeh-s02","title":"گفت‌وگو و اندیشیدن دربارهٔ پیام درس","source_page":84},
+    {"code":"g2-hadyeh-s03","title":"کاربست عبادت و رفتار اخلاقی","source_page":84},
+    {"code":"g2-hadyeh-s04","title":"همکاری، شکرگزاری و مسئولیت‌پذیری","source_page":84}
+  ],
+  "chapters": [
+    {"code":"g2-hadyeh-l01","title":"هدیه‌های خدا","page_start":12,"skill_codes":["g2-hadyeh-s01","g2-hadyeh-s02","g2-hadyeh-s04"]},
+    {"code":"g2-hadyeh-l02","title":"پرندگان چه می‌گویند؟","page_start":16,"skill_codes":["g2-hadyeh-s01","g2-hadyeh-s02","g2-hadyeh-s03"]},
+    {"code":"g2-hadyeh-l03","title":"خاطرهٔ ماه","page_start":20,"skill_codes":["g2-hadyeh-s02","g2-hadyeh-s03","g2-hadyeh-s04"]},
+    {"code":"g2-hadyeh-l04","title":"مهربان‌تر از مادر","page_start":24,"skill_codes":["g2-hadyeh-s01","g2-hadyeh-s02","g2-hadyeh-s04"]},
+    {"code":"g2-hadyeh-l05","title":"وضو می‌گیرم","page_start":28,"skill_codes":["g2-hadyeh-s02","g2-hadyeh-s03"]},
+    {"code":"g2-hadyeh-l06","title":"پیامبران خدا","page_start":34,"skill_codes":["g2-hadyeh-s01","g2-hadyeh-s02","g2-hadyeh-s03"]},
+    {"code":"g2-hadyeh-l07","title":"مهمان کوچک","page_start":38,"skill_codes":["g2-hadyeh-s01","g2-hadyeh-s02","g2-hadyeh-s04"]},
+    {"code":"g2-hadyeh-l08","title":"جشن میلاد","page_start":42,"skill_codes":["g2-hadyeh-s01","g2-hadyeh-s02","g2-hadyeh-s04"]},
+    {"code":"g2-hadyeh-l09","title":"خانوادهٔ مهربان","page_start":46,"skill_codes":["g2-hadyeh-s02","g2-hadyeh-s03","g2-hadyeh-s04"]},
+    {"code":"g2-hadyeh-l10","title":"اهل بیت پیامبر","page_start":50,"skill_codes":["g2-hadyeh-s01","g2-hadyeh-s02","g2-hadyeh-s03"]},
+    {"code":"g2-hadyeh-l11","title":"نماز بخوانیم","page_start":54,"skill_codes":["g2-hadyeh-s02","g2-hadyeh-s03"]},
+    {"code":"g2-hadyeh-l12","title":"پدر مهربان","page_start":60,"skill_codes":["g2-hadyeh-s02","g2-hadyeh-s04"]},
+    {"code":"g2-hadyeh-l13","title":"بهترین دوست","page_start":64,"skill_codes":["g2-hadyeh-s01","g2-hadyeh-s02","g2-hadyeh-s04"]},
+    {"code":"g2-hadyeh-l14","title":"دعای باران","page_start":68,"skill_codes":["g2-hadyeh-s01","g2-hadyeh-s02","g2-hadyeh-s03"]},
+    {"code":"g2-hadyeh-l15","title":"بچه‌ها سلام!","page_start":72,"skill_codes":["g2-hadyeh-s02","g2-hadyeh-s04"]},
+    {"code":"g2-hadyeh-l16","title":"طبیعت زیبا","page_start":76,"skill_codes":["g2-hadyeh-s01","g2-hadyeh-s02","g2-hadyeh-s04"]},
+    {"code":"g2-hadyeh-l17","title":"وقت نماز","page_start":80,"skill_codes":["g2-hadyeh-s02","g2-hadyeh-s03"]},
+    {"code":"g2-hadyeh-l18","title":"راز خوشبختی","page_start":84,"skill_codes":["g2-hadyeh-s01","g2-hadyeh-s02","g2-hadyeh-s04"]},
+    {"code":"g2-hadyeh-l19","title":"جشن بزرگ","page_start":88,"skill_codes":["g2-hadyeh-s01","g2-hadyeh-s02","g2-hadyeh-s04"]},
+    {"code":"g2-hadyeh-l20","title":"کنار سفره","page_start":92,"skill_codes":["g2-hadyeh-s02","g2-hadyeh-s03","g2-hadyeh-s04"]}
+  ],
+  "extraction_status":"structure_verified_source_review_pending",
+  "skill_mapping_status":"draft_for_teacher_review"
+}

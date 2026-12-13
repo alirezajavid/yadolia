@@ -1,0 +1,116 @@
+{
+  "grade": 6,
+  "subject": "ریاضی",
+  "subject_source_url": "https://126.roshd.ir/E6/Riazi.html",
+  "objectives_source_url": "https://www.roshd.ir/Portals/15/PDF/ebtedaee%20.pdf",
+  "book_metadata": {
+    "title": "ریاضی ششم دبستان",
+    "edition_year": 1391,
+    "official_code": "C605",
+    "official_part_urls": [
+      "https://126.roshd.ir/000-C34-6f8ff.pdf?fileticket=ywm7Ym_0ZtM%3D&mid=479&tabid=98",
+      "https://126.roshd.ir/001-060-C34-6631b.pdf?fileticket=a1nk4bj6I4I%3D&mid=479&tabid=98",
+      "https://126.roshd.ir/061-120-C34-650f3.pdf?fileticket=rHlqzRMemBI%3D&mid=479&tabid=98",
+      "https://126.roshd.ir/121-140-C34-66833.pdf?fileticket=Igwlywn2Wn8%3D&mid=479&tabid=98"
+    ]
+  },
+  "skills": [
+    {
+      "code": "g6-math-s01",
+      "title": "عدد، کسر، اعشار و عملیات",
+      "source_page": 3
+    },
+    {
+      "code": "g6-math-s02",
+      "title": "هندسه، اندازه‌گیری و مختصات",
+      "source_page": 4
+    },
+    {
+      "code": "g6-math-s03",
+      "title": "تناسب، درصد، آمار و احتمال",
+      "source_page": 4
+    },
+    {
+      "code": "g6-math-s04",
+      "title": "تقریب، حل مسئله و استدلال ریاضی",
+      "source_page": 5
+    }
+  ],
+  "chapters": [
+    {
+      "code": "g6-math-ch01",
+      "title": "کسر و عدد مخلوط",
+      "page_start": 1,
+      "skill_codes": [
+        "g6-math-s01",
+        "g6-math-s04"
+      ]
+    },
+    {
+      "code": "g6-math-ch02",
+      "title": "اعداد اعشاری",
+      "page_start": 22,
+      "skill_codes": [
+        "g6-math-s01",
+        "g6-math-s04"
+      ]
+    },
+    {
+      "code": "g6-math-ch03",
+      "title": "اندازه‌گیری و زاویه",
+      "page_start": 42,
+      "skill_codes": [
+        "g6-math-s02",
+        "g6-math-s04"
+      ]
+    },
+    {
+      "code": "g6-math-ch04",
+      "title": "تقریب",
+      "page_start": 62,
+      "skill_codes": [
+        "g6-math-s01",
+        "g6-math-s04"
+      ]
+    },
+    {
+      "code": "g6-math-ch05",
+      "title": "تناسب و درصد",
+      "page_start": 82,
+      "skill_codes": [
+        "g6-math-s03",
+        "g6-math-s04"
+      ]
+    },
+    {
+      "code": "g6-math-ch06",
+      "title": "آمار و احتمال",
+      "page_start": 102,
+      "skill_codes": [
+        "g6-math-s03",
+        "g6-math-s04"
+      ]
+    },
+    {
+      "code": "g6-math-ch07",
+      "title": "اندازه‌گیری سطح و حجم",
+      "page_start": 122,
+      "skill_codes": [
+        "g6-math-s02",
+        "g6-math-s04"
+      ]
+    },
+    {
+      "code": "g6-math-ch08",
+      "title": "مختصات، تقارن و عددهای صحیح",
+      "page_start": 142,
+      "skill_codes": [
+        "g6-math-s02",
+        "g6-math-s01",
+        "g6-math-s04"
+      ]
+    }
+  ],
+  "extraction_status": "structure_verified_official_roshd_parts",
+  "skill_mapping_status": "draft_for_teacher_review"
+}

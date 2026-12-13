@@ -1,0 +1,30 @@
+{
+  "grade":4,
+  "subject":"علوم تجربی",
+  "subject_source_url":"http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/12/C406.pdf",
+  "objectives_source_url":"https://www.roshd.ir/Portals/15/PDF/ebtedaee%20.pdf",
+  "book_metadata":{"title":"علوم تجربی چهارم ابتدایی","edition_year":1405,"official_code":"C406","local_path":"docs/book/grade-04/book-14169-C406.pdf"},
+  "skills":[
+    {"code":"g4-science-s01","title":"مشاهده و پرسشگری علمی","source_page":83},
+    {"code":"g4-science-s02","title":"اندازه‌گیری، ثبت و ارائهٔ یافته‌ها","source_page":83},
+    {"code":"g4-science-s03","title":"استدلال و طراحی آزمایش","source_page":83},
+    {"code":"g4-science-s04","title":"همکاری، ایمنی و مسئولیت محیط‌زیستی","source_page":83}
+  ],
+  "chapters":[
+    {"code":"g4-science-l01","title":"زنگ علوم","page_start":1,"skill_codes":["g4-science-s01","g4-science-s02","g4-science-s03","g4-science-s04"]},
+    {"code":"g4-science-l02","title":"مخلوط‌ها در زندگی","page_start":5,"skill_codes":["g4-science-s01","g4-science-s02","g4-science-s03","g4-science-s04"]},
+    {"code":"g4-science-l03","title":"انرژی، نیاز هر روز ما","page_start":15,"skill_codes":["g4-science-s01","g4-science-s02","g4-science-s03","g4-science-s04"]},
+    {"code":"g4-science-l04","title":"انرژی الکتریکی","page_start":27,"skill_codes":["g4-science-s01","g4-science-s02","g4-science-s03","g4-science-s04"]},
+    {"code":"g4-science-l05","title":"گرما و ماده","page_start":37,"skill_codes":["g4-science-s01","g4-science-s02","g4-science-s03"]},
+    {"code":"g4-science-l06","title":"سنگ‌ها","page_start":47,"skill_codes":["g4-science-s01","g4-science-s02","g4-science-s03","g4-science-s04"]},
+    {"code":"g4-science-l07","title":"آهن‌ربا در زندگی","page_start":59,"skill_codes":["g4-science-s01","g4-science-s02","g4-science-s03"]},
+    {"code":"g4-science-l08","title":"آسمان در شب","page_start":67,"skill_codes":["g4-science-s01","g4-science-s02","g4-science-s03","g4-science-s04"]},
+    {"code":"g4-science-l09","title":"بدن ما (۱)","page_start":77,"skill_codes":["g4-science-s01","g4-science-s02","g4-science-s03","g4-science-s04"]},
+    {"code":"g4-science-l10","title":"بدن ما (۲)","page_start":83,"skill_codes":["g4-science-s01","g4-science-s02","g4-science-s03","g4-science-s04"]},
+    {"code":"g4-science-l11","title":"بی‌مهره‌ها","page_start":93,"skill_codes":["g4-science-s01","g4-science-s02","g4-science-s03"]},
+    {"code":"g4-science-l12","title":"گوناگونی گیاهان","page_start":103,"skill_codes":["g4-science-s01","g4-science-s02","g4-science-s03","g4-science-s04"]},
+    {"code":"g4-science-l13","title":"زیستگاه","page_start":111,"skill_codes":["g4-science-s01","g4-science-s02","g4-science-s03","g4-science-s04"]}
+  ],
+  "extraction_status":"structure_verified_local_official_pdf",
+  "skill_mapping_status":"draft_for_teacher_review"
+}

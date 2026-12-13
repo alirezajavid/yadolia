@@ -1,0 +1,51 @@
+{
+  "grade": 2,
+  "subject": "فارسی",
+  "subject_source_urls": [
+    "https://126.roshd.ir/000-C50aa8.pdf?fileticket=MVjhNDkbM3w%3D&mid=469&tabid=88",
+    "https://126.roshd.ir/001-014-C580fd.pdf?fileticket=gMuEwKtSifA%3D&mid=469&tabid=88",
+    "https://126.roshd.ir/015-030-C53177.pdf?fileticket=foTe5jRNEbU%3D&mid=469&tabid=88",
+    "https://126.roshd.ir/031-048-C53178.pdf?fileticket=g96kWroV-SI%3D&mid=469&tabid=88",
+    "https://126.roshd.ir/049-062-C56b69.pdf?fileticket=Lk0Y2GZH2eM%3D&mid=469&tabid=88",
+    "https://126.roshd.ir/063-077-C5eefa.pdf?fileticket=EFmmWnDdURM%3D&mid=469&tabid=88",
+    "https://126.roshd.ir/078-100-C50725.pdf?fileticket=hV2RaQA3IjU%3D&mid=469&tabid=88",
+    "https://126.roshd.ir/101-118-C5df53.pdf?fileticket=8oyVOO_wQO8%3D&mid=469&tabid=88"
+  ],
+  "workbook_source_urls": [
+    "https://126.roshd.ir/000-C5-1596e.pdf?fileticket=F2HuZ3cF18E%3D&mid=518&tabid=88",
+    "https://126.roshd.ir/009-028-C5-1ddb2.pdf?fileticket=R_1AcNN-UdM%3D&mid=518&tabid=88",
+    "https://126.roshd.ir/029-051-C5-10b75.pdf?fileticket=mNqpHR8R0qY%3D&mid=518&tabid=88",
+    "https://126.roshd.ir/052-073-C5-18eda.pdf?fileticket=XSjfC0p4eF4%3D&mid=518&tabid=88",
+    "https://126.roshd.ir/074-093-C5-1095f.pdf?fileticket=rponnmXbmI8%3D&mid=518&tabid=88",
+    "https://126.roshd.ir/094-104-C5-184c8.pdf?fileticket=bk5Sa0gHOwA%3D&mid=518&tabid=88"
+  ],
+  "objectives_source_url": "https://www.roshd.ir/Portals/15/PDF/ebtedaee%20.pdf",
+  "book_metadata": {"title":"فارسی دوم دبستان؛ مهارت‌های خوانداری و نوشتاری","edition_year":1391,"isbn":"978-964-05-2028-4"},
+  "skills": [
+    {"code":"g2-persian-s01","title":"گوش‌دادن و فهم پیام","source_page":86},
+    {"code":"g2-persian-s02","title":"گفت‌وگو و بیان نظر","source_page":86},
+    {"code":"g2-persian-s03","title":"خواندن روان و درک متن","source_page":86},
+    {"code":"g2-persian-s04","title":"نوشتن، درست‌نویسی و املا","source_page":86}
+  ],
+  "chapters": [
+    {"code":"g2-persian-l01","title":"کتابخانهٔ کلاس ما","page_start":4,"skill_codes":["g2-persian-s01","g2-persian-s02","g2-persian-s03","g2-persian-s04"]},
+    {"code":"g2-persian-l02","title":"مسجد محلهٔ ما","page_start":10,"skill_codes":["g2-persian-s01","g2-persian-s02","g2-persian-s03","g2-persian-s04"]},
+    {"code":"g2-persian-l03","title":"خرس کوچولو","page_start":16,"skill_codes":["g2-persian-s01","g2-persian-s02","g2-persian-s03"]},
+    {"code":"g2-persian-l04","title":"مدرسهٔ خرگوش‌ها","page_start":23,"skill_codes":["g2-persian-s01","g2-persian-s02","g2-persian-s03","g2-persian-s04"]},
+    {"code":"g2-persian-l05","title":"چوپان درستکار","page_start":32,"skill_codes":["g2-persian-s01","g2-persian-s02","g2-persian-s03"]},
+    {"code":"g2-persian-l06","title":"کوشا و نوشا","page_start":36,"skill_codes":["g2-persian-s01","g2-persian-s02","g2-persian-s03","g2-persian-s04"]},
+    {"code":"g2-persian-l07","title":"دوستان ما","page_start":42,"skill_codes":["g2-persian-s01","g2-persian-s02","g2-persian-s03","g2-persian-s04"]},
+    {"code":"g2-persian-l08","title":"از همه مهربان‌تر","page_start":50,"skill_codes":["g2-persian-s01","g2-persian-s02","g2-persian-s03"]},
+    {"code":"g2-persian-l09","title":"زیارت","page_start":56,"skill_codes":["g2-persian-s01","g2-persian-s02","g2-persian-s03","g2-persian-s04"]},
+    {"code":"g2-persian-l10","title":"هنرمند","page_start":64,"skill_codes":["g2-persian-s01","g2-persian-s02","g2-persian-s03","g2-persian-s04"]},
+    {"code":"g2-persian-l11","title":"درس آزاد","page_start":70,"skill_codes":["g2-persian-s01","g2-persian-s02","g2-persian-s03","g2-persian-s04"]},
+    {"code":"g2-persian-l12","title":"فردوسی","page_start":72,"skill_codes":["g2-persian-s01","g2-persian-s02","g2-persian-s03","g2-persian-s04"]},
+    {"code":"g2-persian-l13","title":"ایران زیبا","page_start":79,"skill_codes":["g2-persian-s01","g2-persian-s02","g2-persian-s03","g2-persian-s04"]},
+    {"code":"g2-persian-l14","title":"پرچم","page_start":86,"skill_codes":["g2-persian-s01","g2-persian-s02","g2-persian-s03","g2-persian-s04"]},
+    {"code":"g2-persian-l15","title":"نوروز","page_start":92,"skill_codes":["g2-persian-s01","g2-persian-s02","g2-persian-s03","g2-persian-s04"]},
+    {"code":"g2-persian-l16","title":"از قطره تا دریا","page_start":102,"skill_codes":["g2-persian-s01","g2-persian-s02","g2-persian-s03","g2-persian-s04"]},
+    {"code":"g2-persian-l17","title":"مثل دانشمندان","page_start":107,"skill_codes":["g2-persian-s01","g2-persian-s02","g2-persian-s03","g2-persian-s04"]}
+  ],
+  "extraction_status":"structure_verified_source_review_pending",
+  "skill_mapping_status":"draft_for_teacher_review"
+}

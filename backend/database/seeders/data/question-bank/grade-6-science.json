@@ -1,0 +1,31 @@
+{
+  "grade":6,
+  "subject":"علوم تجربی",
+  "subject_source_url":"http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/16/C606.pdf",
+  "objectives_source_url":"https://www.roshd.ir/Portals/15/PDF/ebtedaee%20.pdf",
+  "book_metadata":{"title":"علوم تجربی ششم دبستان","edition_year":1405,"official_code":"C606","local_path":"docs/book/grade-06/book-14188-C606.pdf"},
+  "skills":[
+    {"code":"g6-science-s01","title":"مشاهده و پرسشگری علمی","source_page":6},
+    {"code":"g6-science-s02","title":"اندازه‌گیری، ثبت و تفسیر داده‌ها","source_page":6},
+    {"code":"g6-science-s03","title":"طراحی آزمایش و استدلال بر اساس شواهد","source_page":6},
+    {"code":"g6-science-s04","title":"ایمنی، همکاری و مسئولیت محیط‌زیستی","source_page":6}
+  ],
+  "chapters":[
+    {"code":"g6-science-l01","title":"زنگ علوم","page_start":1,"skill_codes":["g6-science-s01","g6-science-s02","g6-science-s03","g6-science-s04"]},
+    {"code":"g6-science-l02","title":"سرگذشت دفتر من","page_start":7,"skill_codes":["g6-science-s01","g6-science-s02","g6-science-s03","g6-science-s04"]},
+    {"code":"g6-science-l03","title":"کارخانهٔ کاغذسازی","page_start":17,"skill_codes":["g6-science-s01","g6-science-s02","g6-science-s03","g6-science-s04"]},
+    {"code":"g6-science-l04","title":"سفر به اعماق زمین","page_start":25,"skill_codes":["g6-science-s01","g6-science-s02","g6-science-s03"]},
+    {"code":"g6-science-l05","title":"زمین پویا","page_start":31,"skill_codes":["g6-science-s01","g6-science-s02","g6-science-s03","g6-science-s04"]},
+    {"code":"g6-science-l06","title":"ورزش و نیرو (۱)","page_start":39,"skill_codes":["g6-science-s01","g6-science-s02","g6-science-s03"]},
+    {"code":"g6-science-l07","title":"ورزش و نیرو (۲)","page_start":47,"skill_codes":["g6-science-s01","g6-science-s02","g6-science-s03"]},
+    {"code":"g6-science-l08","title":"طراحی کنیم و بسازیم","page_start":59,"skill_codes":["g6-science-s01","g6-science-s02","g6-science-s03","g6-science-s04"]},
+    {"code":"g6-science-l09","title":"سفر انرژی","page_start":65,"skill_codes":["g6-science-s01","g6-science-s02","g6-science-s03","g6-science-s04"]},
+    {"code":"g6-science-l10","title":"خیلی کوچک، خیلی بزرگ","page_start":73,"skill_codes":["g6-science-s01","g6-science-s02","g6-science-s03"]},
+    {"code":"g6-science-l11","title":"شگفتی‌های برگ","page_start":79,"skill_codes":["g6-science-s01","g6-science-s02","g6-science-s03","g6-science-s04"]},
+    {"code":"g6-science-l12","title":"جنگل برای کیست؟","page_start":83,"skill_codes":["g6-science-s01","g6-science-s02","g6-science-s03","g6-science-s04"]},
+    {"code":"g6-science-l13","title":"سالم بمانیم","page_start":93,"skill_codes":["g6-science-s01","g6-science-s02","g6-science-s03","g6-science-s04"]},
+    {"code":"g6-science-l14","title":"از گذشته تا آینده","page_start":101,"skill_codes":["g6-science-s01","g6-science-s02","g6-science-s03","g6-science-s04"]}
+  ],
+  "extraction_status":"structure_verified_local_official_pdf",
+  "skill_mapping_status":"draft_for_teacher_review"
+}

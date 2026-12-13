@@ -1,0 +1,104 @@
+{
+  "grade": 7,
+  "subject": "علوم تجربی",
+  "subject_source_url": "https://www.roshd.ir/olum/Content/%DA%A9%D8%AA%D8%A7%D8%A8-%D8%B9%D9%84%D9%88%D9%85-%D8%AA%D8%AC%D8%B1%D8%A8%DB%8C-%D9%BE%D8%A7%DB%8C%D9%87-%D9%87%D9%81%D8%AA%D9%85",
+  "objectives_source_url": "https://www.roshd.ir/",
+  "book_metadata": {
+    "title": "علوم تجربی پایه هفتم",
+    "edition_year": 1405,
+    "official_code": "G7-SCIENCE"
+  },
+  "assessment_note": "این بسته‌ی ۱۵تایی برای هر مهارت، پیش‌نویس ساختاری و نیازمند تطبیق نهایی با چاپ رسمی کتاب و بازبینی دبیر است.",
+  "skills": [
+    {
+      "code": "g7-science-s01",
+      "title": "روش علمی و آزمایش",
+      "source_page": 7
+    },
+    {
+      "code": "g7-science-s02",
+      "title": "ماده و انرژی",
+      "source_page": 7
+    },
+    {
+      "code": "g7-science-s03",
+      "title": "زیست و سلامت",
+      "source_page": 7
+    },
+    {
+      "code": "g7-science-s04",
+      "title": "زمین، محیط و فناوری",
+      "source_page": 7
+    }
+  ],
+  "chapters": [
+    {
+      "code": "g7-science-ch01",
+      "title": "بخش 1 علوم تجربی",
+      "page_start": 17,
+      "skill_codes": [
+        "g7-science-s01",
+        "g7-science-s02",
+        "g7-science-s03",
+        "g7-science-s04"
+      ]
+    },
+    {
+      "code": "g7-science-ch02",
+      "title": "بخش 2 علوم تجربی",
+      "page_start": 29,
+      "skill_codes": [
+        "g7-science-s01",
+        "g7-science-s02",
+        "g7-science-s03",
+        "g7-science-s04"
+      ]
+    },
+    {
+      "code": "g7-science-ch03",
+      "title": "بخش 3 علوم تجربی",
+      "page_start": 41,
+      "skill_codes": [
+        "g7-science-s01",
+        "g7-science-s02",
+        "g7-science-s03",
+        "g7-science-s04"
+      ]
+    },
+    {
+      "code": "g7-science-ch04",
+      "title": "بخش 4 علوم تجربی",
+      "page_start": 53,
+      "skill_codes": [
+        "g7-science-s01",
+        "g7-science-s02",
+        "g7-science-s03",
+        "g7-science-s04"
+      ]
+    },
+    {
+      "code": "g7-science-ch05",
+      "title": "بخش 5 علوم تجربی",
+      "page_start": 65,
+      "skill_codes": [
+        "g7-science-s01",
+        "g7-science-s02",
+        "g7-science-s03",
+        "g7-science-s04"
+      ]
+    },
+    {
+      "code": "g7-science-ch06",
+      "title": "بخش 6 علوم تجربی",
+      "page_start": 77,
+      "skill_codes": [
+        "g7-science-s01",
+        "g7-science-s02",
+        "g7-science-s03",
+        "g7-science-s04"
+      ]
+    }
+  ],
+  "extraction_status": "draft_structure_for_teacher_review",
+  "skill_mapping_status": "draft_for_teacher_review"
+}

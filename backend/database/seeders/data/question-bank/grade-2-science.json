@@ -1,0 +1,40 @@
+{
+  "grade": 2,
+  "subject": "علوم تجربی",
+  "book_source_urls": [
+    "https://126.roshd.ir/000-061-C710b5.pdf?fileticket=NK2O-dqOIwM%3D&mid=519&tabid=91",
+    "https://126.roshd.ir/062-082-C7bb5d.pdf?fileticket=reaQc8DwffE%3D&mid=519&tabid=91",
+    "https://126.roshd.ir/083-104-C7fcc3.pdf?fileticket=B4tMwVBbB7w%3D&mid=519&tabid=91"
+  ],
+  "objectives_source_url": "https://www.roshd.ir/Portals/15/PDF/ebtedaee%20.pdf",
+  "book_metadata": {
+    "title": "علوم تجربی دوم دبستان",
+    "edition_year": 1391,
+    "isbn": "978-964-05-2041-3"
+  },
+  "skills": [
+    {"code": "g2-science-s01", "title": "مشاهده دقیق و یادداشت‌برداری", "source_page": 83},
+    {"code": "g2-science-s02", "title": "جمع‌آوری، ثبت و ارائه یافته‌ها", "source_page": 83},
+    {"code": "g2-science-s03", "title": "استدلال و بیان علمی", "source_page": 83},
+    {"code": "g2-science-s04", "title": "همکاری گروهی، ایمنی و مراقبت از محیط‌زیست", "source_page": 83}
+  ],
+  "structure": {"lesson_count": 14},
+  "lessons": [
+    {"code": "g2-science-l01", "title": "زنگ علوم (گردش در باغ)", "page_start": 12, "skill_codes": ["g2-science-s01", "g2-science-s02", "g2-science-s04"]},
+    {"code": "g2-science-l02", "title": "هوای سالم، آب سالم", "page_start": 16, "skill_codes": ["g2-science-s01", "g2-science-s03", "g2-science-s04"]},
+    {"code": "g2-science-l03", "title": "زندگی ما و گردش زمین ۱", "page_start": 22, "skill_codes": ["g2-science-s01", "g2-science-s03"]},
+    {"code": "g2-science-l04", "title": "زندگی ما و گردش زمین ۲", "page_start": 30, "skill_codes": ["g2-science-s01", "g2-science-s03"]},
+    {"code": "g2-science-l05", "title": "پیام رمز را پیدا کن ۱", "page_start": 38, "skill_codes": ["g2-science-s01", "g2-science-s02", "g2-science-s03"]},
+    {"code": "g2-science-l06", "title": "پیام رمز را پیدا کن ۲", "page_start": 46, "skill_codes": ["g2-science-s01", "g2-science-s02", "g2-science-s03"]},
+    {"code": "g2-science-l07", "title": "اگر تمام شود…", "page_start": 54, "skill_codes": ["g2-science-s02", "g2-science-s03", "g2-science-s04"]},
+    {"code": "g2-science-l08", "title": "چه می‌خواهم بسازم؟", "page_start": 62, "skill_codes": ["g2-science-s01", "g2-science-s02", "g2-science-s03", "g2-science-s04"]},
+    {"code": "g2-science-l09", "title": "سرگذشت دانه", "page_start": 64, "skill_codes": ["g2-science-s01", "g2-science-s02", "g2-science-s03", "g2-science-s04"]},
+    {"code": "g2-science-l10", "title": "درون آشیانه‌ها", "page_start": 70, "skill_codes": ["g2-science-s01", "g2-science-s02", "g2-science-s03", "g2-science-s04"]},
+    {"code": "g2-science-l11", "title": "من رشد کرده‌ام", "page_start": 76, "skill_codes": ["g2-science-s01", "g2-science-s02", "g2-science-s03"]},
+    {"code": "g2-science-l12", "title": "برای جشن آماده شویم", "page_start": 82, "skill_codes": ["g2-science-s01", "g2-science-s02", "g2-science-s03", "g2-science-s04"]},
+    {"code": "g2-science-l13", "title": "بعد از جشن", "page_start": 90, "skill_codes": ["g2-science-s01", "g2-science-s02", "g2-science-s03", "g2-science-s04"]},
+    {"code": "g2-science-l14", "title": "از گذشته تا آینده (نان)", "page_start": 98, "skill_codes": ["g2-science-s01", "g2-science-s02", "g2-science-s03", "g2-science-s04"]}
+  ],
+  "extraction_status": "structure_verified_source_review_pending",
+  "skill_mapping_status": "draft_for_teacher_review"
+}

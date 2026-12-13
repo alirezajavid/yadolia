@@ -1,0 +1,1071 @@
+{
+  "grade": 6,
+  "subject": "هدیه‌های آسمان",
+  "status": "draft",
+  "source_url": "https://126.roshd.ir/E6/HediyehayeAseman.html",
+  "questions": [
+    {
+      "concept_key": "g6-hadyeh-ch01-s01-q01",
+      "skill_code": "g6-hadyeh-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "هماهنگی و نظم جهان بیشتر به کدام مفهوم اشاره می‌کند؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "حکمت و یکتایی خدا"
+          },
+          {
+            "id": "b",
+            "text": "بی‌هدف بودن آفرینش"
+          },
+          {
+            "id": "c",
+            "text": "تصادفی بودن همه‌چیز"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "هماهنگی پدیده‌ها نشانه‌ی نظم و حکمت آفرینش است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        10,
+        14
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch01-s01-q02",
+      "skill_code": "g6-hadyeh-s01",
+      "kind": "true_false",
+      "prompt": {
+        "text": "توجه به نعمت‌های آفرینش می‌تواند انسان را به شکرگزاری نزدیک کند."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "شناخت نعمت‌ها زمینه‌ی سپاسگزاری را فراهم می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        10,
+        14
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch01-s01-q03",
+      "skill_code": "g6-hadyeh-s01",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "یکی از نشانه‌های خداوند، ______ و هماهنگی در جهان است."
+      },
+      "answer_spec": {
+        "text": "نظم"
+      },
+      "explanation": "درس بر نظم و هماهنگی پدیده‌های جهان تأکید دارد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        10,
+        14
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch02-s01-q04",
+      "skill_code": "g6-hadyeh-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "چرا پرستش شایسته‌ی خدای یکتاست؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "زیرا آفریننده و صاحب جهان است."
+          },
+          {
+            "id": "b",
+            "text": "زیرا انسان‌ها او را ساخته‌اند."
+          },
+          {
+            "id": "c",
+            "text": "زیرا فقط در زمان سختی‌ها حضور دارد."
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "توحید، خدا را آفریننده و صاحب جهان می‌داند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        14,
+        18
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch02-s01-q05",
+      "skill_code": "g6-hadyeh-s01",
+      "kind": "true_false",
+      "prompt": {
+        "text": "توحید یعنی برای خدا شریک قائل نشویم."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "توحید بر یگانگی خداوند تأکید دارد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        14,
+        18
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch01-s01-q06",
+      "skill_code": "g6-hadyeh-s01",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "دیدن نعمت‌ها باید ما را به ______ خداوند وادارد."
+      },
+      "answer_spec": {
+        "text": "شکر"
+      },
+      "explanation": "شکرگزاری پاسخ مناسب به نعمت‌هاست.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        10,
+        14
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch01-s01-q07",
+      "skill_code": "g6-hadyeh-s01",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "برای اندیشیدن درباره‌ی یک پدیده‌ی طبیعی چه کنیم؟",
+        "options": [
+          {
+            "id": "o1",
+            "text": "پدیده را با دقت مشاهده کن"
+          },
+          {
+            "id": "o2",
+            "text": "نظم و ویژگی‌های آن را بررسی کن"
+          },
+          {
+            "id": "o3",
+            "text": "نتیجه‌ی خود را با دلیل بیان کن"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      "explanation": "مشاهده و استدلال، اندیشه درباره‌ی آفرینش را عمیق می‌کند.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        10,
+        14
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch02-s01-q08",
+      "skill_code": "g6-hadyeh-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام رفتار با باور به خدای یکتا سازگارتر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "کمک خواستن از خدا و تلاش مسئولانه"
+          },
+          {
+            "id": "b",
+            "text": "رها کردن همه‌ی کارها"
+          },
+          {
+            "id": "c",
+            "text": "پرستش چند خالق"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "باور دینی با تلاش و توکل همراه است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        14,
+        18
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch01-s01-q09",
+      "skill_code": "g6-hadyeh-s01",
+      "kind": "true_false",
+      "prompt": {
+        "text": "اندیشیدن درباره‌ی آفرینش می‌تواند شناخت انسان را افزایش دهد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "تفکر در نشانه‌های آفرینش راهی برای شناخت بهتر است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        10,
+        14
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch02-s01-q10",
+      "skill_code": "g6-hadyeh-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام گزینه نمونه‌ای از شکرگزاری عملی است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "استفاده‌ی درست از نعمت و کمک به دیگران"
+          },
+          {
+            "id": "b",
+            "text": "اسراف کردن"
+          },
+          {
+            "id": "c",
+            "text": "نادیده گرفتن نیازمندان"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "شکرگزاری در رفتار و استفاده‌ی درست از نعمت دیده می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        14,
+        18
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch03-s02-q01",
+      "skill_code": "g6-hadyeh-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در نگاه دینی، زندگی انسان با مرگ پایان کامل نمی‌یابد و به کدام باور مربوط است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "زندگی آخرت"
+          },
+          {
+            "id": "b",
+            "text": "بی‌مسئولیتی"
+          },
+          {
+            "id": "c",
+            "text": "فراموشی اعمال"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "آموزه‌ی معاد به زندگی پس از مرگ اشاره دارد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        18,
+        20
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch04-s02-q02",
+      "skill_code": "g6-hadyeh-s02",
+      "kind": "true_false",
+      "prompt": {
+        "text": "یاد قیامت می‌تواند انسان را به مراقبت از رفتار خود تشویق کند."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "توجه به نتیجه‌ی اعمال، مسئولیت‌پذیری را تقویت می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        20,
+        22
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch04-s02-q03",
+      "skill_code": "g6-hadyeh-s02",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "هر کار خوب یا بد، حتی به اندازه‌ی ______، نتیجه دارد."
+      },
+      "answer_spec": {
+        "text": "ذره"
+      },
+      "explanation": "درس بر دیده شدن نتیجه‌ی کارهای کوچک تأکید می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        20,
+        22
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch11-s02-q04",
+      "skill_code": "g6-hadyeh-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام رفتار با مسئولیت‌پذیری اخلاقی سازگار است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "پذیرش نتیجه‌ی انتخاب خود"
+          },
+          {
+            "id": "b",
+            "text": "سرزنش همیشگی دیگران"
+          },
+          {
+            "id": "c",
+            "text": "پنهان کردن اشتباه"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مسئولیت‌پذیر بودن یعنی نتیجه‌ی انتخاب را بپذیریم.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        46,
+        50
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch03-s02-q05",
+      "skill_code": "g6-hadyeh-s02",
+      "kind": "true_false",
+      "prompt": {
+        "text": "باور به آخرت، انجام کار نیک را بی‌اهمیت می‌کند."
+      },
+      "answer_spec": {
+        "value": false
+      },
+      "explanation": "باور به حسابرسی، انگیزه‌ی کار نیک را بیشتر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        18,
+        20
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch04-s02-q06",
+      "skill_code": "g6-hadyeh-s02",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "نتیجه‌ی انتخاب‌های ما به رفتار و ______ ما وابسته است."
+      },
+      "answer_spec": {
+        "text": "اعمال"
+      },
+      "explanation": "اعمال انسان در نتیجه‌ی زندگی او اثر دارد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        20,
+        22
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch11-s02-q07",
+      "skill_code": "g6-hadyeh-s02",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "برای تصمیم اخلاقی چه مراحلی مناسب است؟",
+        "options": [
+          {
+            "id": "o1",
+            "text": "موقعیت را بشناس"
+          },
+          {
+            "id": "o2",
+            "text": "پیامد انتخاب‌ها را بررسی کن"
+          },
+          {
+            "id": "o3",
+            "text": "راه درست را انتخاب کن"
+          },
+          {
+            "id": "o4",
+            "text": "مسئولیت نتیجه را بپذیر"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "شناخت و بررسی پیامد، انتخاب مسئولانه را ممکن می‌کند.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        46,
+        50
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch03-s02-q08",
+      "skill_code": "g6-hadyeh-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام گزینه نمونه‌ی اثر باور به معاد در زندگی است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "پرهیز از ظلم حتی وقتی کسی نمی‌بیند"
+          },
+          {
+            "id": "b",
+            "text": "انجام کار خوب فقط برای تشویق"
+          },
+          {
+            "id": "c",
+            "text": "بی‌تفاوتی به حق دیگران"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "باور به حسابرسی، رفتار درست در خلوت را تقویت می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        18,
+        20
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch11-s02-q09",
+      "skill_code": "g6-hadyeh-s02",
+      "kind": "true_false",
+      "prompt": {
+        "text": "کمک به دیگران می‌تواند نمونه‌ای از عمل نیک باشد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "یاری رساندن به دیگران از رفتارهای نیک است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        46,
+        50
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch04-s02-q10",
+      "skill_code": "g6-hadyeh-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "برای اصلاح یک رفتار نادرست، نخست چه کاری بهتر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "اشتباه را بشناسیم و تصمیم به جبران بگیریم"
+          },
+          {
+            "id": "b",
+            "text": "آن را تکرار کنیم"
+          },
+          {
+            "id": "c",
+            "text": "مسئولیت را انکار کنیم"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "شناخت خطا و جبران، آغاز اصلاح رفتار است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        20,
+        22
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch05-s03-q01",
+      "skill_code": "g6-hadyeh-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام رفتار نمونه‌ی امانت‌داری است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "حفظ وسیله‌ای که به ما سپرده‌اند"
+          },
+          {
+            "id": "b",
+            "text": "استفاده‌ی بدون اجازه"
+          },
+          {
+            "id": "c",
+            "text": "پنهان کردن امانت"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "امانت‌داری یعنی حفظ و بازگرداندن درست امانت.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        22,
+        30
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch06-s03-q02",
+      "skill_code": "g6-hadyeh-s03",
+      "kind": "true_false",
+      "prompt": {
+        "text": "شجاعت اخلاقی با بی‌فکری و آسیب زدن به دیگران یکی نیست."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "شجاعت با عقل و مسئولیت همراه است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        26,
+        30
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch07-s03-q03",
+      "skill_code": "g6-hadyeh-s03",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "رفتار نیکو با دیگران با ______ و احترام همراه است."
+      },
+      "answer_spec": {
+        "text": "مهربانی"
+      },
+      "explanation": "مهربانی و احترام پایه‌ی اخلاق اجتماعی‌اند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        30,
+        36
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch09-s03-q04",
+      "skill_code": "g6-hadyeh-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام گزینه بهداشت فردی را بهتر نشان می‌دهد؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "شستن دست‌ها در زمان مناسب"
+          },
+          {
+            "id": "b",
+            "text": "خوردن غذای ناسالم بدون توجه"
+          },
+          {
+            "id": "c",
+            "text": "کم‌خوابی همیشگی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "شستن دست‌ها از رفتارهای بهداشتی است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        38,
+        46
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch10-s03-q05",
+      "skill_code": "g6-hadyeh-s03",
+      "kind": "true_false",
+      "prompt": {
+        "text": "سلامت فقط به بدن مربوط است و آرامش روانی اهمیتی ندارد."
+      },
+      "answer_spec": {
+        "value": false
+      },
+      "explanation": "سلامت جسم و روان هر دو اهمیت دارند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        42,
+        46
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch14-s03-q06",
+      "skill_code": "g6-hadyeh-s03",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای رسیدن به موفقیت، تلاش و ______ لازم است."
+      },
+      "answer_spec": {
+        "text": "پشتکار"
+      },
+      "explanation": "پشتکار ادامه دادن تلاش در برابر دشواری است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        56,
+        58
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch17-s03-q07",
+      "skill_code": "g6-hadyeh-s03",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "برای انجام یک کار مسئولانه چه کنیم؟",
+        "options": [
+          {
+            "id": "o1",
+            "text": "هدف را مشخص کن"
+          },
+          {
+            "id": "o2",
+            "text": "کارها را برنامه‌ریزی کن"
+          },
+          {
+            "id": "o3",
+            "text": "کار را با دقت انجام بده"
+          },
+          {
+            "id": "o4",
+            "text": "نتیجه را بررسی کن"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "برنامه‌ریزی و بازبینی کیفیت کار را بالا می‌برد.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        68,
+        72
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch05-s03-q08",
+      "skill_code": "g6-hadyeh-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "اگر وسیله‌ای پیدا کنیم، رفتار درست چیست؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "صاحبش را پیدا کنیم و آن را برگردانیم"
+          },
+          {
+            "id": "b",
+            "text": "آن را برای خود برداریم"
+          },
+          {
+            "id": "c",
+            "text": "آن را پنهان کنیم"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "بازگرداندن مال دیگران نشانه‌ی امانت‌داری است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        22,
+        30
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch14-s03-q09",
+      "skill_code": "g6-hadyeh-s03",
+      "kind": "true_false",
+      "prompt": {
+        "text": "موفقیت بدون تلاش و تمرین پایدار معمولاً به دست نمی‌آید."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "تمرین و پشتکار زمینه‌ی پیشرفت را فراهم می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        56,
+        58
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch09-s03-q10",
+      "skill_code": "g6-hadyeh-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در گفت‌وگو با خانواده، کدام رفتار پسندیده‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "گوش دادن و سخن گفتن با احترام"
+          },
+          {
+            "id": "b",
+            "text": "بلند صحبت کردن"
+          },
+          {
+            "id": "c",
+            "text": "قطع کردن حرف دیگران"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "احترام و شنیدن، آداب گفت‌وگو را شکل می‌دهد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        38,
+        42
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch02-s04-q01",
+      "skill_code": "g6-hadyeh-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام مورد از راه‌های آشنایی با زندگی پیامبران و امامان است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "مطالعه‌ی داستان‌ها و سخنان معتبر آنان"
+          },
+          {
+            "id": "b",
+            "text": "ساختن شایعه"
+          },
+          {
+            "id": "c",
+            "text": "نادیده گرفتن منابع"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "منابع معتبر شناخت دینی را تقویت می‌کنند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        14,
+        18
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch08-s04-q02",
+      "skill_code": "g6-hadyeh-s04",
+      "kind": "true_false",
+      "prompt": {
+        "text": "رهبری دینی با مسئولیت هدایت و راهنمایی مردم همراه است."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "در درس، جانشینان امام برای هدایت جامعه معرفی می‌شوند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        36,
+        38
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch12-s04-q03",
+      "skill_code": "g6-hadyeh-s04",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "در سفر، رعایت ______ و حقوق هم‌سفران اهمیت دارد."
+      },
+      "answer_spec": {
+        "text": "آداب"
+      },
+      "explanation": "رعایت آداب سفر به آرامش و نظم کمک می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        50,
+        54
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch13-s04-q04",
+      "skill_code": "g6-hadyeh-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "عید مسلمانان فرصتی برای کدام رفتار است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "شادی همراه با شکرگزاری و همدلی"
+          },
+          {
+            "id": "b",
+            "text": "اسراف و چشم‌وهم‌چشمی"
+          },
+          {
+            "id": "c",
+            "text": "بی‌توجهی به نیازمندان"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "شادی دینی با شکرگزاری و توجه به دیگران همراه است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        54,
+        58
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch15-s04-q05",
+      "skill_code": "g6-hadyeh-s04",
+      "kind": "true_false",
+      "prompt": {
+        "text": "کودکان و نوجوانان نیز می‌توانند با رفتار درست در جامعه اثرگذار باشند."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "مسئولیت اجتماعی به سن خاصی محدود نیست.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        58,
+        64
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch16-s04-q06",
+      "skill_code": "g6-hadyeh-s04",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "زیارت باید همراه با شناخت، احترام و ______ باشد."
+      },
+      "answer_spec": {
+        "text": "آداب"
+      },
+      "explanation": "زیارت آداب و رفتار شایسته دارد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        64,
+        68
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch12-s04-q07",
+      "skill_code": "g6-hadyeh-s04",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "برای برنامه‌ریزی یک سفر چه مراحلی مناسب است؟",
+        "options": [
+          {
+            "id": "o1",
+            "text": "مقصد و زمان را مشخص کن"
+          },
+          {
+            "id": "o2",
+            "text": "وسایل لازم را آماده کن"
+          },
+          {
+            "id": "o3",
+            "text": "قوانین و آداب سفر را رعایت کن"
+          },
+          {
+            "id": "o4",
+            "text": "پس از سفر تجربه را مرور کن"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "برنامه‌ریزی، سفر ایمن و مسئولانه را ممکن می‌کند.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        50,
+        54
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch08-s04-q08",
+      "skill_code": "g6-hadyeh-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "چرا پیروی از راهنمایان الهی اهمیت دارد؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "برای شناخت راه درست و عمل مسئولانه"
+          },
+          {
+            "id": "b",
+            "text": "برای کنار گذاشتن فکر کردن"
+          },
+          {
+            "id": "c",
+            "text": "برای بی‌توجهی به دیگران"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "راهنمایی دینی به انتخاب و عمل درست کمک می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        36,
+        38
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch13-s04-q09",
+      "skill_code": "g6-hadyeh-s04",
+      "kind": "true_false",
+      "prompt": {
+        "text": "کمک به نیازمندان می‌تواند بخشی از شادی و همدلی در مناسبت‌های دینی باشد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "همدلی، شادی را از فردی به اجتماعی تبدیل می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        54,
+        58
+      ]
+    },
+    {
+      "concept_key": "g6-hadyeh-ch17-s04-q10",
+      "skill_code": "g6-hadyeh-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "دانش‌آموز نمونه کدام ویژگی را بیشتر نشان می‌دهد؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "مسئولیت‌پذیری، تلاش و همکاری"
+          },
+          {
+            "id": "b",
+            "text": "بی‌نظمی"
+          },
+          {
+            "id": "c",
+            "text": "بی‌توجهی به وظایف"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "دانش‌آموز نمونه در رفتار و یادگیری مسئولانه عمل می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        68,
+        72
+      ]
+    }
+  ]
+}

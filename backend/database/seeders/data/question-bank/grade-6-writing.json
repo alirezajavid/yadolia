@@ -1,0 +1,23 @@
+{
+  "grade":6,
+  "subject":"نگارش فارسی",
+  "subject_source_url":"http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/16/C604.pdf",
+  "objectives_source_url":"https://www.roshd.ir/Portals/15/PDF/ebtedaee%20.pdf",
+  "book_metadata":{"title":"نگارش فارسی ششم دبستان","edition_year":1405,"official_code":"C604","local_path":"docs/book/grade-06/book-14186-C604.pdf"},
+  "skills":[
+    {"code":"g6-writing-s01","title":"املا و دانش زبانی","source_page":6},
+    {"code":"g6-writing-s02","title":"واژه‌گزینی و جمله‌سازی","source_page":6},
+    {"code":"g6-writing-s03","title":"بندنویسی و درک متن","source_page":6},
+    {"code":"g6-writing-s04","title":"کارگاه نویسندگی و ویرایش","source_page":6}
+  ],
+  "chapters":[
+    {"code":"g6-writing-l01","title":"آفرینش","page_start":9,"skill_codes":["g6-writing-s01","g6-writing-s02","g6-writing-s03","g6-writing-s04"]},
+    {"code":"g6-writing-l02","title":"دانایی و هوشیاری","page_start":23,"skill_codes":["g6-writing-s01","g6-writing-s02","g6-writing-s03","g6-writing-s04"]},
+    {"code":"g6-writing-l03","title":"ایران من","page_start":41,"skill_codes":["g6-writing-s01","g6-writing-s02","g6-writing-s03","g6-writing-s04"]},
+    {"code":"g6-writing-l04","title":"نام‌آوران","page_start":57,"skill_codes":["g6-writing-s01","g6-writing-s02","g6-writing-s03","g6-writing-s04"]},
+    {"code":"g6-writing-l05","title":"راه زندگی","page_start":75,"skill_codes":["g6-writing-s01","g6-writing-s02","g6-writing-s03","g6-writing-s04"]},
+    {"code":"g6-writing-l06","title":"علم و عمل","page_start":89,"skill_codes":["g6-writing-s01","g6-writing-s02","g6-writing-s03","g6-writing-s04"]}
+  ],
+  "extraction_status":"structure_verified_local_official_pdf",
+  "skill_mapping_status":"draft_for_teacher_review"
+}

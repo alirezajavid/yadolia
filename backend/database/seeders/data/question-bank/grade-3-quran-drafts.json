@@ -1,0 +1,1077 @@
+{
+  "grade": 3,
+  "subject": "آموزش قرآن",
+  "status": "draft",
+  "assessment_mode": "oral_practice",
+  "source_url": "http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/10/C301.pdf",
+  "questions": [
+    {
+      "concept_key": "g3-quran-ch01-s01-q01",
+      "skill_code": "g3-quran-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "برای روخوانی درست قرآن، کدام کار مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "توجه به حروف و حرکات و خواندن آرام"
+          },
+          {
+            "id": "b",
+            "text": "خواندن بسیار سریع"
+          },
+          {
+            "id": "c",
+            "text": "حدس زدن کلمه‌ها"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "دقت به حروف و حرکات پایه‌ی روخوانی است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        4,
+        10
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch01-s01-q02",
+      "skill_code": "g3-quran-s01",
+      "kind": "true_false",
+      "prompt": {
+        "text": "حرف ساکن باید بدون حرکت خوانده شود."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "سکون یعنی حرف حرکت آشکار ندارد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        5,
+        8
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch01-s01-q03",
+      "skill_code": "g3-quran-s01",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "نشانه‌ای که بر دو حرکت کوتاه مانند ـً، ـٍ و ـٌ دلالت دارد، ______ نام دارد."
+      },
+      "answer_spec": {
+        "text": "تنوین"
+      },
+      "explanation": "تنوین از مباحث روخوانی این فصل است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        8,
+        11
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch01-s01-q04",
+      "skill_code": "g3-quran-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "تشدید در خواندن یک حرف چه مفهومی دارد؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "حرف با تأکید و دو بار شنیده می‌شود"
+          },
+          {
+            "id": "b",
+            "text": "حرف خوانده نمی‌شود"
+          },
+          {
+            "id": "c",
+            "text": "صدای حرف حذف می‌شود"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "تشدید بر تقویت و تکرار صدای حرف دلالت دارد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        11,
+        17
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch01-s01-q05",
+      "skill_code": "g3-quran-s01",
+      "kind": "true_false",
+      "prompt": {
+        "text": "برای اصلاح اشتباه روخوانی، بازخوانی آرام و دقیق مفید است."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "بازخوانی به دانش‌آموز فرصت اصلاح خود را می‌دهد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        19,
+        27
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch01-s01-q06",
+      "skill_code": "g3-quran-s01",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "حروفی که در بعضی ترکیب‌ها نوشته می‌شوند ولی خوانده نمی‌شوند، حروف ______ نام دارند."
+      },
+      "answer_spec": {
+        "text": "ناخوانا"
+      },
+      "explanation": "کتاب برای این گروه تمرین جداگانه دارد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        22,
+        33
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch01-s01-q07",
+      "skill_code": "g3-quran-s01",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "برای تمرین یک عبارت قرآنی چه کنیم؟",
+        "options": [
+          {
+            "id": "o1",
+            "text": "عبارت را با دقت نگاه کن"
+          },
+          {
+            "id": "o2",
+            "text": "حروف و حرکات را تشخیص بده"
+          },
+          {
+            "id": "o3",
+            "text": "آرام بخوان"
+          },
+          {
+            "id": "o4",
+            "text": "اشتباه را بازبینی کن"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "تمرین مرحله‌ای به خواندن درست کمک می‌کند.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        4,
+        33
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch01-s01-q08",
+      "skill_code": "g3-quran-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام مورد به خواندن روان کمک می‌کند؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "تمرین کوتاه و پیوسته"
+          },
+          {
+            "id": "b",
+            "text": "خواندن فقط یک بار"
+          },
+          {
+            "id": "c",
+            "text": "نادیده گرفتن مکث‌ها"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "تمرین پیوسته مهارت خواندن را تقویت می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        4,
+        33
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch01-s01-q09",
+      "skill_code": "g3-quran-s01",
+      "kind": "true_false",
+      "prompt": {
+        "text": "همزه یکی از موضوع‌های آموزش روخوانی این کتاب است."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "در فهرست فصل اول، پایه و تمرین همزه آمده است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        19,
+        21
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch01-s01-q10",
+      "skill_code": "g3-quran-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "اگر در خواندن واژه‌ای اشتباه کردیم، نخست چه کنیم؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "با آرامش دوباره آن را بخوانیم"
+          },
+          {
+            "id": "b",
+            "text": "کتاب را ببندیم"
+          },
+          {
+            "id": "c",
+            "text": "از روی واژه بپریم"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "بازخوانی آرام فرصت اصلاح خطا را فراهم می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        4,
+        33
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch02-s02-q01",
+      "skill_code": "g3-quran-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام گزینه بخشی از آموزش نماز در کتاب است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "اذان و اقامه"
+          },
+          {
+            "id": "b",
+            "text": "جدول ضرب"
+          },
+          {
+            "id": "c",
+            "text": "داستان‌نویسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "فصل دوم آموزش نماز شامل اذان و اقامه است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        34,
+        38
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch02-s02-q02",
+      "skill_code": "g3-quran-s02",
+      "kind": "true_false",
+      "prompt": {
+        "text": "سوره‌ی حمد در آموزش نماز این پایه آمده است."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "فهرست فصل دوم سوره‌ی حمد را ذکر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        38,
+        40
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch02-s02-q03",
+      "skill_code": "g3-quran-s02",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "پس از اذان و اقامه، آشنایی با سوره‌ی ______ در کتاب آمده است."
+      },
+      "answer_spec": {
+        "text": "حمد"
+      },
+      "explanation": "سوره‌ی حمد از بخش‌های آموزش نماز است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        36,
+        40
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch02-s02-q04",
+      "skill_code": "g3-quran-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "برای یادگیری اذکار نماز کدام روش مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "تمرین مرحله‌ای با راهنمای آموزگار"
+          },
+          {
+            "id": "b",
+            "text": "حفظ شتاب‌زده بدون فهم"
+          },
+          {
+            "id": "c",
+            "text": "حذف تمرین"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "تمرین مرحله‌ای دقت و یادگیری را بیشتر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        41,
+        46
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch02-s02-q05",
+      "skill_code": "g3-quran-s02",
+      "kind": "true_false",
+      "prompt": {
+        "text": "آیه‌ی صلوات در فهرست فصل آموزش نماز آمده است."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "فهرست کتاب این بخش را در صفحه‌ی ۴۶ ثبت کرده است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        41,
+        46
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch02-s02-q06",
+      "skill_code": "g3-quran-s02",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای یادگیری نماز، خواندن درست اذکار و توجه به ______ آن‌ها مهم است."
+      },
+      "answer_spec": {
+        "text": "معنا"
+      },
+      "explanation": "فهم معنا به ارتباط بهتر با نماز کمک می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        38,
+        46
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch02-s02-q07",
+      "skill_code": "g3-quran-s02",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "برای تمرین یک ذکر نماز چه مراحلی مناسب است؟",
+        "options": [
+          {
+            "id": "o1",
+            "text": "ذکر را از کتاب ببین"
+          },
+          {
+            "id": "o2",
+            "text": "با راهنمایی آموزگار بخوان"
+          },
+          {
+            "id": "o3",
+            "text": "چند بار با دقت تکرار کن"
+          },
+          {
+            "id": "o4",
+            "text": "اشتباه را اصلاح کن"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "تمرین تدریجی دقت خواندن را بالا می‌برد.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        38,
+        46
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch02-s02-q08",
+      "skill_code": "g3-quran-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام رفتار هنگام آموزش نماز مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "صبر و تمرین منظم"
+          },
+          {
+            "id": "b",
+            "text": "تمسخر اشتباه دیگران"
+          },
+          {
+            "id": "c",
+            "text": "ترک تمرین"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "یادگیری عبادت به صبر و تمرین نیاز دارد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        34,
+        46
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch02-s02-q09",
+      "skill_code": "g3-quran-s02",
+      "kind": "true_false",
+      "prompt": {
+        "text": "آموزش نماز فقط به حفظ واژه‌ها محدود نمی‌شود و به عمل نیز مربوط است."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "نماز مهارت عملی و آداب خاص خود را دارد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        34,
+        46
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch02-s02-q10",
+      "skill_code": "g3-quran-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "برای اصلاح یک ذکر اشتباه چه کاری بهتر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "دوباره با دقت و راهنمایی بخوانیم"
+          },
+          {
+            "id": "b",
+            "text": "با صدای بلند دیگران را سرزنش کنیم"
+          },
+          {
+            "id": "c",
+            "text": "آن را حذف کنیم"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "بازخوانی با راهنمایی، اصلاح را ممکن می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        41,
+        46
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch03-s03-q01",
+      "skill_code": "g3-quran-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "هدف «انس با قرآن» چیست؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "ارتباط پیوسته و علاقه‌مندانه با قرآن"
+          },
+          {
+            "id": "b",
+            "text": "فقط نگاه کردن به کتاب"
+          },
+          {
+            "id": "c",
+            "text": "خواندن یک‌باره در سال"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "انس یعنی ارتباط و همراهی مداوم با قرآن.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        48,
+        55
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch03-s03-q02",
+      "skill_code": "g3-quran-s03",
+      "kind": "true_false",
+      "prompt": {
+        "text": "خواندن روزانه‌ی مقدار کوتاهی از قرآن می‌تواند به انس با قرآن کمک کند."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "تداوم کوتاه و منظم مفید است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        48,
+        55
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch03-s03-q03",
+      "skill_code": "g3-quran-s03",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "جمله‌ی کوتاه و حکمت‌آمیز قرآن در کتاب «پیام ______» نام دارد."
+      },
+      "answer_spec": {
+        "text": "قرآنی"
+      },
+      "explanation": "پیام قرآنی برای فهم و کاربرد یک آموزه مطرح می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        48,
+        63
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch03-s03-q04",
+      "skill_code": "g3-quran-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "برای فهم پیام قرآنی، کدام کار مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "مفهوم آن را با یک نمونه‌ی زندگی توضیح دهیم"
+          },
+          {
+            "id": "b",
+            "text": "فقط عنوان را تکرار کنیم"
+          },
+          {
+            "id": "c",
+            "text": "به تصاویر توجه نکنیم"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مصداق زندگی فهم پیام را روشن می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        48,
+        71
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch03-s03-q05",
+      "skill_code": "g3-quran-s03",
+      "kind": "true_false",
+      "prompt": {
+        "text": "داستان‌های کتاب می‌توانند به فهم بهتر مفاهیم قرآنی کمک کنند."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "داستان‌ها برای ایجاد علاقه و فهم مفاهیم آمده‌اند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        60,
+        83
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch03-s03-q06",
+      "skill_code": "g3-quran-s03",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای ارتباط پیام با زندگی، باید یک ______ واقعی از آن پیدا کنیم."
+      },
+      "answer_spec": {
+        "text": "مصداق"
+      },
+      "explanation": "مصداق نمونه‌ی عملی مفهوم است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        48,
+        71
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch03-s03-q07",
+      "skill_code": "g3-quran-s03",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "برای فهم یک پیام قرآنی چه کنیم؟",
+        "options": [
+          {
+            "id": "o1",
+            "text": "پیام را بخوان"
+          },
+          {
+            "id": "o2",
+            "text": "معنی کلی را بیان کن"
+          },
+          {
+            "id": "o3",
+            "text": "یک نمونه از زندگی پیدا کن"
+          },
+          {
+            "id": "o4",
+            "text": "نتیجه را با گروه در میان بگذار"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "گفت‌وگو و مصداق‌یابی فهم را عمیق می‌کند.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        48,
+        71
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch03-s03-q08",
+      "skill_code": "g3-quran-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام رفتار نمونه‌ی انس با قرآن است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "خواندن و گوش دادن منظم با علاقه"
+          },
+          {
+            "id": "b",
+            "text": "باز کردن کتاب بدون خواندن"
+          },
+          {
+            "id": "c",
+            "text": "تمرین فقط پیش از امتحان"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "انس به ارتباط مداوم و علاقه‌مندانه نیاز دارد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        48,
+        55
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch03-s03-q09",
+      "skill_code": "g3-quran-s03",
+      "kind": "true_false",
+      "prompt": {
+        "text": "می‌توان مفهوم پیام قرآنی را با زبان ساده برای دیگران توضیح داد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "بیان ساده یکی از هدف‌های فهم پیام است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        48,
+        71
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch03-s03-q10",
+      "skill_code": "g3-quran-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در فعالیت تصویری پیام قرآنی، کدام پاسخ ارزشمند است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "پاسخی مرتبط و خلاقانه با مفهوم پیام"
+          },
+          {
+            "id": "b",
+            "text": "هر پاسخ بی‌ربط"
+          },
+          {
+            "id": "c",
+            "text": "فقط یک کلمه‌ی حفظی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "فعالیت بر فهم و خلاقیت مرتبط با پیام تأکید دارد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        48,
+        71
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch03-s04-q01",
+      "skill_code": "g3-quran-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام رفتار با اخلاق قرآنی سازگارتر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "مهربانی با مردم و کمک به دیگران"
+          },
+          {
+            "id": "b",
+            "text": "آزار دیگران"
+          },
+          {
+            "id": "c",
+            "text": "خودخواهی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "کتاب قرآن را دعوت به اخلاق و خوبی معرفی می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        2,
+        48
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch03-s04-q02",
+      "skill_code": "g3-quran-s04",
+      "kind": "true_false",
+      "prompt": {
+        "text": "داستان‌های پیامبران می‌توانند الگوی پایداری و امید باشند."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "داستان‌ها برای فهم و الگوگیری ارائه شده‌اند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        60,
+        107
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch03-s04-q03",
+      "skill_code": "g3-quran-s04",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "احترام به قرآن باید در پاکیزگی و رفتار ______ دیده شود."
+      },
+      "answer_spec": {
+        "text": "شایسته"
+      },
+      "explanation": "احترام فقط به گفتار محدود نیست.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        48,
+        55
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch03-s04-q04",
+      "skill_code": "g3-quran-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "از داستان پیامبران چه چیزی می‌توان آموخت؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "ایستادگی در راه درست"
+          },
+          {
+            "id": "b",
+            "text": "بی‌تفاوتی به مردم"
+          },
+          {
+            "id": "c",
+            "text": "فرار از مسئولیت"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "داستان‌ها زمینه‌ی شناخت رفتارهای درست را فراهم می‌کنند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        60,
+        107
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch03-s04-q05",
+      "skill_code": "g3-quran-s04",
+      "kind": "true_false",
+      "prompt": {
+        "text": "کمک به خانواده و مهربانی با مردم می‌تواند کاربرد یک پیام قرآنی باشد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "پیام‌ها باید به رفتارهای زندگی پیوند بخورند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        48,
+        71
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch03-s04-q06",
+      "skill_code": "g3-quran-s04",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای عمل به آموزه‌های قرآن باید آن‌ها را در ______ روزانه به کار ببریم."
+      },
+      "answer_spec": {
+        "text": "زندگی"
+      },
+      "explanation": "کاربرد در زندگی نشان‌دهنده‌ی فهم عملی است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        48,
+        71
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch03-s04-q07",
+      "skill_code": "g3-quran-s04",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "برای تبدیل یک پیام به رفتار چه کنیم؟",
+        "options": [
+          {
+            "id": "o1",
+            "text": "مفهوم پیام را بفهم"
+          },
+          {
+            "id": "o2",
+            "text": "رفتار مناسب را انتخاب کن"
+          },
+          {
+            "id": "o3",
+            "text": "آن را در موقعیت واقعی اجرا کن"
+          },
+          {
+            "id": "o4",
+            "text": "نتیجه را بررسی کن"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "فهم، انتخاب و اجرا، کاربرد عملی را شکل می‌دهد.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        48,
+        71
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch03-s04-q08",
+      "skill_code": "g3-quran-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام رفتار نشان‌دهنده‌ی مسئولیت‌پذیری است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "انجام وظیفه و جبران اشتباه"
+          },
+          {
+            "id": "b",
+            "text": "پنهان کردن خطا"
+          },
+          {
+            "id": "c",
+            "text": "سرزنش دیگران"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مسئولیت‌پذیری با پذیرفتن وظیفه و اصلاح خطا همراه است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        74,
+        94
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch03-s04-q09",
+      "skill_code": "g3-quran-s04",
+      "kind": "true_false",
+      "prompt": {
+        "text": "تمرین قرآن باید با آرامش و تشویق همراه باشد، نه سخت‌گیری بی‌جا."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "راهنمای کتاب بر صبر و تشویق تأکید دارد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        1,
+        8
+      ]
+    },
+    {
+      "concept_key": "g3-quran-ch03-s04-q10",
+      "skill_code": "g3-quran-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام کار به پیوند خانه و مدرسه در آموزش قرآن کمک می‌کند؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "خواندن آموخته‌ها برای خانواده و گفت‌وگو درباره‌ی آن"
+          },
+          {
+            "id": "b",
+            "text": "رها کردن تمرین خانه"
+          },
+          {
+            "id": "c",
+            "text": "پنهان کردن پرسش‌ها"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "بازگو کردن آموخته‌ها تمرین خواندن و گفت‌وگو را تقویت می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        1,
+        8
+      ]
+    }
+  ]
+}

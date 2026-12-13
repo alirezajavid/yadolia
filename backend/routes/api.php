@@ -91,6 +91,9 @@ Route::prefix('v1')->group(function (): void {
                 Route::patch('education-systems/{system}/versions/{version}', [CatalogController::class, 'updateVersion'])->whereNumber(['system', 'version']);
                 Route::delete('education-systems/{system}/versions/{version}', [CatalogController::class, 'deleteVersion'])->whereNumber(['system', 'version']);
                 Route::post('education-systems/{system}/skills', [CatalogController::class, 'createSkill'])->whereNumber('system');
+                Route::get('skills', [CatalogController::class, 'skills']);
+                Route::patch('skills/{skill}', [CatalogController::class, 'updateSkill'])->whereNumber('skill');
+                Route::delete('skills/{skill}', [CatalogController::class, 'deleteSkill'])->whereNumber('skill');
                 Route::get('curriculum-versions/{version}/nodes', [CatalogController::class, 'nodes'])->whereNumber('version');
                 Route::post('curriculum-versions/{version}/nodes', [CatalogController::class, 'createNode'])->whereNumber('version');
                 Route::patch('curriculum-versions/{version}/nodes/{node}', [CatalogController::class, 'updateNode'])->whereNumber(['version', 'node']);
@@ -131,7 +134,7 @@ Route::prefix('v1')->group(function (): void {
                 Route::post('school/grade-tracks', [LibraryController::class, 'offerTrack']);
                 Route::get('library', [LibraryController::class, 'index']);
                 Route::post('library', [LibraryController::class, 'create']);
-                Route::get('library/{book}/read', [LibraryController::class, 'read'])->whereNumber('book');
+                Route::get('library/{book}/read', [LibraryController::class, 'read'])->whereNumber('book')->name('library.read');
                 Route::get('library/{book}', [LibraryController::class, 'show'])->whereNumber('book');
                 Route::patch('library/{book}', [LibraryController::class, 'update'])->whereNumber('book');
                 Route::delete('library/{book}', [LibraryController::class, 'destroy'])->whereNumber('book');

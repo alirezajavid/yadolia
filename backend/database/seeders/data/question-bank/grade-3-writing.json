@@ -1,0 +1,113 @@
+{
+  "grade": 3,
+  "subject": "نگارش فارسی",
+  "subject_source_url": "http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/10/C304.pdf",
+  "book_metadata": {
+    "title": "نگارش فارسی سوم دبستان",
+    "edition_year": 1405,
+    "official_code": "C304",
+    "local_path": "docs/book/grade-03/book-14158-C304.pdf"
+  },
+  "assessment_note": "کتاب بر بندنویسی، تولید متن، درست‌نویسی و بازبینی مرحله‌ای تأکید دارد؛ سؤال‌های تولیدی با ملاک‌های روشن برای ارزشیابی توصیفی طراحی شده‌اند.",
+  "skills": [
+    {
+      "code": "g3-writing-s01",
+      "title": "بندنویسی و تولید متن",
+      "source_page": 7
+    },
+    {
+      "code": "g3-writing-s02",
+      "title": "جمله‌سازی و گسترش جمله",
+      "source_page": 7
+    },
+    {
+      "code": "g3-writing-s03",
+      "title": "املاء و درست‌نویسی",
+      "source_page": 7
+    },
+    {
+      "code": "g3-writing-s04",
+      "title": "ویرایش، بازنویسی و خلاقیت نوشتاری",
+      "source_page": 7
+    }
+  ],
+  "chapters": [
+    {
+      "code": "g3-writing-ch01",
+      "title": "نهادها",
+      "page_start": 8,
+      "skill_codes": [
+        "g3-writing-s01",
+        "g3-writing-s02",
+        "g3-writing-s03",
+        "g3-writing-s04"
+      ]
+    },
+    {
+      "code": "g3-writing-ch02",
+      "title": "بهداشت",
+      "page_start": 19,
+      "skill_codes": [
+        "g3-writing-s01",
+        "g3-writing-s02",
+        "g3-writing-s03",
+        "g3-writing-s04"
+      ]
+    },
+    {
+      "code": "g3-writing-ch03",
+      "title": "اخلاق فردی ـ اجتماعی",
+      "page_start": 37,
+      "skill_codes": [
+        "g3-writing-s01",
+        "g3-writing-s02",
+        "g3-writing-s03",
+        "g3-writing-s04"
+      ]
+    },
+    {
+      "code": "g3-writing-ch04",
+      "title": "راه زندگی",
+      "page_start": 47,
+      "skill_codes": [
+        "g3-writing-s01",
+        "g3-writing-s02",
+        "g3-writing-s03",
+        "g3-writing-s04"
+      ]
+    },
+    {
+      "code": "g3-writing-ch05",
+      "title": "هنر و ادب",
+      "page_start": 59,
+      "skill_codes": [
+        "g3-writing-s01",
+        "g3-writing-s02",
+        "g3-writing-s03",
+        "g3-writing-s04"
+      ]
+    },
+    {
+      "code": "g3-writing-ch06",
+      "title": "ایران من",
+      "page_start": 71,
+      "skill_codes": [
+        "g3-writing-s01",
+        "g3-writing-s02",
+        "g3-writing-s03",
+        "g3-writing-s04"
+      ]
+    },
+    {
+      "code": "g3-writing-ch07",
+      "title": "طبیعت",
+      "page_start": 87,
+      "skill_codes": [
+        "g3-writing-s01",
+        "g3-writing-s02",
+        "g3-writing-s03",
+        "g3-writing-s04"
+      ]
+    }
+  ]
+}

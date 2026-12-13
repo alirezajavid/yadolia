@@ -1,0 +1,93 @@
+{
+  "grade": 3,
+  "subject": "هنر",
+  "subject_source_url": "http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/10/C319.pdf",
+  "book_metadata": {
+    "title": "هنر سوم دبستان",
+    "edition_year": 1405,
+    "official_code": "C319",
+    "local_path": "docs/book/grade-03/book-C319.pdf"
+  },
+  "assessment_note": "بسته‌ی اولیه‌ی هنر با رویکرد فعالیت‌محور و برای بازبینی معلم طراحی شده است؛ سؤال‌ها کپی متن کتاب نیستند و صفحه‌ی منبع را نگه می‌دارند.",
+  "skills": [
+    {
+      "code": "g3-art-s01",
+      "title": "مشاهده و بیان هنری",
+      "source_page": 7
+    },
+    {
+      "code": "g3-art-s02",
+      "title": "رنگ، شکل و ترکیب‌بندی",
+      "source_page": 7
+    },
+    {
+      "code": "g3-art-s03",
+      "title": "ساخت و کاردستی",
+      "source_page": 7
+    },
+    {
+      "code": "g3-art-s04",
+      "title": "هنر و فرهنگ ایرانی",
+      "source_page": 7
+    }
+  ],
+  "chapters": [
+    {
+      "code": "g3-art-ch01",
+      "title": "بخش 1 هنر سوم دبستان",
+      "page_start": 17,
+      "skill_codes": [
+        "g3-art-s01",
+        "g3-art-s02",
+        "g3-art-s03",
+        "g3-art-s04"
+      ]
+    },
+    {
+      "code": "g3-art-ch02",
+      "title": "بخش 2 هنر سوم دبستان",
+      "page_start": 29,
+      "skill_codes": [
+        "g3-art-s01",
+        "g3-art-s02",
+        "g3-art-s03",
+        "g3-art-s04"
+      ]
+    },
+    {
+      "code": "g3-art-ch03",
+      "title": "بخش 3 هنر سوم دبستان",
+      "page_start": 41,
+      "skill_codes": [
+        "g3-art-s01",
+        "g3-art-s02",
+        "g3-art-s03",
+        "g3-art-s04"
+      ]
+    },
+    {
+      "code": "g3-art-ch04",
+      "title": "بخش 4 هنر سوم دبستان",
+      "page_start": 53,
+      "skill_codes": [
+        "g3-art-s01",
+        "g3-art-s02",
+        "g3-art-s03",
+        "g3-art-s04"
+      ]
+    },
+    {
+      "code": "g3-art-ch05",
+      "title": "بخش 5 هنر سوم دبستان",
+      "page_start": 65,
+      "skill_codes": [
+        "g3-art-s01",
+        "g3-art-s02",
+        "g3-art-s03",
+        "g3-art-s04"
+      ]
+    }
+  ],
+  "extraction_status": "draft_structure_for_teacher_review",
+  "skill_mapping_status": "draft_for_teacher_review"
+}

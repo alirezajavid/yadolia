@@ -1,0 +1,24 @@
+{
+  "grade":5,
+  "subject":"ریاضی",
+  "subject_source_url":"http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/14/C505.pdf",
+  "objectives_source_url":"https://www.roshd.ir/Portals/15/PDF/ebtedaee%20.pdf",
+  "book_metadata":{"title":"ریاضی پنجم دبستان","edition_year":1405,"official_code":"C505","local_path":"docs/book/grade-05/book-14177-C505-New.pdf"},
+  "skills":[
+    {"code":"g5-math-s01","title":"درک عدد، کسر و اعشار","source_page":12},
+    {"code":"g5-math-s02","title":"محاسبه و اجرای روش‌های ریاضی","source_page":12},
+    {"code":"g5-math-s03","title":"حل مسئله و استدلال","source_page":12},
+    {"code":"g5-math-s04","title":"هندسه، اندازه‌گیری و داده‌ها","source_page":12}
+  ],
+  "chapters":[
+    {"code":"g5-math-l01","title":"عددنویسی و الگوها","page_start":12,"skill_codes":["g5-math-s01","g5-math-s02","g5-math-s03"]},
+    {"code":"g5-math-l02","title":"کسر","page_start":40,"skill_codes":["g5-math-s01","g5-math-s02","g5-math-s03"]},
+    {"code":"g5-math-l03","title":"نسبت، تناسب و درصد","page_start":78,"skill_codes":["g5-math-s01","g5-math-s02","g5-math-s03"]},
+    {"code":"g5-math-l04","title":"تقارن و چندضلعی‌ها","page_start":104,"skill_codes":["g5-math-s03","g5-math-s04"]},
+    {"code":"g5-math-l05","title":"عددهای اعشاری","page_start":130,"skill_codes":["g5-math-s01","g5-math-s02","g5-math-s03"]},
+    {"code":"g5-math-l06","title":"اندازه‌گیری","page_start":158,"skill_codes":["g5-math-s03","g5-math-s04"]},
+    {"code":"g5-math-l07","title":"آمار و احتمال","page_start":186,"skill_codes":["g5-math-s03","g5-math-s04"]}
+  ],
+  "extraction_status":"structure_verified_local_official_pdf",
+  "skill_mapping_status":"draft_for_teacher_review"
+}

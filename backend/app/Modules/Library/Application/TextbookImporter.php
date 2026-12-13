@@ -31,8 +31,10 @@ final class TextbookImporter
                     throw new InvalidArgumentException('Invalid academic year.');
                 }
                 $key = ['system_id' => $system, 'official_code' => $data['id'], 'edition' => $year[1]];
-                DB::table('textbooks')->insertOrIgnore([...$key, 'title' => $data['title'],
-                    'source_url' => $data['files'][0]['source_url'], 'storage_path' => $data['files'][0]['local_path'], 'published' => false]);
+                if (! DB::table('textbooks')->where($key)->exists()) {
+                    DB::table('textbooks')->insert([...$key, 'title' => $data['title'],
+                        'source_url' => $data['files'][0]['source_url'], 'storage_path' => $data['files'][0]['local_path'], 'published' => false]);
+                }
                 DB::table('textbooks')->where($key)->whereNull('storage_path')->update(['storage_path' => $data['files'][0]['local_path']]);
                 DB::table('textbooks')->where($key)->update([
                     'source_metadata' => json_encode($record, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE),
@@ -55,41 +57,56 @@ final class TextbookImporter
                     'title' => 'required|string|max:200',
                     'source_url' => 'required|url:https|max:2048',
                     'published' => 'required|boolean',
-                    'placements' => 'required|array|min:1',
-                    'placements.*.grade' => 'required|integer|min:1|max:12',
-                    'placements.*.subject' => 'required|string|max:100',
-                    'placements.*.branch' => 'nullable|string|max:40',
-                    'placements.*.group' => 'nullable|string|max:40',
-                    'placements.*.track_code' => 'nullable|string|max:80',
-                    'placements.*.track_title' => 'nullable|string|max:120',
+                    'placements' => 'required|array|size:1',
+                    'placements.0.subject_id' => 'required|integer|exists:subjects,id',
+                    'placements.0.track_ids' => 'nullable|array',
+                    'placements.0.track_ids.*' => 'integer|exists:education_tracks,id',
+                    'placements.0.track_id' => 'nullable|integer|exists:education_tracks,id',
                 ])->validate();
                 $key = ['system_id' => $system, 'official_code' => $data['official_code'], 'edition' => $data['edition']];
-                DB::table('textbooks')->updateOrInsert($key, ['title' => $data['title'], 'source_url' => $data['source_url'], 'published' => $data['published']]);
-                $id = DB::table('textbooks')->where($key)->value('id');
-                DB::table('textbook_subjects')->where('textbook_id', $id)->delete();
-                foreach ($data['placements'] as $placement) {
-                    $grade = DB::table('grades')->where('level', $placement['grade'])->first();
-                    if (! $grade || ! $grade->stage_id) {
-                        throw new InvalidArgumentException('Unknown stage or grade.');
+                $placement = $data['placements'][0];
+                $subject = DB::table('subjects as s')->join('grades as g', 'g.id', '=', 's.grade_id')
+                    ->where('s.id', $placement['subject_id'])->select('s.id', 'g.id as grade_id', 'g.stage_id', 'g.level')->first();
+                if (! $subject) {
+                    throw new InvalidArgumentException('Unknown subject or grade.');
+                }
+                $trackIds = array_values(array_unique(array_map('intval', $placement['track_ids'] ?? [])));
+                if (isset($placement['track_id']) && $placement['track_id'] !== null) {
+                    $trackIds[] = (int) $placement['track_id'];
+                    $trackIds = array_values(array_unique($trackIds));
+                }
+                if ($subject->level >= 10 && $trackIds === []) {
+                    throw new InvalidArgumentException('Upper-secondary books require explicit track placements.');
+                }
+                if ($subject->level < 10 && $trackIds !== []) {
+                    throw new InvalidArgumentException('Primary and lower-secondary books cannot have track placements.');
+                }
+                foreach ($trackIds as $trackId) {
+                    $track = DB::table('education_tracks as et')->join('education_groups as eg', 'eg.id', '=', 'et.group_id')
+                        ->join('education_branches as eb', 'eb.id', '=', 'eg.branch_id')->where('et.id', $trackId)->where('eb.stage_id', $subject->stage_id)->first();
+                    if (! $track || ! DB::table('grade_track_subjects')->where('track_id', $trackId)->where('subject_id', $subject->id)->exists()) {
+                        throw new InvalidArgumentException('Track is incompatible with the selected subject.');
                     }
-                    $track = null;
-                    if (! empty($placement['track_code'])) {
-                        $group = DB::table('education_groups as eg')->join('education_branches as eb', 'eb.id', '=', 'eg.branch_id')
-                            ->where('eb.stage_id', $grade->stage_id)->where('eb.code', $placement['branch'] ?? '')->where('eg.code', $placement['group'] ?? '')->value('eg.id');
-                        if (! $group || empty($placement['track_title'])) {
-                            throw new InvalidArgumentException('Track requires an existing branch/group and reviewed title.');
-                        }
-                        DB::table('education_tracks')->updateOrInsert(['group_id' => $group, 'code' => $placement['track_code']], ['title' => $placement['track_title']]);
-                        $track = DB::table('education_tracks')->where('group_id', $group)->where('code', $placement['track_code'])->value('id');
-                    } elseif ((int) $placement['grade'] >= 10) {
-                        throw new InvalidArgumentException('Upper-secondary books require explicit track placements, including shared books.');
+                }
+                $classifiedKey = [...$key, 'subject_id' => $subject->id];
+                $id = DB::table('textbooks')->where($classifiedKey)->value('id');
+                if (! $id) {
+                    $id = DB::table('textbooks')->where($key)->whereNull('subject_id')->value('id');
+                    if ($id) {
+                        DB::table('textbooks')->where('id', $id)->update(['subject_id' => $subject->id]);
+                    } else {
+                        $id = DB::table('textbooks')->insertGetId([
+                            ...$classifiedKey,
+                            'title' => $data['title'],
+                            'source_url' => $data['source_url'],
+                            'published' => $data['published'],
+                        ]);
                     }
-                    DB::table('subjects')->insertOrIgnore(['grade_id' => $grade->id, 'title' => $placement['subject']]);
-                    $subject = DB::table('subjects')->where('grade_id', $grade->id)->where('title', $placement['subject'])->value('id');
-                    if ($track !== null) {
-                        DB::table('grade_track_subjects')->insertOrIgnore(['track_id' => $track, 'subject_id' => $subject]);
-                    }
-                    DB::table('textbook_subjects')->updateOrInsert(['textbook_id' => $id, 'subject_id' => $subject, 'track_id' => $track], []);
+                }
+                DB::table('textbooks')->where('id', $id)->update(['title' => $data['title'], 'source_url' => $data['source_url'], 'published' => $data['published']]);
+                DB::table('textbook_tracks')->where('textbook_id', $id)->delete();
+                foreach ($trackIds as $trackId) {
+                    DB::table('textbook_tracks')->insert(['textbook_id' => $id, 'track_id' => $trackId]);
                 }
             }
 

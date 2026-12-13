@@ -52,3 +52,17 @@ it('preserves existing identifiers and custom catalog data on repeated deploymen
     $this->assertDatabaseHas('subjects', ['id' => $existingSubject, 'grade_id' => $legacyGrade, 'title' => 'ریاضی']);
     $this->assertDatabaseHas('subjects', ['id' => $customSubject, 'grade_id' => $legacyGrade, 'title' => 'درس سفارشی']);
 });
+
+it('seeds repeatable skills for every catalog subject and publishes the source map', function (): void {
+    $this->seed();
+    $subjects = DB::table('subjects')->count();
+    $subjectsWithSkills = DB::table('skills')->select('subject_id')->distinct()->get()->count();
+
+    expect($subjectsWithSkills)->toBe($subjects);
+    expect(DB::table('skills')->count())->toBeGreaterThan($subjects);
+    expect(DB::table('curriculum_versions')->where('title', 'نقشه محتوایی مهارت‌های درسی ایران — منابع رسمی رشد')->whereNotNull('published_at')->exists())->toBeTrue();
+
+    $before = DB::table('skills')->count();
+    $this->seed(IranSkillCatalogSeeder::class);
+    expect(DB::table('skills')->count())->toBe($before);
+});

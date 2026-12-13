@@ -1,0 +1,93 @@
+{
+  "grade": 2,
+  "subject": "نگارش فارسی",
+  "subject_source_url": "http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/8/C204.pdf",
+  "book_metadata": {
+    "title": "نگارش فارسی دوم دبستان",
+    "edition_year": 1405,
+    "official_code": "C204",
+    "local_path": "docs/book/grade-02/book-C204.pdf"
+  },
+  "assessment_note": "بسته‌ی اولیه‌ی نگارش فارسی با رویکرد فعالیت‌محور و برای بازبینی معلم طراحی شده است؛ سؤال‌ها کپی متن کتاب نیستند و صفحه‌ی منبع را نگه می‌دارند.",
+  "skills": [
+    {
+      "code": "g2-writing-s01",
+      "title": "املا و درست‌نویسی",
+      "source_page": 7
+    },
+    {
+      "code": "g2-writing-s02",
+      "title": "جمله‌سازی و واژه‌گزینی",
+      "source_page": 7
+    },
+    {
+      "code": "g2-writing-s03",
+      "title": "بندنویسی و تولید متن",
+      "source_page": 7
+    },
+    {
+      "code": "g2-writing-s04",
+      "title": "ویرایش و بازبینی",
+      "source_page": 7
+    }
+  ],
+  "chapters": [
+    {
+      "code": "g2-writing-ch01",
+      "title": "بخش 1 نگارش فارسی دوم دبستان",
+      "page_start": 17,
+      "skill_codes": [
+        "g2-writing-s01",
+        "g2-writing-s02",
+        "g2-writing-s03",
+        "g2-writing-s04"
+      ]
+    },
+    {
+      "code": "g2-writing-ch02",
+      "title": "بخش 2 نگارش فارسی دوم دبستان",
+      "page_start": 29,
+      "skill_codes": [
+        "g2-writing-s01",
+        "g2-writing-s02",
+        "g2-writing-s03",
+        "g2-writing-s04"
+      ]
+    },
+    {
+      "code": "g2-writing-ch03",
+      "title": "بخش 3 نگارش فارسی دوم دبستان",
+      "page_start": 41,
+      "skill_codes": [
+        "g2-writing-s01",
+        "g2-writing-s02",
+        "g2-writing-s03",
+        "g2-writing-s04"
+      ]
+    },
+    {
+      "code": "g2-writing-ch04",
+      "title": "بخش 4 نگارش فارسی دوم دبستان",
+      "page_start": 53,
+      "skill_codes": [
+        "g2-writing-s01",
+        "g2-writing-s02",
+        "g2-writing-s03",
+        "g2-writing-s04"
+      ]
+    },
+    {
+      "code": "g2-writing-ch05",
+      "title": "بخش 5 نگارش فارسی دوم دبستان",
+      "page_start": 65,
+      "skill_codes": [
+        "g2-writing-s01",
+        "g2-writing-s02",
+        "g2-writing-s03",
+        "g2-writing-s04"
+      ]
+    }
+  ],
+  "extraction_status": "draft_structure_for_teacher_review",
+  "skill_mapping_status": "draft_for_teacher_review"
+}

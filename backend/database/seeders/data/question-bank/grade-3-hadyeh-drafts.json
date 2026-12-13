@@ -1,0 +1,1067 @@
+{
+  "grade": 3,
+  "subject": "هدیه‌های آسمان",
+  "status": "draft",
+  "assessment_mode": "activity_oral_practice",
+  "source_url": "http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/10/C302.pdf",
+  "questions": [
+    {
+      "concept_key": "g3-hadyeh-ch02-s01-q01",
+      "skill_code": "g3-hadyeh-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام گزینه به شناخت نعمت‌های خداوند کمک می‌کند؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "توجه به پدیده‌های جهان و شکرگزاری"
+          },
+          {
+            "id": "b",
+            "text": "نادیده گرفتن طبیعت"
+          },
+          {
+            "id": "c",
+            "text": "اسراف در نعمت‌ها"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "شناخت نعمت‌ها زمینه‌ی شکرگزاری را فراهم می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        14,
+        20
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch03-s01-q02",
+      "skill_code": "g3-hadyeh-s01",
+      "kind": "true_false",
+      "prompt": {
+        "text": "یاد خدا می‌تواند به انسان آرامش بدهد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "مفهوم درس بر حضور و یاد خدا تأکید دارد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        20,
+        26
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch04-s01-q03",
+      "skill_code": "g3-hadyeh-s01",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "حضرت ابراهیم علیه‌السلام مردم را به پرستش خدای ______ دعوت می‌کرد."
+      },
+      "answer_spec": {
+        "text": "یگانه"
+      },
+      "explanation": "توحید یعنی باور به خدای یکتا.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        26,
+        32
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch07-s01-q04",
+      "skill_code": "g3-hadyeh-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام رفتار نشانه‌ی شکر نعمت است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "استفاده‌ی درست از نعمت"
+          },
+          {
+            "id": "b",
+            "text": "اسراف غذا"
+          },
+          {
+            "id": "c",
+            "text": "آسیب زدن به طبیعت"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "شکرگزاری با استفاده‌ی درست و نگهداری نعمت همراه است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        46,
+        52
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch09-s01-q05",
+      "skill_code": "g3-hadyeh-s01",
+      "kind": "true_false",
+      "prompt": {
+        "text": "گفت‌وگو با خدا می‌تواند در قالب دعا و نیایش باشد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "دعا راهی برای سخن گفتن با خداوند است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        60,
+        66
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch12-s01-q06",
+      "skill_code": "g3-hadyeh-s01",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "پیام‌های دینی باید در زندگی به رفتار ______ تبدیل شوند."
+      },
+      "answer_spec": {
+        "text": "درست"
+      },
+      "explanation": "فهم واقعی با عمل مناسب همراه می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        77,
+        84
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch17-s01-q07",
+      "skill_code": "g3-hadyeh-s01",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "برای اندیشیدن درباره‌ی یک نعمت چه کنیم؟",
+        "options": [
+          {
+            "id": "o1",
+            "text": "نعمت را مشاهده کن"
+          },
+          {
+            "id": "o2",
+            "text": "فایده‌ی آن را بررسی کن"
+          },
+          {
+            "id": "o3",
+            "text": "راه شکرگزاری را پیدا کن"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      "explanation": "مشاهده و شناخت، شکرگزاری آگاهانه را شکل می‌دهد.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        108,
+        114
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch20-s01-q08",
+      "skill_code": "g3-hadyeh-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام گزینه با امید به آینده‌ی نیک سازگار است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "تلاش و انجام کار خوب"
+          },
+          {
+            "id": "b",
+            "text": "بی‌تفاوتی"
+          },
+          {
+            "id": "c",
+            "text": "آسیب به دیگران"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "امید دینی با تلاش و رفتار نیک همراه است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        124,
+        128
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch02-s01-q09",
+      "skill_code": "g3-hadyeh-s01",
+      "kind": "true_false",
+      "prompt": {
+        "text": "آفرینش و نعمت‌ها می‌توانند نشانه‌ای برای شناخت خدا باشند."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "توجه به جهان انسان را به تفکر درباره‌ی آفریننده دعوت می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        14,
+        20
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch04-s01-q10",
+      "skill_code": "g3-hadyeh-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "اگر کسی از ما درباره‌ی خدا پرسید، کدام پاسخ مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "خداوند یگانه و آفریننده‌ی جهان است."
+          },
+          {
+            "id": "b",
+            "text": "خدا فقط در یک مکان است."
+          },
+          {
+            "id": "c",
+            "text": "خدا شبیه انسان‌هاست."
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "پاسخ بر یکتایی و آفرینندگی خدا تأکید دارد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        26,
+        32
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch04-s02-q01",
+      "skill_code": "g3-hadyeh-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "حضرت ابراهیم علیه‌السلام در برابر بت‌پرستی چه رویکردی داشت؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "دعوت به پرستش خدای یکتا"
+          },
+          {
+            "id": "b",
+            "text": "پذیرش بت‌ها"
+          },
+          {
+            "id": "c",
+            "text": "بی‌تفاوتی به مردم"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "داستان بر دعوت به توحید و مبارزه با بت‌پرستی تأکید دارد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        26,
+        32
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch05-s02-q02",
+      "skill_code": "g3-hadyeh-s02",
+      "kind": "true_false",
+      "prompt": {
+        "text": "شناخت فداکاری شخصیت‌های دینی می‌تواند الگوی پایداری باشد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "شخصیت‌های دینی از راه رفتار خود الگو می‌شوند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        32,
+        40
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch06-s02-q03",
+      "skill_code": "g3-hadyeh-s02",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "بانوی قهرمان داستان با ______ و شجاعت از حق دفاع کرد."
+      },
+      "answer_spec": {
+        "text": "ایمان"
+      },
+      "explanation": "ایمان و شجاعت از ویژگی‌های شخصیت داستان است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        40,
+        46
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch14-s02-q04",
+      "skill_code": "g3-hadyeh-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "شناخت شخصیت‌های بزرگ دینی چه فایده‌ای دارد؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "آموختن رفتار و ارزش‌های نیک"
+          },
+          {
+            "id": "b",
+            "text": "فقط دانستن نام‌ها"
+          },
+          {
+            "id": "c",
+            "text": "فراموش کردن مسئولیت‌ها"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "هدف، الگوگیری از رفتار نیک است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        90,
+        96
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch16-s02-q05",
+      "skill_code": "g3-hadyeh-s02",
+      "kind": "true_false",
+      "prompt": {
+        "text": "دانایی وقتی ارزشمندتر است که با اخلاق و عمل همراه باشد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "دانش و رفتار درست باید به هم پیوند داشته باشند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        102,
+        108
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch05-s02-q06",
+      "skill_code": "g3-hadyeh-s02",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای دفاع از حق، شجاعت باید همراه با ______ باشد."
+      },
+      "answer_spec": {
+        "text": "حکمت"
+      },
+      "explanation": "شجاعت مسئولانه با فکر و تشخیص درست همراه است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        32,
+        40
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch14-s02-q07",
+      "skill_code": "g3-hadyeh-s02",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "برای الگو گرفتن از یک شخصیت دینی چه کنیم؟",
+        "options": [
+          {
+            "id": "o1",
+            "text": "رفتار او را بشناس"
+          },
+          {
+            "id": "o2",
+            "text": "ارزش کار او را بررسی کن"
+          },
+          {
+            "id": "o3",
+            "text": "یک رفتار مشابه در زندگی انتخاب کن"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      "explanation": "الگوگیری از شناخت به عمل می‌رسد.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        90,
+        96
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch16-s02-q08",
+      "skill_code": "g3-hadyeh-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام رفتار نشان‌دهنده‌ی احترام به دانشمند است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "گوش دادن و استفاده از دانش او"
+          },
+          {
+            "id": "b",
+            "text": "مسخره کردن پرسش‌ها"
+          },
+          {
+            "id": "c",
+            "text": "نادیده گرفتن تجربه"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "احترام به دانش با یادگیری و رفتار شایسته نشان داده می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        102,
+        108
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch04-s02-q09",
+      "skill_code": "g3-hadyeh-s02",
+      "kind": "true_false",
+      "prompt": {
+        "text": "شناخت داستان پیامبران فقط برای حفظ نام‌هاست."
+      },
+      "answer_spec": {
+        "value": false
+      },
+      "explanation": "هدف داستان‌ها فهم ارزش‌ها و الگوگیری است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        26,
+        32
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch06-s02-q10",
+      "skill_code": "g3-hadyeh-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در برابر دشواری، کدام ویژگی شخصیت‌های قهرمان کمک‌کننده است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "پایداری و امید"
+          },
+          {
+            "id": "b",
+            "text": "تسلیم فوری"
+          },
+          {
+            "id": "c",
+            "text": "بی‌تفاوتی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "پایداری و امید راه ادامه‌ی درست را باز می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        40,
+        46
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch08-s03-q01",
+      "skill_code": "g3-hadyeh-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "جشن تکلیف بیشتر به چه معناست؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "آشنایی با مسئولیت‌های دینی"
+          },
+          {
+            "id": "b",
+            "text": "پایان یادگیری"
+          },
+          {
+            "id": "c",
+            "text": "رقابت با دوستان"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "جشن تکلیف آغاز توجه جدی‌تر به مسئولیت‌های دینی است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        52,
+        60
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch09-s03-q02",
+      "skill_code": "g3-hadyeh-s03",
+      "kind": "true_false",
+      "prompt": {
+        "text": "دعا و نیایش می‌تواند به ارتباط انسان با خدا کمک کند."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "نیایش راه ارتباط و توجه به خداست.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        60,
+        66
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch10-s03-q03",
+      "skill_code": "g3-hadyeh-s03",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "ماه رمضان ماه ______ و عبادت است."
+      },
+      "answer_spec": {
+        "text": "مهمانی خدا"
+      },
+      "explanation": "عنوان درس به ماه مهمانی خدا اشاره دارد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        66,
+        72
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch11-s03-q04",
+      "skill_code": "g3-hadyeh-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در عید مسلمانان، کدام رفتار شایسته‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "شکرگزاری و همدلی با دیگران"
+          },
+          {
+            "id": "b",
+            "text": "اسراف و چشم‌وهم‌چشمی"
+          },
+          {
+            "id": "c",
+            "text": "بی‌توجهی به نیازمندان"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مراسم دینی با شکرگزاری و همدلی همراه است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        72,
+        77
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch08-s03-q05",
+      "skill_code": "g3-hadyeh-s03",
+      "kind": "true_false",
+      "prompt": {
+        "text": "مسئولیت دینی باید با آگاهی و تمرین همراه شود."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "یادگیری عملی برای انجام درست مسئولیت‌ها لازم است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        52,
+        60
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch09-s03-q06",
+      "skill_code": "g3-hadyeh-s03",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "در نیایش، انسان با ______ و توجه با خدا سخن می‌گوید."
+      },
+      "answer_spec": {
+        "text": "آرامش"
+      },
+      "explanation": "آرامش و توجه، نیایش را معنادار می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        60,
+        66
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch08-s03-q07",
+      "skill_code": "g3-hadyeh-s03",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "برای آماده شدن برای یک مسئولیت دینی چه کنیم؟",
+        "options": [
+          {
+            "id": "o1",
+            "text": "مفهوم مسئولیت را بفهم"
+          },
+          {
+            "id": "o2",
+            "text": "روش انجام آن را یاد بگیر"
+          },
+          {
+            "id": "o3",
+            "text": "تمرین کن"
+          },
+          {
+            "id": "o4",
+            "text": "از فرد آگاه کمک بگیر"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "آگاهی و تمرین انجام مسئولیت را بهتر می‌کند.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        52,
+        60
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch10-s03-q08",
+      "skill_code": "g3-hadyeh-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام کار در ماه مهمانی خدا مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "کمک به دیگران و مراقبت از رفتار"
+          },
+          {
+            "id": "b",
+            "text": "آزار دیگران"
+          },
+          {
+            "id": "c",
+            "text": "اسراف در خوراک"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "ماه عبادت با اخلاق و یاری دیگران همراه است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        66,
+        72
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch11-s03-q09",
+      "skill_code": "g3-hadyeh-s03",
+      "kind": "true_false",
+      "prompt": {
+        "text": "مراسم دینی می‌تواند فرصتی برای تقویت دوستی و همدلی باشد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "مراسم با مشارکت و ارتباط اجتماعی همراه است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        72,
+        77
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch08-s03-q10",
+      "skill_code": "g3-hadyeh-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "اگر درباره‌ی وضو یا نماز پرسشی داشتیم، چه کنیم؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "از آموزگار یا فرد آگاه بپرسیم"
+          },
+          {
+            "id": "b",
+            "text": "حدس بزنیم و دیگران را راهنمایی کنیم"
+          },
+          {
+            "id": "c",
+            "text": "تمرین را کنار بگذاریم"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "پرسش از فرد آگاه از خطا جلوگیری می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        52,
+        60
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch01-s04-q01",
+      "skill_code": "g3-hadyeh-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام رفتار نمونه‌ی کمک به دیگران است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "یاری رساندن بدون منت"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به نیاز دوست"
+          },
+          {
+            "id": "c",
+            "text": "مسخره کردن دیگران"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "کمک و همدلی از رفتارهای اخلاقی‌اند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        8,
+        14
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch05-s04-q02",
+      "skill_code": "g3-hadyeh-s04",
+      "kind": "true_false",
+      "prompt": {
+        "text": "فداکاری یعنی گاهی برای کمک به دیگران از خواسته‌ی خود بگذریم."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "فداکاری با ترجیح خیر دیگران در موقعیت مناسب همراه است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        32,
+        40
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch13-s04-q03",
+      "skill_code": "g3-hadyeh-s04",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "انتخاب خوب باید با فکر کردن به ______ کار انجام شود."
+      },
+      "answer_spec": {
+        "text": "نتیجه"
+      },
+      "explanation": "بررسی پیامد به انتخاب مسئولانه کمک می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        84,
+        90
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch15-s04-q04",
+      "skill_code": "g3-hadyeh-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در برابر فرد نیازمند، کدام رفتار درست‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "با احترام و توان خود کمک کنیم"
+          },
+          {
+            "id": "b",
+            "text": "او را سرزنش کنیم"
+          },
+          {
+            "id": "c",
+            "text": "از او دوری کنیم"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "کمک باید با احترام و حفظ کرامت همراه باشد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        96,
+        102
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch18-s04-q05",
+      "skill_code": "g3-hadyeh-s04",
+      "kind": "true_false",
+      "prompt": {
+        "text": "بازخورد درست می‌تواند به اصلاح رفتار کمک کند."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "شناخت خوبی و ضعف، مسیر اصلاح را روشن می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        114,
+        120
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch19-s04-q06",
+      "skill_code": "g3-hadyeh-s04",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "نتیجه‌ی رفتار هرکس به خودش ______ می‌رسد."
+      },
+      "answer_spec": {
+        "text": "بازمی‌گردد"
+      },
+      "explanation": "پیام درس بر پیامد رفتار تأکید دارد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        120,
+        124
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch13-s04-q07",
+      "skill_code": "g3-hadyeh-s04",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "برای یک انتخاب اخلاقی چه کنیم؟",
+        "options": [
+          {
+            "id": "o1",
+            "text": "موقعیت را بشناس"
+          },
+          {
+            "id": "o2",
+            "text": "راه‌های ممکن را بررسی کن"
+          },
+          {
+            "id": "o3",
+            "text": "پیامدها را بسنج"
+          },
+          {
+            "id": "o4",
+            "text": "راه درست را انتخاب کن"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "بررسی موقعیت و پیامد، تصمیم اخلاقی را تقویت می‌کند.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        84,
+        90
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch18-s04-q08",
+      "skill_code": "g3-hadyeh-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "اگر دوستمان اشتباه کرد، کدام واکنش سازنده‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "با مهربانی تذکر بدهیم و راه اصلاح را پیشنهاد کنیم"
+          },
+          {
+            "id": "b",
+            "text": "او را تحقیر کنیم"
+          },
+          {
+            "id": "c",
+            "text": "اشتباه را بیشتر کنیم"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "تذکر محترمانه به اصلاح کمک می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        114,
+        120
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch20-s04-q09",
+      "skill_code": "g3-hadyeh-s04",
+      "kind": "true_false",
+      "prompt": {
+        "text": "امید به آینده باید با تلاش و رفتار خوب همراه باشد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "امید واقعی با عمل و کوشش همراه است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        124,
+        128
+      ]
+    },
+    {
+      "concept_key": "g3-hadyeh-ch01-s04-q10",
+      "skill_code": "g3-hadyeh-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در کار گروهی، کدام رفتار اخلاقی‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "تقسیم مسئولیت و رعایت نوبت"
+          },
+          {
+            "id": "b",
+            "text": "انجام ندادن سهم خود"
+          },
+          {
+            "id": "c",
+            "text": "گرفتن همه‌ی تصمیم‌ها"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "همکاری مسئولانه به تقسیم کار و رعایت نوبت نیاز دارد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        8,
+        14
+      ]
+    }
+  ]
+}

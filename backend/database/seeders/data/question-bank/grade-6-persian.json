@@ -1,0 +1,108 @@
+{
+  "grade": 6,
+  "subject": "فارسی",
+  "subject_source_url": "https://126.roshd.ir/E6/Farsi.html",
+  "objectives_source_url": "https://www.roshd.ir/Portals/15/PDF/ebtedaee%20.pdf",
+  "book_metadata": {
+    "title": "فارسی ششم دبستان؛ مهارت‌های خوانداری و نوشتاری",
+    "edition_year": 1391,
+    "official_code": "C603",
+    "official_part_urls": [
+      "https://126.roshd.ir/000-C3435a2.pdf?fileticket=5w6NCEtzfOA%3D&mid=477&tabid=97",
+      "https://126.roshd.ir/001-060-C3417a2.pdf?fileticket=zSuvtpDjBdk%3D&mid=477&tabid=97",
+      "https://126.roshd.ir/073-120-C344232.pdf?fileticket=ZkPFZFdlcEM%3D&mid=477&tabid=97",
+      "https://126.roshd.ir/001-062-C34-1e3d6.pdf?fileticket=NOgOlsfHltU%3D&mid=520&tabid=97",
+      "https://126.roshd.ir/063-095-C34-15650.pdf?fileticket=uGPbKE6hk6s%3D&mid=520&tabid=97"
+    ]
+  },
+  "skills": [
+    {
+      "code": "g6-persian-s01",
+      "title": "خواندن، درک و تحلیل متن",
+      "source_page": 4
+    },
+    {
+      "code": "g6-persian-s02",
+      "title": "واژه‌شناسی، املا و معنی",
+      "source_page": 5
+    },
+    {
+      "code": "g6-persian-s03",
+      "title": "دستور زبان، جمله و نگارش",
+      "source_page": 5
+    },
+    {
+      "code": "g6-persian-s04",
+      "title": "ادبیات، شعر، حکایت و گفت‌وگو",
+      "source_page": 6
+    }
+  ],
+  "chapters": [
+    {
+      "code": "g6-persian-ch01",
+      "title": "آفرینش",
+      "page_start": 1,
+      "skill_codes": [
+        "g6-persian-s01",
+        "g6-persian-s02",
+        "g6-persian-s04"
+      ]
+    },
+    {
+      "code": "g6-persian-ch02",
+      "title": "دانایی و هوشیاری",
+      "page_start": 25,
+      "skill_codes": [
+        "g6-persian-s01",
+        "g6-persian-s02",
+        "g6-persian-s03",
+        "g6-persian-s04"
+      ]
+    },
+    {
+      "code": "g6-persian-ch03",
+      "title": "ایران من",
+      "page_start": 46,
+      "skill_codes": [
+        "g6-persian-s01",
+        "g6-persian-s02",
+        "g6-persian-s04"
+      ]
+    },
+    {
+      "code": "g6-persian-ch04",
+      "title": "نام‌آوران",
+      "page_start": 73,
+      "skill_codes": [
+        "g6-persian-s01",
+        "g6-persian-s02",
+        "g6-persian-s03",
+        "g6-persian-s04"
+      ]
+    },
+    {
+      "code": "g6-persian-ch05",
+      "title": "راه زندگی",
+      "page_start": 95,
+      "skill_codes": [
+        "g6-persian-s01",
+        "g6-persian-s02",
+        "g6-persian-s03",
+        "g6-persian-s04"
+      ]
+    },
+    {
+      "code": "g6-persian-ch06",
+      "title": "علم و عمل",
+      "page_start": 120,
+      "skill_codes": [
+        "g6-persian-s01",
+        "g6-persian-s02",
+        "g6-persian-s03",
+        "g6-persian-s04"
+      ]
+    }
+  ],
+  "extraction_status": "structure_verified_official_roshd_parts",
+  "skill_mapping_status": "draft_for_teacher_review"
+}

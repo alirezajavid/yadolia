@@ -1,0 +1,66 @@
+{
+  "grade": 3,
+  "subject": "آموزش قرآن",
+  "subject_source_url": "http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/10/C301.pdf",
+  "objectives_source_url": "https://www.roshd.ir/Portals/15/PDF/ebtedaee%20.pdf",
+  "book_metadata": {
+    "title": "آموزش قرآن سوم دبستان",
+    "edition_year": 1405,
+    "official_code": "C301",
+    "local_path": "docs/book/grade-03/book-14155-C301.pdf"
+  },
+  "assessment_note": "تمرین‌های این بسته برای روخوانی، نماز، فهم پیام و انس با قرآن هستند؛ برای تبدیل به ارزشیابی نهایی باید با شیوه‌نامه رسمی و نظر آموزگار هماهنگ شوند.",
+  "skills": [
+    {
+      "code": "g3-quran-s01",
+      "title": "روخوانی و قواعد خواندن قرآن",
+      "source_page": 4
+    },
+    {
+      "code": "g3-quran-s02",
+      "title": "آموزش نماز و اذکار",
+      "source_page": 34
+    },
+    {
+      "code": "g3-quran-s03",
+      "title": "انس با قرآن و فهم پیام",
+      "source_page": 48
+    },
+    {
+      "code": "g3-quran-s04",
+      "title": "اخلاق قرآنی، داستان و کاربرد در زندگی",
+      "source_page": 60
+    }
+  ],
+  "chapters": [
+    {
+      "code": "g3-quran-ch01",
+      "title": "آموزش روخوانی قرآن کریم",
+      "page_start": 2,
+      "skill_codes": [
+        "g3-quran-s01"
+      ]
+    },
+    {
+      "code": "g3-quran-ch02",
+      "title": "آموزش نماز",
+      "page_start": 34,
+      "skill_codes": [
+        "g3-quran-s02",
+        "g3-quran-s03"
+      ]
+    },
+    {
+      "code": "g3-quran-ch03",
+      "title": "انس با قرآن کریم",
+      "page_start": 48,
+      "skill_codes": [
+        "g3-quran-s01",
+        "g3-quran-s03",
+        "g3-quran-s04"
+      ]
+    }
+  ],
+  "extraction_status": "structure_verified_local_official_pdf",
+  "skill_mapping_status": "draft_for_teacher_review"
+}

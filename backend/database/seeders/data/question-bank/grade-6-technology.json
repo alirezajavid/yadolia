@@ -1,0 +1,93 @@
+{
+  "grade": 6,
+  "subject": "کار و فناوری",
+  "subject_source_url": "http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/12/C610.pdf",
+  "book_metadata": {
+    "title": "کار و فناوری ششم دبستان",
+    "edition_year": 1405,
+    "official_code": "C610",
+    "local_path": "docs/book/grade-06/book-C610.pdf"
+  },
+  "assessment_note": "بسته‌ی اولیه‌ی کار و فناوری با رویکرد فعالیت‌محور و برای بازبینی معلم طراحی شده است؛ سؤال‌ها کپی متن کتاب نیستند و صفحه‌ی منبع را نگه می‌دارند.",
+  "skills": [
+    {
+      "code": "g6-technology-s01",
+      "title": "طراحی و حل مسئله",
+      "source_page": 7
+    },
+    {
+      "code": "g6-technology-s02",
+      "title": "ابزار، مواد و فناوری",
+      "source_page": 7
+    },
+    {
+      "code": "g6-technology-s03",
+      "title": "فرایند ساخت و آزمون",
+      "source_page": 7
+    },
+    {
+      "code": "g6-technology-s04",
+      "title": "کارآفرینی و مصرف مسئولانه",
+      "source_page": 7
+    }
+  ],
+  "chapters": [
+    {
+      "code": "g6-technology-ch01",
+      "title": "بخش 1 کار و فناوری ششم دبستان",
+      "page_start": 17,
+      "skill_codes": [
+        "g6-technology-s01",
+        "g6-technology-s02",
+        "g6-technology-s03",
+        "g6-technology-s04"
+      ]
+    },
+    {
+      "code": "g6-technology-ch02",
+      "title": "بخش 2 کار و فناوری ششم دبستان",
+      "page_start": 29,
+      "skill_codes": [
+        "g6-technology-s01",
+        "g6-technology-s02",
+        "g6-technology-s03",
+        "g6-technology-s04"
+      ]
+    },
+    {
+      "code": "g6-technology-ch03",
+      "title": "بخش 3 کار و فناوری ششم دبستان",
+      "page_start": 41,
+      "skill_codes": [
+        "g6-technology-s01",
+        "g6-technology-s02",
+        "g6-technology-s03",
+        "g6-technology-s04"
+      ]
+    },
+    {
+      "code": "g6-technology-ch04",
+      "title": "بخش 4 کار و فناوری ششم دبستان",
+      "page_start": 53,
+      "skill_codes": [
+        "g6-technology-s01",
+        "g6-technology-s02",
+        "g6-technology-s03",
+        "g6-technology-s04"
+      ]
+    },
+    {
+      "code": "g6-technology-ch05",
+      "title": "بخش 5 کار و فناوری ششم دبستان",
+      "page_start": 65,
+      "skill_codes": [
+        "g6-technology-s01",
+        "g6-technology-s02",
+        "g6-technology-s03",
+        "g6-technology-s04"
+      ]
+    }
+  ],
+  "extraction_status": "draft_structure_for_teacher_review",
+  "skill_mapping_status": "draft_for_teacher_review"
+}

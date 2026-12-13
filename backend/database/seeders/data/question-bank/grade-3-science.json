@@ -1,0 +1,31 @@
+{
+  "grade":3,
+  "subject":"علوم تجربی",
+  "subject_source_url":"http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/10/C306.pdf",
+  "objectives_source_url":"https://www.roshd.ir/Portals/15/PDF/ebtedaee%20.pdf",
+  "book_metadata":{"title":"علوم تجربی سوم ابتدایی","edition_year":1405,"official_code":"C306","isbn":"978-964-05-2231-8","local_path":"docs/book/grade-03/book-14160-C306.pdf"},
+  "skills":[
+    {"code":"g3-science-s01","title":"مشاهده و پرسشگری علمی","source_page":83},
+    {"code":"g3-science-s02","title":"اندازه‌گیری، ثبت و ارائهٔ یافته‌ها","source_page":83},
+    {"code":"g3-science-s03","title":"استدلال و طراحی کاوش","source_page":83},
+    {"code":"g3-science-s04","title":"همکاری، ایمنی و مراقبت از محیط‌زیست","source_page":83}
+  ],
+  "chapters":[
+    {"code":"g3-science-l01","title":"زنگ علوم","page_start":7,"skill_codes":["g3-science-s01","g3-science-s02","g3-science-s03","g3-science-s04"]},
+    {"code":"g3-science-l02","title":"خوراکی‌ها","page_start":13,"skill_codes":["g3-science-s01","g3-science-s02","g3-science-s03","g3-science-s04"]},
+    {"code":"g3-science-l03","title":"اندازه‌گیری مواد","page_start":23,"skill_codes":["g3-science-s01","g3-science-s02","g3-science-s03"]},
+    {"code":"g3-science-l04","title":"مواد اطراف ما","page_start":33,"skill_codes":["g3-science-s01","g3-science-s02","g3-science-s03"]},
+    {"code":"g3-science-l05","title":"آب، مادهٔ باارزش","page_start":45,"skill_codes":["g3-science-s01","g3-science-s02","g3-science-s03","g3-science-s04"]},
+    {"code":"g3-science-l06","title":"زندگی ما و آب","page_start":53,"skill_codes":["g3-science-s01","g3-science-s02","g3-science-s03","g3-science-s04"]},
+    {"code":"g3-science-l07","title":"نور و مشاهدهٔ اجسام","page_start":61,"skill_codes":["g3-science-s01","g3-science-s02","g3-science-s03","g3-science-s04"]},
+    {"code":"g3-science-l08","title":"جست‌وجو کنیم و بسازیم","page_start":71,"skill_codes":["g3-science-s01","g3-science-s02","g3-science-s03","g3-science-s04"]},
+    {"code":"g3-science-l09","title":"نیرو، همه‌جا (۱)","page_start":75,"skill_codes":["g3-science-s01","g3-science-s02","g3-science-s03"]},
+    {"code":"g3-science-l10","title":"نیرو، همه‌جا (۲)","page_start":85,"skill_codes":["g3-science-s01","g3-science-s02","g3-science-s03","g3-science-s04"]},
+    {"code":"g3-science-l11","title":"بکارید و ببینید","page_start":93,"skill_codes":["g3-science-s01","g3-science-s02","g3-science-s03","g3-science-s04"]},
+    {"code":"g3-science-l12","title":"هرکدام جای خود (۱)","page_start":103,"skill_codes":["g3-science-s01","g3-science-s02","g3-science-s03"]},
+    {"code":"g3-science-l13","title":"هرکدام جای خود (۲)","page_start":111,"skill_codes":["g3-science-s01","g3-science-s02","g3-science-s03","g3-science-s04"]},
+    {"code":"g3-science-l14","title":"از گذشته تا آینده","page_start":125,"skill_codes":["g3-science-s01","g3-science-s02","g3-science-s03","g3-science-s04"]}
+  ],
+  "extraction_status":"structure_verified_local_official_pdf",
+  "skill_mapping_status":"draft_for_teacher_review"
+}

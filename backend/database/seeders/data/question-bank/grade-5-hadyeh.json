@@ -1,0 +1,34 @@
+{
+  "grade":5,
+  "subject":"هدیه‌های آسمان",
+  "subject_source_url":"http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/14/C502.pdf",
+  "objectives_source_url":"https://www.roshd.ir/Portals/15/PDF/ebtedaee%20.pdf",
+  "book_metadata":{"title":"هدیه‌های آسمان پنجم دبستان","edition_year":1405,"official_code":"C502","local_path":"docs/book/grade-05/book-14992-C502.pdf"},
+  "skills":[
+    {"code":"g5-hadyeh-s01","title":"شناخت خدا، قرآن و مفاهیم دینی","source_page":8},
+    {"code":"g5-hadyeh-s02","title":"عبادت، احکام و عمل به آموخته‌ها","source_page":8},
+    {"code":"g5-hadyeh-s03","title":"اندیشیدن و گفت‌وگو دربارهٔ پیام درس","source_page":8},
+    {"code":"g5-hadyeh-s04","title":"اخلاق، مسئولیت و زندگی اجتماعی","source_page":8}
+  ],
+  "chapters":[
+    {"code":"g5-hadyeh-l01","title":"دسته گلی از آسمان","page_start":10,"skill_codes":["g5-hadyeh-s01","g5-hadyeh-s03"]},
+    {"code":"g5-hadyeh-l02","title":"تنها او","page_start":16,"skill_codes":["g5-hadyeh-s01","g5-hadyeh-s03"]},
+    {"code":"g5-hadyeh-l03","title":"درس آزاد","page_start":22,"skill_codes":["g5-hadyeh-s03","g5-hadyeh-s04"]},
+    {"code":"g5-hadyeh-l04","title":"از نوزاد بپرسید!","page_start":28,"skill_codes":["g5-hadyeh-s01","g5-hadyeh-s03"]},
+    {"code":"g5-hadyeh-l05","title":"گل صد برگ","page_start":33,"skill_codes":["g5-hadyeh-s01","g5-hadyeh-s03"]},
+    {"code":"g5-hadyeh-l06","title":"مال مردم","page_start":42,"skill_codes":["g5-hadyeh-s02","g5-hadyeh-s04"]},
+    {"code":"g5-hadyeh-l07","title":"رنگین‌کمان جمعه","page_start":48,"skill_codes":["g5-hadyeh-s01","g5-hadyeh-s03"]},
+    {"code":"g5-hadyeh-l08","title":"دو نامه","page_start":57,"skill_codes":["g5-hadyeh-s03","g5-hadyeh-s04"]},
+    {"code":"g5-hadyeh-l09","title":"یک جهان جشن!","page_start":63,"skill_codes":["g5-hadyeh-s01","g5-hadyeh-s04"]},
+    {"code":"g5-hadyeh-l10","title":"در ساحل دجله","page_start":72,"skill_codes":["g5-hadyeh-s01","g5-hadyeh-s03"]},
+    {"code":"g5-hadyeh-l11","title":"سرو سربلند سامرا","page_start":79,"skill_codes":["g5-hadyeh-s01","g5-hadyeh-s03"]},
+    {"code":"g5-hadyeh-l12","title":"خورشید پشت ابر","page_start":85,"skill_codes":["g5-hadyeh-s01","g5-hadyeh-s03"]},
+    {"code":"g5-hadyeh-l13","title":"کوچک‌های بزرگ!","page_start":93,"skill_codes":["g5-hadyeh-s03","g5-hadyeh-s04"]},
+    {"code":"g5-hadyeh-l14","title":"نمایش واقعی","page_start":99,"skill_codes":["g5-hadyeh-s03","g5-hadyeh-s04"]},
+    {"code":"g5-hadyeh-l15","title":"این داستان را دو بار باید خواند","page_start":106,"skill_codes":["g5-hadyeh-s01","g5-hadyeh-s03"]},
+    {"code":"g5-hadyeh-l16","title":"روزنامه‌های دیواری","page_start":116,"skill_codes":["g5-hadyeh-s03","g5-hadyeh-s04"]},
+    {"code":"g5-hadyeh-l17","title":"اینها و آنها","page_start":123,"skill_codes":["g5-hadyeh-s03","g5-hadyeh-s04"]}
+  ],
+  "extraction_status":"structure_verified_local_official_pdf",
+  "skill_mapping_status":"draft_for_teacher_review"
+}

@@ -1,0 +1,21 @@
+{
+  "grade":6,
+  "subject":"تفکر و پژوهش",
+  "subject_source_url":"http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/16/C612.pdf",
+  "objectives_source_url":"https://www.roshd.ir/Portals/15/PDF/ebtedaee%20.pdf",
+  "book_metadata":{"title":"تفکر و پژوهش ششم دبستان","edition_year":1405,"official_code":"C612","local_path":"docs/book/grade-06/book-14191-C612.pdf"},
+  "skills":[
+    {"code":"g6-thinking-s01","title":"انتخاب، تصمیم‌گیری و مسئولیت‌پذیری","source_page":5},
+    {"code":"g6-thinking-s02","title":"پرسش‌گری، پژوهش و جمع‌آوری اطلاعات","source_page":6},
+    {"code":"g6-thinking-s03","title":"نظام‌مندی، تحلیل و استدلال","source_page":6},
+    {"code":"g6-thinking-s04","title":"هویت، ارزش و گفت‌وگوی اخلاقی","source_page":7}
+  ],
+  "chapters":[
+    {"code":"g6-thinking-l01","title":"انتخاب، تصمیم‌گیری و مسئولیت‌پذیری","page_start":9,"skill_codes":["g6-thinking-s01","g6-thinking-s03","g6-thinking-s04"]},
+    {"code":"g6-thinking-l02","title":"پروژهٔ پژوهشی","page_start":29,"skill_codes":["g6-thinking-s02","g6-thinking-s03","g6-thinking-s04"]},
+    {"code":"g6-thinking-l03","title":"نظام‌مندی","page_start":59,"skill_codes":["g6-thinking-s02","g6-thinking-s03"]},
+    {"code":"g6-thinking-l04","title":"هویت و ارزش","page_start":77,"skill_codes":["g6-thinking-s01","g6-thinking-s03","g6-thinking-s04"]}
+  ],
+  "extraction_status":"structure_verified_local_official_pdf",
+  "skill_mapping_status":"draft_for_teacher_review"
+}

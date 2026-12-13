@@ -1,0 +1,1045 @@
+{
+  "grade": 4,
+  "subject": "هنر",
+  "status": "draft",
+  "assessment_mode": "activity_practice",
+  "source_url": "http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/12/C419.pdf",
+  "questions": [
+    {
+      "concept_key": "g4-art-s01-q01",
+      "skill_code": "g4-art-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در درس مشاهده و بیان هنری در فعالیت درسی کدام گزینه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "توجه و مشاهده‌ی دقیق"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به دستور فعالیت"
+          },
+          {
+            "id": "c",
+            "text": "انجام کار بدون فکر و بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مهارت «مشاهده و بیان هنری» با تمرین آگاهانه و رفتار درست تقویت می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        11,
+        12
+      ]
+    },
+    {
+      "concept_key": "g4-art-s01-q02",
+      "skill_code": "g4-art-s01",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مهارت «مشاهده و بیان هنری»، توجه به دستور فعالیت و بازبینی نتیجه اهمیت دارد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "توجه به فرایند و بررسی نتیجه، یادگیری را عمیق‌تر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        12,
+        13
+      ]
+    },
+    {
+      "concept_key": "g4-art-s01-q03",
+      "skill_code": "g4-art-s01",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیشرفت در «مشاهده و بیان هنری» باید با ______ و دقت تمرین کنیم."
+      },
+      "answer_spec": {
+        "text": "تلاش"
+      },
+      "explanation": "تلاش پیوسته و دقت، پایه‌ی پیشرفت در مهارت است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        13,
+        14
+      ]
+    },
+    {
+      "concept_key": "g4-art-s01-q04",
+      "skill_code": "g4-art-s01",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک نمونه از کاربرد مهارت «مشاهده و بیان هنری» در زندگی یا کلاس بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مرتبط",
+          "توضیح روشن",
+          "رعایت دستور فعالیت"
+        ]
+      },
+      "explanation": "پاسخ موقعیتی نشان می‌دهد دانش‌آموز مهارت را به عمل پیوند داده است.",
+      "difficulty": 1,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        14,
+        15
+      ]
+    },
+    {
+      "concept_key": "g4-art-s01-q05",
+      "skill_code": "g4-art-s01",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "مراحل انجام یک فعالیت در مهارت «مشاهده و بیان هنری» را مرتب کن.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "فهمیدن هدف فعالیت"
+          },
+          {
+            "id": "o2",
+            "text": "انتخاب ابزار یا روش مناسب"
+          },
+          {
+            "id": "o3",
+            "text": "انجام فعالیت"
+          },
+          {
+            "id": "o4",
+            "text": "بررسی و اصلاح نتیجه"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "هر فعالیت یادگیری با هدف‌گذاری، اجرا و بازبینی کامل‌تر می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        10,
+        11
+      ]
+    },
+    {
+      "concept_key": "g4-art-s01-q06",
+      "skill_code": "g4-art-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در درس مشاهده و بیان هنری در فعالیت درسی کدام گزینه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "توجه و مشاهده‌ی دقیق"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به دستور فعالیت"
+          },
+          {
+            "id": "c",
+            "text": "انجام کار بدون فکر و بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مهارت «مشاهده و بیان هنری» با تمرین آگاهانه و رفتار درست تقویت می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        11,
+        12
+      ]
+    },
+    {
+      "concept_key": "g4-art-s01-q07",
+      "skill_code": "g4-art-s01",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مهارت «مشاهده و بیان هنری»، توجه به دستور فعالیت و بازبینی نتیجه اهمیت دارد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "توجه به فرایند و بررسی نتیجه، یادگیری را عمیق‌تر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        12,
+        13
+      ]
+    },
+    {
+      "concept_key": "g4-art-s01-q08",
+      "skill_code": "g4-art-s01",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیشرفت در «مشاهده و بیان هنری» باید با ______ و دقت تمرین کنیم."
+      },
+      "answer_spec": {
+        "text": "تلاش"
+      },
+      "explanation": "تلاش پیوسته و دقت، پایه‌ی پیشرفت در مهارت است.",
+      "difficulty": 2,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        13,
+        14
+      ]
+    },
+    {
+      "concept_key": "g4-art-s01-q09",
+      "skill_code": "g4-art-s01",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک نمونه از کاربرد مهارت «مشاهده و بیان هنری» در زندگی یا کلاس بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مرتبط",
+          "توضیح روشن",
+          "رعایت دستور فعالیت"
+        ]
+      },
+      "explanation": "پاسخ موقعیتی نشان می‌دهد دانش‌آموز مهارت را به عمل پیوند داده است.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        14,
+        15
+      ]
+    },
+    {
+      "concept_key": "g4-art-s01-q10",
+      "skill_code": "g4-art-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در درس مشاهده و بیان هنری در فعالیت درسی کدام گزینه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "توجه و مشاهده‌ی دقیق"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به دستور فعالیت"
+          },
+          {
+            "id": "c",
+            "text": "انجام کار بدون فکر و بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مهارت «مشاهده و بیان هنری» با تمرین آگاهانه و رفتار درست تقویت می‌شود.",
+      "difficulty": 2,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        10,
+        11
+      ]
+    },
+    {
+      "concept_key": "g4-art-s02-q01",
+      "skill_code": "g4-art-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در درس رنگ، شکل و ترکیب‌بندی در فعالیت درسی کدام گزینه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "توجه و مشاهده‌ی دقیق"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به دستور فعالیت"
+          },
+          {
+            "id": "c",
+            "text": "انجام کار بدون فکر و بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مهارت «رنگ، شکل و ترکیب‌بندی» با تمرین آگاهانه و رفتار درست تقویت می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        29,
+        30
+      ]
+    },
+    {
+      "concept_key": "g4-art-s02-q02",
+      "skill_code": "g4-art-s02",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مهارت «رنگ، شکل و ترکیب‌بندی»، توجه به دستور فعالیت و بازبینی نتیجه اهمیت دارد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "توجه به فرایند و بررسی نتیجه، یادگیری را عمیق‌تر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        30,
+        31
+      ]
+    },
+    {
+      "concept_key": "g4-art-s02-q03",
+      "skill_code": "g4-art-s02",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیشرفت در «رنگ، شکل و ترکیب‌بندی» باید با ______ و دقت تمرین کنیم."
+      },
+      "answer_spec": {
+        "text": "تلاش"
+      },
+      "explanation": "تلاش پیوسته و دقت، پایه‌ی پیشرفت در مهارت است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        31,
+        32
+      ]
+    },
+    {
+      "concept_key": "g4-art-s02-q04",
+      "skill_code": "g4-art-s02",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک نمونه از کاربرد مهارت «رنگ، شکل و ترکیب‌بندی» در زندگی یا کلاس بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مرتبط",
+          "توضیح روشن",
+          "رعایت دستور فعالیت"
+        ]
+      },
+      "explanation": "پاسخ موقعیتی نشان می‌دهد دانش‌آموز مهارت را به عمل پیوند داده است.",
+      "difficulty": 1,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        32,
+        33
+      ]
+    },
+    {
+      "concept_key": "g4-art-s02-q05",
+      "skill_code": "g4-art-s02",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "مراحل انجام یک فعالیت در مهارت «رنگ، شکل و ترکیب‌بندی» را مرتب کن.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "فهمیدن هدف فعالیت"
+          },
+          {
+            "id": "o2",
+            "text": "انتخاب ابزار یا روش مناسب"
+          },
+          {
+            "id": "o3",
+            "text": "انجام فعالیت"
+          },
+          {
+            "id": "o4",
+            "text": "بررسی و اصلاح نتیجه"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "هر فعالیت یادگیری با هدف‌گذاری، اجرا و بازبینی کامل‌تر می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        28,
+        29
+      ]
+    },
+    {
+      "concept_key": "g4-art-s02-q06",
+      "skill_code": "g4-art-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در درس رنگ، شکل و ترکیب‌بندی در فعالیت درسی کدام گزینه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "توجه و مشاهده‌ی دقیق"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به دستور فعالیت"
+          },
+          {
+            "id": "c",
+            "text": "انجام کار بدون فکر و بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مهارت «رنگ، شکل و ترکیب‌بندی» با تمرین آگاهانه و رفتار درست تقویت می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        29,
+        30
+      ]
+    },
+    {
+      "concept_key": "g4-art-s02-q07",
+      "skill_code": "g4-art-s02",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مهارت «رنگ، شکل و ترکیب‌بندی»، توجه به دستور فعالیت و بازبینی نتیجه اهمیت دارد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "توجه به فرایند و بررسی نتیجه، یادگیری را عمیق‌تر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        30,
+        31
+      ]
+    },
+    {
+      "concept_key": "g4-art-s02-q08",
+      "skill_code": "g4-art-s02",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیشرفت در «رنگ، شکل و ترکیب‌بندی» باید با ______ و دقت تمرین کنیم."
+      },
+      "answer_spec": {
+        "text": "تلاش"
+      },
+      "explanation": "تلاش پیوسته و دقت، پایه‌ی پیشرفت در مهارت است.",
+      "difficulty": 2,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        31,
+        32
+      ]
+    },
+    {
+      "concept_key": "g4-art-s02-q09",
+      "skill_code": "g4-art-s02",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک نمونه از کاربرد مهارت «رنگ، شکل و ترکیب‌بندی» در زندگی یا کلاس بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مرتبط",
+          "توضیح روشن",
+          "رعایت دستور فعالیت"
+        ]
+      },
+      "explanation": "پاسخ موقعیتی نشان می‌دهد دانش‌آموز مهارت را به عمل پیوند داده است.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        32,
+        33
+      ]
+    },
+    {
+      "concept_key": "g4-art-s02-q10",
+      "skill_code": "g4-art-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در درس رنگ، شکل و ترکیب‌بندی در فعالیت درسی کدام گزینه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "توجه و مشاهده‌ی دقیق"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به دستور فعالیت"
+          },
+          {
+            "id": "c",
+            "text": "انجام کار بدون فکر و بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مهارت «رنگ، شکل و ترکیب‌بندی» با تمرین آگاهانه و رفتار درست تقویت می‌شود.",
+      "difficulty": 2,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        28,
+        29
+      ]
+    },
+    {
+      "concept_key": "g4-art-s03-q01",
+      "skill_code": "g4-art-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در درس ساخت و کاردستی در فعالیت درسی کدام گزینه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "توجه و مشاهده‌ی دقیق"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به دستور فعالیت"
+          },
+          {
+            "id": "c",
+            "text": "انجام کار بدون فکر و بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مهارت «ساخت و کاردستی» با تمرین آگاهانه و رفتار درست تقویت می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        47,
+        48
+      ]
+    },
+    {
+      "concept_key": "g4-art-s03-q02",
+      "skill_code": "g4-art-s03",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مهارت «ساخت و کاردستی»، توجه به دستور فعالیت و بازبینی نتیجه اهمیت دارد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "توجه به فرایند و بررسی نتیجه، یادگیری را عمیق‌تر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        48,
+        49
+      ]
+    },
+    {
+      "concept_key": "g4-art-s03-q03",
+      "skill_code": "g4-art-s03",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیشرفت در «ساخت و کاردستی» باید با ______ و دقت تمرین کنیم."
+      },
+      "answer_spec": {
+        "text": "تلاش"
+      },
+      "explanation": "تلاش پیوسته و دقت، پایه‌ی پیشرفت در مهارت است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        49,
+        50
+      ]
+    },
+    {
+      "concept_key": "g4-art-s03-q04",
+      "skill_code": "g4-art-s03",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک نمونه از کاربرد مهارت «ساخت و کاردستی» در زندگی یا کلاس بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مرتبط",
+          "توضیح روشن",
+          "رعایت دستور فعالیت"
+        ]
+      },
+      "explanation": "پاسخ موقعیتی نشان می‌دهد دانش‌آموز مهارت را به عمل پیوند داده است.",
+      "difficulty": 1,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        50,
+        51
+      ]
+    },
+    {
+      "concept_key": "g4-art-s03-q05",
+      "skill_code": "g4-art-s03",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "مراحل انجام یک فعالیت در مهارت «ساخت و کاردستی» را مرتب کن.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "فهمیدن هدف فعالیت"
+          },
+          {
+            "id": "o2",
+            "text": "انتخاب ابزار یا روش مناسب"
+          },
+          {
+            "id": "o3",
+            "text": "انجام فعالیت"
+          },
+          {
+            "id": "o4",
+            "text": "بررسی و اصلاح نتیجه"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "هر فعالیت یادگیری با هدف‌گذاری، اجرا و بازبینی کامل‌تر می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        46,
+        47
+      ]
+    },
+    {
+      "concept_key": "g4-art-s03-q06",
+      "skill_code": "g4-art-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در درس ساخت و کاردستی در فعالیت درسی کدام گزینه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "توجه و مشاهده‌ی دقیق"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به دستور فعالیت"
+          },
+          {
+            "id": "c",
+            "text": "انجام کار بدون فکر و بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مهارت «ساخت و کاردستی» با تمرین آگاهانه و رفتار درست تقویت می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        47,
+        48
+      ]
+    },
+    {
+      "concept_key": "g4-art-s03-q07",
+      "skill_code": "g4-art-s03",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مهارت «ساخت و کاردستی»، توجه به دستور فعالیت و بازبینی نتیجه اهمیت دارد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "توجه به فرایند و بررسی نتیجه، یادگیری را عمیق‌تر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        48,
+        49
+      ]
+    },
+    {
+      "concept_key": "g4-art-s03-q08",
+      "skill_code": "g4-art-s03",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیشرفت در «ساخت و کاردستی» باید با ______ و دقت تمرین کنیم."
+      },
+      "answer_spec": {
+        "text": "تلاش"
+      },
+      "explanation": "تلاش پیوسته و دقت، پایه‌ی پیشرفت در مهارت است.",
+      "difficulty": 2,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        49,
+        50
+      ]
+    },
+    {
+      "concept_key": "g4-art-s03-q09",
+      "skill_code": "g4-art-s03",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک نمونه از کاربرد مهارت «ساخت و کاردستی» در زندگی یا کلاس بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مرتبط",
+          "توضیح روشن",
+          "رعایت دستور فعالیت"
+        ]
+      },
+      "explanation": "پاسخ موقعیتی نشان می‌دهد دانش‌آموز مهارت را به عمل پیوند داده است.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        50,
+        51
+      ]
+    },
+    {
+      "concept_key": "g4-art-s03-q10",
+      "skill_code": "g4-art-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در درس ساخت و کاردستی در فعالیت درسی کدام گزینه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "توجه و مشاهده‌ی دقیق"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به دستور فعالیت"
+          },
+          {
+            "id": "c",
+            "text": "انجام کار بدون فکر و بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مهارت «ساخت و کاردستی» با تمرین آگاهانه و رفتار درست تقویت می‌شود.",
+      "difficulty": 2,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        46,
+        47
+      ]
+    },
+    {
+      "concept_key": "g4-art-s04-q01",
+      "skill_code": "g4-art-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در درس هنر و فرهنگ ایرانی در فعالیت درسی کدام گزینه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "توجه و مشاهده‌ی دقیق"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به دستور فعالیت"
+          },
+          {
+            "id": "c",
+            "text": "انجام کار بدون فکر و بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مهارت «هنر و فرهنگ ایرانی» با تمرین آگاهانه و رفتار درست تقویت می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        65,
+        66
+      ]
+    },
+    {
+      "concept_key": "g4-art-s04-q02",
+      "skill_code": "g4-art-s04",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مهارت «هنر و فرهنگ ایرانی»، توجه به دستور فعالیت و بازبینی نتیجه اهمیت دارد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "توجه به فرایند و بررسی نتیجه، یادگیری را عمیق‌تر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        66,
+        67
+      ]
+    },
+    {
+      "concept_key": "g4-art-s04-q03",
+      "skill_code": "g4-art-s04",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیشرفت در «هنر و فرهنگ ایرانی» باید با ______ و دقت تمرین کنیم."
+      },
+      "answer_spec": {
+        "text": "تلاش"
+      },
+      "explanation": "تلاش پیوسته و دقت، پایه‌ی پیشرفت در مهارت است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        67,
+        68
+      ]
+    },
+    {
+      "concept_key": "g4-art-s04-q04",
+      "skill_code": "g4-art-s04",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک نمونه از کاربرد مهارت «هنر و فرهنگ ایرانی» در زندگی یا کلاس بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مرتبط",
+          "توضیح روشن",
+          "رعایت دستور فعالیت"
+        ]
+      },
+      "explanation": "پاسخ موقعیتی نشان می‌دهد دانش‌آموز مهارت را به عمل پیوند داده است.",
+      "difficulty": 1,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        68,
+        69
+      ]
+    },
+    {
+      "concept_key": "g4-art-s04-q05",
+      "skill_code": "g4-art-s04",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "مراحل انجام یک فعالیت در مهارت «هنر و فرهنگ ایرانی» را مرتب کن.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "فهمیدن هدف فعالیت"
+          },
+          {
+            "id": "o2",
+            "text": "انتخاب ابزار یا روش مناسب"
+          },
+          {
+            "id": "o3",
+            "text": "انجام فعالیت"
+          },
+          {
+            "id": "o4",
+            "text": "بررسی و اصلاح نتیجه"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "هر فعالیت یادگیری با هدف‌گذاری، اجرا و بازبینی کامل‌تر می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        64,
+        65
+      ]
+    },
+    {
+      "concept_key": "g4-art-s04-q06",
+      "skill_code": "g4-art-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در درس هنر و فرهنگ ایرانی در فعالیت درسی کدام گزینه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "توجه و مشاهده‌ی دقیق"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به دستور فعالیت"
+          },
+          {
+            "id": "c",
+            "text": "انجام کار بدون فکر و بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مهارت «هنر و فرهنگ ایرانی» با تمرین آگاهانه و رفتار درست تقویت می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        65,
+        66
+      ]
+    },
+    {
+      "concept_key": "g4-art-s04-q07",
+      "skill_code": "g4-art-s04",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مهارت «هنر و فرهنگ ایرانی»، توجه به دستور فعالیت و بازبینی نتیجه اهمیت دارد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "توجه به فرایند و بررسی نتیجه، یادگیری را عمیق‌تر می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        66,
+        67
+      ]
+    },
+    {
+      "concept_key": "g4-art-s04-q08",
+      "skill_code": "g4-art-s04",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیشرفت در «هنر و فرهنگ ایرانی» باید با ______ و دقت تمرین کنیم."
+      },
+      "answer_spec": {
+        "text": "تلاش"
+      },
+      "explanation": "تلاش پیوسته و دقت، پایه‌ی پیشرفت در مهارت است.",
+      "difficulty": 2,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        67,
+        68
+      ]
+    },
+    {
+      "concept_key": "g4-art-s04-q09",
+      "skill_code": "g4-art-s04",
+      "kind": "short_answer",
+      "prompt": {
+        "text": "یک نمونه از کاربرد مهارت «هنر و فرهنگ ایرانی» در زندگی یا کلاس بنویس."
+      },
+      "answer_spec": {
+        "rubric": [
+          "مثال مرتبط",
+          "توضیح روشن",
+          "رعایت دستور فعالیت"
+        ]
+      },
+      "explanation": "پاسخ موقعیتی نشان می‌دهد دانش‌آموز مهارت را به عمل پیوند داده است.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        68,
+        69
+      ]
+    },
+    {
+      "concept_key": "g4-art-s04-q10",
+      "skill_code": "g4-art-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در درس هنر و فرهنگ ایرانی در فعالیت درسی کدام گزینه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "توجه و مشاهده‌ی دقیق"
+          },
+          {
+            "id": "b",
+            "text": "بی‌توجهی به دستور فعالیت"
+          },
+          {
+            "id": "c",
+            "text": "انجام کار بدون فکر و بررسی"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مهارت «هنر و فرهنگ ایرانی» با تمرین آگاهانه و رفتار درست تقویت می‌شود.",
+      "difficulty": 2,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        64,
+        65
+      ]
+    }
+  ]
+}

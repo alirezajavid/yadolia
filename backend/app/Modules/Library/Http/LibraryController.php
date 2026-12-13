@@ -63,19 +63,19 @@ final class LibraryController
             'published' => 'nullable|boolean',
         ]);
         $q = DB::table('textbooks as b')
-            ->leftJoin('textbook_subjects as bs', 'bs.textbook_id', '=', 'b.id')
-            ->leftJoin('subjects as s', 's.id', '=', 'bs.subject_id')
+            ->leftJoin('subjects as s', 's.id', '=', 'b.subject_id')
             ->leftJoin('grades as g', 'g.id', '=', 's.grade_id')
-            ->leftJoin('education_tracks as t', 't.id', '=', 'bs.track_id')
+            ->leftJoin('textbook_tracks as bt', 'bt.textbook_id', '=', 'b.id')
+            ->leftJoin('education_tracks as t', 't.id', '=', 'bt.track_id')
             ->leftJoin('education_groups as eg', 'eg.id', '=', 't.group_id')
             ->leftJoin('education_branches as eb', 'eb.id', '=', 'eg.branch_id')
             ->leftJoin('education_stages as es', 'es.id', '=', 'g.stage_id');
         if ($actor->role !== Role::Admin) {
-            $q->whereNotNull('bs.subject_id')->where(fn (Builder $classified) => $classified->where('g.level', '<', 10)->orWhereNotNull('bs.track_id'));
+            $q->whereNotNull('b.subject_id')->where(fn (Builder $classified) => $classified->where('g.level', '<', 10)->orWhereNotNull('bt.track_id'));
             $q->where('b.published', true);
             $this->scope($q, $actor);
         }
-        foreach (['grade_id' => 'g.id', 'subject_id' => 's.id', 'track_id' => 'bs.track_id', 'edition' => 'b.edition'] as $key => $column) {
+        foreach (['grade_id' => 'g.id', 'subject_id' => 's.id', 'track_id' => 'bt.track_id', 'edition' => 'b.edition'] as $key => $column) {
             if (isset($data[$key])) {
                 $q->where($column, $data[$key]);
             }
@@ -94,7 +94,7 @@ final class LibraryController
             });
         }
 
-        $columns = ['b.id', 'b.title', 'b.official_code', 'b.edition', 'b.source_url', 'b.storage_path', 'b.published', 'g.id as grade_id', 'g.title as grade_title', 's.id as subject_id', 's.title as subject_title', 'bs.track_id', 't.title as track_title', 'eg.title as group_title', 'eb.title as branch_title', 'es.title as stage_title'];
+        $columns = ['b.id', 'b.title', 'b.official_code', 'b.edition', 'b.source_url', 'b.storage_path', 'b.published', 'g.id as grade_id', 'g.title as grade_title', 's.id as subject_id', 's.title as subject_title', 'bt.track_id', 't.title as track_title', 'eg.title as group_title', 'eb.title as branch_title', 'es.title as stage_title'];
         if ($actor->role === Role::Admin) {
             $columns[] = 'b.source_metadata';
         }
@@ -144,10 +144,11 @@ final class LibraryController
         return response()->json(['message' => 'کتاب حذف شد.']);
     }
 
-    public function read(Request $request, int $book): Response
+    public function read(Request $request, int|string $book): Response
     {
         $actor = IdentityContext::from($request);
-        $record = $this->accessibleBook($actor, $book);
+        // Laravel route parameters arrive as strings even when constrained by whereNumber().
+        $record = $this->accessibleBook($actor, (int) $book);
         $path = $this->localPdfPath($record->storage_path);
         if ($path !== null) {
             $filename = basename($path);
@@ -155,6 +156,8 @@ final class LibraryController
             return response()->file($path, [
                 'Content-Disposition' => 'inline; filename="'.$filename.'"',
                 'Content-Type' => 'application/pdf',
+                'X-Content-Type-Options' => 'nosniff',
+                'Accept-Ranges' => 'bytes',
             ]);
         }
 
@@ -178,53 +181,48 @@ final class LibraryController
             'source_url' => 'required|url:http,https|max:2048',
             'storage_path' => ['nullable', 'string', 'max:255', 'regex:/^docs\\/book\\/[A-Za-z0-9._\\/-]+\\.pdf$/D'],
             'published' => 'sometimes|boolean',
-            'placements' => 'required|array|min:1',
-            'placements.*.subject_id' => 'required|integer|exists:subjects,id',
-            'placements.*.track_id' => 'nullable|integer|exists:education_tracks,id',
+            'placements' => 'required|array|size:1',
+            'placements.0.subject_id' => 'required|integer|exists:subjects,id',
+            'placements.0.track_ids' => 'nullable|array',
+            'placements.0.track_ids.*' => 'integer|exists:education_tracks,id',
+            'placements.0.track_id' => 'nullable|integer|exists:education_tracks,id',
         ]);
     }
 
     private function normalizePlacements(array $placements): array
     {
-        $normalized = [];
-        $seen = [];
-        foreach ($placements as $placement) {
-            $subject = DB::table('subjects as s')
-                ->join('grades as g', 'g.id', '=', 's.grade_id')
-                ->where('s.id', $placement['subject_id'])
-                ->select('s.id', 's.grade_id', 'g.level', 'g.stage_id')
+        abort_if(count($placements) !== 1, 422, 'هر کتاب فقط باید به یک درس از یک پایه متصل باشد.');
+        $placement = $placements[0];
+        $subject = DB::table('subjects as s')
+            ->join('grades as g', 'g.id', '=', 's.grade_id')
+            ->where('s.id', $placement['subject_id'])
+            ->select('s.id', 's.grade_id', 'g.level', 'g.stage_id')
+            ->first();
+        abort_unless($subject, 422, 'درس انتخاب‌شده معتبر نیست.');
+
+        $trackIds = array_values(array_unique(array_map('intval', $placement['track_ids'] ?? [])));
+        if (isset($placement['track_id']) && $placement['track_id'] !== null && $placement['track_id'] !== '') {
+            $trackIds[] = (int) $placement['track_id'];
+            $trackIds = array_values(array_unique($trackIds));
+        }
+        if ($subject->level >= 10 && $trackIds === []) {
+            abort(422, 'برای کتاب‌های متوسطه دوم، تعیین رشته الزامی است.');
+        }
+        if ($subject->level < 10 && $trackIds !== []) {
+            abort(422, 'برای پایه‌های قبل از متوسطه دوم، رشته نباید تعیین شود.');
+        }
+        foreach ($trackIds as $trackId) {
+            $track = DB::table('education_tracks as et')
+                ->join('education_groups as eg', 'eg.id', '=', 'et.group_id')
+                ->join('education_branches as eb', 'eb.id', '=', 'eg.branch_id')
+                ->where('et.id', $trackId)
+                ->select('et.id', 'eb.stage_id')
                 ->first();
-            abort_unless($subject, 422, 'درس انتخاب‌شده معتبر نیست.');
-
-            $trackId = isset($placement['track_id']) && $placement['track_id'] !== '' ? (int) $placement['track_id'] : null;
-            if ($subject->level >= 10 && $trackId === null) {
-                abort(422, 'برای کتاب‌های متوسطه دوم، تعیین رشته الزامی است.');
-            }
-            if ($subject->level < 10 && $trackId !== null) {
-                abort(422, 'برای پایه‌های قبل از متوسطه دوم، رشته نباید تعیین شود.');
-            }
-            if ($trackId !== null) {
-                $track = DB::table('education_tracks as et')
-                    ->join('education_groups as eg', 'eg.id', '=', 'et.group_id')
-                    ->join('education_branches as eb', 'eb.id', '=', 'eg.branch_id')
-                    ->where('et.id', $trackId)
-                    ->select('et.id', 'eb.stage_id')
-                    ->first();
-                abort_unless($track && (int) $track->stage_id === (int) $subject->stage_id, 422, 'رشته با پایه انتخاب‌شده سازگار نیست.');
-                abort_unless(DB::table('grade_track_subjects')->where('track_id', $trackId)->where('subject_id', $subject->id)->exists(), 422, 'این درس در رشته انتخاب‌شده تعریف نشده است.');
-            }
-
-            $key = $subject->id.':'.($trackId ?? 'none');
-            if (isset($seen[$key])) {
-                continue;
-            }
-            $seen[$key] = true;
-            $normalized[] = ['subject_id' => (int) $subject->id, 'track_id' => $trackId];
+            abort_unless($track && (int) $track->stage_id === (int) $subject->stage_id, 422, 'رشته با پایه انتخاب‌شده سازگار نیست.');
+            abort_unless(DB::table('grade_track_subjects')->where('track_id', $trackId)->where('subject_id', $subject->id)->exists(), 422, 'این درس در رشته انتخاب‌شده تعریف نشده است.');
         }
 
-        abort_if($normalized === [], 422, 'حداقل یک تخصیص درسی لازم است.');
-
-        return $normalized;
+        return [['subject_id' => (int) $subject->id, 'track_ids' => $trackIds]];
     }
 
     private function writeBook(array $data, array $placements, ?int $id = null): int
@@ -234,6 +232,7 @@ final class LibraryController
             abort_unless($system, 422, 'نظام آموزشی ایران یافت نشد.');
             $fields = [
                 'system_id' => $system,
+                'subject_id' => $placements[0]['subject_id'],
                 'official_code' => trim($data['official_code']),
                 'edition' => trim($data['edition']),
                 'title' => trim($data['title']),
@@ -249,13 +248,9 @@ final class LibraryController
                 DB::table('textbooks')->where('id', $id)->update($fields);
             }
 
-            DB::table('textbook_subjects')->where('textbook_id', $id)->delete();
-            foreach ($placements as $placement) {
-                DB::table('textbook_subjects')->insert([
-                    'textbook_id' => $id,
-                    'subject_id' => $placement['subject_id'],
-                    'track_id' => $placement['track_id'],
-                ]);
+            DB::table('textbook_tracks')->where('textbook_id', $id)->delete();
+            foreach ($placements[0]['track_ids'] as $trackId) {
+                DB::table('textbook_tracks')->insert(['textbook_id' => $id, 'track_id' => $trackId]);
             }
 
             return $id;
@@ -266,35 +261,41 @@ final class LibraryController
     {
         $record = DB::table('textbooks')->where('id', $book)->first();
         abort_unless($record, 404);
-        $placements = DB::table('textbook_subjects as bs')
-            ->join('subjects as s', 's.id', '=', 'bs.subject_id')
+        $placements = DB::table('textbooks as b')
+            ->join('subjects as s', 's.id', '=', 'b.subject_id')
             ->join('grades as g', 'g.id', '=', 's.grade_id')
-            ->leftJoin('education_tracks as t', 't.id', '=', 'bs.track_id')
-            ->where('bs.textbook_id', $book)
-            ->select('s.id as subject_id', 's.title as subject_title', 'g.id as grade_id', 'g.title as grade_title', 'g.level', 'g.stage_id', 'bs.track_id', 't.title as track_title')
+            ->leftJoin('textbook_tracks as bt', 'bt.textbook_id', '=', 'b.id')
+            ->leftJoin('education_tracks as t', 't.id', '=', 'bt.track_id')
+            ->where('b.id', $book)
+            ->select('s.id as subject_id', 's.title as subject_title', 'g.id as grade_id', 'g.title as grade_title', 'g.level', 'g.stage_id', 'bt.track_id', 't.title as track_title')
             ->orderBy('g.level')->orderBy('s.title')->orderBy('t.title')->get()->map(fn (object $placement): array => (array) $placement)->all();
+
+        if ($placements === []) {
+            $subject = DB::table('subjects as s')->join('grades as g', 'g.id', '=', 's.grade_id')->where('s.id', $record->subject_id)
+                ->select('s.id as subject_id', 's.title as subject_title', 'g.id as grade_id', 'g.title as grade_title', 'g.level', 'g.stage_id')
+                ->first();
+            $placements = $subject ? [(array) $subject + ['track_id' => null, 'track_title' => null]] : [];
+        }
 
         return [...(array) $record, 'study_url' => $this->studyUrl($request, $record), 'placements' => $placements];
     }
 
     private function studyUrl(Request $request, object $book): string
     {
-        if (! empty($book->storage_path)) {
-            return url('/api/v1/'.(string) $request->route('role').'/library/'.$book->id.'/read');
-        }
-
-        return (string) $book->source_url;
+        // Always use the authenticated reader endpoint. It serves the local PDF
+        // when available and falls back to the official source URL otherwise.
+        return url('/api/v1/'.(string) $request->route('role').'/library/'.$book->id.'/read');
     }
 
     private function accessibleBook(IdentityContext $actor, int $book): object
     {
         $q = DB::table('textbooks as b')
-            ->leftJoin('textbook_subjects as bs', 'bs.textbook_id', '=', 'b.id')
-            ->leftJoin('subjects as s', 's.id', '=', 'bs.subject_id')
+            ->leftJoin('subjects as s', 's.id', '=', 'b.subject_id')
             ->leftJoin('grades as g', 'g.id', '=', 's.grade_id')
+            ->leftJoin('textbook_tracks as bt', 'bt.textbook_id', '=', 'b.id')
             ->where('b.id', $book);
         if ($actor->role !== Role::Admin) {
-            $q->whereNotNull('bs.subject_id')->where(fn (Builder $classified) => $classified->where('g.level', '<', 10)->orWhereNotNull('bs.track_id'));
+            $q->whereNotNull('b.subject_id')->where(fn (Builder $classified) => $classified->where('g.level', '<', 10)->orWhereNotNull('bt.track_id'));
             $q->where('b.published', true);
             $this->scope($q, $actor);
         }
@@ -309,14 +310,27 @@ final class LibraryController
         if (! $storagePath) {
             return null;
         }
-        $root = dirname(base_path());
-        $allowed = realpath($root.'/docs/book');
-        $candidate = realpath($root.'/'.ltrim($storagePath, '/'));
-        if (! $allowed || ! $candidate || ! is_file($candidate) || ! str_starts_with($candidate, $allowed.DIRECTORY_SEPARATOR)) {
+        $relative = preg_replace('#^/?docs/book/#', '', $storagePath);
+        if (! is_string($relative) || $relative === '') {
             return null;
         }
 
-        return $candidate;
+        // Releases expose the persistent book directory through current/docs/book.
+        // The second root keeps old installations working while that symlink is
+        // being repaired, without allowing arbitrary paths outside the book store.
+        $roots = [
+            dirname(base_path()).'/docs/book',
+            dirname(dirname(base_path())).'/shared/book',
+        ];
+        foreach ($roots as $root) {
+            $allowed = realpath($root);
+            $candidate = realpath($root.'/'.$relative);
+            if ($allowed && $candidate && is_file($candidate) && str_starts_with($candidate, $allowed.DIRECTORY_SEPARATOR)) {
+                return $candidate;
+            }
+        }
+
+        return null;
     }
 
     public function removeGrade(Request $request, int $book, int $grade): JsonResponse
@@ -324,9 +338,11 @@ final class LibraryController
         IdentityContext::from($request)->allow(Role::Admin);
         DB::transaction(function () use ($book, $grade): void {
             abort_unless(DB::table('textbooks')->where('id', $book)->lockForUpdate()->exists(), 404);
-            $removed = DB::table('textbook_subjects')->where('textbook_id', $book)
-                ->whereIn('subject_id', DB::table('subjects')->where('grade_id', $grade)->select('id'))->delete();
+            $removed = DB::table('textbooks')->where('id', $book)
+                ->whereIn('subject_id', DB::table('subjects')->where('grade_id', $grade)->select('id'))
+                ->update(['subject_id' => null]);
             abort_unless($removed > 0, 404);
+            DB::table('textbook_tracks')->where('textbook_id', $book)->delete();
         });
 
         return response()->json(['message' => 'کتاب از پایه حذف شد.']);
@@ -335,22 +351,18 @@ final class LibraryController
     public function moveGrade(Request $request, int $book, int $grade): JsonResponse
     {
         IdentityContext::from($request)->allow(Role::Admin);
-        $data = $request->validate(['grade_id' => 'required|integer|exists:grades,id']);
+        $data = $request->validate(['grade_id' => 'required|integer|exists:grades,id', 'subject_id' => 'required|integer|exists:subjects,id']);
         abort_if((int) $data['grade_id'] === $grade, 422);
-        DB::transaction(function () use ($book, $grade, $data): void {
+        DB::transaction(function () use ($book, $data): void {
             $record = DB::table('textbooks')->where('id', $book)->lockForUpdate()->first();
             abort_unless($record, 404);
             $target = DB::table('grades')->where('id', $data['grade_id'])->first();
-            $removed = DB::table('textbook_subjects')->where('textbook_id', $book)
-                ->whereIn('subject_id', DB::table('subjects')->where('grade_id', $grade)->select('id'))->delete();
-            abort_unless($removed > 0, 404);
-            if (! DB::table('textbook_subjects')->where('textbook_id', $book)->whereIn('subject_id', DB::table('subjects')->where('grade_id', $target->id)->select('id'))->exists()) {
-                DB::table('subjects')->insertOrIgnore(['grade_id' => $target->id, 'title' => $record->title]);
-                $subject = DB::table('subjects')->where('grade_id', $target->id)->where('title', $record->title)->value('id');
-                DB::table('textbook_subjects')->insert(['textbook_id' => $book, 'subject_id' => $subject, 'track_id' => null]);
-                if ($target->level >= 10) {
-                    DB::table('textbooks')->where('id', $book)->update(['published' => false]);
-                }
+            abort_unless($target, 422);
+            abort_unless((int) DB::table('subjects')->where('id', $data['subject_id'])->where('grade_id', $data['grade_id'])->exists(), 422);
+            DB::table('textbooks')->where('id', $book)->update(['subject_id' => $data['subject_id']]);
+            DB::table('textbook_tracks')->where('textbook_id', $book)->delete();
+            if ((int) $target->level >= 10) {
+                DB::table('textbooks')->where('id', $book)->update(['published' => false]);
             }
         });
 
@@ -364,8 +376,8 @@ final class LibraryController
             $q->whereExists(function (Builder $allowed) use ($school): void {
                 $allowed->selectRaw('1')->from('school_grades as sg')->where('sg.school_id', $school)->whereColumn('sg.grade_id', 'g.id')
                     ->where(function (Builder $tracks) use ($school): void {
-                        $tracks->whereNull('bs.track_id')->orWhereExists(function (Builder $offered) use ($school): void {
-                            $offered->selectRaw('1')->from('school_grade_tracks as sgt')->where('sgt.school_id', $school)->whereColumn('sgt.grade_id', 'g.id')->whereColumn('sgt.track_id', 'bs.track_id');
+                        $tracks->whereNull('bt.track_id')->orWhereExists(function (Builder $offered) use ($school): void {
+                            $offered->selectRaw('1')->from('school_grade_tracks as sgt')->where('sgt.school_id', $school)->whereColumn('sgt.grade_id', 'g.id')->whereColumn('sgt.track_id', 'bt.track_id');
                         });
                     });
             });
@@ -374,7 +386,7 @@ final class LibraryController
         }
         $q->whereExists(function (Builder $allowed) use ($actor, $school): void {
             $allowed->selectRaw('1')->from('classrooms as c')->where('c.school_id', $school)->where('c.state', 'active')->whereColumn('c.grade_id', 'g.id')
-                ->where(fn (Builder $track) => $track->whereNull('bs.track_id')->orWhereColumn('bs.track_id', 'c.track_id'));
+                ->where(fn (Builder $track) => $track->whereNull('bt.track_id')->orWhereColumn('bt.track_id', 'c.track_id'));
             if ($actor->role === Role::Teacher) {
                 $allowed->join('classroom_subjects as cs', 'cs.classroom_id', '=', 'c.id')->join('teacher_assignments as ta', 'ta.classroom_subject_id', '=', 'cs.id')
                     ->where('cs.school_id', $school)->where('ta.school_id', $school)->whereColumn('cs.subject_id', 's.id')

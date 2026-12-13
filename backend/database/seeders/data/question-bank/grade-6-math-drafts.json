@@ -1,0 +1,1029 @@
+{
+  "grade": 6,
+  "subject": "ریاضی",
+  "status": "draft",
+  "source_url": "https://126.roshd.ir/E6/Riazi.html",
+  "questions": [
+    {
+      "concept_key": "g6-math-ch01-s01-q01",
+      "skill_code": "g6-math-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام کسر با عدد مخلوط ۲ و ۱/۳ برابر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "۷/۳"
+          },
+          {
+            "id": "b",
+            "text": "۵/۳"
+          },
+          {
+            "id": "c",
+            "text": "۶/۳"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "دو واحد کامل برابر ۶/۳ است و با ۱/۳، کسر ۷/۳ ساخته می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        1,
+        18
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch01-s01-q02",
+      "skill_code": "g6-math-s01",
+      "kind": "true_false",
+      "prompt": {
+        "text": "برای مقایسه‌ی دو کسر، برابر بودن مخرج‌ها می‌تواند مقایسه را آسان کند."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "کسرهای هم‌مخرج را با مقایسه‌ی صورت‌ها آسان‌تر می‌سنجیم.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        6,
+        18
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch01-s01-q03",
+      "skill_code": "g6-math-s01",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "کسر ۱۲/۱۸ پس از ساده‌کردن برابر با ______ است."
+      },
+      "answer_spec": {
+        "text": "۲/۳"
+      },
+      "explanation": "صورت و مخرج را بر ۶ تقسیم می‌کنیم.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        6,
+        18
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch02-s01-q04",
+      "skill_code": "g6-math-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در عدد اعشاری ۳/۴۵، رقم ۴ در چه مرتبه‌ای است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "دهم"
+          },
+          {
+            "id": "b",
+            "text": "صدم"
+          },
+          {
+            "id": "c",
+            "text": "یکان"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "نخستین رقم پس از ممیز، رقم دهم است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        22,
+        36
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch02-s01-q05",
+      "skill_code": "g6-math-s01",
+      "kind": "true_false",
+      "prompt": {
+        "text": "۰/۷۰ و ۰/۷ دو عدد متفاوت‌اند."
+      },
+      "answer_spec": {
+        "value": false
+      },
+      "explanation": "صفرِ انتهایی ارزش عدد اعشاری را تغییر نمی‌دهد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        22,
+        36
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch02-s01-q06",
+      "skill_code": "g6-math-s01",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "حاصل ۲/۵ + ۱/۲ برابر ______ است."
+      },
+      "answer_spec": {
+        "text": "۳/۷"
+      },
+      "explanation": "با هم‌ردیف کردن ممیزها، دهم‌ها و یکان‌ها جمع می‌شوند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        26,
+        36
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch08-s01-q07",
+      "skill_code": "g6-math-s01",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "برای مقایسه‌ی دو عدد اعشاری چه مراحلی را انجام می‌دهیم؟",
+        "options": [
+          {
+            "id": "o1",
+            "text": "ممیزها را هم‌ردیف کن"
+          },
+          {
+            "id": "o2",
+            "text": "رقم‌های سمت چپ را مقایسه کن"
+          },
+          {
+            "id": "o3",
+            "text": "رقم‌های سمت راست را مقایسه کن"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      "explanation": "هم‌ردیف کردن ارزش مکانی، مقایسه را دقیق می‌کند.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        22,
+        36
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch04-s01-q08",
+      "skill_code": "g6-math-s01",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام عدد به ۵۰ نزدیک‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "۴۹"
+          },
+          {
+            "id": "b",
+            "text": "۴۴"
+          },
+          {
+            "id": "c",
+            "text": "۵۶"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "فاصله‌ی ۴۹ تا ۵۰ یک واحد است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        62,
+        76
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch08-s01-q09",
+      "skill_code": "g6-math-s01",
+      "kind": "true_false",
+      "prompt": {
+        "text": "عددهای صحیح می‌توانند در سمت چپ صفر روی محور نمایش داده شوند."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "عددهای منفی در سمت چپ صفر قرار می‌گیرند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        152,
+        160
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch08-s01-q10",
+      "skill_code": "g6-math-s01",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "حاصل ۳ − ۷ در عددهای صحیح برابر ______ است."
+      },
+      "answer_spec": {
+        "text": "−۴"
+      },
+      "explanation": "چهار واحد از صفر به سمت چپ قرار می‌گیریم.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        152,
+        160
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch03-s02-q01",
+      "skill_code": "g6-math-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "زاویه‌ی راست چند درجه است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "۹۰"
+          },
+          {
+            "id": "b",
+            "text": "۴۵"
+          },
+          {
+            "id": "c",
+            "text": "۱۸۰"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "زاویه‌ی راست ۹۰ درجه اندازه دارد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        52,
+        60
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch03-s02-q02",
+      "skill_code": "g6-math-s02",
+      "kind": "true_false",
+      "prompt": {
+        "text": "برای اندازه‌گیری زاویه از نقاله استفاده می‌کنیم."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "نقاله ابزار اندازه‌گیری زاویه است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        52,
+        60
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch03-s02-q03",
+      "skill_code": "g6-math-s02",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "هر ۱ متر برابر با ______ سانتی‌متر است."
+      },
+      "answer_spec": {
+        "text": "۱۰۰"
+      },
+      "explanation": "تبدیل واحد طول بر اساس رابطه‌ی استاندارد انجام می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        42,
+        50
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch07-s02-q04",
+      "skill_code": "g6-math-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "مساحت مستطیلی با طول ۸ و عرض ۳ چند واحد مربع است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "۲۴"
+          },
+          {
+            "id": "b",
+            "text": "۱۱"
+          },
+          {
+            "id": "c",
+            "text": "۲۲"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "مساحت مستطیل از ضرب طول در عرض به دست می‌آید.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        122,
+        130
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch07-s02-q05",
+      "skill_code": "g6-math-s02",
+      "kind": "true_false",
+      "prompt": {
+        "text": "حجم مکعبی با ضلع ۲ برابر ۶ است."
+      },
+      "answer_spec": {
+        "value": false
+      },
+      "explanation": "حجم مکعب ۲×۲×۲ یعنی ۸ واحد مکعب است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        132,
+        140
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch07-s02-q06",
+      "skill_code": "g6-math-s02",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "واحد مناسب برای اندازه‌گیری حجم یک بطری، ______ است."
+      },
+      "answer_spec": {
+        "text": "لیتر"
+      },
+      "explanation": "برای گنجایش مایعات از لیتر و میلی‌لیتر استفاده می‌کنیم.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        132,
+        140
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch08-s02-q07",
+      "skill_code": "g6-math-s02",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "برای پیدا کردن مختصات یک نقطه چه مراحلی داریم؟",
+        "options": [
+          {
+            "id": "o1",
+            "text": "عدد محور افقی را بخوان"
+          },
+          {
+            "id": "o2",
+            "text": "عدد محور عمودی را بخوان"
+          },
+          {
+            "id": "o3",
+            "text": "دو عدد را به صورت یک زوج مرتب بنویس"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      "explanation": "مختصات با ترتیب افقی و سپس عمودی نوشته می‌شود.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        142,
+        150
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch08-s02-q08",
+      "skill_code": "g6-math-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "نقطه‌ی (۳،۲) یعنی چه؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "۳ واحد افقی و ۲ واحد عمودی"
+          },
+          {
+            "id": "b",
+            "text": "۲ واحد افقی و ۳ واحد عمودی"
+          },
+          {
+            "id": "c",
+            "text": "۳ واحد از مبدأ در هر جهت"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "در زوج مرتب، عدد اول افقی و عدد دوم عمودی است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        142,
+        150
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch08-s02-q09",
+      "skill_code": "g6-math-s02",
+      "kind": "true_false",
+      "prompt": {
+        "text": "تقارن یعنی دو بخش شکل نسبت به خط تقارن مانند تصویر آینه‌ای باشند."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "خط تقارن شکل را به دو بخش هم‌شکل تقسیم می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        146,
+        150
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch03-s02-q10",
+      "skill_code": "g6-math-s02",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "کدام زاویه از زاویه‌ی راست کوچک‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "۴۵ درجه"
+          },
+          {
+            "id": "b",
+            "text": "۱۲۰ درجه"
+          },
+          {
+            "id": "c",
+            "text": "۱۸۰ درجه"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "۴۵ درجه از ۹۰ درجه کوچک‌تر است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        52,
+        60
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch05-s03-q01",
+      "skill_code": "g6-math-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "اگر نسبت مدادهای قرمز به آبی ۲ به ۳ باشد، در ۱۰ مداد چند مداد قرمز داریم؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "۴"
+          },
+          {
+            "id": "b",
+            "text": "۵"
+          },
+          {
+            "id": "c",
+            "text": "۶"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "نسبت کل ۵ قسمت است؛ دو قسمت از ۱۰، برابر ۴ می‌شود.",
+      "difficulty": 2,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        82,
+        94
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch05-s03-q02",
+      "skill_code": "g6-math-s03",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در تناسب، اگر هر دو مقدار را در یک عدد یکسان ضرب کنیم، نسبت تغییر نمی‌کند."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "ضرب هر دو جمله‌ی نسبت در عدد یکسان، نسبت هم‌ارز می‌سازد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        82,
+        90
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch05-s03-q03",
+      "skill_code": "g6-math-s03",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "۲۵ درصدِ ۱۰۰ برابر با ______ است."
+      },
+      "answer_spec": {
+        "text": "۲۵"
+      },
+      "explanation": "درصد یعنی تعداد قسمت‌ها از صد قسمت.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        96,
+        100
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch05-s03-q04",
+      "skill_code": "g6-math-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "اگر کالایی ۲۰۰ هزار تومان باشد، ۱۰ درصد تخفیف آن چند تومان است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "۲۰ هزار"
+          },
+          {
+            "id": "b",
+            "text": "۱۰ هزار"
+          },
+          {
+            "id": "c",
+            "text": "۱۸۰ هزار"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "ده درصد ۲۰۰ هزار تومان، ۲۰ هزار تومان است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        96,
+        100
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch06-s03-q05",
+      "skill_code": "g6-math-s03",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در نمودار ستونی، ارتفاع ستون می‌تواند تعداد داده‌ها را نشان دهد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "ارتفاع ستون با مقدار داده ارتباط دارد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        102,
+        110
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch06-s03-q06",
+      "skill_code": "g6-math-s03",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای شناخت نظر چند نفر، ابتدا داده‌ها را ______ می‌کنیم."
+      },
+      "answer_spec": {
+        "text": "جمع‌آوری"
+      },
+      "explanation": "بدون داده، ساختن جدول یا نمودار ممکن نیست.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        102,
+        110
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch06-s03-q07",
+      "skill_code": "g6-math-s03",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "مراحل ساخت نمودار را مرتب کنید.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "داده‌ها را جمع کن"
+          },
+          {
+            "id": "o2",
+            "text": "داده‌ها را دسته‌بندی کن"
+          },
+          {
+            "id": "o3",
+            "text": "تعداد هر دسته را مشخص کن"
+          },
+          {
+            "id": "o4",
+            "text": "نمودار را رسم کن"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "explanation": "نمودار بر پایه‌ی داده‌های مرتب و شمارش‌شده ساخته می‌شود.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        102,
+        110
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch06-s03-q08",
+      "skill_code": "g6-math-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "در پرتاب یک تاس سالم، احتمال آمدن عدد ۷ چگونه است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "غیرممکن"
+          },
+          {
+            "id": "b",
+            "text": "حتمی"
+          },
+          {
+            "id": "c",
+            "text": "ممکن"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "روی تاس معمولی عدد ۷ وجود ندارد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        112,
+        120
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch06-s03-q09",
+      "skill_code": "g6-math-s03",
+      "kind": "true_false",
+      "prompt": {
+        "text": "احتمال یک رویداد حتمی برابر یک است."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "رویداد حتمی در همه‌ی حالت‌ها رخ می‌دهد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        112,
+        120
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch05-s03-q10",
+      "skill_code": "g6-math-s03",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "اگر ۳ دفتر ۴۵ هزار تومان باشد، قیمت هر دفتر چقدر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "۱۵ هزار تومان"
+          },
+          {
+            "id": "b",
+            "text": "۱۲ هزار تومان"
+          },
+          {
+            "id": "c",
+            "text": "۴۸ هزار تومان"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "۴۵ هزار را بر ۳ تقسیم می‌کنیم.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        86,
+        94
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch01-s04-q01",
+      "skill_code": "g6-math-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "برای حل مسئله‌ی «سه‌چهارم ۲۰» کدام راه مناسب است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "۲۰ را به ۴ قسمت برابر تقسیم و ۳ قسمت را برداریم"
+          },
+          {
+            "id": "b",
+            "text": "۲۰ را با ۴ جمع کنیم"
+          },
+          {
+            "id": "c",
+            "text": "۲۰ را بر ۳ ضرب کنیم"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "کسر سه‌چهارم یعنی سه قسمت از چهار قسمت برابر.",
+      "difficulty": 2,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        1,
+        18
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch02-s04-q02",
+      "skill_code": "g6-math-s04",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در محاسبه‌ی اعشاری، هم‌ردیف کردن ممیزها به کاهش خطا کمک می‌کند."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "هم‌ردیفی ارزش مکانی را حفظ می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        22,
+        36
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch03-s04-q03",
+      "skill_code": "g6-math-s04",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای اندازه‌گیری دقیق زاویه باید مرکز نقاله روی ______ زاویه قرار گیرد."
+      },
+      "answer_spec": {
+        "text": "رأس"
+      },
+      "explanation": "قرار گرفتن مرکز روی رأس، اندازه‌گیری درست را ممکن می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        52,
+        60
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch04-s04-q04",
+      "skill_code": "g6-math-s04",
+      "kind": "sequencing",
+      "prompt": {
+        "text": "برای گرد کردن عدد ۳۶۷ به نزدیک‌ترین دهگان چه کنیم؟",
+        "options": [
+          {
+            "id": "o1",
+            "text": "رقم یکان را نگاه کن"
+          },
+          {
+            "id": "o2",
+            "text": "اگر ۵ یا بیشتر بود دهگان را یکی زیاد کن"
+          },
+          {
+            "id": "o3",
+            "text": "رقم یکان را صفر کن"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      "explanation": "رقم یکان تعیین می‌کند دهگان تغییر کند یا نه.",
+      "difficulty": 2,
+      "expected_time_ms": 60000,
+      "source_pages": [
+        62,
+        70
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch04-s04-q05",
+      "skill_code": "g6-math-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "عدد ۷۴۲ با گرد کردن به نزدیک‌ترین صدگان تقریباً چند می‌شود؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "۷۰۰"
+          },
+          {
+            "id": "b",
+            "text": "۷۴۰"
+          },
+          {
+            "id": "c",
+            "text": "۸۰۰"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "رقم دهگان ۴ است؛ پس به ۷۰۰ گرد می‌شود.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        66,
+        76
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch05-s04-q06",
+      "skill_code": "g6-math-s04",
+      "kind": "true_false",
+      "prompt": {
+        "text": "در مسئله‌ی درصد، تشخیص کل و جزء پیش از محاسبه مهم است."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "شناخت رابطه‌ی کل و جزء راه انتخاب عملیات را روشن می‌کند.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        96,
+        100
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch06-s04-q07",
+      "skill_code": "g6-math-s04",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "برای پیش‌بینی نتیجه‌ی یک آزمایش تصادفی، می‌توان احتمال را با ______ بررسی کرد."
+      },
+      "answer_spec": {
+        "text": "آزمایش"
+      },
+      "explanation": "تکرار آزمایش، احتمال تجربی را نشان می‌دهد.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        112,
+        120
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch07-s04-q08",
+      "skill_code": "g6-math-s04",
+      "kind": "multiple_choice",
+      "prompt": {
+        "text": "برای مقایسه‌ی حجم دو جعبه‌ی نامنظم کدام راه مناسب‌تر است؟",
+        "options": [
+          {
+            "id": "a",
+            "text": "استفاده از واحدهای یکسان"
+          },
+          {
+            "id": "b",
+            "text": "فقط نگاه کردن"
+          },
+          {
+            "id": "c",
+            "text": "مقایسه‌ی رنگ جعبه‌ها"
+          }
+        ]
+      },
+      "answer_spec": {
+        "optionIds": [
+          "a"
+        ]
+      },
+      "explanation": "واحد یکسان مقایسه‌ی عادلانه ایجاد می‌کند.",
+      "difficulty": 2,
+      "expected_time_ms": 45000,
+      "source_pages": [
+        122,
+        140
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch08-s04-q09",
+      "skill_code": "g6-math-s04",
+      "kind": "true_false",
+      "prompt": {
+        "text": "روی محور اعداد، عدد بزرگ‌تر همیشه در سمت راست عدد کوچک‌تر قرار می‌گیرد."
+      },
+      "answer_spec": {
+        "value": true
+      },
+      "explanation": "ترتیب عددها روی محور از چپ به راست افزایشی است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        152,
+        160
+      ]
+    },
+    {
+      "concept_key": "g6-math-ch08-s04-q10",
+      "skill_code": "g6-math-s04",
+      "kind": "fill_in_blank",
+      "prompt": {
+        "text": "در هر مسئله، پاسخ نهایی را باید با ______ مسئله بررسی کنیم."
+      },
+      "answer_spec": {
+        "text": "صورت"
+      },
+      "explanation": "بررسی با صورت مسئله نشان می‌دهد پاسخ به خواسته مربوط است.",
+      "difficulty": 1,
+      "expected_time_ms": 30000,
+      "source_pages": [
+        142,
+        160
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "grade": 2,
+  "grade_title": "پایه دوم ابتدایی",
+  "curriculum_objectives_url": "https://www.roshd.ir/Portals/15/PDF/ebtedaee%20.pdf",
+  "subjects": [
+    {"title": "آموزش قرآن", "source_url": "https://126.roshd.ir/000-C8-12bdd.pdf?fileticket=YqumJGSIp_k%3D&mid=467&tabid=92"},
+    {"title": "هدیه‌های آسمان", "source_url": "https://126.roshd.ir/E2/HediyehayeAseman.html", "source_status": "verified_official_page"},
+    {"title": "فارسی", "source_url": "https://126.roshd.ir/E2/Farsi.html"},
+    {"title": "نگارش فارسی", "source_url": "https://126.roshd.ir/E2/Farsi.html", "source_status": "shared_page_verify_book_workbook"},
+    {"title": "ریاضی", "source_url": "https://126.roshd.ir/E2/Riazi.html"},
+    {"title": "علوم تجربی", "source_url": "https://126.roshd.ir/E2/Oloum.html"},
+    {"title": "هنر", "source_url": "https://126.roshd.ir/E2/Honar.html", "source_status": "official_page_no_pdf_listed"},
+    {"title": "تربیت بدنی", "source_url": "https://126.roshd.ir/E2/TarbiatBadani.html", "source_status": "official_page_no_pdf_listed"}
+  ]
+}

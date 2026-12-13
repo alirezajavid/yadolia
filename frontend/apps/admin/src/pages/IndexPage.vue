@@ -8,6 +8,7 @@ import SchoolAdministration from '@/components/SchoolAdministration.vue';
 import UserAdministration from '@/components/UserAdministration.vue';
 import GameBuilder from '@/components/GameBuilder.vue';
 import QuestionBank from '@/components/QuestionBank.vue';
+import SkillManagement from '@/components/SkillManagement.vue';
 import loginBackground from '@/assets/admin-login-iran.webp';
 import { api, useSessionStore } from '@/stores/session';
 import { activateRelease, fetchReleaseNotice, type ReleaseNotice } from '@yadolia/runtime-config';
@@ -98,6 +99,7 @@ onUnmounted(() => { window.removeEventListener('beforeinstallprompt', handleInst
         <UserAdministration v-if="section === 'users'" />
         <SchoolAdministration v-else-if="['schools','plans','school-requests','subjects'].includes(section)" :key="section" />
         <CurriculumEditor v-if="section === 'education-systems'" />
+        <SkillManagement v-if="section === 'skills'" />
         <QuestionBank v-if="section === 'questions'" global />
         <GameBuilder v-if="section === 'games'" global />
         <q-card v-if="section === 'account' && accountPage === 'profile'" flat bordered class="q-pa-md">

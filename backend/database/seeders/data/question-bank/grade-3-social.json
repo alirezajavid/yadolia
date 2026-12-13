@@ -1,0 +1,113 @@
+{
+  "grade": 3,
+  "subject": "مطالعات اجتماعی",
+  "subject_source_url": "http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/10/C307.pdf",
+  "book_metadata": {
+    "title": "مطالعات اجتماعی سوم دبستان",
+    "edition_year": 1405,
+    "official_code": "C307",
+    "local_path": "docs/book/grade-03/book-14161-C307.pdf"
+  },
+  "assessment_note": "سؤال‌ها بر پایه‌ی فصل‌های هفت‌گانه‌ی کتاب و با ترکیب دانشی، موقعیتی، گفت‌وگویی و فعالیتی طراحی شده‌اند.",
+  "skills": [
+    {
+      "code": "g3-social-s01",
+      "title": "شناخت خود، رشد و تفاوت‌های فردی",
+      "source_page": 7
+    },
+    {
+      "code": "g3-social-s02",
+      "title": "خانواده، همکاری و مسئولیت",
+      "source_page": 7
+    },
+    {
+      "code": "g3-social-s03",
+      "title": "نیازها، منابع و مصرف درست",
+      "source_page": 7
+    },
+    {
+      "code": "g3-social-s04",
+      "title": "خانه، مدرسه، مکان‌یابی و ایمنی",
+      "source_page": 7
+    }
+  ],
+  "chapters": [
+    {
+      "code": "g3-social-ch01",
+      "title": "من بزرگ‌تر می‌شوم",
+      "page_start": 2,
+      "skill_codes": [
+        "g3-social-s01",
+        "g3-social-s02",
+        "g3-social-s03",
+        "g3-social-s04"
+      ]
+    },
+    {
+      "code": "g3-social-ch02",
+      "title": "خانواده",
+      "page_start": 16,
+      "skill_codes": [
+        "g3-social-s01",
+        "g3-social-s02",
+        "g3-social-s03",
+        "g3-social-s04"
+      ]
+    },
+    {
+      "code": "g3-social-ch03",
+      "title": "همکاری در خانواده",
+      "page_start": 30,
+      "skill_codes": [
+        "g3-social-s01",
+        "g3-social-s02",
+        "g3-social-s03",
+        "g3-social-s04"
+      ]
+    },
+    {
+      "code": "g3-social-ch04",
+      "title": "نیازهای خانواده",
+      "page_start": 38,
+      "skill_codes": [
+        "g3-social-s01",
+        "g3-social-s02",
+        "g3-social-s03",
+        "g3-social-s04"
+      ]
+    },
+    {
+      "code": "g3-social-ch05",
+      "title": "خانه‌ی ما",
+      "page_start": 56,
+      "skill_codes": [
+        "g3-social-s01",
+        "g3-social-s02",
+        "g3-social-s03",
+        "g3-social-s04"
+      ]
+    },
+    {
+      "code": "g3-social-ch06",
+      "title": "مدرسه‌ی ما",
+      "page_start": 72,
+      "skill_codes": [
+        "g3-social-s01",
+        "g3-social-s02",
+        "g3-social-s03",
+        "g3-social-s04"
+      ]
+    },
+    {
+      "code": "g3-social-ch07",
+      "title": "از خانه تا مدرسه",
+      "page_start": 82,
+      "skill_codes": [
+        "g3-social-s01",
+        "g3-social-s02",
+        "g3-social-s03",
+        "g3-social-s04"
+      ]
+    }
+  ]
+}

@@ -7,12 +7,14 @@ import { api, useSessionStore } from '@/stores/session';
 type Title = { id: string; title: string; code?: string; locale?: string };
 type Version = Title & { version: number; published_at: string | null };
 type Node = Title & { kind: string; parent_id: string | null; skill_version_id: string | null };
+type Grade = { id: number; level: number; title: string };
+type Subject = { id: number; grade_id: number; title: string };
 
 const session = useSessionStore();
 const route = useRoute();
 const router = useRouter();
 const versionForm = ref(false), editVersion = ref(''), nodeForm = ref(false), editNode = ref('');
-const systems = ref<Title[]>([]), versions = ref<Version[]>([]), nodes = ref<Node[]>([]);
+const systems = ref<Title[]>([]), versions = ref<Version[]>([]), nodes = ref<Node[]>([]), grades = ref<Grade[]>([]), subjects = ref<Subject[]>([]);
 const system = ref(''), version = ref(''), versionTitle = ref(''), nodeTitle = ref(''), kind = ref('grade'), parent = ref(''), stableCode = ref(''), expected = ref<number | null>(null), skillId = ref('');
 const error = ref(''), message = ref('');
 
@@ -31,7 +33,7 @@ const parents = computed(() => nodes.value.filter((item) => allowed[kind.value]?
 
 function path(node: Node): string { const parentNode = nodes.value.find((item) => item.id === node.parent_id); return parentNode ? `${path(parentNode)} / ${node.title}` : node.title; }
 async function run(action: () => Promise<void>) { if (session.busy) return; session.busy = true; error.value = ''; message.value = ''; try { await action(); } catch (e) { error.value = e instanceof ApiError ? e.message : 'ارتباط با سامانه برقرار نشد.'; } finally { session.busy = false; } }
-async function load() { systems.value = await collectPages<Title>(api, 'education-systems'); await sync(); }
+async function load() { systems.value = await collectPages<Title>(api, 'education-systems'); grades.value = await api<Grade[]>('grades'); subjects.value = (await Promise.all(grades.value.map((grade) => api<Subject[]>(`grades/${grade.id}/subjects`)))).flat(); await sync(); }
 async function sync() { system.value = typeof route.params.id === 'string' && route.path.includes('/versions') ? route.params.id : ''; version.value = ''; versions.value = []; nodes.value = []; versionForm.value = false; nodeForm.value = false; if (system.value) { await loadVersions(); if (typeof route.params.version === 'string') { version.value = route.params.version; await loadNodes(); } } }
 watch(() => route.fullPath, () => void run(sync));
 let initialized = false;
@@ -40,12 +42,25 @@ async function loadVersions() { versions.value = await collectPages<Version>(api
 function selectSystem(id: string) { void router.push(`/education-systems/${id}/versions`); }
 async function loadNodes() { nodes.value = await collectPages<Node>(api, `curriculum-versions/${version.value}/nodes`); }
 function selectVersion(id: string) { void router.push(`/education-systems/${system.value}/versions/${id}/nodes`); }
+function subjectForParent(parentId: string): number | null {
+  let current = nodes.value.find((item) => item.id === parentId);
+  while (current) {
+    if (current.kind === 'subject') {
+      const gradeNode = nodes.value.find((item) => item.id === current?.parent_id && item.kind === 'grade');
+      const grade = grades.value.find((item) => item.title === gradeNode?.title);
+      const subject = subjects.value.find((item) => item.grade_id === grade?.id && item.title === current?.title);
+      return subject?.id || null;
+    }
+    current = nodes.value.find((item) => item.id === current?.parent_id);
+  }
+  return null;
+}
 function createVersion() { void run(async () => { await api(`education-systems/${system.value}/versions${editVersion.value ? `/${editVersion.value}` : ''}`, editVersion.value ? 'PATCH' : 'POST', { title: versionTitle.value }); versionTitle.value = ''; versionForm.value = false; editVersion.value = ''; await loadVersions(); message.value = 'نسخه برنامه درسی ذخیره شد.'; }); }
 function deleteVersion(id: string) { if (window.confirm('پیش‌نویس خالی حذف شود؟')) void run(async () => { await api(`education-systems/${system.value}/versions/${id}`, 'DELETE'); await loadVersions(); }); }
 function deleteNode(id: string) { if (window.confirm('گره حذف شود؟')) void run(async () => { await api(`curriculum-versions/${version.value}/nodes/${id}`, 'DELETE'); await loadNodes(); }); }
 function createNode() { void run(async () => {
   if (editNode.value) { await api(`curriculum-versions/${version.value}/nodes/${editNode.value}`, 'PATCH', { title: nodeTitle.value }); editNode.value = ''; nodeForm.value = false; await loadNodes(); return; }
-  if (isSkill.value && !skillId.value) { const skill = await api<{ id: string }>(`education-systems/${system.value}/skills`, 'POST', { stable_code: stableCode.value, title: nodeTitle.value, expected_time_ms: expected.value == null || String(expected.value) === '' ? null : Number(expected.value) * 1000 }); skillId.value = skill.id; }
+  if (isSkill.value && !skillId.value) { const subjectId = subjectForParent(parent.value); if (!subjectId) throw new Error('والد مهارت به یک درس معتبر متصل نیست.'); const skill = await api<{ id: string }>(`education-systems/${system.value}/skills`, 'POST', { stable_code: stableCode.value, subject_id: subjectId, title: nodeTitle.value, expected_time_ms: expected.value == null || String(expected.value) === '' ? null : Number(expected.value) * 1000 }); skillId.value = skill.id; }
   await api(`curriculum-versions/${version.value}/nodes`, 'POST', { kind: kind.value, title: nodeTitle.value, parent_id: parent.value || null, skill_version_id: isSkill.value ? skillId.value : null, position: nodes.value.length });
   skillId.value = ''; nodeForm.value = false; nodeTitle.value = ''; stableCode.value = ''; expected.value = null; await loadNodes(); message.value = 'گره آموزشی ثبت شد.';
 }); }
