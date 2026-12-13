@@ -22,7 +22,13 @@ return new class extends Migration
 
         if (Schema::hasTable('questions') && ! Schema::hasColumn('questions', 'subject_id')) {
             Schema::table('questions', function (Blueprint $table): void {
-                $table->foreignId('subject_id')->nullable()->after('system_id')->constrained('subjects');
+                $table->foreignId('subject_id')->nullable()->constrained('subjects');
+            });
+        }
+
+        if (Schema::hasTable('questions') && ! Schema::hasColumn('questions', 'system_id')) {
+            Schema::table('questions', function (Blueprint $table): void {
+                $table->foreignId('system_id')->nullable()->constrained('education_systems');
             });
         }
 
@@ -65,8 +71,9 @@ return new class extends Migration
                 )
                 INNER JOIN skill_versions AS sv ON sv.id = qvs.skill_version_id
                 INNER JOIN skills AS s ON s.id = sv.skill_id
-                SET q.subject_id = s.subject_id
-                WHERE q.subject_id IS NULL
+                SET q.system_id = COALESCE(q.system_id, s.system_id),
+                    q.subject_id = COALESCE(q.subject_id, s.subject_id)
+                WHERE (q.system_id IS NULL OR q.subject_id IS NULL)
                     AND s.subject_id IS NOT NULL
             SQL);
         }
@@ -74,18 +81,8 @@ return new class extends Migration
 
     public function down(): void
     {
-        if (Schema::hasTable('questions') && Schema::hasColumn('questions', 'subject_id')) {
-            Schema::table('questions', function (Blueprint $table): void {
-                $table->dropForeign(['subject_id']);
-                $table->dropColumn('subject_id');
-            });
-        }
-
-        if (Schema::hasTable('skills') && Schema::hasColumn('skills', 'subject_id')) {
-            Schema::table('skills', function (Blueprint $table): void {
-                $table->dropForeign(['subject_id']);
-                $table->dropColumn('subject_id');
-            });
-        }
+        // This compatibility migration may be a no-op on installations that
+        // already received the consolidated baseline columns. Keep rollback
+        // non-destructive rather than removing those baseline columns.
     }
 };
