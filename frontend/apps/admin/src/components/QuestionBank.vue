@@ -17,7 +17,11 @@ const route=useRoute();
 const conceptKey=ref<string|null>(null);
 const form=computed(()=>route.path.endsWith('/new')||route.path.endsWith('/edit'));
 const revise=ref('');
-const columns=[{name:'title',label:'متن سؤال',field:'title',align:'right' as const},{name:'grade_title',label:'پایه تحصیلی',field:'grade_title',align:'right' as const},{name:'subject_title',label:'درس',field:'subject_title',align:'right' as const},{name:'version',label:'نسخه',field:'version',align:'right' as const},{name:'kind',label:'نوع سؤال',field:'kind',align:'right' as const},{name:'actions',label:'عملیات',field:'id',align:'center' as const}];
+// Quasar's align classes are logical in RTL; use the opposite value for
+// columns that must be physically left-aligned, matching school management.
+const physicalLeftFields = new Set(['version']);
+const tableAlign = (name: string) => physicalLeftFields.has(name) ? 'right' as const : 'left' as const;
+const columns=[{name:'title',label:'متن سؤال',field:'title',align:tableAlign('title')},{name:'grade_title',label:'پایه تحصیلی',field:'grade_title',align:tableAlign('grade_title')},{name:'subject_title',label:'درس',field:'subject_title',align:tableAlign('subject_title')},{name:'version',label:'نسخه',field:'version',align:tableAlign('version')},{name:'kind',label:'نوع سؤال',field:'kind',align:tableAlign('kind')},{name:'actions',label:'عملیات',field:'id',align:tableAlign('actions')}];
 function remove(q:Question){if(window.confirm('پیش‌نویس حذف شود؟'))void run(async()=>{await api('questions/'+q.question_id+'/versions/'+q.id,'DELETE');await loadQuestions();});}
 async function fill() {
   revise.value=''; pending.value=null; originalSkills.value=[]; conceptKey.value=null; skill.value='';
@@ -95,6 +99,7 @@ function kindLabel(value:string){return kinds.find(item=>item.value===value)?.la
       <div class="col-12 col-md-4"><q-select :model-value="filterSubject" outlined clearable :options="filterSubjectOptions" option-label="title" option-value="id" emit-value map-options label="فیلتر درس" :disable="!filterGrade" @update:model-value="setFilterSubject" /></div>
     </div>
     <q-table v-if="!form" flat dense separator="cell" :rows="questions" :columns="columns" :pagination="{ rowsPerPage: 15 }" :rows-per-page-options="[15, 30, 50]" row-key="id">
+      <template #body-cell-version="p"><q-td :props="p"><span dir="ltr">{{ p.row.version }}</span></q-td></template>
       <template #body-cell-kind="p"><q-td :props="p">{{ kindLabel(p.row.kind) }}</q-td></template>
       <template #body-cell-actions="p"><q-td :props="p"><q-btn flat round dense color="primary" icon="edit" :to="'/questions/'+p.row.question_id+'/versions/'+p.row.id+'/edit'"><q-tooltip>ویرایش و ایجاد نسخه جدید</q-tooltip></q-btn><q-btn flat round dense color="negative" icon="delete_outline" :disable="!!p.row.published_at || session.busy" @click="remove(p.row)"><q-tooltip>حذف پیش‌نویس</q-tooltip></q-btn><q-btn v-if="!p.row.published_at" flat round dense color="primary" icon="publish" :disable="session.busy" @click="publish(p.row.question_id,p.row.id)"><q-tooltip>انتشار</q-tooltip></q-btn></q-td></template>
     </q-table>

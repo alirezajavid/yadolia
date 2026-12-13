@@ -155,6 +155,8 @@ final class LibraryController
             return response()->file($path, [
                 'Content-Disposition' => 'inline; filename="'.$filename.'"',
                 'Content-Type' => 'application/pdf',
+                'X-Content-Type-Options' => 'nosniff',
+                'Accept-Ranges' => 'bytes',
             ]);
         }
 
@@ -279,11 +281,9 @@ final class LibraryController
 
     private function studyUrl(Request $request, object $book): string
     {
-        if (! empty($book->storage_path)) {
-            return url('/api/v1/'.(string) $request->route('role').'/library/'.$book->id.'/read');
-        }
-
-        return (string) $book->source_url;
+        // Always use the authenticated reader endpoint. It serves the local PDF
+        // when available and falls back to the official source URL otherwise.
+        return url('/api/v1/'.(string) $request->route('role').'/library/'.$book->id.'/read');
     }
 
     private function accessibleBook(IdentityContext $actor, int $book): object
@@ -309,14 +309,27 @@ final class LibraryController
         if (! $storagePath) {
             return null;
         }
-        $root = dirname(base_path());
-        $allowed = realpath($root.'/docs/book');
-        $candidate = realpath($root.'/'.ltrim($storagePath, '/'));
-        if (! $allowed || ! $candidate || ! is_file($candidate) || ! str_starts_with($candidate, $allowed.DIRECTORY_SEPARATOR)) {
+        $relative = preg_replace('#^/?docs/book/#', '', $storagePath);
+        if (! is_string($relative) || $relative === '') {
             return null;
         }
 
-        return $candidate;
+        // Releases expose the persistent book directory through current/docs/book.
+        // The second root keeps old installations working while that symlink is
+        // being repaired, without allowing arbitrary paths outside the book store.
+        $roots = [
+            dirname(base_path()).'/docs/book',
+            dirname(dirname(base_path())).'/shared/book',
+        ];
+        foreach ($roots as $root) {
+            $allowed = realpath($root);
+            $candidate = realpath($root.'/'.$relative);
+            if ($allowed && $candidate && is_file($candidate) && str_starts_with($candidate, $allowed.DIRECTORY_SEPARATOR)) {
+                return $candidate;
+            }
+        }
+
+        return null;
     }
 
     public function removeGrade(Request $request, int $book, int $grade): JsonResponse

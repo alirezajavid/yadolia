@@ -67,6 +67,7 @@ final class CatalogController
             'grade_id' => 'nullable|integer|exists:grades,id',
             'subject_id' => 'nullable|integer|exists:subjects,id',
             'search' => 'nullable|string|max:120',
+            'per_page' => 'nullable|integer|min:1|max:100',
         ]);
 
         return response()->json($this->catalog->skills(IdentityContext::from($r), $data));

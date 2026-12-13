@@ -12,6 +12,7 @@ use Database\Seeders\IranTextbookSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
 uses(RefreshDatabase::class);
@@ -112,6 +113,41 @@ it('supports full administrator textbook CRUD with multiple books per subject', 
     $controller->destroy($deleteRequest, $bookId);
     expect(DB::table('textbooks')->where('id', $bookId)->exists())->toBeFalse()
         ->and(DB::table('textbooks')->where('id', $bookId)->exists())->toBeFalse();
+});
+
+it('streams a local textbook PDF from the persistent book directory', function (): void {
+    $this->seed([IranSchoolCatalogSeeder::class, IranEducationStructureSeeder::class]);
+    $subject = DB::table('subjects')->where('grade_id', DB::table('grades')->where('level', 1)->value('id'))->first();
+    $relative = 'docs/book/fixtures/read-'.bin2hex(random_bytes(6)).'.pdf';
+    $root = dirname(base_path()).'/docs/book';
+    $path = $root.'/fixtures/'.basename($relative);
+    mkdir(dirname($path), 0775, true);
+    file_put_contents($path, "%PDF-1.4\nfixture\n%%EOF\n");
+    $id = DB::table('textbooks')->insertGetId([
+        'system_id' => DB::table('education_systems')->where('code', 'ir')->value('id'),
+        'subject_id' => $subject->id,
+        'official_code' => 'read-fixture',
+        'edition' => '1405-1406',
+        'title' => 'کتاب آزمایشی PDF',
+        'source_url' => 'https://example.test/read-fixture.pdf',
+        'storage_path' => $relative,
+        'published' => true,
+    ]);
+    $request = Request::create('/api/v1/admin/library/'.$id.'/read');
+    $request->attributes->set(IdentityContext::class, new IdentityContext('1', Role::Admin, null, null));
+
+    try {
+        $response = app(LibraryController::class)->read($request, (int) $id);
+        expect($response)->toBeInstanceOf(BinaryFileResponse::class)
+            ->and($response->getStatusCode())->toBe(200)
+            ->and($response->headers->get('Content-Type'))->toContain('application/pdf')
+            ->and($response->getFile()->isFile())->toBeTrue();
+    } finally {
+        @unlink($path);
+        if (is_dir(dirname($path)) && dirname($path) !== $root) {
+            @rmdir(dirname($path));
+        }
+    }
 });
 
 it('does not allow non-administrators to mutate textbook metadata', function (): void {

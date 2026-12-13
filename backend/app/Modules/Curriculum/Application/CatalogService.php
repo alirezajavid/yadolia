@@ -92,7 +92,7 @@ final class CatalogService
             });
         }
 
-        return $query->paginate(50);
+        return $query->paginate((int) ($filters['per_page'] ?? 50));
     }
 
     public function updateSkill(IdentityContext $actor, string $skill, array $data): string
