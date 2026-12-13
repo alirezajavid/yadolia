@@ -167,3 +167,36 @@ it('does not allow non-administrators to mutate textbook metadata', function ():
 
     expect(fn () => app(LibraryController::class)->create($request))->toThrow(HttpException::class);
 });
+
+it('streams a local textbook PDF publicly without an authenticated session', function (): void {
+    $this->seed([IranSchoolCatalogSeeder::class, IranEducationStructureSeeder::class]);
+    $subject = DB::table('subjects')->where('grade_id', DB::table('grades')->where('level', 1)->value('id'))->first();
+    $relative = 'docs/book/fixtures/public-read-'.bin2hex(random_bytes(6)).'.pdf';
+    $root = dirname(base_path()).'/docs/book';
+    $path = $root.'/fixtures/'.basename($relative);
+    mkdir(dirname($path), 0775, true);
+    file_put_contents($path, "%PDF-1.4\npublic-fixture\n%%EOF\n");
+    $id = DB::table('textbooks')->insertGetId([
+        'system_id' => DB::table('education_systems')->where('code', 'ir')->value('id'),
+        'subject_id' => $subject->id,
+        'official_code' => 'public-read-fixture',
+        'edition' => '1405-1406',
+        'title' => 'کتاب عمومی آزمایشی',
+        'source_url' => 'https://example.test/public-read-fixture.pdf',
+        'storage_path' => $relative,
+        'published' => false,
+    ]);
+
+    try {
+        $response = app(LibraryController::class)->publicRead((string) $id);
+        expect($response)->toBeInstanceOf(BinaryFileResponse::class)
+            ->and($response->getStatusCode())->toBe(200)
+            ->and($response->headers->get('Content-Type'))->toContain('application/pdf')
+            ->and($response->getFile()->isFile())->toBeTrue();
+    } finally {
+        @unlink($path);
+        if (is_dir(dirname($path)) && dirname($path) !== $root) {
+            @rmdir(dirname($path));
+        }
+    }
+});

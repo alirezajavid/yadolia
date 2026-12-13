@@ -152,6 +152,20 @@ final class LibraryController
         $actor = IdentityContext::from($request);
         // Laravel route parameters arrive as strings even when constrained by whereNumber().
         $record = $this->accessibleBook($actor, (int) $book);
+
+        return $this->streamBook($record);
+    }
+
+    public function publicRead(int|string $book): Response
+    {
+        $record = DB::table('textbooks')->where('id', (int) $book)->first();
+        abort_unless($record, 404);
+
+        return $this->streamBook($record);
+    }
+
+    private function streamBook(object $record): Response
+    {
         $path = $this->localPdfPath($record->storage_path);
         if ($path !== null) {
             $filename = basename($path);
@@ -285,9 +299,9 @@ final class LibraryController
 
     private function studyUrl(Request $request, object $book): string
     {
-        // Always use the authenticated reader endpoint. It serves the local PDF
-        // when available and falls back to the official source URL otherwise.
-        return url('/api/v1/'.(string) $request->route('role').'/library/'.$book->id.'/read');
+        // Textbook PDFs are public educational resources. The endpoint serves the
+        // local PDF when available and falls back to the official source URL.
+        return url('/api/v1/public/library/'.$book->id.'/read');
     }
 
     private function accessibleBook(IdentityContext $actor, int $book): object

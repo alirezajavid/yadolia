@@ -30,6 +30,8 @@ Route::prefix('v1')->group(function (): void {
         return response()->json(['status' => 'ok', 'api_version' => 'v1', 'version' => trim(file_get_contents(base_path('VERSION')))]);
     });
     Route::post('public/school-requests', [SchoolController::class, 'requestSchool'])->middleware('throttle:5,1,school-request');
+    Route::get('public/library/{book}/read', [LibraryController::class, 'publicRead'])
+        ->whereNumber('book')->name('library.public-read');
     Route::prefix('{role}')->where(['role' => 'admin|manager|teacher|student|parent'])
         ->middleware([RoleOrigin::class, EncryptCookies::class, AddQueuedCookiesToResponse::class, StartSession::class, RoleCsrf::class])
         ->group(function (): void {
