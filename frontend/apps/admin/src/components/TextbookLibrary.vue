@@ -178,6 +178,41 @@ function trackLabel(track: Track) {
   return [track.branch_title, track.group_title, track.title].filter(Boolean).join(' / ');
 }
 
+async function openBook(book: Book) {
+  if (!book.storage_path) {
+    window.open(book.source_url, '_blank', 'noopener,noreferrer');
+
+    return;
+  }
+
+  const tab = window.open('', '_blank');
+  if (!tab) {
+    error.value = 'بازکردن تب جدید توسط مرورگر مسدود شده است.';
+
+    return;
+  }
+  tab.opener = null;
+  tab.document.title = 'در حال بارگذاری کتاب…';
+  tab.document.body.textContent = 'در حال بارگذاری کتاب…';
+
+  try {
+    const response = await fetch(book.study_url, {
+      credentials: 'include',
+      cache: 'no-store',
+      headers: { Accept: 'application/pdf' },
+    });
+    if (!response.ok) {
+      throw new Error(response.status === 403 ? 'نشست ادمین برای مطالعه کتاب معتبر نیست.' : 'فایل PDF در دسترس نیست.');
+    }
+    const pdfUrl = URL.createObjectURL(await response.blob());
+    tab.location.href = pdfUrl;
+    window.setTimeout(() => URL.revokeObjectURL(pdfUrl), 60_000);
+  } catch (cause) {
+    tab.close();
+    error.value = cause instanceof Error ? cause.message : 'فایل PDF باز نشد.';
+  }
+}
+
 async function save() {
   await run(async () => {
     const normalized = placements.value
@@ -266,7 +301,7 @@ onMounted(() => {
                 <q-badge v-if="!book.published" color="grey-8">پیش‌نویس</q-badge>
               </div>
               <div class="row q-gutter-xs">
-                <q-btn flat color="primary" icon="open_in_new" label="مطالعه" :href="book.study_url || book.source_url" target="_blank" rel="noopener noreferrer" />
+                <q-btn flat color="primary" icon="open_in_new" label="مطالعه" @click="openBook(book)" />
                 <q-btn flat color="primary" icon="edit" label="ویرایش" @click="editBook(book.id)" />
                 <q-btn flat color="negative" icon="delete_forever" label="حذف کامل" @click="deleteBook(book)" />
                 <q-btn flat color="negative" icon="remove_circle_outline" label="حذف از این پایه" @click="removeFromGrade(book)" />
