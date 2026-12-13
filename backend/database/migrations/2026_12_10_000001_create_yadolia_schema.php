@@ -6,10 +6,46 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
+require_once __DIR__.'/support/NumericSchema.php';
+
 return new class extends Migration
 {
     public function up(): void
     {
+        // The project has not shipped a production schema yet. Build the final
+        // numeric schema directly; do not create a legacy ULID schema and copy
+        // it through shadow/old_* tables.
+        NumericSchema::create();
+        foreach (NumericSchema::TABLES as $table) {
+            Schema::rename('n_'.$table, $table);
+        }
+
+        Schema::create('sessions', function (Blueprint $t): void {
+            $t->string('id')->primary();
+            $t->unsignedBigInteger('user_id')->nullable()->index();
+            $t->string('ip_address', 45)->nullable();
+            $t->text('user_agent')->nullable();
+            $t->longText('payload');
+            $t->integer('last_activity')->index();
+        });
+
+        Schema::table('users', function (Blueprint $t): void {
+            $t->string('first_name', 60)->nullable();
+            $t->string('last_name', 60)->nullable();
+            $t->string('national_id', 10)->nullable()->unique();
+            $t->string('mobile', 11)->nullable();
+            $t->boolean('manager_candidate')->default(false);
+        });
+        Schema::table('schools', function (Blueprint $t): void {
+            $t->string('address', 500)->nullable();
+        });
+        Schema::create('school_grades', function (Blueprint $t): void {
+            $t->id();
+            $t->foreignId('school_id')->constrained('schools');
+            $t->foreignId('grade_id')->constrained('grades');
+            $t->unique(['school_id', 'grade_id']);
+        });
+
         Schema::create('education_stages', function (Blueprint $t): void {
             $t->id();
             $t->foreignId('system_id')->constrained('education_systems');
@@ -80,15 +116,20 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('textbook_subjects');
-        Schema::dropIfExists('textbooks');
-        Schema::table('classrooms', fn (Blueprint $t) => $t->dropConstrainedForeignId('track_id'));
-        Schema::dropIfExists('school_grade_tracks');
-        Schema::dropIfExists('grade_track_subjects');
-        Schema::dropIfExists('education_tracks');
-        Schema::dropIfExists('education_groups');
-        Schema::dropIfExists('education_branches');
-        Schema::table('grades', fn (Blueprint $t) => $t->dropConstrainedForeignId('stage_id'));
-        Schema::dropIfExists('education_stages');
+        Schema::disableForeignKeyConstraints();
+        try {
+            foreach ([
+                'textbook_subjects', 'textbooks', 'school_grade_tracks', 'grade_track_subjects',
+                'education_tracks', 'education_groups', 'education_branches', 'education_stages',
+                'school_grades', 'sessions',
+            ] as $table) {
+                Schema::dropIfExists($table);
+            }
+            foreach (array_reverse(NumericSchema::TABLES) as $table) {
+                Schema::dropIfExists($table);
+            }
+        } finally {
+            Schema::enableForeignKeyConstraints();
+        }
     }
 };
