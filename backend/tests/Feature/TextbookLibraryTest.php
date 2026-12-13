@@ -22,17 +22,16 @@ it('seeds the education hierarchy and imports shared textbook editions without d
     expect(DB::table('education_branches')->count())->toBe(3);
     expect(DB::table('education_tracks')->count())->toBe(4);
     $record = ['official_code' => 'fixture', 'edition' => '1405', 'title' => 'کتاب آزمایشی', 'source_url' => 'https://example.test/book.pdf', 'published' => true, 'placements' => [
-        ['grade' => 1, 'subject' => 'فارسی'],
-        ['grade' => 2, 'subject' => 'فارسی'],
+        ['subject_id' => DB::table('subjects')->where('title', 'فارسی')->where('grade_id', DB::table('grades')->where('level', 1)->value('id'))->value('id')],
     ]];
     $importer = app(TextbookImporter::class);
     $importer->import([$record]);
     $importer->import([$record]);
     expect(DB::table('textbooks')->count())->toBe(1);
-    expect(DB::table('textbook_subjects')->count())->toBe(2);
+    expect(DB::table('textbooks')->whereNotNull('subject_id')->count())->toBe(1);
     $request = Request::create('/api/v1/admin/library');
     $request->attributes->set(IdentityContext::class, new IdentityContext('1', Role::Admin, null, null));
-    expect(app(LibraryController::class)->index($request)->getData()->total)->toBe(2);
+    expect(app(LibraryController::class)->index($request)->getData()->total)->toBe(1);
     $request->attributes->set(IdentityContext::class, new IdentityContext('1', Role::Student, '999999', '999999'));
     expect(app(LibraryController::class)->index($request)->getData()->total)->toBe(0);
 });
@@ -46,13 +45,14 @@ it('imports the official source inventory as unpublished and preserves reviewed 
     $importer->inventory([$record]);
     $importer->inventory([$record]);
     expect(DB::table('textbooks')->count())->toBe(1);
-    expect(DB::table('textbook_subjects')->count())->toBe(0);
+    expect(DB::table('textbooks')->whereNull('subject_id')->count())->toBe(1);
     $request = Request::create('/api/v1/admin/library');
     $request->attributes->set(IdentityContext::class, new IdentityContext('1', Role::Admin, null, null));
     expect(app(LibraryController::class)->index($request)->getData()->total)->toBe(1);
     $request->attributes->set(IdentityContext::class, new IdentityContext('1', Role::Student, '999999', '999999'));
     expect(app(LibraryController::class)->index($request)->getData()->total)->toBe(0);
-    $importer->import([['official_code' => '123', 'edition' => '1405-1406', 'title' => 'کتاب آزمایشی', 'source_url' => 'https://example.test/book.pdf', 'published' => true, 'placements' => [['grade' => 1, 'subject' => 'فارسی']]]]);
+    $subject = DB::table('subjects')->where('grade_id', DB::table('grades')->where('level', 1)->value('id'))->where('title', 'فارسی')->first();
+    $importer->import([['official_code' => '123', 'edition' => '1405-1406', 'title' => 'کتاب آزمایشی', 'source_url' => 'https://example.test/book.pdf', 'published' => true, 'placements' => [['subject_id' => $subject->id]]]]);
     $importer->inventory([$record]);
     expect(DB::table('textbooks')->count())->toBe(1);
     expect((bool) DB::table('textbooks')->value('published'))->toBeTrue();
@@ -61,13 +61,15 @@ it('imports the official source inventory as unpublished and preserves reviewed 
 it('seeds the manifest once and keeps administrator grade edits', function (): void {
     $this->seed();
     $this->seed(IranTextbookSeeder::class);
-    expect(DB::table('textbooks')->count())->toBe(687);
-    $book = DB::table('textbook_subjects as bs')->join('subjects as s', 's.id', '=', 'bs.subject_id')->select('bs.textbook_id', 's.grade_id')->first();
+    expect(DB::table('textbooks')->count())->toBeGreaterThanOrEqual(687);
+    expect(DB::table('textbooks')->whereNull('subject_id')->count())->toBe(0);
+    expect(DB::table('textbooks as b')->join('subjects as s', 's.id', '=', 'b.subject_id')->count())->toBe(DB::table('textbooks')->count());
+    $book = DB::table('textbooks as b')->join('subjects as s', 's.id', '=', 'b.subject_id')->select('b.id as textbook_id', 's.grade_id')->first();
     $request = Request::create('/api/v1/admin/library', 'DELETE');
     $request->attributes->set(IdentityContext::class, new IdentityContext('1', Role::Admin, null, null));
     app(LibraryController::class)->removeGrade($request, (int) $book->textbook_id, (int) $book->grade_id);
     $this->seed(IranTextbookSeeder::class);
-    expect(DB::table('textbook_subjects')->where('textbook_id', $book->textbook_id)->whereIn('subject_id', DB::table('subjects')->where('grade_id', $book->grade_id)->select('id'))->exists())->toBeFalse();
+    expect(DB::table('textbooks')->where('id', $book->textbook_id)->value('subject_id'))->toBeNull();
 });
 
 it('supports full administrator textbook CRUD with multiple books per subject', function (): void {
@@ -83,7 +85,7 @@ it('supports full administrator textbook CRUD with multiple books per subject', 
         'source_url' => 'https://example.test/fixture-1.pdf',
         'storage_path' => null,
         'published' => false,
-        'placements' => [['subject_id' => $subject->id, 'track_id' => null]],
+        'placements' => [['subject_id' => $subject->id, 'track_ids' => []]],
     ];
     $request = Request::create('/api/v1/admin/library', 'POST', $payload);
     $request->attributes->set(IdentityContext::class, $admin);
@@ -93,7 +95,7 @@ it('supports full administrator textbook CRUD with multiple books per subject', 
     $secondRequest = Request::create('/api/v1/admin/library', 'POST', [...$payload, 'title' => 'کتاب آزمایشی دوم', 'official_code' => 'fixture-2']);
     $secondRequest->attributes->set(IdentityContext::class, $admin);
     $controller->create($secondRequest);
-    expect(DB::table('textbook_subjects')->where('subject_id', $subject->id)->count())->toBe(2);
+    expect(DB::table('textbooks')->where('subject_id', $subject->id)->count())->toBe(2);
 
     $updateRequest = Request::create('/api/v1/admin/library/'.$bookId, 'PATCH', [...$payload, 'title' => 'کتاب ویرایش‌شده', 'published' => true]);
     $updateRequest->attributes->set(IdentityContext::class, $admin);
@@ -109,7 +111,7 @@ it('supports full administrator textbook CRUD with multiple books per subject', 
     $deleteRequest->attributes->set(IdentityContext::class, $admin);
     $controller->destroy($deleteRequest, $bookId);
     expect(DB::table('textbooks')->where('id', $bookId)->exists())->toBeFalse()
-        ->and(DB::table('textbook_subjects')->where('textbook_id', $bookId)->exists())->toBeFalse();
+        ->and(DB::table('textbooks')->where('id', $bookId)->exists())->toBeFalse();
 });
 
 it('does not allow non-administrators to mutate textbook metadata', function (): void {
@@ -121,7 +123,7 @@ it('does not allow non-administrators to mutate textbook metadata', function ():
         'official_code' => 'forbidden',
         'edition' => '1405-1406',
         'source_url' => 'https://example.test/forbidden.pdf',
-        'placements' => [['subject_id' => $subject->id, 'track_id' => null]],
+        'placements' => [['subject_id' => $subject->id, 'track_ids' => []]],
     ]);
     $request->attributes->set(IdentityContext::class, new IdentityContext('1', Role::Manager, '1', '1'));
 

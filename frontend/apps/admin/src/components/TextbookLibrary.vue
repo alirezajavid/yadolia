@@ -34,7 +34,7 @@ type Book = {
 };
 type BookDetail = Omit<Book, 'grade_id' | 'grade_title' | 'subject_id' | 'subject_title' | 'track_id' | 'track_title' | 'branch_title' | 'group_title'> & { placements: Placement[] };
 type Page = { data: Book[]; current_page: number; last_page: number };
-type PlacementInput = { grade_id: number | null; subject_id: number | null; track_id: number | null };
+type PlacementInput = { grade_id: number | null; subject_id: number | null; track_ids: number[] };
 
 const $q = useQuasar();
 const grades = ref<Grade[]>([]);
@@ -127,7 +127,7 @@ function resetForm() {
   fields.source_url = '';
   fields.storage_path = '';
   fields.published = false;
-  const firstPlacement = { grade_id: activeGrade.value?.id || grades.value[0]?.id || null, subject_id: null, track_id: null };
+  const firstPlacement = { grade_id: activeGrade.value?.id || grades.value[0]?.id || null, subject_id: null, track_ids: [] as number[] };
   placements.value = [firstPlacement];
   if (firstPlacement.grade_id) void loadSubjects(firstPlacement.grade_id);
 }
@@ -147,24 +147,21 @@ async function editBook(id: number) {
     fields.source_url = book.source_url;
     fields.storage_path = book.storage_path || '';
     fields.published = Boolean(book.published);
-    placements.value = book.placements.map((placement) => ({ grade_id: placement.grade_id, subject_id: placement.subject_id, track_id: placement.track_id }));
+    const firstPlacement = book.placements[0];
+    placements.value = firstPlacement ? [{
+      grade_id: firstPlacement.grade_id,
+      subject_id: firstPlacement.subject_id,
+      track_ids: book.placements.flatMap((placement) => placement.track_id == null ? [] : [placement.track_id]),
+    }] : [];
     await Promise.all(placements.value.map((placement) => loadSubjects(placement.grade_id)));
     form.value = true;
   });
 }
 
-function addPlacement() {
-  placements.value.push({ grade_id: activeGrade.value?.id || grades.value[0]?.id || null, subject_id: null, track_id: null });
-}
-
-function removePlacement(index: number) {
-  if (placements.value.length > 1) placements.value.splice(index, 1);
-}
-
 async function setPlacementGrade(placement: PlacementInput, value: number | null) {
   placement.grade_id = value == null ? null : Number(value);
   placement.subject_id = null;
-  placement.track_id = null;
+  placement.track_ids = [];
   await loadSubjects(placement.grade_id);
 }
 
@@ -185,7 +182,7 @@ async function save() {
   await run(async () => {
     const normalized = placements.value
       .filter((placement) => placement.grade_id && placement.subject_id)
-      .map((placement) => ({ subject_id: Number(placement.subject_id), track_id: placement.track_id ? Number(placement.track_id) : null }));
+      .map((placement) => ({ subject_id: Number(placement.subject_id), track_ids: placement.track_ids || [] }));
     if (!normalized.length) throw new Error('حداقل یک درس برای کتاب انتخاب کنید.');
     const payload = {
       title: fields.title.trim(),
@@ -297,8 +294,7 @@ onMounted(() => {
         </div>
         <q-separator />
         <div class="row items-center justify-between">
-          <div><h4 class="text-subtitle1 q-ma-none">تخصیص درسی</h4><p class="text-caption q-ma-none">هر کتاب می‌تواند به چند پایه، درس و رشته متصل شود.</p></div>
-          <q-btn flat color="primary" icon="add" label="افزودن تخصیص" @click="addPlacement" />
+          <div><h4 class="text-subtitle1 q-ma-none">تخصیص درسی</h4><p class="text-caption q-ma-none">هر کتاب فقط به یک درس از یک پایه متصل می‌شود و می‌تواند در چند رشته ارائه شود.</p></div>
         </div>
         <q-card v-for="(placement, index) in placements" :key="index" flat bordered class="q-pa-md">
           <div class="row q-col-gutter-md items-end">
@@ -309,10 +305,7 @@ onMounted(() => {
               <q-select v-model="placement.subject_id" outlined :options="subjectOptions(placement)" option-label="title" option-value="id" emit-value map-options label="درس" :disable="!placement.grade_id" />
             </div>
             <div v-if="(grades.find((grade) => grade.id === placement.grade_id)?.level || 0) >= 10" class="col-12 col-md-4">
-              <q-select v-model="placement.track_id" outlined :options="trackOptions(placement)" :option-label="trackLabel" option-value="id" emit-value map-options label="رشته" :disable="!placement.subject_id" />
-            </div>
-            <div class="col-auto">
-              <q-btn flat round color="negative" icon="delete_outline" aria-label="حذف تخصیص" :disable="placements.length <= 1" @click="removePlacement(index)" />
+              <q-select v-model="placement.track_ids" outlined multiple use-chips :options="trackOptions(placement)" :option-label="trackLabel" option-value="id" emit-value map-options label="رشته‌ها" :disable="!placement.subject_id" />
             </div>
           </div>
         </q-card>

@@ -96,6 +96,9 @@ return new class extends Migration
         Schema::create('textbooks', function (Blueprint $t): void {
             $t->id();
             $t->foreignId('system_id')->constrained('education_systems');
+            // A textbook belongs to exactly one catalog subject. The grade is
+            // derived from subjects.grade_id, so a book cannot cross grades.
+            $t->foreignId('subject_id')->nullable()->constrained('subjects');
             $t->string('official_code', 80);
             $t->string('edition', 30);
             $t->string('title', 200);
@@ -103,14 +106,15 @@ return new class extends Migration
             $t->string('storage_path', 255)->nullable();
             $t->boolean('published')->default(false);
             $t->json('source_metadata')->nullable();
-            $t->unique(['system_id', 'official_code', 'edition']);
+            $t->unique(['system_id', 'official_code', 'edition', 'subject_id']);
         });
-        Schema::create('textbook_subjects', function (Blueprint $t): void {
+        // A book may be shared by multiple tracks, but all those tracks refer
+        // to the single subject stored on textbooks.subject_id.
+        Schema::create('textbook_tracks', function (Blueprint $t): void {
             $t->id();
             $t->foreignId('textbook_id')->constrained('textbooks')->cascadeOnDelete();
-            $t->foreignId('subject_id')->constrained('subjects');
-            $t->foreignId('track_id')->nullable()->constrained('education_tracks');
-            $t->index(['subject_id', 'track_id']);
+            $t->foreignId('track_id')->constrained('education_tracks')->cascadeOnDelete();
+            $t->unique(['textbook_id', 'track_id']);
         });
     }
 
@@ -119,7 +123,7 @@ return new class extends Migration
         Schema::disableForeignKeyConstraints();
         try {
             foreach ([
-                'textbook_subjects', 'textbooks', 'school_grade_tracks', 'grade_track_subjects',
+                'textbook_tracks', 'textbooks', 'school_grade_tracks', 'grade_track_subjects',
                 'education_tracks', 'education_groups', 'education_branches', 'education_stages',
                 'school_grades', 'sessions',
             ] as $table) {

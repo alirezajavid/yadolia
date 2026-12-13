@@ -29,8 +29,9 @@ it('creates the final numeric schema directly without legacy tables', function (
                 'manager_candidate', 'must_change_password',
             ]))->toBeTrue()
             ->and(Schema::hasColumns('schools', ['address']))->toBeTrue()
-            ->and(Schema::hasTable('textbooks'))->toBeTrue()
-            ->and(Schema::hasTable('textbook_subjects'))->toBeTrue();
+            ->and(Schema::hasColumns('textbooks', ['subject_id']))->toBeTrue()
+            ->and(Schema::hasTable('textbook_tracks'))->toBeTrue()
+            ->and(Schema::hasTable('textbook_subjects'))->toBeFalse();
 
         $user = DB::table('users')->insertGetId(['name' => 'مدیر آزمایشی', 'username' => 'baseline-admin']);
         $school = DB::table('schools')->insertGetId(['name' => 'مدرسه آزمایشی', 'slug' => 'baseline-school']);
