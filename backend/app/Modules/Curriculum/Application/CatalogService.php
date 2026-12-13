@@ -39,12 +39,13 @@ final class CatalogService
 
         return DB::transaction(function () use ($system, $data) {
             abort_unless(DB::table('education_systems')->where('id', $system)->lockForUpdate()->first(), 404);
-            $skill = DB::table('skills')->where('system_id', $system)->where('stable_code', $data['stable_code'])->first();
+            abort_unless(DB::table('subjects')->where('id', $data['subject_id'])->exists(), 422);
+            $skill = DB::table('skills')->where('system_id', $system)->where('subject_id', $data['subject_id'])->where('stable_code', $data['stable_code'])->first();
             $skillId = $skill?->id;
             if (! $skill) {
-                $skillId = (string) DB::table('skills')->insertGetId(['system_id' => $system, 'stable_code' => $data['stable_code']]);
+                $skillId = (string) DB::table('skills')->insertGetId(['system_id' => $system, 'subject_id' => $data['subject_id'], 'stable_code' => $data['stable_code']]);
             }
-            unset($data['stable_code']);
+            unset($data['stable_code'], $data['subject_id']);
             $id = (string) DB::table('skill_versions')->insertGetId(['skill_id' => $skillId, 'version' => (int) DB::table('skill_versions')->where('skill_id', $skillId)->max('version') + 1, ...$data]);
 
             return $id;

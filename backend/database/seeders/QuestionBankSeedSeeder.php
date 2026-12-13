@@ -286,9 +286,11 @@ final class QuestionBankSeedSeeder extends Seeder
 
     private function skillVersion(string $systemId, string $curriculumId, array $question): string
     {
-        $skill = DB::table('skills')->where('system_id', $systemId)->where('stable_code', $question['skill_code'])->first();
+        $subjectId = $this->subjectId($question);
+        $skill = DB::table('skills')->where('system_id', $systemId)->where('subject_id', $subjectId)->where('stable_code', $question['skill_code'])->first();
         $skillId = $skill?->id ?? DB::table('skills')->insertGetId([
             'system_id' => $systemId,
+            'subject_id' => $subjectId,
             'stable_code' => $question['skill_code'],
         ]);
         $version = DB::table('skill_versions')->where('skill_id', $skillId)->where('version', 1)->first();
@@ -335,6 +337,8 @@ final class QuestionBankSeedSeeder extends Seeder
         $questionId = DB::table('questions')->insertGetId([
             'owner_school_id' => null,
             'owner_user_id' => $ownerUserId,
+            'system_id' => DB::table('education_systems')->where('code', self::SYSTEM_CODE)->value('id'),
+            'subject_id' => $this->subjectId($question),
             'scope' => 'global',
             'kind' => $question['kind'],
             'created_at' => now(),
@@ -358,5 +362,17 @@ final class QuestionBankSeedSeeder extends Seeder
             'skill_version_id' => $skillVersionId,
             'weight_bp' => 10000,
         ]);
+    }
+
+    private function subjectId(array $question): int
+    {
+        $id = DB::table('subjects as s')
+            ->join('grades as g', 'g.id', '=', 's.grade_id')
+            ->where('g.title', $question['grade'])
+            ->where('s.title', $question['subject'])
+            ->value('s.id');
+        abort_unless($id !== null, 422, 'درس سیدر سؤال در کاتالوگ پیدا نشد.');
+
+        return (int) $id;
     }
 }

@@ -194,9 +194,10 @@ it('publishes curriculum and immutable question versions with school and role is
     $admin = login($this, 'admin', 'root-test');
     [$school,$manager] = createSchool($this, $admin, 'catalog');
     [$other,$otherManager] = createSchool($this, $admin, 'catalog-other');
+    $catalogSubject = DB::table('subjects')->where('grade_id', DB::table('grades')->where('level', 7)->value('id'))->first();
     $system = api($this, 'admin', 'POST', 'education-systems', ['code' => 'ir-test', 'title' => 'Iran test', 'locale' => 'fa'], $admin)->assertCreated()->json('id');
     $version = api($this, 'admin', 'POST', 'education-systems/'.$system.'/versions', ['title' => '1405'], $admin)->assertCreated()->json('id');
-    $skill = api($this, 'admin', 'POST', 'education-systems/'.$system.'/skills', ['stable_code' => 'math.mul.7.8', 'title' => 'Multiplication'], $admin)->assertCreated()->json('id');
+    $skill = api($this, 'admin', 'POST', 'education-systems/'.$system.'/skills', ['stable_code' => 'math.mul.7.8', 'subject_id' => $catalogSubject->id, 'title' => 'Multiplication'], $admin)->assertCreated()->json('id');
     $path = 'curriculum-versions/'.$version.'/nodes';
     api($this, 'manager', 'GET', $path, [], $manager)->assertNotFound();
     api($this, 'admin', 'POST', $path, ['title' => 'Wrong', 'kind' => 'topic'], $admin)->assertUnprocessable();
@@ -220,7 +221,7 @@ it('publishes curriculum and immutable question versions with school and role is
     $staff3 = api($this, 'manager', 'POST', 'staff', ['name' => 'Teacher Three', 'role' => 'teacher'], $otherManager)->assertCreated()->json();
     activateAccount($this, 'teacher', $staff3['invitation_token'], 'catalog-t3');
     $foreign = login($this, 'teacher', 'catalog-t3', $other);
-    $data = ['scope' => 'school', 'kind' => 'multiple_choice', 'prompt' => ['text' => '7 × 8?', 'options' => [['id' => 'a', 'text' => '56'], ['id' => 'b', 'text' => '54']]], 'answer_spec' => ['optionIds' => ['a']], 'difficulty' => 3, 'skills' => [['skill_version_id' => $skill, 'weight_bp' => 10000]]];
+    $data = ['scope' => 'school', 'kind' => 'multiple_choice', 'subject_id' => $catalogSubject->id, 'prompt' => ['text' => '7 × 8?', 'options' => [['id' => 'a', 'text' => '56'], ['id' => 'b', 'text' => '54']]], 'answer_spec' => ['optionIds' => ['a']], 'difficulty' => 3, 'skills' => [['skill_version_id' => $skill, 'weight_bp' => 10000]]];
     $invalid = $data;
     $invalid['skills'][0]['weight_bp'] = 9000;
     api($this, 'teacher', 'POST', 'questions', $invalid, $teacher)->assertUnprocessable();
@@ -270,7 +271,7 @@ it('runs a versioned assigned game securely through multiple assessments and rep
     }
     $system = api($this, 'admin', 'POST', 'education-systems', ['code' => 'ir-runtime', 'title' => 'Iran', 'locale' => 'fa'], $admin)->assertCreated()->json('id');
     $curriculum = api($this, 'admin', 'POST', 'education-systems/'.$system.'/versions', ['title' => '1405'], $admin)->assertCreated()->json('id');
-    $skill = api($this, 'admin', 'POST', 'education-systems/'.$system.'/skills', ['stable_code' => 'math.7.8', 'title' => 'Multiplication'], $admin)->assertCreated()->json('id');
+    $skill = api($this, 'admin', 'POST', 'education-systems/'.$system.'/skills', ['stable_code' => 'math.7.8', 'subject_id' => $subject, 'title' => 'Multiplication'], $admin)->assertCreated()->json('id');
     $parent = null;
     foreach (['grade', 'subject', 'chapter', 'topic', 'skill'] as $kind) {
         $data = ['kind' => $kind, 'title' => $kind, 'parent_id' => $parent];
@@ -280,7 +281,7 @@ it('runs a versioned assigned game securely through multiple assessments and rep
         $parent = api($this, 'admin', 'POST', 'curriculum-versions/'.$curriculum.'/nodes', $data, $admin)->assertCreated()->json('id');
     }
     api($this, 'admin', 'POST', 'curriculum-versions/'.$curriculum.'/publish', [], $admin)->assertOk();
-    $data = ['scope' => 'school', 'kind' => 'multiple_choice', 'prompt' => ['text' => '7 × 8?', 'options' => [['id' => 'a', 'text' => '56'], ['id' => 'b', 'text' => '54']]], 'answer_spec' => ['optionIds' => ['a']], 'difficulty' => 3, 'expected_time_ms' => 10000, 'skills' => [['skill_version_id' => $skill, 'weight_bp' => 10000]]];
+    $data = ['scope' => 'school', 'kind' => 'multiple_choice', 'subject_id' => $subject, 'prompt' => ['text' => '7 × 8?', 'options' => [['id' => 'a', 'text' => '56'], ['id' => 'b', 'text' => '54']]], 'answer_spec' => ['optionIds' => ['a']], 'difficulty' => 3, 'expected_time_ms' => 10000, 'skills' => [['skill_version_id' => $skill, 'weight_bp' => 10000]]];
     $q = api($this, 'teacher', 'POST', 'questions', $data, $teacher)->assertCreated()->json();
     api($this, 'teacher', 'POST', 'questions/'.$q['id'].'/versions/'.$q['version_id'].'/publish', [], $teacher)->assertOk();
     $stage = ['title' => 'Stage 1', 'question_version_ids' => [$q['version_id']], 'question_count' => 1, 'min_accuracy' => 90, 'min_educational_score' => 80, 'successes_required' => 2, 'min_gap_seconds' => 3];

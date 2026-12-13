@@ -48,14 +48,21 @@ final class QuestionService
         return $this->available($actor)->select('q.id', 'q.kind', 'q.scope', 'q.created_at')->orderByDesc('q.created_at')->paginate(50);
     }
 
-    public function versionIndex(IdentityContext $actor)
+    public function versionIndex(IdentityContext $actor, array $filters = [])
     {
         $q = $this->available($actor)->join('question_versions as v', 'v.question_id', '=', 'q.id');
+        $q->join('subjects as s', 's.id', '=', 'q.subject_id')->join('grades as g', 'g.id', '=', 's.grade_id');
         if ($actor->role !== Role::Admin) {
             $q->where(fn ($q) => $q->whereNotNull('v.published_at')->orWhere('q.owner_user_id', $actor->userId));
         }
+        if (isset($filters['grade_id'])) {
+            $q->where('g.id', $filters['grade_id']);
+        }
+        if (isset($filters['subject_id'])) {
+            $q->where('s.id', $filters['subject_id']);
+        }
 
-        return $q->select('v.id', 'q.id as question_id', 'q.kind', 'q.scope', 'v.version', 'v.difficulty', 'v.published_at', 'v.expected_time_ms', 'v.prompt_json')
+        return $q->select('v.id', 'q.id as question_id', 'q.system_id', 'q.subject_id', 's.title as subject_title', 'g.id as grade_id', 'g.title as grade_title', 'q.kind', 'q.scope', 'v.version', 'v.difficulty', 'v.published_at', 'v.expected_time_ms', 'v.prompt_json')
             ->selectRaw('CASE WHEN q.owner_user_id = ? THEN 1 ELSE 0 END as can_edit', [$actor->userId])
             ->orderByDesc('v.created_at')->paginate(50)->through(function ($row) {
                 $row->title = json_decode($row->prompt_json, true, 512, JSON_THROW_ON_ERROR)['text'];
@@ -83,6 +90,9 @@ final class QuestionService
 
     private function append(object $question, array $data): string
     {
+        if (isset($data['subject_id'])) {
+            abort_unless((int) $data['subject_id'] === (int) $question->subject_id, 422, 'درس سؤال پس از ایجاد قابل تغییر نیست.');
+        }
         $engine = $this->engines->get($question->kind);
         abort_unless($engine->isValidQuestion($data['prompt'], $data['answer_spec']), 422, 'ساختار سوال یا پاسخ معتبر نیست.');
         $skills = $data['skills'];
@@ -91,6 +101,7 @@ final class QuestionService
         abort_unless(count(array_unique($ids)) === count($ids) && array_sum($weights) === 10000, 422, 'وزن مهارت‌ها باید مجموعاً ۱۰۰۰۰ باشد.');
         foreach ($ids as $id) {
             abort_unless($this->catalog->publishedSkill($id), 422, 'مهارت منتشر نشده یا نامعتبر است.');
+            abort_unless(DB::table('skill_versions as sv')->join('skills as s', 's.id', '=', 'sv.skill_id')->where('sv.id', $id)->where('s.subject_id', $question->subject_id)->where('s.system_id', $question->system_id)->exists(), 422, 'مهارت با درس سؤال سازگار نیست.');
         }
         $id = (string) DB::table('question_versions')->insertGetId([
             'question_id' => $question->id, 'version' => (int) DB::table('question_versions')->where('question_id', $question->id)->max('version') + 1,
@@ -109,12 +120,15 @@ final class QuestionService
     {
         $this->author($actor);
         abort_unless($actor->role === Role::Admin ? $data['scope'] === 'global' : in_array($data['scope'], ['private', 'school'], true), 403);
+        $systemId = DB::table('skill_versions as sv')->join('skills as s', 's.id', '=', 'sv.skill_id')->where('sv.id', $data['skills'][0]['skill_version_id'])->value('s.system_id');
+        abort_unless($systemId, 422, 'نظام آموزشی مهارت پیدا نشد.');
+        abort_unless(DB::table('subjects')->where('id', $data['subject_id'])->exists(), 422, 'درس سؤال معتبر نیست.');
 
-        return DB::transaction(function () use ($actor, $data) {
+        return DB::transaction(function () use ($actor, $data, $systemId) {
             if ($actor->role === Role::Teacher) {
                 $this->entitlements->lock($actor->school());
             }
-            $question = ['scope' => $data['scope'], 'kind' => $data['kind'], 'owner_school_id' => $actor->schoolId, 'owner_user_id' => $actor->userId, 'created_at' => now(), 'updated_at' => now()];
+            $question = ['system_id' => $systemId, 'subject_id' => $data['subject_id'], 'scope' => $data['scope'], 'kind' => $data['kind'], 'owner_school_id' => $actor->schoolId, 'owner_user_id' => $actor->userId, 'created_at' => now(), 'updated_at' => now()];
             $id = (string) DB::table('questions')->insertGetId($question);
             $question['id'] = $id;
 
@@ -175,8 +189,10 @@ final class QuestionService
         abort_unless($own || $shared, 404);
         $v = DB::table('question_versions')->where('question_id', $question)->where('id', $version)->first();
         abort_unless($v && ($own || $v->published_at), 404);
+        $subject = DB::table('subjects as s')->join('grades as g', 'g.id', '=', 's.grade_id')->where('s.id', $q->subject_id)->select('s.title as subject_title', 'g.id as grade_id', 'g.title as grade_title')->first();
+        $curriculumVersion = DB::table('question_version_skills as qvs')->join('curriculum_nodes as cn', 'cn.skill_version_id', '=', 'qvs.skill_version_id')->where('qvs.question_version_id', $version)->value('cn.version_id');
 
-        return ['id' => $v->id, 'question_id' => $question, 'kind' => $q->kind, 'version' => $v->version, 'prompt' => json_decode($v->prompt_json, true), 'answer_spec' => json_decode($v->answer_spec_json, true), 'explanation' => $v->explanation, 'difficulty' => $v->difficulty, 'expected_time_ms' => $v->expected_time_ms, 'concept_key' => $v->concept_key, 'published_at' => $v->published_at, 'skills' => DB::table('question_version_skills')->where('question_version_id', $version)->get(['skill_version_id', 'weight_bp'])->all()];
+        return ['id' => $v->id, 'question_id' => $question, 'system_id' => $q->system_id, 'curriculum_version_id' => $curriculumVersion, 'subject_id' => $q->subject_id, 'subject_title' => $subject?->subject_title, 'grade_id' => $subject?->grade_id, 'grade_title' => $subject?->grade_title, 'kind' => $q->kind, 'version' => $v->version, 'prompt' => json_decode($v->prompt_json, true), 'answer_spec' => json_decode($v->answer_spec_json, true), 'explanation' => $v->explanation, 'difficulty' => $v->difficulty, 'expected_time_ms' => $v->expected_time_ms, 'concept_key' => $v->concept_key, 'published_at' => $v->published_at, 'skills' => DB::table('question_version_skills')->where('question_version_id', $version)->get(['skill_version_id', 'weight_bp'])->all()];
     }
 
     public function deleteDraft(IdentityContext $actor, string $question, string $version): void

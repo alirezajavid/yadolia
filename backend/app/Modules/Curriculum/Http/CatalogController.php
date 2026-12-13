@@ -54,7 +54,7 @@ final class CatalogController
     public function createSkill(Request $r): JsonResponse
     {
         $actor = $this->admin($r);
-        $data = $r->validate(['stable_code' => 'required|string|regex:/^[A-Za-z0-9_.-]+$/|max:120', 'title' => 'required|string|max:120', 'definition' => 'nullable|string|max:3000', 'expected_time_ms' => 'nullable|integer|min:100|max:3600000']);
+        $data = $r->validate(['stable_code' => 'required|string|regex:/^[A-Za-z0-9_.-]+$/|max:120', 'subject_id' => 'required|integer|exists:subjects,id', 'title' => 'required|string|max:120', 'definition' => 'nullable|string|max:3000', 'expected_time_ms' => 'nullable|integer|min:100|max:3600000']);
 
         return response()->json(['id' => $this->catalog->createSkill($actor, $r->route('system'), $data)], 201);
     }
