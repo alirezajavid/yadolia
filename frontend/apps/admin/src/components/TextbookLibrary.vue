@@ -42,7 +42,7 @@ const tracks = ref<Track[]>([]);
 const subjects = reactive<Record<string, Subject[]>>({});
 const books = ref<Book[]>([]);
 const selected = ref<string | null>(null);
-const search = ref('');
+const search = ref<string | null>('');
 const page = ref(1);
 const lastPage = ref(1);
 const busy = ref(false);
@@ -107,7 +107,8 @@ async function loadStructure() {
 async function load(target = 1) {
   if (!activeGrade.value) { books.value = []; return; }
   const query = new URLSearchParams({ grade_id: String(activeGrade.value.id), page: String(target) });
-  if (search.value.trim()) query.set('search', search.value.trim());
+  const searchTerm = search.value?.trim() ?? '';
+  if (searchTerm) query.set('search', searchTerm);
   const result = await api<Page>('library?' + query.toString());
   books.value = result.data;
   page.value = result.current_page;
@@ -197,7 +198,6 @@ async function openBook(book: Book) {
 
   try {
     const response = await fetch(book.study_url, {
-      credentials: 'include',
       cache: 'no-store',
       headers: { Accept: 'application/pdf' },
     });

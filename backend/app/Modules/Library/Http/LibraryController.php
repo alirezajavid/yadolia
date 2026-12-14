@@ -105,11 +105,12 @@ final class LibraryController
         return response()->json($page);
     }
 
-    public function show(Request $request, int $book): JsonResponse
+    public function show(Request $request, int|string $book): JsonResponse
     {
         $this->admin($request);
+        $bookId = (int) $book;
 
-        return response()->json($this->details($request, $book));
+        return response()->json($this->details($request, $bookId));
     }
 
     public function create(Request $request): JsonResponse
@@ -122,23 +123,25 @@ final class LibraryController
         return response()->json($this->details($request, $id), 201);
     }
 
-    public function update(Request $request, int $book): JsonResponse
+    public function update(Request $request, int|string $book): JsonResponse
     {
         $this->admin($request);
+        $bookId = (int) $book;
         $data = $this->bookData($request);
         $placements = $this->normalizePlacements($data['placements']);
-        $this->writeBook($data, $placements, $book);
+        $this->writeBook($data, $placements, $bookId);
 
-        return response()->json($this->details($request, $book));
+        return response()->json($this->details($request, $bookId));
     }
 
-    public function destroy(Request $request, int $book): JsonResponse
+    public function destroy(Request $request, int|string $book): JsonResponse
     {
         $this->admin($request);
-        DB::transaction(function () use ($book): void {
-            $record = DB::table('textbooks')->where('id', $book)->lockForUpdate()->first();
+        $bookId = (int) $book;
+        DB::transaction(function () use ($bookId): void {
+            $record = DB::table('textbooks')->where('id', $bookId)->lockForUpdate()->first();
             abort_unless($record, 404);
-            DB::table('textbooks')->where('id', $book)->delete();
+            DB::table('textbooks')->where('id', $bookId)->delete();
         });
 
         return response()->json(['message' => 'کتاب حذف شد.']);
@@ -149,6 +152,20 @@ final class LibraryController
         $actor = IdentityContext::from($request);
         // Laravel route parameters arrive as strings even when constrained by whereNumber().
         $record = $this->accessibleBook($actor, (int) $book);
+
+        return $this->streamBook($record);
+    }
+
+    public function publicRead(int|string $book): Response
+    {
+        $record = DB::table('textbooks')->where('id', (int) $book)->first();
+        abort_unless($record, 404);
+
+        return $this->streamBook($record);
+    }
+
+    private function streamBook(object $record): Response
+    {
         $path = $this->localPdfPath($record->storage_path);
         if ($path !== null) {
             $filename = basename($path);
@@ -282,9 +299,9 @@ final class LibraryController
 
     private function studyUrl(Request $request, object $book): string
     {
-        // Always use the authenticated reader endpoint. It serves the local PDF
-        // when available and falls back to the official source URL otherwise.
-        return url('/api/v1/'.(string) $request->route('role').'/library/'.$book->id.'/read');
+        // Textbook PDFs are public educational resources. The endpoint serves the
+        // local PDF when available and falls back to the official source URL.
+        return url('/api/v1/public/library/'.$book->id.'/read');
     }
 
     private function accessibleBook(IdentityContext $actor, int $book): object
@@ -333,36 +350,40 @@ final class LibraryController
         return null;
     }
 
-    public function removeGrade(Request $request, int $book, int $grade): JsonResponse
+    public function removeGrade(Request $request, int|string $book, int|string $grade): JsonResponse
     {
         IdentityContext::from($request)->allow(Role::Admin);
-        DB::transaction(function () use ($book, $grade): void {
-            abort_unless(DB::table('textbooks')->where('id', $book)->lockForUpdate()->exists(), 404);
-            $removed = DB::table('textbooks')->where('id', $book)
-                ->whereIn('subject_id', DB::table('subjects')->where('grade_id', $grade)->select('id'))
+        $bookId = (int) $book;
+        $gradeId = (int) $grade;
+        DB::transaction(function () use ($bookId, $gradeId): void {
+            abort_unless(DB::table('textbooks')->where('id', $bookId)->lockForUpdate()->exists(), 404);
+            $removed = DB::table('textbooks')->where('id', $bookId)
+                ->whereIn('subject_id', DB::table('subjects')->where('grade_id', $gradeId)->select('id'))
                 ->update(['subject_id' => null]);
             abort_unless($removed > 0, 404);
-            DB::table('textbook_tracks')->where('textbook_id', $book)->delete();
+            DB::table('textbook_tracks')->where('textbook_id', $bookId)->delete();
         });
 
         return response()->json(['message' => 'کتاب از پایه حذف شد.']);
     }
 
-    public function moveGrade(Request $request, int $book, int $grade): JsonResponse
+    public function moveGrade(Request $request, int|string $book, int|string $grade): JsonResponse
     {
         IdentityContext::from($request)->allow(Role::Admin);
+        $bookId = (int) $book;
+        $gradeId = (int) $grade;
         $data = $request->validate(['grade_id' => 'required|integer|exists:grades,id', 'subject_id' => 'required|integer|exists:subjects,id']);
-        abort_if((int) $data['grade_id'] === $grade, 422);
-        DB::transaction(function () use ($book, $data): void {
-            $record = DB::table('textbooks')->where('id', $book)->lockForUpdate()->first();
+        abort_if((int) $data['grade_id'] === $gradeId, 422);
+        DB::transaction(function () use ($bookId, $data): void {
+            $record = DB::table('textbooks')->where('id', $bookId)->lockForUpdate()->first();
             abort_unless($record, 404);
             $target = DB::table('grades')->where('id', $data['grade_id'])->first();
             abort_unless($target, 422);
             abort_unless((int) DB::table('subjects')->where('id', $data['subject_id'])->where('grade_id', $data['grade_id'])->exists(), 422);
-            DB::table('textbooks')->where('id', $book)->update(['subject_id' => $data['subject_id']]);
-            DB::table('textbook_tracks')->where('textbook_id', $book)->delete();
+            DB::table('textbooks')->where('id', $bookId)->update(['subject_id' => $data['subject_id']]);
+            DB::table('textbook_tracks')->where('textbook_id', $bookId)->delete();
             if ((int) $target->level >= 10) {
-                DB::table('textbooks')->where('id', $book)->update(['published' => false]);
+                DB::table('textbooks')->where('id', $bookId)->update(['published' => false]);
             }
         });
 
