@@ -20,7 +20,7 @@ it('seeds the attached primary and second-grade questions as published global it
 
     $this->seed();
 
-        expect(DB::table('questions')->where('scope', 'global')->count())->toBe(2715)
+    expect(DB::table('questions')->where('scope', 'global')->count())->toBe(2715)
         ->and(DB::table('questions')->whereNull('system_id')->count())->toBe(0)
         ->and(DB::table('questions')->whereNull('subject_id')->count())->toBe(0)
         ->and(DB::table('skills')->whereNull('subject_id')->count())->toBe(0)

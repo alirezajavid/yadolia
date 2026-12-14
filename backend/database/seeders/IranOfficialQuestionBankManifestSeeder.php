@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\DB;
 final class IranOfficialQuestionBankManifestSeeder extends Seeder
 {
     private const SYSTEM_CODE = 'ir';
+
     private const CURRICULUM_TITLE = 'نقشه محتوایی مهارت‌های درسی ایران — منابع رسمی رشد';
 
     public function run(): void
