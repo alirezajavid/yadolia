@@ -45,7 +45,11 @@ final class QuestionController
 
     public function versionIndex(Request $r): JsonResponse
     {
-        $filters = $r->validate(['grade_id' => 'nullable|integer|exists:grades,id', 'subject_id' => 'nullable|integer|exists:subjects,id']);
+        $filters = $r->validate([
+            'grade_id' => 'nullable|integer|exists:grades,id',
+            'subject_id' => 'nullable|integer|exists:subjects,id',
+            'per_page' => 'nullable|integer|min:1|max:100',
+        ]);
 
         return response()->json($this->questions->versionIndex($this->actor($r), $filters));
     }

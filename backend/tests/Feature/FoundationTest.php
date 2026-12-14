@@ -247,6 +247,7 @@ it('publishes curriculum and immutable question versions with school and role is
         ->whereNotNull('qv.published_at')
         ->count();
     api($this, 'teacher', 'GET', 'question-versions', [], $teacher)->assertOk()->assertJsonPath('total', $seededGlobalVersions + 2);
+    api($this, 'teacher', 'GET', 'question-versions?per_page=1&page=2', [], $teacher)->assertOk()->assertJsonPath('per_page', 1);
     api($this, 'teacher', 'GET', 'question-versions', [], $same)->assertOk()->assertJsonPath('total', $seededGlobalVersions + 1)->assertJsonFragment(['title' => '7 × 8?'])->assertJsonMissingPath('data.0.answer_spec');
     api($this, 'teacher', 'GET', 'question-versions', [], $foreign)->assertOk()->assertJsonPath('total', $seededGlobalVersions)->assertJsonMissing(['title' => '7 × 8?']);
     api($this, 'manager', 'GET', 'question-versions', [], $manager)->assertForbidden();

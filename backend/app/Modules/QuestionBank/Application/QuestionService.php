@@ -64,7 +64,7 @@ final class QuestionService
 
         return $q->select('v.id', 'q.id as question_id', 'q.system_id', 'q.subject_id', 's.title as subject_title', 'g.id as grade_id', 'g.title as grade_title', 'q.kind', 'q.scope', 'v.version', 'v.difficulty', 'v.published_at', 'v.expected_time_ms', 'v.prompt_json')
             ->selectRaw('CASE WHEN q.owner_user_id = ? THEN 1 ELSE 0 END as can_edit', [$actor->userId])
-            ->orderByDesc('v.created_at')->paginate(50)->through(function ($row) {
+            ->orderByDesc('v.created_at')->paginate((int) ($filters['per_page'] ?? 50))->through(function ($row) {
                 $row->title = json_decode($row->prompt_json, true, 512, JSON_THROW_ON_ERROR)['text'];
                 unset($row->prompt_json);
 
