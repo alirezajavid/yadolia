@@ -88,10 +88,12 @@ final class QuestionBankDraftSeeder extends Seeder
                 'skill_version_id' => $skillVersionId,
                 'weight_bp' => 10000,
             ]);
+            $sourceUrl = (string) ($question['source_url'] ?? ($drafts['source_url'] ?? ''));
             DB::table('question_version_sources')->insert([
                 'question_version_id' => $versionId,
                 'source_kind' => 'official_textbook',
-                'source_url' => (string) ($question['source_url'] ?? ($drafts['source_url'] ?? '')),
+                'source_url' => $sourceUrl,
+                'source_url_hash' => hash('sha256', $sourceUrl),
                 'source_pages' => json_encode($question['source_pages'] ?? [], JSON_THROW_ON_ERROR),
                 'source_title' => (string) ($manifest['book_metadata']['title'] ?? ($drafts['subject_title'] ?? ($drafts['subject'] ?? ''))),
                 'review_status' => (string) ($drafts['review_status'] ?? ($drafts['status'] ?? 'draft')),

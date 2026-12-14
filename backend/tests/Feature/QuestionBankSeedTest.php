@@ -91,6 +91,7 @@ it('seeds the attached primary and second-grade questions as published global it
             ->join('skill_versions as sv', 'sv.id', '=', 'qvs.skill_version_id')
             ->join('skills', 'skills.id', '=', 'sv.skill_id')
             ->where('skills.stable_code', 'like', 'g7-%')
+            ->select('skills.stable_code')
             ->groupBy('skills.stable_code')
             ->get()->count())->toBe(56)
         ->and(DB::table('question_version_skills as qvs')

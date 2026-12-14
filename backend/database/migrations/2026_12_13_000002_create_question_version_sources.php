@@ -15,13 +15,14 @@ return new class extends Migration
             $table->foreignId('question_version_id')->constrained('question_versions')->cascadeOnDelete();
             $table->string('source_kind', 40)->default('textbook');
             $table->string('source_url', 2048);
+            $table->char('source_url_hash', 64);
             $table->json('source_pages')->nullable();
             $table->string('source_title', 240)->nullable();
             $table->string('review_status', 30)->default('draft');
             $table->string('reviewer', 120)->nullable();
             $table->timestamp('reviewed_at')->nullable();
             $table->timestamps();
-            $table->unique(['question_version_id', 'source_url'], 'question_version_source_unique');
+            $table->unique(['question_version_id', 'source_url_hash'], 'question_version_source_unique');
         });
     }
 
