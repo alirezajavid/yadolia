@@ -2,6 +2,7 @@ import importlib.util
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 from argparse import Namespace
 from pathlib import Path
 
@@ -61,6 +62,19 @@ class ChangelogTests(unittest.TestCase):
         self.commit(self.repo, "feat(api)!: change\n\nChangelog-audience: internal")
         with self.assertRaisesRegex(ValueError, "internal"):
             changelog.generate(self.args())
+
+    def test_reviewed_correction_is_exact_and_still_validated(self):
+        self.commit(self.repo, "feat: missing note")
+        sha = changelog.resolve(self.repo, "HEAD")
+        correction = {"changelog-fa": "اصلاح گزارش", "changelog-audience": "admin"}
+        with patch.object(changelog, "reviewed_corrections", return_value={sha: correction}):
+            self.assertEqual(changelog.generate(self.args())["releaseNotes"][0]["title"], "اصلاح گزارش")
+            self.commit(self.repo, "fix: another missing note")
+            with self.assertRaisesRegex(ValueError, "missing reviewed"):
+                changelog.generate(self.args())
+        with patch.object(changelog, "reviewed_corrections", return_value={sha: {**correction, "changelog-fa": "س" * 121}}):
+            with self.assertRaisesRegex(ValueError, "invalid Changelog-fa"):
+                changelog.generate(self.args())
 
     def test_empty_range(self):
         self.assertEqual(changelog.generate(self.args())["releaseNotes"], [])

@@ -54,6 +54,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate full release changelog
+        run: python3 release/generate-changelog.py --repo . --from "$(cat release/CHANGELOG_BASE)" --to HEAD --version "$(cat backend/VERSION)" --build-id ci-check --output "$RUNNER_TEMP/yadolia-release-notes"
       - run: bash -n deploy/deploy.sh deploy/build-release.sh deploy/host-hook.sh
       - run: python3 deploy/tests/test-host.py
       - run: python3 deploy/tests/test-app-release.py

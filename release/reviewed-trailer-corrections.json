@@ -1,0 +1,43 @@
+{
+  "588b45f2c3e7eaffccb2fe63efb2e2b493584621": {
+    "changelog-audience": "admin",
+    "changelog-fa": "مرتب‌سازی نقش‌ها و بهبود تجربه کاربری ادمین",
+    "changelog-description-fa": "افزودن فیلتر نقش، جدول‌های فشرده، منوی حساب، صفحه ورود تصویری و کنترل‌های استاندارد"
+  },
+  "a95437e26e7f4aa20ad78111ad0aee17f64f9afe": {
+    "changelog-audience": "admin,manager,teacher",
+    "changelog-fa": "تکمیل بانک سؤال با ۱۵ نمونه‌سؤال و مستندسازی کتاب‌های رسمی پایه‌های اول تا دوازدهم",
+    "changelog-description-fa": "سیدر idempotent سؤال‌ها، مهارت‌ها و برنامه درسی مربوط به نمونه‌سؤال‌های پیوست را ایجاد می‌کند."
+  },
+  "567cd511a4ecb1118524bace845a554f5666f83e": {
+    "changelog-audience": "admin,manager,teacher",
+    "changelog-fa": "ثبت مسیر کتاب‌های درسی و دانلود قابل ادامه فایل‌های باقی‌مانده",
+    "changelog-description-fa": "دانلود کتاب‌های رسمی با retry، ادامهٔ انتقال، اعتبارسنجی PDF و ثبت وضعیت انجام می‌شود."
+  },
+  "954935fd877af57ddfb58922642c151d2cde0ae9": {
+    "changelog-audience": "admin",
+    "changelog-fa": "اجرای فهرست کتاب‌های درسی در seed استاندارد",
+    "changelog-description-fa": "پس از migrate --seed کاتالوگ پایه، ساختار آموزشی و ۶۸۷ کتاب ایجاد می‌شود و ساخت ادمین همچنان با command جداگانه انجام می‌گیرد."
+  },
+  "4f5cb21e4127e4a67660ebe6d5e28c9f57ef581a": {
+    "changelog-audience": "admin",
+    "changelog-fa": "انتشار مدیریت کتاب‌های درسی و seed کامل داده‌های پایه",
+    "changelog-description-fa": "ادغام قابلیت‌های کتابخانه، طبقه‌بندی درسی و seed استاندارد با تغییرات قبلی پنل ادمین."
+  },
+  "9dbd79836db7845a71fdb436f00c5710c6a5330c": {
+    "changelog-audience": "internal"
+  },
+  "76a2513bd297705d6c516effdb47b142a26ada3d": {
+    "changelog-audience": "admin,manager,teacher",
+    "changelog-fa": "تکمیل پوشش پیش‌نویس بانک سؤال پایه‌های ابتدایی و هفتم"
+  },
+  "a5551cf1026e1d5a6c67cb0cf1fa8b144ad40d30": {
+    "changelog-audience": "internal"
+  },
+  "c545fb9320421629ea49234eed8ce77b6379cda0": {
+    "changelog-audience": "internal"
+  },
+  "0bd6f028e9d35b44ae2b4322df52eb8e277654df": {
+    "changelog-audience": "internal"
+  }
+}

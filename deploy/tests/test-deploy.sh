@@ -9,6 +9,7 @@ export FAIL_HOOK=""
 git init -q -b main "$tmp/project"
 mkdir -p "$tmp/project"/{backend,frontend,release,deploy}
 cp "$here/../release/generate-changelog.py" "$tmp/project/release/"
+printf "{}\n" > "$tmp/project/release/reviewed-trailer-corrections.json"
 cp "$here/build-release.sh" "$tmp/project/deploy/"
 printf "0.1.0\n" > "$tmp/project/backend/VERSION"
 printf "frontend fixture\n" > "$tmp/project/frontend/README.md"

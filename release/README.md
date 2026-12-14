@@ -30,3 +30,7 @@ python3 release/generate-changelog.py \
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s release/tests -v
 bash deploy/tests/test-deploy.sh
 ```
+
+## اصلاحیه تاریخی و کنترل CI
+
+فایل `reviewed-trailer-corrections.json` فقط برای اصلاحیه‌های صریح بازبینی‌شده با SHA کامل کامیت‌های تاریخی است؛ از بازنویسی تاریخچه منتشرشده جلوگیری می‌کند. متن جایگزین نیز تحت همان کنترل‌های فارسی، طول، امنیت و مخاطب بررسی می‌شود. کامیت جدید باید تریلر معتبر داشته باشد و نباید برای دور زدن بررسی به این فایل افزوده شود. CI بک‌اند کل بازه از CHANGELOG_BASE تا HEAD را قبل از استقرار بررسی می‌کند.

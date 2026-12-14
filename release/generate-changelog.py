@@ -39,6 +39,13 @@ def text_field(value: str, label: str, limit: int, sha: str) -> str:
     return value
 
 
+def reviewed_corrections() -> dict:
+    # Historical, explicitly reviewed corrections keyed by immutable full SHA.
+    # No wildcard or fallback for unreviewed commits.
+    path = Path(__file__).with_name("reviewed-trailer-corrections.json")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def parse_note(repo: Path, sha: str) -> dict | None:
     message = git(repo, "show", "-s", "--format=%B", sha)
     subject = message.splitlines()[0] if message else ""
@@ -55,6 +62,13 @@ def parse_note(repo: Path, sha: str) -> dict | None:
             if key in trailers:
                 raise ValueError(f"{sha}: duplicate {key}")
             trailers[key] = value.strip()
+    correction = reviewed_corrections().get(sha)
+    if correction is not None:
+        if not isinstance(correction, dict) or not set(correction).issubset(
+            {"changelog-fa", "changelog-description-fa", "changelog-audience"}
+        ) or not all(isinstance(value, str) for value in correction.values()):
+            raise ValueError(f"{sha}: invalid reviewed changelog correction")
+        trailers = correction
     breaking = bool(match and match.group(2)) or bool(re.search(r"^BREAKING[ -]CHANGE:", message, re.M))
     required = kind in KINDS or breaking
     audience = trailers.get("changelog-audience", "")
