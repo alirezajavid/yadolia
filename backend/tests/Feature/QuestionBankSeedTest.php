@@ -99,14 +99,14 @@ it('seeds the attached primary and second-grade questions as published global it
             ->where('skills.stable_code', 'like', 'g7-%')
             ->selectRaw('count(*) as total')
             ->groupBy('skills.stable_code')
-            ->pluck('total')->min())->toBe(15)
+            ->pluck('total')->map(fn ($total): int => (int) $total)->min())->toBe(15)
         ->and(DB::table('question_version_skills as qvs')
             ->join('skill_versions as sv', 'sv.id', '=', 'qvs.skill_version_id')
             ->join('skills', 'skills.id', '=', 'sv.skill_id')
             ->where('skills.stable_code', 'like', 'g7-%')
             ->selectRaw('count(*) as total')
             ->groupBy('skills.stable_code')
-            ->pluck('total')->max())->toBe(15)
+            ->pluck('total')->map(fn ($total): int => (int) $total)->max())->toBe(15)
         ->and(DB::table('question_versions')->where('concept_key', 'pdf-1623563468-4e803-hadyeh-q001')->value('difficulty'))->toBe(1);
 });
 
